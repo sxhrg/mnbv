@@ -1,0 +1,7 @@
+Title: Retrieval Baselines For Naïve Resume Pipelines
+Corpus-ID: corpus.research.review.latin1.v1
+Stage: foundation_freeze
+
+BM25 remains the lexical baseline for résumé-scale citation review under legacy exports.
+Latin-1 intake must normalize naïve header blocks before terminology alignment enters the shared workspace.
+The frozen corpus proves that non-UTF-8 research notes still land in the same intake reports, task sheets, and archive-ready project assets.

@@ -1,0 +1,71 @@
+[
+  {
+    "commitment": "public_mainline",
+    "display_name": "LP Desktop Workspace Entry",
+    "package_kinds": [
+      "optimization_result_object_pack",
+      "model_and_solve_log_cache_bundle",
+      "industrial_case_and_regression_sample_bundle"
+    ],
+    "project_space_family": "hala_optim",
+    "public": true,
+    "required_objects": [
+      "lp_model_object",
+      "constraint_matrix_archive",
+      "basis_record",
+      "optimality_report",
+      "result_object_bundle",
+      "solve_log_cache_bundle",
+      "regression_sample_bundle"
+    ],
+    "route_id": "hala.optim.lp.desktop_workspace_entry",
+    "scheduler_lane": "hala.optim.lp.foundation",
+    "target": "desktop_shell.workspace"
+  },
+  {
+    "commitment": "public_mainline",
+    "display_name": "LP Task Scheduler Entry",
+    "package_kinds": [
+      "optimization_result_object_pack",
+      "model_and_solve_log_cache_bundle",
+      "industrial_case_and_regression_sample_bundle"
+    ],
+    "project_space_family": "hala_optim",
+    "public": true,
+    "required_objects": [
+      "lp_model_object",
+      "constraint_matrix_archive",
+      "basis_record",
+      "optimality_report",
+      "result_object_bundle",
+      "solve_log_cache_bundle",
+      "regression_sample_bundle"
+    ],
+    "route_id": "hala.optim.lp.task_scheduler_entry",
+    "scheduler_lane": "hala.optim.lp.foundation",
+    "target": "task_scheduler"
+  },
+  {
+    "commitment": "public_mainline",
+    "display_name": "LP Project Space Entry",
+    "package_kinds": [
+      "optimization_result_object_pack",
+      "model_and_solve_log_cache_bundle",
+      "industrial_case_and_regression_sample_bundle"
+    ],
+    "project_space_family": "hala_optim",
+    "public": true,
+    "required_objects": [
+      "lp_model_object",
+      "constraint_matrix_archive",
+      "basis_record",
+      "optimality_report",
+      "result_object_bundle",
+      "solve_log_cache_bundle",
+      "regression_sample_bundle"
+    ],
+    "route_id": "hala.optim.lp.project_space_entry",
+    "scheduler_lane": "hala.optim.lp.foundation",
+    "target": "project_space"
+  }
+]

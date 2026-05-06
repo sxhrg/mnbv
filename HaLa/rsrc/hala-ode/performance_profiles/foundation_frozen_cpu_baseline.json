@@ -1,0 +1,49 @@
+{
+  "asset_path": "performance_profiles/foundation_frozen_cpu_baseline",
+  "baseline_metrics": [
+    {
+      "device": "cpu.scalar",
+      "metric_id": "state_steps_per_second",
+      "solver_name": "dopri5",
+      "unit": "steps_per_second",
+      "value": 1050000.0,
+      "workflow_id": "solver_selection_and_error_control"
+    },
+    {
+      "device": "cpu.scalar",
+      "metric_id": "stiff_step_updates_per_second",
+      "solver_name": "bdf",
+      "unit": "steps_per_second",
+      "value": 420000.0,
+      "workflow_id": "event_rule_loading"
+    },
+    {
+      "device": "cpu.scalar",
+      "metric_id": "parameter_scan_cases_per_second",
+      "solver_name": "multi_run_baseline",
+      "unit": "cases_per_second",
+      "value": 180.0,
+      "workflow_id": "solver_selection_and_error_control"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_ODE_BASELINE_FROZEN",
+      "context": {
+        "baseline_metric_count": 3
+      },
+      "message": "foundation-frozen cpu baseline is ready for long-horizon regression and promotion comparisons",
+      "severity": "info"
+    }
+  ],
+  "packet": "P1-ODE-CPU-BASELINE-001",
+  "reference_profile": "simulink_solver_capability_threshold",
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "stage": "foundation_frozen"
+}

@@ -1,0 +1,4437 @@
+{
+  "packet": "P1-FIN-MARKET-DATA-001",
+  "stage": "foundation_frozen",
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1",
+  "market_data_directory_asset_path": "market_data_directory/catalog_asset",
+  "public_capabilities": [
+    "unified_ingestion_csv_tsv_vendor_snapshot",
+    "columnar_asset_parquet_arrow_interop",
+    "market_data_catalog_asset",
+    "trading_calendar_service",
+    "dataset_access_grant_registry",
+    "market_data_access_strategy_registry",
+    "yield_curve_panel_warehouse",
+    "factor_library_asset",
+    "factor_exposure_report_asset",
+    "diagnostics_and_version_trace",
+    "market_data_foundation_readiness",
+    "market_data_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "missing_value_repair_evaluation_lane",
+    "outlier_clipping_evaluation_lane",
+    "corporate_action_adjustment_benchmark_lane",
+    "volatility_surface_interpolation_benchmark_lane",
+    "yield_curve_fitting_bridge_evaluation",
+    "avx2_column_return_lane",
+    "avx512_pricing_and_greeks_lane",
+    "cuda_monte_carlo_parallel_lane",
+    "quantlib_workflow_reference_lane",
+    "statsmodels_object_hint_reference_lane",
+    "zipline_capability_threshold_lane",
+    "external_bridge_exit_plan"
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core",
+    "optim.autodiff",
+    "scheduler.simd_gpu_dispatch"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [
+    "quantlib_workflow_reference",
+    "statsmodels_object_hint_reference",
+    "zipline_capability_threshold"
+  ],
+  "shared_foundation_alignment": {
+    "runtime_error_model": "hala.core.foundation.DiagnosticRecord",
+    "allocator_and_object_pool": "shared reusable market-data cache groups",
+    "array_tensor_sparse_container": "columnar assets plus sparse diagnostics tags",
+    "numeric_special_core": "self-owned curve and surface baseline without private exception semantics",
+    "optim_and_autodiff": "curve fitting and calibration escalation target",
+    "task_scheduler_simd_gpu": "single scheduling and hardware promotion policy"
+  },
+  "reclaim_points": [
+    {
+      "reclaim_id": "runtime_error_model",
+      "shared_layer": "runtime.error_model",
+      "reuse_scope": "unified runtime errors and diagnostic tags for ingestion, calendar, warehouse, and report objects",
+      "owned_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "yield_curve_panel_warehouse",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "escalation_target": "hala.core.foundation.DiagnosticRecord",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_RUNTIME_READY"
+    },
+    {
+      "reclaim_id": "allocator_object_pool",
+      "shared_layer": "memory.object_pool",
+      "reuse_scope": "shared caches and staging buffers for market-data payloads and directory snapshots",
+      "owned_assets": [
+        "market_data_catalog",
+        "yield_curve_panel_warehouse",
+        "factor_library"
+      ],
+      "escalation_target": "shared reusable market-data cache groups",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_ALLOCATOR_READY"
+    },
+    {
+      "reclaim_id": "tensor_sparse_container",
+      "shared_layer": "array.tensor_sparse_container",
+      "reuse_scope": "columnar assets and sparse diagnostic overlays must stay on the shared container model",
+      "owned_assets": [
+        "market_data_catalog",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "escalation_target": "columnar assets plus sparse diagnostics tags",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_CONTAINER_READY"
+    },
+    {
+      "reclaim_id": "numeric_special_core",
+      "shared_layer": "numeric.special_function_core",
+      "reuse_scope": "curve and surface math baselines escalate to the shared numeric core instead of topic-private solvers",
+      "owned_assets": [
+        "yield_curve_panel_warehouse"
+      ],
+      "escalation_target": "self_owned_curve_surface_pipeline",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_NUMERIC_READY"
+    },
+    {
+      "reclaim_id": "optim_autodiff",
+      "shared_layer": "optim.autodiff",
+      "reuse_scope": "curve fitting and calibration promotion paths escalate into shared optimization and autodiff facilities",
+      "owned_assets": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "escalation_target": "curve_fitting_and_calibration_escalation",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_OPTIM_READY"
+    },
+    {
+      "reclaim_id": "scheduler_simd_gpu",
+      "shared_layer": "scheduler.simd_gpu_dispatch",
+      "reuse_scope": "batch, parallel, SIMD, and GPU promotions remain scheduled by the unified runtime policy",
+      "owned_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse"
+      ],
+      "escalation_target": "task_scheduler.simd_gpu_policy",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_SCHEDULER_READY"
+    }
+  ],
+  "format_contracts": [
+    {
+      "format_id": "csv_tsv_ingestion_contract",
+      "display_name": "CSV and TSV Formal Intake Contract",
+      "commitment": "public_mainline",
+      "formal_path_kind": "row_text_interop",
+      "supported_data_kinds": [
+        "historical_bars",
+        "macro_indicator",
+        "custom_factor"
+      ],
+      "metadata_requirements": [
+        "delimiter_declared",
+        "encoding_declared",
+        "header_schema_frozen",
+        "frequency_or_timezone_declared"
+      ],
+      "workspace_consumers": [
+        "desktop_shell.workspace",
+        "project_space"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_FORMAT_CSV_TSV_READY"
+    },
+    {
+      "format_id": "vendor_snapshot_ingestion_contract",
+      "display_name": "Vendor Snapshot Tick And Order Book Contract",
+      "commitment": "public_mainline",
+      "formal_path_kind": "snapshot_interop",
+      "supported_data_kinds": [
+        "tick_trades",
+        "order_book"
+      ],
+      "metadata_requirements": [
+        "vendor_schema_version",
+        "event_timezone",
+        "sequence_integrity",
+        "permission_scope_declared"
+      ],
+      "workspace_consumers": [
+        "task_scheduler",
+        "project_space"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_FORMAT_VENDOR_SNAPSHOT_READY"
+    },
+    {
+      "format_id": "parquet_arrow_columnar_contract",
+      "display_name": "Parquet and Arrow Columnar Market Data Contract",
+      "commitment": "public_mainline",
+      "formal_path_kind": "columnar_interop",
+      "supported_data_kinds": [
+        "historical_bars",
+        "tick_trades",
+        "order_book",
+        "yield_curve_panel",
+        "custom_factor"
+      ],
+      "metadata_requirements": [
+        "column_units_declared",
+        "logical_types_frozen",
+        "lineage_version_embedded",
+        "nullability_declared"
+      ],
+      "workspace_consumers": [
+        "desktop_shell.workspace",
+        "unified_report",
+        "unified_database"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_FORMAT_COLUMNAR_READY"
+    },
+    {
+      "format_id": "hdf5_scenario_cache_contract",
+      "display_name": "HDF5 Scenario Cache Metadata Contract",
+      "commitment": "public_mainline",
+      "formal_path_kind": "scenario_cache_interop",
+      "supported_data_kinds": [
+        "macro_indicator",
+        "yield_curve_panel",
+        "custom_factor"
+      ],
+      "metadata_requirements": [
+        "metadata_manifest",
+        "version_tag",
+        "unit_declaration",
+        "encoding_declaration",
+        "precision_declaration"
+      ],
+      "workspace_consumers": [
+        "project_space",
+        "unified_report",
+        "unified_database"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_FORMAT_HDF5_READY"
+    }
+  ],
+  "performance_profiles": [
+    {
+      "profile_id": "throughput_memory_baseline",
+      "display_name": "Tick to Feature Throughput and Memory Baseline",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "accelerator_path": "scheduler.simd_gpu_dispatch:portable_batch_cpu",
+      "fallback_path": "scheduler.simd_gpu_dispatch:single_stream_cpu",
+      "metric_id": "min_tick_to_feature_rows_per_second",
+      "comparator": ">=",
+      "threshold": 250000.0,
+      "unit": "rows_per_second",
+      "evidence_asset": "performance_profiles/throughput_memory_baseline",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROFILE_THROUGHPUT_READY"
+    },
+    {
+      "profile_id": "volatility_surface_interpolation_benchmark",
+      "display_name": "Volatility Surface Interpolation Benchmark",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "accelerator_path": "numeric.special_function_core:vectorized_surface_interp",
+      "fallback_path": "numeric.special_function_core:scalar_surface_interp",
+      "metric_id": "max_relative_surface_error",
+      "comparator": "<=",
+      "threshold": 1e-08,
+      "unit": "relative_error",
+      "evidence_asset": "internal_samples/volatility_surface_interpolation_benchmark",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROFILE_SURFACE_READY"
+    },
+    {
+      "profile_id": "yield_curve_fitting_bridge_profile",
+      "display_name": "Yield Curve Fitting Bridge Profile",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "accelerator_path": "optim.autodiff:shared_curve_fit",
+      "fallback_path": "optim.autodiff:deterministic_cpu_fit",
+      "metric_id": "cross_workflow_curve_delta_gap",
+      "comparator": "<=",
+      "threshold": 0.5,
+      "unit": "bp",
+      "evidence_asset": "internal_samples/yield_curve_fitting_bridge_validation",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROFILE_CURVE_FIT_READY"
+    },
+    {
+      "profile_id": "hardware_promotion_policy",
+      "display_name": "Hardware Promotion With Stable Degradation Profile",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "accelerator_path": "scheduler.simd_gpu_dispatch:avx2_avx512_cuda",
+      "fallback_path": "scheduler.simd_gpu_dispatch:portable_scalar_cpu",
+      "metric_id": "max_fallback_latency_multiplier",
+      "comparator": "<=",
+      "threshold": 4.0,
+      "unit": "latency_multiplier",
+      "evidence_asset": "performance_profiles/hardware_promotion_evaluation",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROFILE_HARDWARE_READY"
+    }
+  ],
+  "capability_commitments": [
+    {
+      "capability_id": "unified_ingestion_and_permission_governance",
+      "display_name": "Unified Ingestion And Permission Governance",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management"
+      ],
+      "formal_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "acceptance_gate_ids": [
+        "formal_object_coverage"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "foundation_frozen"
+    },
+    {
+      "capability_id": "market_data_directory_compare_and_archive",
+      "display_name": "Market Data Directory Compare And Archive",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "market_data_catalog"
+      ],
+      "acceptance_gate_ids": [
+        "formal_object_coverage",
+        "throughput_and_memory_efficiency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "array.tensor_sparse_container"
+      ],
+      "promotion_target": "foundation_frozen"
+    },
+    {
+      "capability_id": "trading_calendar_workflow_service",
+      "display_name": "Trading Calendar Workflow Service",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "trading_calendar_service"
+      ],
+      "acceptance_gate_ids": [
+        "formal_object_coverage",
+        "public_workflow_service_coverage"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "scheduler.simd_gpu_dispatch"
+      ],
+      "promotion_target": "foundation_frozen"
+    },
+    {
+      "capability_id": "yield_curve_panel_warehouse_traceability",
+      "display_name": "Yield Curve Panel Warehouse Traceability",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "yield_curve_panel_warehouse"
+      ],
+      "acceptance_gate_ids": [
+        "pricing_correctness_and_numerical_stability",
+        "risk_consistency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "numeric.special_function_core",
+        "optim.autodiff"
+      ],
+      "promotion_target": "foundation_frozen"
+    },
+    {
+      "capability_id": "factor_library_and_exposure_report",
+      "display_name": "Factor Library And Exposure Report",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "acceptance_gate_ids": [
+        "formal_object_coverage",
+        "risk_consistency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "array.tensor_sparse_container"
+      ],
+      "promotion_target": "foundation_frozen"
+    },
+    {
+      "capability_id": "missing_value_repair",
+      "display_name": "Missing Value Repair",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "sequence_cleaning_and_feature_construction"
+      ],
+      "formal_objects": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "acceptance_gate_ids": [
+        "throughput_and_memory_efficiency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "scheduler.simd_gpu_dispatch"
+      ],
+      "promotion_target": "first_usable_capability"
+    },
+    {
+      "capability_id": "outlier_clipping",
+      "display_name": "Outlier Clipping",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "sequence_cleaning_and_feature_construction"
+      ],
+      "formal_objects": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "acceptance_gate_ids": [
+        "throughput_and_memory_efficiency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "scheduler.simd_gpu_dispatch"
+      ],
+      "promotion_target": "first_usable_capability"
+    },
+    {
+      "capability_id": "corporate_action_adjustment",
+      "display_name": "Corporate Action Adjustment",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "market_data_catalog",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "acceptance_gate_ids": [
+        "risk_consistency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "cross_module_coordination"
+    },
+    {
+      "capability_id": "volatility_surface_interpolation",
+      "display_name": "Volatility Surface Interpolation",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "yield_curve_panel_warehouse"
+      ],
+      "acceptance_gate_ids": [
+        "pricing_correctness_and_numerical_stability",
+        "throughput_and_memory_efficiency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "numeric.special_function_core",
+        "scheduler.simd_gpu_dispatch"
+      ],
+      "promotion_target": "performance_closure"
+    },
+    {
+      "capability_id": "yield_curve_fitting",
+      "display_name": "Yield Curve Fitting",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse"
+      ],
+      "acceptance_gate_ids": [
+        "pricing_correctness_and_numerical_stability",
+        "risk_consistency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "optim.autodiff"
+      ],
+      "promotion_target": "cross_module_coordination"
+    }
+  ],
+  "coordination_contracts": [
+    {
+      "contract_id": "access_permission_workflow_contract",
+      "counterpart": "market_data_access_and_permission_management",
+      "relation_kind": "primary_workflow",
+      "scope": "catalog, calendar, and access registry are the frozen source objects for intake and permission governance",
+      "frozen_decision": "directory asset, calendar schedules, access grants, and access strategies are the only public entrypoints promised in the foundation stage",
+      "shared_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_ACCESS_READY"
+    },
+    {
+      "contract_id": "sequence_feature_workflow_contract",
+      "counterpart": "sequence_cleaning_and_feature_construction",
+      "relation_kind": "downstream_workflow",
+      "scope": "permissioned tick-to-feature and factor workflows consume the frozen catalog and calendar surfaces",
+      "frozen_decision": "factor library and exposure report names are frozen and cannot be renamed during integration",
+      "shared_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_FEATURE_READY"
+    },
+    {
+      "contract_id": "pricing_calibration_workflow_contract",
+      "counterpart": "pricing_and_calibration_experiments",
+      "relation_kind": "downstream_workflow",
+      "scope": "option research and fixed-income workflows consume the frozen directory, calendar, and panel-warehouse surfaces",
+      "frozen_decision": "yield curve panel warehouse diagnostics and lineage remain traceable across pricing and calibration experiments",
+      "shared_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_PRICING_READY"
+    },
+    {
+      "contract_id": "quantlib_reference_contract",
+      "counterpart": "QuantLib",
+      "relation_kind": "external_reference",
+      "scope": "workflow organization and acceptance sample comparison only",
+      "frozen_decision": "self-owned implementations remain the mainline and the bridge exits once public pricing and calibration samples pass on self-owned code",
+      "shared_assets": [
+        "yield_curve_panel_warehouse",
+        "option_research_us_equity_surface",
+        "fixed_income_cny_curve_pack"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_QUANTLIB_READY"
+    },
+    {
+      "contract_id": "runtime_error_model_contract",
+      "counterpart": "runtime.error_model",
+      "relation_kind": "shared_foundation",
+      "scope": "ingestion, calendar rolls, panel diagnostics, and factor reports emit the unified diagnostic language",
+      "frozen_decision": "topic-private exception vocabularies and failure categories are not permitted",
+      "shared_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "yield_curve_panel_warehouse",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_RUNTIME_READY"
+    }
+  ],
+  "workflow_bindings": [
+    {
+      "binding_id": "binding_market_data_access_and_permission_management",
+      "workflow_id": "market_data_access_and_permission_management",
+      "calendar_id": "cn_trading_calendar_core",
+      "directory_asset_id": "market_data_catalog",
+      "access_registry_id": "dataset_access_grant",
+      "required_permission_scopes": [
+        "research_public",
+        "research_restricted",
+        "desk_restricted"
+      ],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_BINDING_READY"
+    },
+    {
+      "binding_id": "binding_sequence_cleaning_and_feature_construction",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "calendar_id": "cn_trading_calendar_core",
+      "directory_asset_id": "market_data_catalog",
+      "access_registry_id": "dataset_access_grant",
+      "required_permission_scopes": [
+        "research_public",
+        "research_restricted"
+      ],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_BINDING_READY"
+    },
+    {
+      "binding_id": "binding_pricing_and_calibration_experiments",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "calendar_id": "cn_trading_calendar_core",
+      "directory_asset_id": "market_data_catalog",
+      "access_registry_id": "dataset_access_grant",
+      "required_permission_scopes": [
+        "desk_restricted",
+        "research_restricted"
+      ],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_BINDING_READY"
+    }
+  ],
+  "formal_object_records": [
+    {
+      "object_id": "market_data_catalog",
+      "display_name": "Market Data Catalog",
+      "asset_path": "market_data_directory/catalog_asset",
+      "object_type": "catalog_asset",
+      "commitment": "public_mainline",
+      "primary_workflow": "market_data_access_and_permission_management",
+      "workspace_target": "desktop_shell.workspace",
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1"
+    },
+    {
+      "object_id": "trading_calendar_service",
+      "display_name": "Trading Calendar Service",
+      "asset_path": "market_data_directory/trading_calendar_service",
+      "object_type": "calendar_service",
+      "commitment": "public_mainline",
+      "primary_workflow": "market_data_access_and_permission_management",
+      "workspace_target": "task_scheduler",
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1"
+    },
+    {
+      "object_id": "dataset_access_grant",
+      "display_name": "Dataset Access Grant Registry",
+      "asset_path": "market_data_directory/dataset_access_grant_registry",
+      "object_type": "permission_governance",
+      "commitment": "public_mainline",
+      "primary_workflow": "market_data_access_and_permission_management",
+      "workspace_target": "project_space",
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1"
+    },
+    {
+      "object_id": "market_data_access_strategy",
+      "display_name": "Market Data Access Strategy Registry",
+      "asset_path": "market_data_directory/access_strategy_registry",
+      "object_type": "access_strategy_registry",
+      "commitment": "public_mainline",
+      "primary_workflow": "market_data_access_and_permission_management",
+      "workspace_target": "desktop_shell.workspace",
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1"
+    },
+    {
+      "object_id": "yield_curve_panel_warehouse",
+      "display_name": "Yield Curve Panel Warehouse",
+      "asset_path": "fixed_income/yield_curve_panel_warehouse",
+      "object_type": "warehouse_asset",
+      "commitment": "public_mainline",
+      "primary_workflow": "pricing_and_calibration_experiments",
+      "workspace_target": "project_space",
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1"
+    },
+    {
+      "object_id": "factor_library",
+      "display_name": "Factor Library",
+      "asset_path": "factor_research/factor_library",
+      "object_type": "library_asset",
+      "commitment": "public_mainline",
+      "primary_workflow": "sequence_cleaning_and_feature_construction",
+      "workspace_target": "desktop_shell.workspace",
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1"
+    },
+    {
+      "object_id": "factor_exposure_report",
+      "display_name": "Factor Exposure Report",
+      "asset_path": "factor_research/exposure_reports/latest",
+      "object_type": "report_asset",
+      "commitment": "public_mainline",
+      "primary_workflow": "pricing_and_calibration_experiments",
+      "workspace_target": "project_space",
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1"
+    }
+  ],
+  "workflow_contracts": [
+    {
+      "workflow_id": "market_data_access_and_permission_management",
+      "display_name": "Market Data Access And Permission Management",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant"
+      ],
+      "outputs": [
+        "market_data_catalog",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "display_name": "Sequence Cleaning And Feature Construction",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library"
+      ],
+      "outputs": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "pricing_and_calibration_experiments",
+      "display_name": "Pricing And Calibration Experiments",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "outputs": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "acceptance_suite": {
+    "suite_id": "hala_finance_market_data_acceptance_suite",
+    "cases": [
+      {
+        "case_id": "option_research_us_equity_surface",
+        "scenario_name": "Option and derivatives research sample with surface and order book assets",
+        "primary_workflow": "pricing_and_calibration_experiments",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "yield_curve_panel_warehouse"
+        ],
+        "metric_focus": [
+          "pricing_correctness_and_numerical_stability",
+          "throughput_and_memory_efficiency"
+        ],
+        "asset_path": "public_samples/option_research_us_equity_surface",
+        "public_sample": true
+      },
+      {
+        "case_id": "fixed_income_cny_curve_pack",
+        "scenario_name": "Fixed income and yield curve analysis sample for CNY IRS",
+        "primary_workflow": "pricing_and_calibration_experiments",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "yield_curve_panel_warehouse",
+          "factor_exposure_report"
+        ],
+        "metric_focus": [
+          "pricing_correctness_and_numerical_stability",
+          "risk_consistency"
+        ],
+        "asset_path": "public_samples/fixed_income_cny_curve_pack",
+        "public_sample": true
+      },
+      {
+        "case_id": "permissioned_tick_to_feature_pipeline",
+        "scenario_name": "Permission-controlled tick to feature workflow with factor output",
+        "primary_workflow": "sequence_cleaning_and_feature_construction",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "dataset_access_grant",
+          "factor_library"
+        ],
+        "metric_focus": [
+          "throughput_and_memory_efficiency",
+          "functional_coverage"
+        ],
+        "asset_path": "public_samples/permissioned_tick_to_feature_pipeline",
+        "public_sample": true
+      },
+      {
+        "case_id": "corporate_action_adjustment_benchmark",
+        "scenario_name": "Internal benchmark for corporate action adjustment traceability",
+        "primary_workflow": "sequence_cleaning_and_feature_construction",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service"
+        ],
+        "metric_focus": [
+          "pricing_correctness_and_numerical_stability",
+          "risk_consistency"
+        ],
+        "asset_path": "internal_samples/corporate_action_adjustment_benchmark",
+        "public_sample": false
+      },
+      {
+        "case_id": "volatility_surface_interpolation_benchmark",
+        "scenario_name": "Internal benchmark for unified volatility surface interpolation diagnostics",
+        "primary_workflow": "pricing_and_calibration_experiments",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "yield_curve_panel_warehouse"
+        ],
+        "metric_focus": [
+          "pricing_correctness_and_numerical_stability",
+          "throughput_and_memory_efficiency"
+        ],
+        "asset_path": "internal_samples/volatility_surface_interpolation_benchmark",
+        "public_sample": false
+      },
+      {
+        "case_id": "yield_curve_fitting_bridge_validation",
+        "scenario_name": "Internal validation for workflow-coupled yield curve fitting",
+        "primary_workflow": "pricing_and_calibration_experiments",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "yield_curve_panel_warehouse",
+          "factor_exposure_report"
+        ],
+        "metric_focus": [
+          "pricing_correctness_and_numerical_stability",
+          "risk_consistency"
+        ],
+        "asset_path": "internal_samples/yield_curve_fitting_bridge_validation",
+        "public_sample": false
+      }
+    ],
+    "gates": [
+      {
+        "gate_id": "formal_object_coverage",
+        "dimension": "functional_coverage",
+        "metric_id": "required_formal_object_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_asset": "market_data_directory/catalog_asset"
+      },
+      {
+        "gate_id": "public_workflow_service_coverage",
+        "dimension": "functional_coverage",
+        "metric_id": "public_workflow_service_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_asset": "market_data_directory/trading_calendar_service"
+      },
+      {
+        "gate_id": "pricing_correctness_and_numerical_stability",
+        "dimension": "pricing_correctness_and_numerical_stability",
+        "metric_id": "max_relative_curve_or_surface_error",
+        "comparator": "<=",
+        "threshold": 1e-08,
+        "unit": "relative_error",
+        "evidence_asset": "public_samples/option_research_us_equity_surface"
+      },
+      {
+        "gate_id": "risk_consistency",
+        "dimension": "risk_consistency",
+        "metric_id": "cross_workflow_risk_delta_gap",
+        "comparator": "<=",
+        "threshold": 0.5,
+        "unit": "bp",
+        "evidence_asset": "public_samples/fixed_income_cny_curve_pack"
+      },
+      {
+        "gate_id": "throughput_and_memory_efficiency",
+        "dimension": "throughput_and_memory_efficiency",
+        "metric_id": "min_tick_to_feature_rows_per_second",
+        "comparator": ">=",
+        "threshold": 250000.0,
+        "unit": "rows_per_second",
+        "evidence_asset": "performance_profiles/throughput_memory_baseline"
+      }
+    ]
+  },
+  "acceptance_gates": [
+    {
+      "gate_id": "formal_object_coverage",
+      "dimension": "functional_coverage",
+      "metric_id": "required_formal_object_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_asset": "market_data_directory/catalog_asset"
+    },
+    {
+      "gate_id": "public_workflow_service_coverage",
+      "dimension": "functional_coverage",
+      "metric_id": "public_workflow_service_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_asset": "market_data_directory/trading_calendar_service"
+    },
+    {
+      "gate_id": "pricing_correctness_and_numerical_stability",
+      "dimension": "pricing_correctness_and_numerical_stability",
+      "metric_id": "max_relative_curve_or_surface_error",
+      "comparator": "<=",
+      "threshold": 1e-08,
+      "unit": "relative_error",
+      "evidence_asset": "public_samples/option_research_us_equity_surface"
+    },
+    {
+      "gate_id": "risk_consistency",
+      "dimension": "risk_consistency",
+      "metric_id": "cross_workflow_risk_delta_gap",
+      "comparator": "<=",
+      "threshold": 0.5,
+      "unit": "bp",
+      "evidence_asset": "public_samples/fixed_income_cny_curve_pack"
+    },
+    {
+      "gate_id": "throughput_and_memory_efficiency",
+      "dimension": "throughput_and_memory_efficiency",
+      "metric_id": "min_tick_to_feature_rows_per_second",
+      "comparator": ">=",
+      "threshold": 250000.0,
+      "unit": "rows_per_second",
+      "evidence_asset": "performance_profiles/throughput_memory_baseline"
+    },
+    {
+      "gate_id": "memory_budget_per_row",
+      "dimension": "throughput_and_memory_efficiency",
+      "metric_id": "max_intermediate_bytes_per_row",
+      "comparator": "<=",
+      "threshold": 256.0,
+      "unit": "bytes_per_row",
+      "evidence_asset": "performance_profiles/throughput_memory_baseline"
+    }
+  ],
+  "template_asset_records": [
+    {
+      "template_id": "market_data_directory_contract",
+      "scenario": "Formal market data catalog contract and comparison view",
+      "workflow_id": "market_data_access_and_permission_management",
+      "asset_path": "documentation/market_data_directory_contract",
+      "commitment": "public_mainline",
+      "reference_profile": "statsmodels_object_hint_reference"
+    },
+    {
+      "template_id": "trading_calendar_roll_workflow",
+      "scenario": "Trading calendar driven scheduling template",
+      "workflow_id": "market_data_access_and_permission_management",
+      "asset_path": "templates/trading_calendar_roll_workflow",
+      "commitment": "public_mainline",
+      "reference_profile": "zipline_capability_threshold"
+    },
+    {
+      "template_id": "option_research_us_equity_surface",
+      "scenario": "Public sample for option and derivatives research",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "asset_path": "public_samples/option_research_us_equity_surface",
+      "commitment": "public_mainline",
+      "reference_profile": "quantlib_workflow_reference"
+    },
+    {
+      "template_id": "fixed_income_cny_curve_pack",
+      "scenario": "Public sample for fixed income and yield curve analysis",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "asset_path": "public_samples/fixed_income_cny_curve_pack",
+      "commitment": "public_mainline",
+      "reference_profile": "quantlib_workflow_reference"
+    },
+    {
+      "template_id": "yield_curve_panel_diagnostic_archive",
+      "scenario": "Yield curve panel metadata and lineage archive",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "asset_path": "templates/yield_curve_panel_diagnostic_archive",
+      "commitment": "public_mainline",
+      "reference_profile": "statsmodels_object_hint_reference"
+    },
+    {
+      "template_id": "factor_library_exposure_bundle",
+      "scenario": "Factor library with exposure report template bundle",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "asset_path": "templates/factor_library_exposure_bundle",
+      "commitment": "public_mainline",
+      "reference_profile": "zipline_capability_threshold"
+    },
+    {
+      "template_id": "hardware_promotion_evaluation",
+      "scenario": "Hardware promotion and stable degradation template",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "asset_path": "performance_profiles/hardware_promotion_evaluation",
+      "commitment": "internal_validation",
+      "reference_profile": "quantlib_workflow_reference"
+    },
+    {
+      "template_id": "external_bridge_exit",
+      "scenario": "External bridge replacement and exit plan",
+      "workflow_id": "market_data_access_and_permission_management",
+      "asset_path": "bridge_plans/external_reference_exit",
+      "commitment": "internal_validation",
+      "reference_profile": "quantlib_workflow_reference"
+    }
+  ],
+  "bridge_plans": [
+    {
+      "bridge_id": "quantlib_reference",
+      "reference_project": "QuantLib",
+      "temporary_scope": "workflow organization and acceptance threshold comparison",
+      "self_owned_target": "self_owned_curve_surface_pipeline",
+      "exit_condition": "all public pricing and calibration samples pass on self-owned implementations",
+      "stage_target": "first_usable_capability"
+    },
+    {
+      "bridge_id": "statsmodels_reference",
+      "reference_project": "statsmodels",
+      "temporary_scope": "object model hints and template asset wording only",
+      "self_owned_target": "self_owned_object_and_template_surface",
+      "exit_condition": "formal object names and report templates are consumed without external runtime dependency",
+      "stage_target": "foundation_frozen"
+    },
+    {
+      "bridge_id": "zipline_reference",
+      "reference_project": "Zipline",
+      "temporary_scope": "capability threshold and format compatibility samples",
+      "self_owned_target": "self_owned_market_data_workflow_baseline",
+      "exit_condition": "CSV/TSV, vendor snapshot, calendar, and factor workflows run through self-owned assets",
+      "stage_target": "cross_module_coordination"
+    }
+  ],
+  "formal_asset_return_paths": [
+    {
+      "asset_id": "market_data_directory_refresh_bundle",
+      "return_target": "market_data_catalog",
+      "source_workflows": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "json",
+        "csv",
+        "parquet"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_DIRECTORY_READY"
+    },
+    {
+      "asset_id": "trading_calendar_schedule_feedback_bundle",
+      "return_target": "trading_calendar_service",
+      "source_workflows": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "json",
+        "csv"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_CALENDAR_READY"
+    },
+    {
+      "asset_id": "yield_curve_panel_trace_bundle",
+      "return_target": "yield_curve_panel_warehouse",
+      "source_workflows": [
+        "pricing_and_calibration_experiments"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "parquet",
+        "arrow",
+        "hdf5"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_CURVE_PANEL_READY"
+    },
+    {
+      "asset_id": "factor_library_trace_bundle",
+      "return_target": "factor_library",
+      "source_workflows": [
+        "sequence_cleaning_and_feature_construction"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "csv",
+        "parquet",
+        "arrow",
+        "hdf5"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_FACTOR_LIBRARY_READY"
+    },
+    {
+      "asset_id": "factor_exposure_report_trace_bundle",
+      "return_target": "factor_exposure_report",
+      "source_workflows": [
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "json",
+        "csv",
+        "parquet"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_FACTOR_REPORT_READY"
+    }
+  ],
+  "promotion_rules": [
+    {
+      "lane_id": "missing_value_repair_evaluation_lane",
+      "display_name": "Missing Value Repair",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "first_usable_capability",
+      "required_acceptance_case": "permissioned_tick_to_feature_pipeline",
+      "required_gate": "throughput_and_memory_efficiency",
+      "exit_condition": "promote after the self-developed repair path passes the permissioned tick-to-feature workflow without bridge-only shortcuts",
+      "diagnostics_asset": "internal_samples/missing_value_repair_evaluation/diagnostics"
+    },
+    {
+      "lane_id": "outlier_clipping_evaluation_lane",
+      "display_name": "Outlier Clipping",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "first_usable_capability",
+      "required_acceptance_case": "permissioned_tick_to_feature_pipeline",
+      "required_gate": "throughput_and_memory_efficiency",
+      "exit_condition": "promote after the self-developed clipping path remains within the rows-per-second and bytes-per-row gates",
+      "diagnostics_asset": "internal_samples/outlier_clipping_evaluation/diagnostics"
+    },
+    {
+      "lane_id": "corporate_action_adjustment_benchmark_lane",
+      "display_name": "Corporate Action Adjustment",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "cross_module_coordination",
+      "required_acceptance_case": "corporate_action_adjustment_benchmark",
+      "required_gate": "risk_consistency",
+      "exit_condition": "promote after the adjustment chain is benchmarkable, diagnosable, and consistent across market-data, feature, and pricing workflows",
+      "diagnostics_asset": "internal_samples/corporate_action_adjustment_benchmark/diagnostics"
+    },
+    {
+      "lane_id": "volatility_surface_interpolation_benchmark_lane",
+      "display_name": "Volatility Surface Interpolation",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "performance_closure",
+      "required_acceptance_case": "volatility_surface_interpolation_benchmark",
+      "required_gate": "pricing_correctness_and_numerical_stability",
+      "exit_condition": "promote after the self-developed surface interpolation path passes the shared benchmark and unified diagnostic language without topic-private failure modes",
+      "diagnostics_asset": "internal_samples/volatility_surface_interpolation_benchmark/diagnostics"
+    },
+    {
+      "lane_id": "yield_curve_fitting_bridge_evaluation",
+      "display_name": "Yield Curve Fitting",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "cross_module_coordination",
+      "required_acceptance_case": "yield_curve_fitting_bridge_validation",
+      "required_gate": "risk_consistency",
+      "exit_condition": "promote after the self-developed curve fitting path is shared by market-data access, feature construction, and pricing workflows",
+      "diagnostics_asset": "internal_samples/yield_curve_fitting_bridge_validation/diagnostics"
+    }
+  ],
+  "promotion_statuses": [
+    {
+      "lane_id": "missing_value_repair_evaluation_lane",
+      "current_stage": "foundation_frozen",
+      "target_stage": "first_usable_capability",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "permissioned_tick_to_feature_pipeline",
+      "blocking_gate": "throughput_and_memory_efficiency",
+      "next_action": "promotion rule satisfied; advance missing-value repair into the first usable capability stage",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    },
+    {
+      "lane_id": "outlier_clipping_evaluation_lane",
+      "current_stage": "foundation_frozen",
+      "target_stage": "first_usable_capability",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "permissioned_tick_to_feature_pipeline",
+      "blocking_gate": "throughput_and_memory_efficiency",
+      "next_action": "promotion rule satisfied; advance outlier clipping into the first usable capability stage",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    },
+    {
+      "lane_id": "corporate_action_adjustment_benchmark_lane",
+      "current_stage": "foundation_frozen",
+      "target_stage": "cross_module_coordination",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "corporate_action_adjustment_benchmark",
+      "blocking_gate": "risk_consistency",
+      "next_action": "promotion rule satisfied; advance corporate action adjustment into cross-module coordination",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    },
+    {
+      "lane_id": "volatility_surface_interpolation_benchmark_lane",
+      "current_stage": "foundation_frozen",
+      "target_stage": "performance_closure",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "volatility_surface_interpolation_benchmark",
+      "blocking_gate": "pricing_correctness_and_numerical_stability",
+      "next_action": "promotion rule satisfied; advance volatility surface interpolation into performance closure",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    },
+    {
+      "lane_id": "yield_curve_fitting_bridge_evaluation",
+      "current_stage": "foundation_frozen",
+      "target_stage": "cross_module_coordination",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "yield_curve_fitting_bridge_validation",
+      "blocking_gate": "risk_consistency",
+      "next_action": "promotion rule satisfied; advance yield curve fitting into cross-module coordination",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    }
+  ],
+  "delivery_coverage": {
+    "function": [
+      "market_data_catalog",
+      "trading_calendar_service",
+      "dataset_access_grant",
+      "market_data_access_strategy",
+      "yield_curve_panel_warehouse",
+      "factor_library",
+      "factor_exposure_report"
+    ],
+    "performance": [
+      "performance_profiles/throughput_memory_baseline",
+      "internal_samples/volatility_surface_interpolation_benchmark",
+      "internal_samples/yield_curve_fitting_bridge_validation",
+      "performance_profiles/hardware_promotion_evaluation"
+    ],
+    "diagnostic": [
+      "HALA_FINANCE_MARKET_DATA_FOUNDATION_FROZEN",
+      "HALA_FINANCE_MARKET_DATA_GOVERNANCE_FROZEN",
+      "HALA_FINANCE_MARKET_DATA_TRADING_CALENDAR_WORKFLOW_SERVICE_COVERAGE_READY",
+      "HALA_FINANCE_MARKET_DATA_DELIVERY_COVERAGE_FROZEN",
+      "HALA_FINANCE_MARKET_DATA_INTERNAL_LANES_NOT_PUBLIC"
+    ],
+    "documentation": [
+      "rsrc/hala-finance/assets/market_data_foundation_freeze.json",
+      "documentation/market_data_directory_contract"
+    ],
+    "template": [
+      "templates/trading_calendar_roll_workflow",
+      "templates/yield_curve_panel_diagnostic_archive",
+      "templates/factor_library_exposure_bundle",
+      "bridge_plans/external_reference_exit"
+    ],
+    "public_sample": [
+      "public_samples/option_research_us_equity_surface",
+      "public_samples/fixed_income_cny_curve_pack",
+      "public_samples/permissioned_tick_to_feature_pipeline"
+    ]
+  },
+  "freeze_readiness_report": {
+    "report_id": "market_data_foundation_readiness",
+    "asset_path": "foundation_readiness/market_data_foundation_readiness",
+    "packet": "P1-FIN-MARKET-DATA-001",
+    "current_stage": "foundation_frozen",
+    "promotion_target": "first_usable_capability",
+    "status": "ready",
+    "freeze_ready": true,
+    "promotion_ready": true,
+    "public_capability_count": 12,
+    "internal_validation_capability_count": 12,
+    "formal_object_count": 7,
+    "workflow_count": 3,
+    "stage_deliverable_count": 11,
+    "acceptance_case_count": 6,
+    "public_sample_count": 3,
+    "format_contract_count": 4,
+    "performance_profile_count": 4,
+    "integration_target_count": 3,
+    "formal_asset_return_path_count": 5,
+    "shared_reclaim_point_count": 6,
+    "public_capability_coverage_ratio": 1.0,
+    "formal_object_coverage_ratio": 1.0,
+    "workflow_coverage_ratio": 1.0,
+    "stage_deliverable_coverage_ratio": 1.0,
+    "acceptance_case_coverage_ratio": 1.0,
+    "public_sample_coverage_ratio": 1.0,
+    "format_contract_coverage_ratio": 1.0,
+    "performance_profile_coverage_ratio": 1.0,
+    "integration_target_coverage_ratio": 1.0,
+    "formal_asset_return_path_coverage_ratio": 1.0,
+    "shared_reclaim_point_coverage_ratio": 1.0,
+    "calendar_service_coverage_ratio": 1.0,
+    "promotion_lane_readiness_ratio": 1.0,
+    "promotion_blocker_count": 0,
+    "gate_statuses": {
+      "public_capability_coverage": true,
+      "formal_object_coverage": true,
+      "workflow_coverage": true,
+      "stage_deliverable_coverage": true,
+      "acceptance_case_coverage": true,
+      "public_sample_coverage": true,
+      "format_contract_coverage": true,
+      "performance_profile_coverage": true,
+      "integration_target_coverage": true,
+      "formal_asset_return_path_coverage": true,
+      "shared_reclaim_point_coverage": true,
+      "calendar_service_coverage": true
+    },
+    "blocking_items": [],
+    "diagnostic_code": "HALA_FINANCE_MARKET_DATA_FREEZE_READY"
+  },
+  "market_data_catalog": {
+    "asset_id": "market_data_catalog",
+    "display_name": "Market Data Catalog",
+    "entries": [
+      {
+        "entry_id": "historical_equity_1d_bars_cn_a",
+        "data_kind": "historical_bars",
+        "provider": "self_owned_csv_import",
+        "permission_scope": "research_public",
+        "formats": [
+          "csv",
+          "tsv",
+          "parquet",
+          "arrow"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a",
+        "latest_version_tag": "bars.cn_a.2026q1.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/lineage"
+      },
+      {
+        "entry_id": "futures_tick_trades_cffex_if",
+        "data_kind": "tick_trades",
+        "provider": "vendor_snapshot_gateway",
+        "permission_scope": "research_restricted",
+        "formats": [
+          "csv",
+          "parquet",
+          "vendor_snapshot"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if",
+        "latest_version_tag": "ticks.cffex_if.202603.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/lineage"
+      },
+      {
+        "entry_id": "options_l2_order_book_sse50etf",
+        "data_kind": "order_book",
+        "provider": "vendor_snapshot_gateway",
+        "permission_scope": "desk_restricted",
+        "formats": [
+          "parquet",
+          "arrow",
+          "vendor_snapshot"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf",
+        "latest_version_tag": "orderbook.sse50etf.202603.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/lineage"
+      },
+      {
+        "entry_id": "macro_indicator_monthly_cn_cpi",
+        "data_kind": "macro_indicator",
+        "provider": "self_owned_tsv_import",
+        "permission_scope": "research_public",
+        "formats": [
+          "csv",
+          "tsv",
+          "hdf5"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi",
+        "latest_version_tag": "macro.cn_cpi.2026m02.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/lineage"
+      },
+      {
+        "entry_id": "cny_irs_yield_curve_panel",
+        "data_kind": "yield_curve_panel",
+        "provider": "self_owned_curve_builder",
+        "permission_scope": "desk_restricted",
+        "formats": [
+          "parquet",
+          "arrow",
+          "hdf5"
+        ],
+        "asset_path": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel",
+        "latest_version_tag": "curve.cny_irs.20260320.v3",
+        "diagnostic_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/diagnostics",
+        "lineage_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/lineage"
+      },
+      {
+        "entry_id": "cn_equity_style_factor_pack",
+        "data_kind": "custom_factor",
+        "provider": "self_owned_factor_pipeline",
+        "permission_scope": "research_restricted",
+        "formats": [
+          "csv",
+          "parquet",
+          "arrow",
+          "hdf5"
+        ],
+        "asset_path": "factor_research/factor_library/cn_equity_style_factor_pack",
+        "latest_version_tag": "factors.cn_style.20260320.v2",
+        "diagnostic_asset": "factor_research/factor_library/cn_equity_style_factor_pack/diagnostics",
+        "lineage_asset": "factor_research/factor_library/cn_equity_style_factor_pack/lineage"
+      }
+    ],
+    "comparison_keys": [
+      "data_kind",
+      "provider",
+      "permission_scope",
+      "formats",
+      "latest_version_tag"
+    ],
+    "archive_formats": [
+      "json",
+      "csv",
+      "parquet"
+    ],
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_DIRECTORY_READY",
+        "severity": "info",
+        "message": "market data catalog is a formal project asset and can be compared and archived",
+        "context": {
+          "entries": 6
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "market_data_directory/catalog_asset"
+  },
+  "directory_archive_manifest": {
+    "asset_id": "market_data_directory",
+    "asset_path": "market_data_directory",
+    "catalog_asset_path": "market_data_directory/catalog_asset",
+    "comparison_keys": [
+      "data_kind",
+      "provider",
+      "permission_scope",
+      "formats",
+      "latest_version_tag"
+    ],
+    "archive_formats": [
+      "json",
+      "csv",
+      "parquet"
+    ],
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "entry_count": 6,
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_DIRECTORY_ARCHIVE_READY",
+        "severity": "info",
+        "message": "market data directory archive manifest is frozen for compare and archive workflows",
+        "context": {
+          "entry_count": 6
+        }
+      }
+    ]
+  },
+  "dataset_access_registry": {
+    "asset_id": "dataset_access_grant",
+    "grants": [
+      {
+        "grant_id": "grant_hist_bars_quant_research",
+        "entry_id": "historical_equity_1d_bars_cn_a",
+        "role_id": "quant_researcher",
+        "purpose": "research",
+        "permission_scope": "research_public",
+        "workflow_id": "market_data_access_and_permission_management",
+        "valid_from": "2026-03-01",
+        "valid_until": "2026-12-31",
+        "workspace_target": "desktop_shell.workspace",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_hist_bars_quant_research/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_hist_bars_quant_research/lineage"
+      },
+      {
+        "grant_id": "grant_macro_quant_research",
+        "entry_id": "macro_indicator_monthly_cn_cpi",
+        "role_id": "quant_researcher",
+        "purpose": "research",
+        "permission_scope": "research_public",
+        "workflow_id": "market_data_access_and_permission_management",
+        "valid_from": "2026-03-01",
+        "valid_until": "2026-12-31",
+        "workspace_target": "desktop_shell.workspace",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_macro_quant_research/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_macro_quant_research/lineage"
+      },
+      {
+        "grant_id": "grant_tick_feature_quant_research",
+        "entry_id": "futures_tick_trades_cffex_if",
+        "role_id": "quant_researcher",
+        "purpose": "feature_engineering",
+        "permission_scope": "research_restricted",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "valid_from": "2026-03-16",
+        "valid_until": "2026-12-31",
+        "workspace_target": "project_space",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_tick_feature_quant_research/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_tick_feature_quant_research/lineage"
+      },
+      {
+        "grant_id": "grant_order_book_derivatives_engineer",
+        "entry_id": "options_l2_order_book_sse50etf",
+        "role_id": "financial_engineering_algorithm_engineer",
+        "purpose": "pricing_research",
+        "permission_scope": "desk_restricted",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "valid_from": "2026-03-16",
+        "valid_until": "2026-12-31",
+        "workspace_target": "project_space",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_order_book_derivatives_engineer/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_order_book_derivatives_engineer/lineage"
+      },
+      {
+        "grant_id": "grant_curve_panel_rates_engineer",
+        "entry_id": "cny_irs_yield_curve_panel",
+        "role_id": "financial_engineering_algorithm_engineer",
+        "purpose": "curve_calibration",
+        "permission_scope": "desk_restricted",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "valid_from": "2026-03-16",
+        "valid_until": "2026-12-31",
+        "workspace_target": "project_space",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_curve_panel_rates_engineer/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_curve_panel_rates_engineer/lineage"
+      },
+      {
+        "grant_id": "grant_factor_pack_quant_research",
+        "entry_id": "cn_equity_style_factor_pack",
+        "role_id": "quant_researcher",
+        "purpose": "factor_research",
+        "permission_scope": "research_restricted",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "valid_from": "2026-03-16",
+        "valid_until": "2026-12-31",
+        "workspace_target": "desktop_shell.workspace",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_factor_pack_quant_research/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_factor_pack_quant_research/lineage"
+      }
+    ],
+    "workflow_bindings": [
+      "market_data_access_and_permission_management",
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "covered_entries": [
+      "historical_equity_1d_bars_cn_a",
+      "futures_tick_trades_cffex_if",
+      "options_l2_order_book_sse50etf",
+      "macro_indicator_monthly_cn_cpi",
+      "cny_irs_yield_curve_panel",
+      "cn_equity_style_factor_pack"
+    ],
+    "uncovered_entries": [],
+    "roles": [
+      "quant_researcher",
+      "financial_engineering_algorithm_engineer"
+    ],
+    "permission_scopes": [
+      "research_public",
+      "research_restricted",
+      "desk_restricted"
+    ],
+    "catalog_entry_coverage_ratio": 1.0,
+    "audit_asset": "market_data_directory/dataset_access_grant_registry/audit_log",
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_PERMISSION_GOVERNANCE_READY",
+        "severity": "info",
+        "message": "dataset access grant registry is frozen as a formal permission-governance object with catalog coverage and role scope traceability",
+        "context": {
+          "grant_count": 6,
+          "covered_entry_count": 6,
+          "uncovered_entry_count": 0,
+          "role_count": 2,
+          "permission_scope_count": 3,
+          "coverage_ratio": 1.0
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "market_data_directory/dataset_access_grant_registry"
+  },
+  "market_data_access_strategy_registry": {
+    "asset_id": "market_data_access_strategy",
+    "strategies": [
+      {
+        "strategy_id": "access_strategy.market_data_access_and_permission_management.quant_researcher",
+        "workflow_id": "market_data_access_and_permission_management",
+        "role_id": "quant_researcher",
+        "workflow_binding_id": "binding_market_data_access_and_permission_management",
+        "access_profile_id": "market_data_access_quant_researcher",
+        "calendar_id": "cn_trading_calendar_core",
+        "directory_asset_id": "market_data_catalog",
+        "access_registry_id": "dataset_access_grant",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "dataset_access_grant"
+        ],
+        "workflow_outputs": [
+          "market_data_catalog",
+          "dataset_access_grant",
+          "market_data_access_strategy"
+        ],
+        "required_permission_scopes": [
+          "research_public",
+          "research_restricted",
+          "desk_restricted"
+        ],
+        "requested_entry_ids": [
+          "historical_equity_1d_bars_cn_a",
+          "macro_indicator_monthly_cn_cpi"
+        ],
+        "requested_purposes": [
+          "research",
+          "research"
+        ],
+        "served_assets": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "dataset_access_grant",
+          "market_data_access_strategy"
+        ],
+        "workspace_target": "task_scheduler",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_READY"
+      },
+      {
+        "strategy_id": "access_strategy.sequence_cleaning_and_feature_construction.quant_researcher",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "role_id": "quant_researcher",
+        "workflow_binding_id": "binding_sequence_cleaning_and_feature_construction",
+        "access_profile_id": "sequence_feature_quant_researcher",
+        "calendar_id": "cn_trading_calendar_core",
+        "directory_asset_id": "market_data_catalog",
+        "access_registry_id": "dataset_access_grant",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "factor_library"
+        ],
+        "workflow_outputs": [
+          "factor_library",
+          "factor_exposure_report"
+        ],
+        "required_permission_scopes": [
+          "research_public",
+          "research_restricted"
+        ],
+        "requested_entry_ids": [
+          "futures_tick_trades_cffex_if",
+          "cn_equity_style_factor_pack"
+        ],
+        "requested_purposes": [
+          "feature_engineering",
+          "factor_research"
+        ],
+        "served_assets": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "factor_library",
+          "factor_exposure_report"
+        ],
+        "workspace_target": "desktop_shell.workspace",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_READY"
+      },
+      {
+        "strategy_id": "access_strategy.pricing_and_calibration_experiments.financial_engineering_algorithm_engineer",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "role_id": "financial_engineering_algorithm_engineer",
+        "workflow_binding_id": "binding_pricing_and_calibration_experiments",
+        "access_profile_id": "pricing_calibration_engineer",
+        "calendar_id": "cn_trading_calendar_core",
+        "directory_asset_id": "market_data_catalog",
+        "access_registry_id": "dataset_access_grant",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "yield_curve_panel_warehouse",
+          "factor_exposure_report"
+        ],
+        "workflow_outputs": [
+          "yield_curve_panel_warehouse",
+          "factor_exposure_report"
+        ],
+        "required_permission_scopes": [
+          "desk_restricted",
+          "research_restricted"
+        ],
+        "requested_entry_ids": [
+          "options_l2_order_book_sse50etf",
+          "cny_irs_yield_curve_panel"
+        ],
+        "requested_purposes": [
+          "pricing_research",
+          "curve_calibration"
+        ],
+        "served_assets": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "yield_curve_panel_warehouse",
+          "factor_exposure_report"
+        ],
+        "workspace_target": "project_space",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_READY"
+      }
+    ],
+    "workflow_ids": [
+      "market_data_access_and_permission_management",
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "role_ids": [
+      "quant_researcher",
+      "financial_engineering_algorithm_engineer"
+    ],
+    "calendar_ids": [
+      "cn_trading_calendar_core"
+    ],
+    "access_registry_id": "dataset_access_grant",
+    "workflow_coverage_ratio": 1.0,
+    "audit_asset": "market_data_directory/access_strategy_registry/audit",
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_REGISTRY_READY",
+        "severity": "info",
+        "message": "market data access strategy registry freezes workflow, role, permission, and served-asset contracts for every foundation workflow",
+        "context": {
+          "strategy_count": 3,
+          "workflow_count": 3,
+          "role_count": 2,
+          "workflow_coverage_ratio": 1.0
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "market_data_directory/access_strategy_registry"
+  },
+  "trading_calendar_service": {
+    "calendar_id": "cn_trading_calendar_core",
+    "exchange": "SSE/SZSE",
+    "timezone": "Asia/Shanghai",
+    "sessions": [
+      {
+        "session_date": "2026-03-16",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "session_date": "2026-03-17",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "session_date": "2026-03-18",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "session_date": "2026-03-19",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "session_date": "2026-03-20",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "session_date": "2026-03-23",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "session_date": "2026-03-24",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "session_date": "2026-03-25",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "session_date": "2026-03-26",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "session_date": "2026-03-27",
+        "open_time": "09:30:00",
+        "close_time": "15:00:00",
+        "session_kind": "regular",
+        "settlement_cutoff": "15:30:00",
+        "timezone": "Asia/Shanghai"
+      }
+    ],
+    "workflow_bindings": [
+      "market_data_access_and_permission_management",
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_WORKFLOW_BOUND",
+        "severity": "info",
+        "message": "trading calendar service is bound to all required finance workflows",
+        "context": {
+          "session_count": 10
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "market_data_directory/trading_calendar_service"
+  },
+  "trading_calendar_service_coverage": {
+    "calendar_id": "cn_trading_calendar_core",
+    "public_workflows": [
+      "market_data_access_and_permission_management",
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "covered_workflows": [
+      "market_data_access_and_permission_management",
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "uncovered_workflows": [],
+    "coverage_ratio": 1.0,
+    "evidence_bindings": [
+      "binding_market_data_access_and_permission_management",
+      "binding_sequence_cleaning_and_feature_construction",
+      "binding_pricing_and_calibration_experiments"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_TRADING_CALENDAR_WORKFLOW_SERVICE_COVERAGE_READY",
+        "severity": "info",
+        "message": "the trading calendar service directly serves every public workflow in the foundation stage",
+        "context": {
+          "covered_workflow_count": 3,
+          "public_workflow_count": 3,
+          "coverage_ratio": 1.0
+        }
+      }
+    ]
+  },
+  "trading_calendar_schedule_feedback_bundle": {
+    "asset_id": "trading_calendar_schedule_feedback_bundle",
+    "asset_path": "market_data_directory/trading_calendar_service/trading_calendar_schedule_feedback_bundle",
+    "anchor_date": "2026-03-22",
+    "calendar_id": "cn_trading_calendar_core",
+    "public_workflows": [
+      "market_data_access_and_permission_management",
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "schedules": [
+      {
+        "workflow_id": "market_data_access_and_permission_management",
+        "anchor_date": "2026-03-22",
+        "effective_session_date": "2026-03-23",
+        "previous_session_date": "2026-03-20",
+        "next_session_date": "2026-03-24",
+        "settlement_cutoff": "15:30:00",
+        "workspace_target": "task_scheduler",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "dataset_access_grant"
+        ],
+        "outputs": [
+          "market_data_catalog",
+          "dataset_access_grant",
+          "market_data_access_strategy"
+        ],
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+            "severity": "warning",
+            "message": "anchor date is not a trading session and was rolled forward to the next session",
+            "context": {
+              "anchor_date": "2026-03-22",
+              "effective_session_date": "2026-03-23"
+            }
+          },
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+            "severity": "info",
+            "message": "workflow schedule is bound to the trading calendar service",
+            "context": {
+              "workflow_id": "market_data_access_and_permission_management",
+              "effective_session_date": "2026-03-23",
+              "workspace_target": "task_scheduler"
+            }
+          }
+        ]
+      },
+      {
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "anchor_date": "2026-03-22",
+        "effective_session_date": "2026-03-23",
+        "previous_session_date": "2026-03-20",
+        "next_session_date": "2026-03-24",
+        "settlement_cutoff": "15:30:00",
+        "workspace_target": "desktop_shell.workspace",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "factor_library"
+        ],
+        "outputs": [
+          "factor_library",
+          "factor_exposure_report"
+        ],
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+            "severity": "warning",
+            "message": "anchor date is not a trading session and was rolled forward to the next session",
+            "context": {
+              "anchor_date": "2026-03-22",
+              "effective_session_date": "2026-03-23"
+            }
+          },
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+            "severity": "info",
+            "message": "workflow schedule is bound to the trading calendar service",
+            "context": {
+              "workflow_id": "sequence_cleaning_and_feature_construction",
+              "effective_session_date": "2026-03-23",
+              "workspace_target": "desktop_shell.workspace"
+            }
+          }
+        ]
+      },
+      {
+        "workflow_id": "pricing_and_calibration_experiments",
+        "anchor_date": "2026-03-22",
+        "effective_session_date": "2026-03-23",
+        "previous_session_date": "2026-03-20",
+        "next_session_date": "2026-03-24",
+        "settlement_cutoff": "15:30:00",
+        "workspace_target": "project_space",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "yield_curve_panel_warehouse",
+          "factor_exposure_report"
+        ],
+        "outputs": [
+          "yield_curve_panel_warehouse",
+          "factor_exposure_report"
+        ],
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+            "severity": "warning",
+            "message": "anchor date is not a trading session and was rolled forward to the next session",
+            "context": {
+              "anchor_date": "2026-03-22",
+              "effective_session_date": "2026-03-23"
+            }
+          },
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+            "severity": "info",
+            "message": "workflow schedule is bound to the trading calendar service",
+            "context": {
+              "workflow_id": "pricing_and_calibration_experiments",
+              "effective_session_date": "2026-03-23",
+              "workspace_target": "project_space"
+            }
+          }
+        ]
+      }
+    ],
+    "covered_workflows": [
+      "market_data_access_and_permission_management",
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "uncovered_workflows": [],
+    "coverage_ratio": 1.0,
+    "evidence_bindings": [
+      "binding_market_data_access_and_permission_management",
+      "binding_sequence_cleaning_and_feature_construction",
+      "binding_pricing_and_calibration_experiments"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_TRADING_CALENDAR_WORKFLOW_SERVICE_COVERAGE_READY",
+        "severity": "info",
+        "message": "the trading calendar service directly serves every public workflow in the foundation stage",
+        "context": {
+          "covered_workflow_count": 3,
+          "public_workflow_count": 3,
+          "coverage_ratio": 1.0
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_TRADING_CALENDAR_FEEDBACK_BUNDLE_READY",
+        "severity": "info",
+        "message": "the trading calendar feedback bundle freezes normalized workflow schedules, coverage, and evidence bindings for all public workflows",
+        "context": {
+          "anchor_date": "2026-03-22",
+          "public_schedule_count": 3,
+          "covered_workflow_count": 3,
+          "public_workflow_count": 3,
+          "coverage_ratio": 1.0,
+          "evidence_binding_count": 3,
+          "asset_path": "market_data_directory/trading_calendar_service/trading_calendar_schedule_feedback_bundle"
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1"
+  },
+  "trading_calendar_schedule_examples": [
+    {
+      "workflow_id": "market_data_access_and_permission_management",
+      "anchor_date": "2026-03-21",
+      "effective_session_date": "2026-03-23",
+      "previous_session_date": "2026-03-20",
+      "next_session_date": "2026-03-24",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "task_scheduler",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant"
+      ],
+      "outputs": [
+        "market_data_catalog",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-21",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "market_data_access_and_permission_management",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "task_scheduler"
+          }
+        }
+      ]
+    },
+    {
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "anchor_date": "2026-03-20",
+      "effective_session_date": "2026-03-20",
+      "previous_session_date": "2026-03-19",
+      "next_session_date": "2026-03-23",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "desktop_shell.workspace",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library"
+      ],
+      "outputs": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLL_READY",
+          "severity": "info",
+          "message": "anchor date is already a trading session",
+          "context": {
+            "anchor_date": "2026-03-20"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "effective_session_date": "2026-03-20",
+            "workspace_target": "desktop_shell.workspace"
+          }
+        }
+      ]
+    },
+    {
+      "workflow_id": "pricing_and_calibration_experiments",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "previous_session_date": "2026-03-20",
+      "next_session_date": "2026-03-24",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "project_space",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "outputs": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "pricing_and_calibration_experiments",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "project_space"
+          }
+        }
+      ]
+    }
+  ],
+  "yield_curve_panel_warehouse": {
+    "warehouse_id": "cny_irs_yield_curve_panel_warehouse",
+    "curve_family": "irs_zero_curve",
+    "currency": "CNY",
+    "versions": [
+      {
+        "version_id": "curve.cny_irs.20260318.v1",
+        "asof_date": "2026-03-18",
+        "source_batch": "curve_batch_20260318_1730",
+        "diagnostic_status": "pass_with_warnings",
+        "lineage_hash": "lineage-a91f3c5d",
+        "storage_layout": "parquet_arrow_dense_panel"
+      },
+      {
+        "version_id": "curve.cny_irs.20260319.v2",
+        "asof_date": "2026-03-19",
+        "source_batch": "curve_batch_20260319_1730",
+        "diagnostic_status": "pass",
+        "lineage_hash": "lineage-b83c1f04",
+        "storage_layout": "parquet_arrow_dense_panel"
+      },
+      {
+        "version_id": "curve.cny_irs.20260320.v3",
+        "asof_date": "2026-03-20",
+        "source_batch": "curve_batch_20260320_1730",
+        "diagnostic_status": "pass",
+        "lineage_hash": "lineage-c62e4ad2",
+        "storage_layout": "parquet_arrow_dense_panel"
+      }
+    ],
+    "metadata_asset": "fixed_income/yield_curve_panel_warehouse/metadata",
+    "diagnostics_asset": "fixed_income/yield_curve_panel_warehouse/diagnostics",
+    "lineage_asset": "fixed_income/yield_curve_panel_warehouse/lineage",
+    "unit": "percent",
+    "storage_layout": "parquet_arrow_hdf5",
+    "interpolation_policy": "shape_preserving_linear_in_log_discount",
+    "workspace_targets": [
+      "project_space",
+      "desktop_shell.workspace"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_YIELD_PANEL_VERSION_TRACE_READY",
+        "severity": "info",
+        "message": "yield curve panel warehouse retains metadata, diagnostics, and lineage versions",
+        "context": {
+          "versions": 3
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "fixed_income/yield_curve_panel_warehouse"
+  },
+  "yield_curve_panel_summary": {
+    "warehouse_id": "cny_irs_yield_curve_panel_warehouse",
+    "latest_version_id": "curve.cny_irs.20260320.v3",
+    "total_version_count": 3,
+    "passing_version_count": 2,
+    "warning_version_count": 1,
+    "failing_version_count": 0,
+    "metadata_asset": "fixed_income/yield_curve_panel_warehouse/metadata",
+    "diagnostics_asset": "fixed_income/yield_curve_panel_warehouse/diagnostics",
+    "lineage_asset": "fixed_income/yield_curve_panel_warehouse/lineage"
+  },
+  "yield_curve_fitting_bridge_validation": {
+    "quotes": [
+      {
+        "quote_id": "curve_fit_access_3m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.25,
+        "zero_rate_percent": 1.82,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_access_6m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.5,
+        "zero_rate_percent": 1.865,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_access_12m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 1.0,
+        "zero_rate_percent": 1.94,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_access_24m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 2.0,
+        "zero_rate_percent": 2.08,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_access_60m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 5.0,
+        "zero_rate_percent": 2.325,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_feature_3m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.25,
+        "zero_rate_percent": 1.822,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_feature_6m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.5,
+        "zero_rate_percent": 1.867,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_feature_12m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 1.0,
+        "zero_rate_percent": 1.943,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_feature_24m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 2.0,
+        "zero_rate_percent": 2.083,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_feature_60m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 5.0,
+        "zero_rate_percent": 2.328,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_pricing_3m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.25,
+        "zero_rate_percent": 1.819,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_pricing_6m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.5,
+        "zero_rate_percent": 1.864,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_pricing_12m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 1.0,
+        "zero_rate_percent": 1.939,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_pricing_24m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 2.0,
+        "zero_rate_percent": 2.081,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      },
+      {
+        "quote_id": "curve_fit_pricing_60m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 5.0,
+        "zero_rate_percent": 2.327,
+        "source_asset": "fixed_income/yield_curve_panel_warehouse",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+      }
+    ],
+    "queries": [
+      {
+        "query_id": "curve_fit_query_3m",
+        "tenor_years": 0.25
+      },
+      {
+        "query_id": "curve_fit_query_9m",
+        "tenor_years": 0.75
+      },
+      {
+        "query_id": "curve_fit_query_18m",
+        "tenor_years": 1.5
+      },
+      {
+        "query_id": "curve_fit_query_42m",
+        "tenor_years": 3.5
+      },
+      {
+        "query_id": "curve_fit_query_60m",
+        "tenor_years": 5.0
+      }
+    ],
+    "fitted_reference_rows": [
+      {
+        "query_id": "curve_fit_query_3m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.25,
+        "fitted_zero_rate_percent": 1.82,
+        "discount_factor": 0.995460335568,
+        "lower_anchor_tenor_years": 0.25,
+        "upper_anchor_tenor_years": 0.25,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_3m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.25,
+        "fitted_zero_rate_percent": 1.822,
+        "discount_factor": 0.995455358279,
+        "lower_anchor_tenor_years": 0.25,
+        "upper_anchor_tenor_years": 0.25,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_3m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.25,
+        "fitted_zero_rate_percent": 1.819,
+        "discount_factor": 0.995462824222,
+        "lower_anchor_tenor_years": 0.25,
+        "upper_anchor_tenor_years": 0.25,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_9m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.75,
+        "fitted_zero_rate_percent": 1.915,
+        "discount_factor": 0.985740148685,
+        "lower_anchor_tenor_years": 0.5,
+        "upper_anchor_tenor_years": 1.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.366666666667,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_9m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.75,
+        "fitted_zero_rate_percent": 1.917666666667,
+        "discount_factor": 0.985720434079,
+        "lower_anchor_tenor_years": 0.5,
+        "upper_anchor_tenor_years": 1.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.366666666667,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_9m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.75,
+        "fitted_zero_rate_percent": 1.914,
+        "discount_factor": 0.985747541764,
+        "lower_anchor_tenor_years": 0.5,
+        "upper_anchor_tenor_years": 1.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.366666666667,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_18m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 1.5,
+        "fitted_zero_rate_percent": 2.033333333333,
+        "discount_factor": 0.969960432067,
+        "lower_anchor_tenor_years": 1.0,
+        "upper_anchor_tenor_years": 2.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_18m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 1.5,
+        "fitted_zero_rate_percent": 2.036333333333,
+        "discount_factor": 0.96991678483,
+        "lower_anchor_tenor_years": 1.0,
+        "upper_anchor_tenor_years": 2.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_18m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 1.5,
+        "fitted_zero_rate_percent": 2.033666666667,
+        "discount_factor": 0.969955582277,
+        "lower_anchor_tenor_years": 1.0,
+        "upper_anchor_tenor_years": 2.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_42m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 3.5,
+        "fitted_zero_rate_percent": 2.255,
+        "discount_factor": 0.924109230038,
+        "lower_anchor_tenor_years": 2.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_42m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 3.5,
+        "fitted_zero_rate_percent": 2.258,
+        "discount_factor": 0.924012203663,
+        "lower_anchor_tenor_years": 2.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_42m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 3.5,
+        "fitted_zero_rate_percent": 2.256714285714,
+        "discount_factor": 0.924053785148,
+        "lower_anchor_tenor_years": 2.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_60m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 5.0,
+        "fitted_zero_rate_percent": 2.325,
+        "discount_factor": 0.890252632317,
+        "lower_anchor_tenor_years": 5.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_60m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 5.0,
+        "fitted_zero_rate_percent": 2.328,
+        "discount_factor": 0.890119104437,
+        "lower_anchor_tenor_years": 5.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_60m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 5.0,
+        "fitted_zero_rate_percent": 2.327,
+        "discount_factor": 0.890163611505,
+        "lower_anchor_tenor_years": 5.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.3,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      }
+    ],
+    "fitted_rows": [
+      {
+        "query_id": "curve_fit_query_3m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.25,
+        "fitted_zero_rate_percent": 1.82,
+        "discount_factor": 0.995460335568446,
+        "lower_anchor_tenor_years": 0.25,
+        "upper_anchor_tenor_years": 0.25,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.30000000000001137,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_3m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.25,
+        "fitted_zero_rate_percent": 1.822,
+        "discount_factor": 0.9954553582792114,
+        "lower_anchor_tenor_years": 0.25,
+        "upper_anchor_tenor_years": 0.25,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.30000000000001137,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_3m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.25,
+        "fitted_zero_rate_percent": 1.819,
+        "discount_factor": 0.9954628242223957,
+        "lower_anchor_tenor_years": 0.25,
+        "upper_anchor_tenor_years": 0.25,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.30000000000001137,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_9m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.75,
+        "fitted_zero_rate_percent": 1.915,
+        "discount_factor": 0.9857401486849288,
+        "lower_anchor_tenor_years": 0.5,
+        "upper_anchor_tenor_years": 1.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.3666666666666263,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_9m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.75,
+        "fitted_zero_rate_percent": 1.9176666666666664,
+        "discount_factor": 0.9857204340791018,
+        "lower_anchor_tenor_years": 0.5,
+        "upper_anchor_tenor_years": 1.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.3666666666666263,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_9m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 0.75,
+        "fitted_zero_rate_percent": 1.9140000000000001,
+        "discount_factor": 0.9857475417637679,
+        "lower_anchor_tenor_years": 0.5,
+        "upper_anchor_tenor_years": 1.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.3666666666666263,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_18m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 1.5,
+        "fitted_zero_rate_percent": 2.033333333333333,
+        "discount_factor": 0.9699604320672105,
+        "lower_anchor_tenor_years": 1.0,
+        "upper_anchor_tenor_years": 2.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.30000000000001137,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_18m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 1.5,
+        "fitted_zero_rate_percent": 2.0363333333333333,
+        "discount_factor": 0.9699167848298377,
+        "lower_anchor_tenor_years": 1.0,
+        "upper_anchor_tenor_years": 2.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.30000000000001137,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_18m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 1.5,
+        "fitted_zero_rate_percent": 2.0336666666666665,
+        "discount_factor": 0.9699555822771747,
+        "lower_anchor_tenor_years": 1.0,
+        "upper_anchor_tenor_years": 2.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.30000000000001137,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_42m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 3.5,
+        "fitted_zero_rate_percent": 2.2550000000000003,
+        "discount_factor": 0.9241092300383474,
+        "lower_anchor_tenor_years": 2.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.29999999999992255,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_42m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 3.5,
+        "fitted_zero_rate_percent": 2.2579999999999996,
+        "discount_factor": 0.9240122036631673,
+        "lower_anchor_tenor_years": 2.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.29999999999992255,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_42m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 3.5,
+        "fitted_zero_rate_percent": 2.2567142857142857,
+        "discount_factor": 0.9240537851479085,
+        "lower_anchor_tenor_years": 2.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "log_discount_linear",
+        "cross_workflow_delta_gap_bps": 0.29999999999992255,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_60m",
+        "workflow_id": "market_data_access_and_permission_management",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 5.0,
+        "fitted_zero_rate_percent": 2.325,
+        "discount_factor": 0.8902526323166802,
+        "lower_anchor_tenor_years": 5.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.29999999999996696,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_60m",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 5.0,
+        "fitted_zero_rate_percent": 2.328,
+        "discount_factor": 0.8901191044366741,
+        "lower_anchor_tenor_years": 5.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.29999999999996696,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      },
+      {
+        "query_id": "curve_fit_query_60m",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "version_id": "curve.cny_irs.20260320.v3",
+        "tenor_years": 5.0,
+        "fitted_zero_rate_percent": 2.327,
+        "discount_factor": 0.8901636115045632,
+        "lower_anchor_tenor_years": 5.0,
+        "upper_anchor_tenor_years": 5.0,
+        "interpolation_mode": "exact_match",
+        "cross_workflow_delta_gap_bps": 0.29999999999996696,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+      }
+    ],
+    "summary": {
+      "lane_id": "yield_curve_fitting_bridge_evaluation",
+      "acceptance_case_id": "yield_curve_fitting_bridge_validation",
+      "sample_asset": "internal_samples/yield_curve_fitting_bridge_validation",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "workflow_count": 3,
+      "quote_count": 15,
+      "query_count": 5,
+      "fitted_row_count": 15,
+      "exact_match_count": 6,
+      "interpolated_count": 9,
+      "min_fitted_zero_rate_percent": 1.819,
+      "max_fitted_zero_rate_percent": 2.328,
+      "min_discount_factor": 0.8901191044366741,
+      "max_discount_factor": 0.9954628242223957,
+      "max_abs_reference_error_bps": 3.33510996597397e-11,
+      "max_cross_workflow_delta_gap_bps": 0.3666666666666263,
+      "threshold_bps": 0.5,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_BENCHMARK_READY"
+    }
+  },
+  "factor_library": {
+    "asset_id": "factor_library",
+    "factor_set_id": "cn_equity_style_factor_pack",
+    "factors": [
+      {
+        "factor_id": "value_book_to_price",
+        "display_name": "Book To Price",
+        "category": "value",
+        "frequency": "daily",
+        "owner_role": "quant_researcher",
+        "methodology_asset": "factor_research/factor_library/value_book_to_price/methodology",
+        "metadata_asset": "factor_research/factor_library/value_book_to_price/metadata",
+        "exposure_report_asset": "factor_research/exposure_reports/latest"
+      },
+      {
+        "factor_id": "quality_return_on_equity",
+        "display_name": "Return On Equity",
+        "category": "quality",
+        "frequency": "daily",
+        "owner_role": "quant_researcher",
+        "methodology_asset": "factor_research/factor_library/quality_return_on_equity/methodology",
+        "metadata_asset": "factor_research/factor_library/quality_return_on_equity/metadata",
+        "exposure_report_asset": "factor_research/exposure_reports/latest"
+      },
+      {
+        "factor_id": "low_volatility_63d",
+        "display_name": "Low Volatility 63d",
+        "category": "low_volatility",
+        "frequency": "daily",
+        "owner_role": "quant_researcher",
+        "methodology_asset": "factor_research/factor_library/low_volatility_63d/methodology",
+        "metadata_asset": "factor_research/factor_library/low_volatility_63d/metadata",
+        "exposure_report_asset": "factor_research/exposure_reports/latest"
+      },
+      {
+        "factor_id": "liquidity_turnover_21d",
+        "display_name": "Turnover 21d",
+        "category": "liquidity",
+        "frequency": "daily",
+        "owner_role": "quant_researcher",
+        "methodology_asset": "factor_research/factor_library/liquidity_turnover_21d/methodology",
+        "metadata_asset": "factor_research/factor_library/liquidity_turnover_21d/metadata",
+        "exposure_report_asset": "factor_research/exposure_reports/latest"
+      }
+    ],
+    "supported_workflows": [
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_FACTOR_LIBRARY_OBJECT_FROZEN",
+        "severity": "info",
+        "message": "factor library and exposure report are formal object types",
+        "context": {
+          "factor_count": 4
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "factor_research/factor_library"
+  },
+  "factor_exposure_report": {
+    "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+    "factor_set_id": "cn_equity_style_factor_pack",
+    "universe_id": "cn_a_large_cap",
+    "asof_date": "2026-03-20",
+    "methodology_version": "hala.factor.exposure.v1",
+    "exposures": [
+      {
+        "factor_id": "value_book_to_price",
+        "net_exposure": 0.84,
+        "gross_exposure": 0.91,
+        "diagnostic_tag": "stable"
+      },
+      {
+        "factor_id": "quality_return_on_equity",
+        "net_exposure": 0.37,
+        "gross_exposure": 0.44,
+        "diagnostic_tag": "stable"
+      },
+      {
+        "factor_id": "low_volatility_63d",
+        "net_exposure": -0.29,
+        "gross_exposure": 0.35,
+        "diagnostic_tag": "stable"
+      },
+      {
+        "factor_id": "liquidity_turnover_21d",
+        "net_exposure": 0.18,
+        "gross_exposure": 0.27,
+        "diagnostic_tag": "watch"
+      }
+    ],
+    "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+    "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+        "severity": "info",
+        "message": "exposure report carries diagnostics and lineage references",
+        "context": {
+          "factor_count": 4
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "factor_research/exposure_reports/latest"
+  },
+  "factor_exposure_report_summary": {
+    "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+    "factor_set_id": "cn_equity_style_factor_pack",
+    "universe_id": "cn_a_large_cap",
+    "factor_count": 4,
+    "watch_factor_count": 1,
+    "largest_abs_exposure": 0.84,
+    "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+    "lineage_asset": "factor_research/exposure_reports/latest/lineage"
+  },
+  "corporate_action_adjustment_benchmark": {
+    "events": [
+      {
+        "event_id": "event_split_600000sh_20260318",
+        "instrument_id": "600000.SH",
+        "ex_date": "2026-03-18",
+        "action_type": "split",
+        "ratio_numerator": 2.0,
+        "ratio_denominator": 1.0,
+        "cash_amount": 0.0,
+        "currency": "CNY",
+        "reference_session_date": "2026-03-17",
+        "reference_close_price": 25.8,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_CORPORATE_ACTION_SPLIT_READY"
+      },
+      {
+        "event_id": "event_cash_dividend_600000sh_20260320",
+        "instrument_id": "600000.SH",
+        "ex_date": "2026-03-20",
+        "action_type": "cash_dividend",
+        "ratio_numerator": 1.0,
+        "ratio_denominator": 1.0,
+        "cash_amount": 0.32,
+        "currency": "CNY",
+        "reference_session_date": "2026-03-19",
+        "reference_close_price": 12.8,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_CORPORATE_ACTION_DIVIDEND_READY"
+      }
+    ],
+    "raw_rows": [
+      {
+        "row_id": "corp_action_600000sh_20260316",
+        "session_date": "2026-03-16",
+        "instrument_id": "600000.SH",
+        "close_price": 25.3,
+        "volume": 1200000.0
+      },
+      {
+        "row_id": "corp_action_600000sh_20260317",
+        "session_date": "2026-03-17",
+        "instrument_id": "600000.SH",
+        "close_price": 25.8,
+        "volume": 1180000.0
+      },
+      {
+        "row_id": "corp_action_600000sh_20260318",
+        "session_date": "2026-03-18",
+        "instrument_id": "600000.SH",
+        "close_price": 12.72,
+        "volume": 2410000.0
+      },
+      {
+        "row_id": "corp_action_600000sh_20260319",
+        "session_date": "2026-03-19",
+        "instrument_id": "600000.SH",
+        "close_price": 12.8,
+        "volume": 2480000.0
+      },
+      {
+        "row_id": "corp_action_600000sh_20260320",
+        "session_date": "2026-03-20",
+        "instrument_id": "600000.SH",
+        "close_price": 12.48,
+        "volume": 2520000.0
+      },
+      {
+        "row_id": "corp_action_600000sh_20260323",
+        "session_date": "2026-03-23",
+        "instrument_id": "600000.SH",
+        "close_price": 12.66,
+        "volume": 2395000.0
+      }
+    ],
+    "adjusted_reference_rows": [
+      {
+        "row_id": "corp_action_600000sh_20260316",
+        "session_date": "2026-03-16",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 25.3,
+        "adjusted_close_price": 12.33375,
+        "raw_volume": 1200000.0,
+        "adjusted_volume": 2400000.0,
+        "cumulative_price_factor": 0.4875,
+        "cumulative_volume_factor": 2.0,
+        "applied_event_count": 2
+      },
+      {
+        "row_id": "corp_action_600000sh_20260317",
+        "session_date": "2026-03-17",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 25.8,
+        "adjusted_close_price": 12.5775,
+        "raw_volume": 1180000.0,
+        "adjusted_volume": 2360000.0,
+        "cumulative_price_factor": 0.4875,
+        "cumulative_volume_factor": 2.0,
+        "applied_event_count": 2
+      },
+      {
+        "row_id": "corp_action_600000sh_20260318",
+        "session_date": "2026-03-18",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 12.72,
+        "adjusted_close_price": 12.402,
+        "raw_volume": 2410000.0,
+        "adjusted_volume": 2410000.0,
+        "cumulative_price_factor": 0.975,
+        "cumulative_volume_factor": 1.0,
+        "applied_event_count": 1
+      },
+      {
+        "row_id": "corp_action_600000sh_20260319",
+        "session_date": "2026-03-19",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 12.8,
+        "adjusted_close_price": 12.48,
+        "raw_volume": 2480000.0,
+        "adjusted_volume": 2480000.0,
+        "cumulative_price_factor": 0.975,
+        "cumulative_volume_factor": 1.0,
+        "applied_event_count": 1
+      },
+      {
+        "row_id": "corp_action_600000sh_20260320",
+        "session_date": "2026-03-20",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 12.48,
+        "adjusted_close_price": 12.48,
+        "raw_volume": 2520000.0,
+        "adjusted_volume": 2520000.0,
+        "cumulative_price_factor": 1.0,
+        "cumulative_volume_factor": 1.0,
+        "applied_event_count": 0
+      },
+      {
+        "row_id": "corp_action_600000sh_20260323",
+        "session_date": "2026-03-23",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 12.66,
+        "adjusted_close_price": 12.66,
+        "raw_volume": 2395000.0,
+        "adjusted_volume": 2395000.0,
+        "cumulative_price_factor": 1.0,
+        "cumulative_volume_factor": 1.0,
+        "applied_event_count": 0
+      }
+    ],
+    "adjusted_rows": [
+      {
+        "row_id": "corp_action_600000sh_20260316",
+        "session_date": "2026-03-16",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 25.3,
+        "adjusted_close_price": 12.33375,
+        "raw_volume": 1200000.0,
+        "adjusted_volume": 2400000.0,
+        "cumulative_price_factor": 0.4875,
+        "cumulative_volume_factor": 2.0,
+        "applied_event_count": 2
+      },
+      {
+        "row_id": "corp_action_600000sh_20260317",
+        "session_date": "2026-03-17",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 25.8,
+        "adjusted_close_price": 12.5775,
+        "raw_volume": 1180000.0,
+        "adjusted_volume": 2360000.0,
+        "cumulative_price_factor": 0.4875,
+        "cumulative_volume_factor": 2.0,
+        "applied_event_count": 2
+      },
+      {
+        "row_id": "corp_action_600000sh_20260318",
+        "session_date": "2026-03-18",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 12.72,
+        "adjusted_close_price": 12.402000000000001,
+        "raw_volume": 2410000.0,
+        "adjusted_volume": 2410000.0,
+        "cumulative_price_factor": 0.975,
+        "cumulative_volume_factor": 1.0,
+        "applied_event_count": 1
+      },
+      {
+        "row_id": "corp_action_600000sh_20260319",
+        "session_date": "2026-03-19",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 12.8,
+        "adjusted_close_price": 12.48,
+        "raw_volume": 2480000.0,
+        "adjusted_volume": 2480000.0,
+        "cumulative_price_factor": 0.975,
+        "cumulative_volume_factor": 1.0,
+        "applied_event_count": 1
+      },
+      {
+        "row_id": "corp_action_600000sh_20260320",
+        "session_date": "2026-03-20",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 12.48,
+        "adjusted_close_price": 12.48,
+        "raw_volume": 2520000.0,
+        "adjusted_volume": 2520000.0,
+        "cumulative_price_factor": 1.0,
+        "cumulative_volume_factor": 1.0,
+        "applied_event_count": 0
+      },
+      {
+        "row_id": "corp_action_600000sh_20260323",
+        "session_date": "2026-03-23",
+        "instrument_id": "600000.SH",
+        "raw_close_price": 12.66,
+        "adjusted_close_price": 12.66,
+        "raw_volume": 2395000.0,
+        "adjusted_volume": 2395000.0,
+        "cumulative_price_factor": 1.0,
+        "cumulative_volume_factor": 1.0,
+        "applied_event_count": 0
+      }
+    ],
+    "summary": {
+      "lane_id": "corporate_action_adjustment_benchmark_lane",
+      "acceptance_case_id": "corporate_action_adjustment_benchmark",
+      "sample_asset": "internal_samples/corporate_action_adjustment_benchmark",
+      "event_count": 2,
+      "raw_row_count": 6,
+      "adjusted_row_count": 6,
+      "split_event_count": 1,
+      "cash_dividend_event_count": 1,
+      "rows_with_adjustments": 4,
+      "max_applied_event_count": 2,
+      "min_cumulative_price_factor": 0.4875,
+      "max_cumulative_price_factor": 1.0,
+      "min_cumulative_volume_factor": 1.0,
+      "max_cumulative_volume_factor": 2.0,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_CORPORATE_ACTION_BENCHMARK_READY"
+    }
+  },
+  "volatility_surface_interpolation_benchmark": {
+    "nodes": [
+      {
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "asof_date": "2026-03-20",
+        "underlying_id": "600000.SH",
+        "tenor_years": 0.25,
+        "moneyness": 0.9,
+        "implied_vol": 0.22,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+      },
+      {
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "asof_date": "2026-03-20",
+        "underlying_id": "600000.SH",
+        "tenor_years": 0.25,
+        "moneyness": 1.0,
+        "implied_vol": 0.21,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+      },
+      {
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "asof_date": "2026-03-20",
+        "underlying_id": "600000.SH",
+        "tenor_years": 0.25,
+        "moneyness": 1.1,
+        "implied_vol": 0.2,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+      },
+      {
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "asof_date": "2026-03-20",
+        "underlying_id": "600000.SH",
+        "tenor_years": 0.5,
+        "moneyness": 0.9,
+        "implied_vol": 0.23,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+      },
+      {
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "asof_date": "2026-03-20",
+        "underlying_id": "600000.SH",
+        "tenor_years": 0.5,
+        "moneyness": 1.0,
+        "implied_vol": 0.22,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+      },
+      {
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "asof_date": "2026-03-20",
+        "underlying_id": "600000.SH",
+        "tenor_years": 0.5,
+        "moneyness": 1.1,
+        "implied_vol": 0.21,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+      },
+      {
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "asof_date": "2026-03-20",
+        "underlying_id": "600000.SH",
+        "tenor_years": 1.0,
+        "moneyness": 0.9,
+        "implied_vol": 0.25,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+      },
+      {
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "asof_date": "2026-03-20",
+        "underlying_id": "600000.SH",
+        "tenor_years": 1.0,
+        "moneyness": 1.0,
+        "implied_vol": 0.24,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+      },
+      {
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "asof_date": "2026-03-20",
+        "underlying_id": "600000.SH",
+        "tenor_years": 1.0,
+        "moneyness": 1.1,
+        "implied_vol": 0.23,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+      }
+    ],
+    "queries": [
+      {
+        "query_id": "surface_query_exact_atm_half_year",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.5,
+        "moneyness": 1.0
+      },
+      {
+        "query_id": "surface_query_linear_moneyness_mid",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.5,
+        "moneyness": 0.95
+      },
+      {
+        "query_id": "surface_query_linear_tenor_atm",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.75,
+        "moneyness": 1.0
+      },
+      {
+        "query_id": "surface_query_bilinear_left_skew",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.75,
+        "moneyness": 0.95
+      },
+      {
+        "query_id": "surface_query_bilinear_right_wing",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.375,
+        "moneyness": 1.05
+      }
+    ],
+    "interpolated_reference_rows": [
+      {
+        "query_id": "surface_query_exact_atm_half_year",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.5,
+        "moneyness": 1.0,
+        "interpolated_vol": 0.22,
+        "lower_tenor_years": 0.5,
+        "upper_tenor_years": 0.5,
+        "lower_moneyness": 1.0,
+        "upper_moneyness": 1.0,
+        "interpolation_mode": "exact_match",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      },
+      {
+        "query_id": "surface_query_linear_moneyness_mid",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.5,
+        "moneyness": 0.95,
+        "interpolated_vol": 0.225,
+        "lower_tenor_years": 0.5,
+        "upper_tenor_years": 0.5,
+        "lower_moneyness": 0.9,
+        "upper_moneyness": 1.0,
+        "interpolation_mode": "linear_moneyness",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      },
+      {
+        "query_id": "surface_query_linear_tenor_atm",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.75,
+        "moneyness": 1.0,
+        "interpolated_vol": 0.23,
+        "lower_tenor_years": 0.5,
+        "upper_tenor_years": 1.0,
+        "lower_moneyness": 1.0,
+        "upper_moneyness": 1.0,
+        "interpolation_mode": "linear_tenor",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      },
+      {
+        "query_id": "surface_query_bilinear_left_skew",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.75,
+        "moneyness": 0.95,
+        "interpolated_vol": 0.235,
+        "lower_tenor_years": 0.5,
+        "upper_tenor_years": 1.0,
+        "lower_moneyness": 0.9,
+        "upper_moneyness": 1.0,
+        "interpolation_mode": "bilinear",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      },
+      {
+        "query_id": "surface_query_bilinear_right_wing",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.375,
+        "moneyness": 1.05,
+        "interpolated_vol": 0.21,
+        "lower_tenor_years": 0.25,
+        "upper_tenor_years": 0.5,
+        "lower_moneyness": 1.0,
+        "upper_moneyness": 1.1,
+        "interpolation_mode": "bilinear",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      }
+    ],
+    "interpolated_rows": [
+      {
+        "query_id": "surface_query_exact_atm_half_year",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.5,
+        "moneyness": 1.0,
+        "interpolated_vol": 0.22,
+        "lower_tenor_years": 0.5,
+        "upper_tenor_years": 0.5,
+        "lower_moneyness": 1.0,
+        "upper_moneyness": 1.0,
+        "interpolation_mode": "exact_match",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      },
+      {
+        "query_id": "surface_query_linear_moneyness_mid",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.5,
+        "moneyness": 0.95,
+        "interpolated_vol": 0.225,
+        "lower_tenor_years": 0.5,
+        "upper_tenor_years": 0.5,
+        "lower_moneyness": 0.9,
+        "upper_moneyness": 1.0,
+        "interpolation_mode": "linear_moneyness",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      },
+      {
+        "query_id": "surface_query_linear_tenor_atm",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.75,
+        "moneyness": 1.0,
+        "interpolated_vol": 0.22999999999999998,
+        "lower_tenor_years": 0.5,
+        "upper_tenor_years": 1.0,
+        "lower_moneyness": 1.0,
+        "upper_moneyness": 1.0,
+        "interpolation_mode": "linear_tenor",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      },
+      {
+        "query_id": "surface_query_bilinear_left_skew",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.75,
+        "moneyness": 0.95,
+        "interpolated_vol": 0.235,
+        "lower_tenor_years": 0.5,
+        "upper_tenor_years": 1.0,
+        "lower_moneyness": 0.9,
+        "upper_moneyness": 1.0,
+        "interpolation_mode": "bilinear",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      },
+      {
+        "query_id": "surface_query_bilinear_right_wing",
+        "surface_id": "cn_a_share_call_surface_20260320",
+        "tenor_years": 0.375,
+        "moneyness": 1.05,
+        "interpolated_vol": 0.21,
+        "lower_tenor_years": 0.25,
+        "upper_tenor_years": 0.5,
+        "lower_moneyness": 1.0,
+        "upper_moneyness": 1.1,
+        "interpolation_mode": "bilinear",
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+      }
+    ],
+    "summary": {
+      "lane_id": "volatility_surface_interpolation_benchmark_lane",
+      "acceptance_case_id": "volatility_surface_interpolation_benchmark",
+      "sample_asset": "internal_samples/volatility_surface_interpolation_benchmark",
+      "node_count": 9,
+      "query_count": 5,
+      "tenor_bucket_count": 3,
+      "moneyness_bucket_count": 3,
+      "exact_match_count": 1,
+      "linear_tenor_count": 1,
+      "linear_moneyness_count": 1,
+      "bilinear_count": 2,
+      "min_interpolated_vol": 0.21,
+      "max_interpolated_vol": 0.235,
+      "max_abs_error": 2.7755575615628914e-17,
+      "max_relative_error": 1.206764157201257e-16,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_BENCHMARK_READY"
+    }
+  },
+  "monte_carlo_pricing_european_call": {
+    "task_ticket": {
+      "ticket_id": "mc_pricing_cn_a_call_9m_atm_20260320",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "scenario_id": "option_research_us_equity_surface",
+      "underlying_id": "600000.SH",
+      "curve_query_id": "curve_fit_query_9m",
+      "curve_workflow_id": "pricing_and_calibration_experiments",
+      "curve_version_id": "curve.cny_irs.20260320.v3",
+      "factor_report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+      "volatility_surface_id": "cn_a_share_call_surface_20260320",
+      "volatility_query_id": "surface_query_linear_tenor_atm",
+      "option_type": "call",
+      "exercise_style": "european",
+      "valuation_date": "2026-03-20",
+      "maturity_years": 0.75,
+      "spot": 100.0,
+      "strike": 100.0,
+      "risk_free_rate_percent": 1.9140000000000001,
+      "implied_vol": 0.22999999999999998,
+      "simulation_count": 8192,
+      "time_step_count": 48,
+      "antithetic": true,
+      "rng_seed": 56373936928,
+      "confidence_level": 0.95,
+      "input_assets": [
+        "public_samples/option_research_us_equity_surface",
+        "fixed_income/yield_curve_panel_warehouse",
+        "factor_research/exposure_reports/latest",
+        "internal_samples/volatility_surface_interpolation_benchmark"
+      ],
+      "report_asset": "pricing/monte_carlo/pricing_task_ticket/cn_a_call_9m_atm",
+      "diagnostics_asset": "pricing/monte_carlo/pricing_task_ticket/cn_a_call_9m_atm/diagnostics",
+      "lineage_asset": "pricing/monte_carlo/pricing_task_ticket/cn_a_call_9m_atm/lineage",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_MC_TASK_TICKET_READY",
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1"
+    },
+    "greek_rows": [
+      {
+        "greek_id": "delta",
+        "estimate": 0.5680676273636754,
+        "analytic_reference": 0.5681480924476685,
+        "std_error": 0.0015109166108103463,
+        "abs_error": 8.046508399306429e-05,
+        "relative_error": 0.0001416269544202964,
+        "bump_size": 1.0,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_MC_GREEK_ROW_READY"
+      },
+      {
+        "greek_id": "gamma",
+        "estimate": 0.019537819276322425,
+        "analytic_reference": 0.019735711590393765,
+        "std_error": 0.0013213086314615974,
+        "abs_error": 0.00019789231407133998,
+        "relative_error": 0.010027118260466617,
+        "bump_size": 1.0,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_MC_GREEK_ROW_READY"
+      },
+      {
+        "greek_id": "vega",
+        "estimate": 33.845590068376126,
+        "analytic_reference": 34.044102493429236,
+        "std_error": 0.5959834965055214,
+        "abs_error": 0.19851242505311006,
+        "relative_error": 0.00583103711109507,
+        "bump_size": 0.01,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_MC_GREEK_ROW_READY"
+      },
+      {
+        "greek_id": "rho",
+        "estimate": 36.263088509115995,
+        "analytic_reference": 36.15382006118252,
+        "std_error": 0.07744771786436702,
+        "abs_error": 0.10926844793347357,
+        "relative_error": 0.0030223209538732102,
+        "bump_size": 0.0005,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_MC_GREEK_ROW_READY"
+      },
+      {
+        "greek_id": "theta",
+        "estimate": -6.114658221182092,
+        "analytic_reference": -6.142741203620528,
+        "std_error": 0.09166476961329789,
+        "abs_error": 0.028082982438435877,
+        "relative_error": 0.004571734590069298,
+        "bump_size": 0.0027397260273972603,
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_MC_GREEK_ROW_READY"
+      }
+    ],
+    "warehouse": {
+      "warehouse_id": "greeks_result_warehouse_cn_a_call_9m_atm_20260320",
+      "ticket_id": "mc_pricing_cn_a_call_9m_atm_20260320",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "row_count": 5,
+      "report_asset": "pricing/monte_carlo/greeks_result_warehouse/cn_a_call_9m_atm/report",
+      "diagnostics_asset": "pricing/monte_carlo/greeks_result_warehouse/cn_a_call_9m_atm/diagnostics",
+      "lineage_asset": "pricing/monte_carlo/greeks_result_warehouse/cn_a_call_9m_atm/lineage",
+      "archive_asset": "pricing/monte_carlo/greeks_result_warehouse/cn_a_call_9m_atm/archive",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_GREEKS_WAREHOUSE_READY",
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1"
+    },
+    "summary": {
+      "lane_id": "cuda_monte_carlo_parallel_lane",
+      "acceptance_case_id": "option_research_us_equity_surface",
+      "sample_asset": "internal_samples/monte_carlo_pricing_european_call",
+      "simulation_count": 8192,
+      "antithetic_pair_count": 4096,
+      "time_step_count": 48,
+      "rng_seed": 56373936928,
+      "confidence_level": 0.95,
+      "analytic_price": 8.609715829856825,
+      "price_estimate": 8.582912391195011,
+      "price_std_error": 0.11423031815322976,
+      "confidence_interval_low": 8.35902508167213,
+      "confidence_interval_high": 8.806799700717892,
+      "price_abs_error": 0.026803438661813672,
+      "price_relative_error": 0.0031131618268822004,
+      "max_abs_greek_error": 0.19851242505311006,
+      "max_relative_greek_error": 0.010027118260466617,
+      "analytic_price_in_confidence_interval": true,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_MC_PRICING_READY"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "market data object semantics, acceptance samples, and integration interfaces are frozen for the foundation stage",
+      "context": {
+        "formal_objects": 7
+      }
+    },
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_GOVERNANCE_FROZEN",
+      "severity": "info",
+      "message": "capability commitments, cross-topic coordination contracts, and formal asset return paths are frozen for the foundation stage",
+      "context": {
+        "capability_commitments": 10,
+        "coordination_contracts": 5,
+        "formal_asset_return_paths": 5
+      }
+    },
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_TRADING_CALENDAR_WORKFLOW_SERVICE_COVERAGE_READY",
+      "severity": "info",
+      "message": "the trading calendar service is frozen as a real workflow service across all public lanes",
+      "context": {
+        "covered_workflow_count": 3,
+        "public_workflow_count": 3,
+        "coverage_ratio": 1.0
+      }
+    },
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_DELIVERY_COVERAGE_FROZEN",
+      "severity": "info",
+      "message": "foundation-stage delivery coverage is frozen across function, performance, diagnostics, documentation, templates, and public samples",
+      "context": {
+        "function_count": 7,
+        "performance_count": 4,
+        "documentation_count": 2,
+        "template_count": 4,
+        "public_sample_count": 3
+      }
+    },
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY",
+      "severity": "info",
+      "message": "internal validation lanes remain frozen in the foundation packet, but all promotion rules are satisfied for stage advancement",
+      "context": {
+        "promotion_rule_count": 5
+      }
+    }
+  ],
+  "version_semantics": "hala.finance.market_data.foundation.v1",
+  "formal_objects": [
+    "market_data_catalog",
+    "trading_calendar_service",
+    "dataset_access_grant",
+    "market_data_access_strategy",
+    "yield_curve_panel_warehouse",
+    "factor_library",
+    "factor_exposure_report"
+  ],
+  "formal_object_types": [
+    {
+      "object_id": "market_data_catalog",
+      "object_type": "catalog_asset",
+      "asset_path": "market_data_directory/catalog_asset",
+      "workspace_target": "desktop_shell.workspace"
+    },
+    {
+      "object_id": "trading_calendar_service",
+      "object_type": "calendar_service",
+      "asset_path": "market_data_directory/trading_calendar_service",
+      "workspace_target": "task_scheduler"
+    },
+    {
+      "object_id": "dataset_access_grant",
+      "object_type": "permission_governance",
+      "asset_path": "market_data_directory/dataset_access_grant_registry",
+      "workspace_target": "project_space"
+    },
+    {
+      "object_id": "market_data_access_strategy",
+      "object_type": "access_strategy_registry",
+      "asset_path": "market_data_directory/access_strategy_registry",
+      "workspace_target": "desktop_shell.workspace"
+    },
+    {
+      "object_id": "yield_curve_panel_warehouse",
+      "object_type": "warehouse_asset",
+      "asset_path": "fixed_income/yield_curve_panel_warehouse",
+      "workspace_target": "project_space"
+    },
+    {
+      "object_id": "factor_library",
+      "object_type": "library_asset",
+      "asset_path": "factor_research/factor_library",
+      "workspace_target": "desktop_shell.workspace"
+    },
+    {
+      "object_id": "factor_exposure_report",
+      "object_type": "report_asset",
+      "asset_path": "factor_research/exposure_reports/latest",
+      "workspace_target": "project_space"
+    }
+  ],
+  "internal_validation_only_capabilities": [
+    "missing_value_repair_evaluation_lane",
+    "outlier_clipping_evaluation_lane",
+    "corporate_action_adjustment_benchmark_lane",
+    "volatility_surface_interpolation_benchmark_lane",
+    "yield_curve_fitting_bridge_evaluation",
+    "avx2_column_return_lane",
+    "avx512_pricing_and_greeks_lane",
+    "cuda_monte_carlo_parallel_lane",
+    "quantlib_workflow_reference_lane",
+    "statsmodels_object_hint_reference_lane",
+    "zipline_capability_threshold_lane",
+    "external_bridge_exit_plan"
+  ],
+  "workflows_served": [
+    {
+      "id": "market_data_access_and_permission_management",
+      "status": "public",
+      "workspace_target": "task_scheduler",
+      "entrypoints": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant"
+      ],
+      "outputs": [
+        "market_data_catalog",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ]
+    },
+    {
+      "id": "sequence_cleaning_and_feature_construction",
+      "status": "public",
+      "workspace_target": "desktop_shell.workspace",
+      "entrypoints": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library"
+      ],
+      "outputs": [
+        "factor_library",
+        "factor_exposure_report"
+      ]
+    },
+    {
+      "id": "pricing_and_calibration_experiments",
+      "status": "public",
+      "workspace_target": "project_space",
+      "entrypoints": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "outputs": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ]
+    }
+  ],
+  "shared_foundation_reclaim_points": [
+    {
+      "reclaim_id": "runtime_error_model",
+      "shared_layer": "runtime.error_model",
+      "reuse_scope": "unified runtime errors and diagnostic tags for ingestion, calendar, warehouse, and report objects",
+      "owned_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "yield_curve_panel_warehouse",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "escalation_target": "hala.core.foundation.DiagnosticRecord",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_RUNTIME_READY"
+    },
+    {
+      "reclaim_id": "allocator_object_pool",
+      "shared_layer": "memory.object_pool",
+      "reuse_scope": "shared caches and staging buffers for market-data payloads and directory snapshots",
+      "owned_assets": [
+        "market_data_catalog",
+        "yield_curve_panel_warehouse",
+        "factor_library"
+      ],
+      "escalation_target": "shared reusable market-data cache groups",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_ALLOCATOR_READY"
+    },
+    {
+      "reclaim_id": "tensor_sparse_container",
+      "shared_layer": "array.tensor_sparse_container",
+      "reuse_scope": "columnar assets and sparse diagnostic overlays must stay on the shared container model",
+      "owned_assets": [
+        "market_data_catalog",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "escalation_target": "columnar assets plus sparse diagnostics tags",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_CONTAINER_READY"
+    },
+    {
+      "reclaim_id": "numeric_special_core",
+      "shared_layer": "numeric.special_function_core",
+      "reuse_scope": "curve and surface math baselines escalate to the shared numeric core instead of topic-private solvers",
+      "owned_assets": [
+        "yield_curve_panel_warehouse"
+      ],
+      "escalation_target": "self_owned_curve_surface_pipeline",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_NUMERIC_READY"
+    },
+    {
+      "reclaim_id": "optim_autodiff",
+      "shared_layer": "optim.autodiff",
+      "reuse_scope": "curve fitting and calibration promotion paths escalate into shared optimization and autodiff facilities",
+      "owned_assets": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "escalation_target": "curve_fitting_and_calibration_escalation",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_OPTIM_READY"
+    },
+    {
+      "reclaim_id": "scheduler_simd_gpu",
+      "shared_layer": "scheduler.simd_gpu_dispatch",
+      "reuse_scope": "batch, parallel, SIMD, and GPU promotions remain scheduled by the unified runtime policy",
+      "owned_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse"
+      ],
+      "escalation_target": "task_scheduler.simd_gpu_policy",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_SCHEDULER_READY"
+    }
+  ],
+  "acceptance_thresholds": {
+    "functional_coverage": {
+      "required_formal_object_coverage_ratio": 1.0,
+      "public_workflow_service_coverage_ratio": 1.0
+    },
+    "pricing_correctness_and_numerical_stability": {
+      "max_relative_curve_or_surface_error": 1e-08
+    },
+    "risk_consistency": {
+      "cross_workflow_risk_delta_gap_bp": 0.5
+    },
+    "throughput_and_memory_efficiency": {
+      "min_tick_to_feature_rows_per_second": 250000.0,
+      "max_intermediate_bytes_per_row": 256.0
+    }
+  },
+  "catalog_asset": {
+    "comparison_keys": [
+      "data_kind",
+      "provider",
+      "permission_scope",
+      "formats",
+      "latest_version_tag"
+    ],
+    "archive_formats": [
+      "json",
+      "csv",
+      "parquet"
+    ],
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "catalog_entries": [
+    {
+      "entry_id": "historical_equity_1d_bars_cn_a",
+      "data_kind": "historical_bars",
+      "provider": "self_owned_csv_import",
+      "permission_scope": "research_public",
+      "formats": [
+        "csv",
+        "tsv",
+        "parquet",
+        "arrow"
+      ],
+      "asset_path": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a",
+      "latest_version_tag": "bars.cn_a.2026q1.v1",
+      "diagnostic_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/diagnostics",
+      "lineage_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/lineage"
+    },
+    {
+      "entry_id": "futures_tick_trades_cffex_if",
+      "data_kind": "tick_trades",
+      "provider": "vendor_snapshot_gateway",
+      "permission_scope": "research_restricted",
+      "formats": [
+        "csv",
+        "parquet",
+        "vendor_snapshot"
+      ],
+      "asset_path": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if",
+      "latest_version_tag": "ticks.cffex_if.202603.v1",
+      "diagnostic_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/diagnostics",
+      "lineage_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/lineage"
+    },
+    {
+      "entry_id": "options_l2_order_book_sse50etf",
+      "data_kind": "order_book",
+      "provider": "vendor_snapshot_gateway",
+      "permission_scope": "desk_restricted",
+      "formats": [
+        "parquet",
+        "arrow",
+        "vendor_snapshot"
+      ],
+      "asset_path": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf",
+      "latest_version_tag": "orderbook.sse50etf.202603.v1",
+      "diagnostic_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/diagnostics",
+      "lineage_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/lineage"
+    },
+    {
+      "entry_id": "macro_indicator_monthly_cn_cpi",
+      "data_kind": "macro_indicator",
+      "provider": "self_owned_tsv_import",
+      "permission_scope": "research_public",
+      "formats": [
+        "csv",
+        "tsv",
+        "hdf5"
+      ],
+      "asset_path": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi",
+      "latest_version_tag": "macro.cn_cpi.2026m02.v1",
+      "diagnostic_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/diagnostics",
+      "lineage_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/lineage"
+    },
+    {
+      "entry_id": "cny_irs_yield_curve_panel",
+      "data_kind": "yield_curve_panel",
+      "provider": "self_owned_curve_builder",
+      "permission_scope": "desk_restricted",
+      "formats": [
+        "parquet",
+        "arrow",
+        "hdf5"
+      ],
+      "asset_path": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel",
+      "latest_version_tag": "curve.cny_irs.20260320.v3",
+      "diagnostic_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/diagnostics",
+      "lineage_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/lineage"
+    },
+    {
+      "entry_id": "cn_equity_style_factor_pack",
+      "data_kind": "custom_factor",
+      "provider": "self_owned_factor_pipeline",
+      "permission_scope": "research_restricted",
+      "formats": [
+        "csv",
+        "parquet",
+        "arrow",
+        "hdf5"
+      ],
+      "asset_path": "factor_research/factor_library/cn_equity_style_factor_pack",
+      "latest_version_tag": "factors.cn_style.20260320.v2",
+      "diagnostic_asset": "factor_research/factor_library/cn_equity_style_factor_pack/diagnostics",
+      "lineage_asset": "factor_research/factor_library/cn_equity_style_factor_pack/lineage"
+    }
+  ],
+  "dataset_access_grants": [
+    {
+      "grant_id": "grant_hist_bars_quant_research",
+      "entry_id": "historical_equity_1d_bars_cn_a",
+      "role_id": "quant_researcher",
+      "purpose": "research",
+      "permission_scope": "research_public",
+      "workflow_id": "market_data_access_and_permission_management",
+      "valid_from": "2026-03-01",
+      "valid_until": "2026-12-31",
+      "workspace_target": "desktop_shell.workspace",
+      "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_hist_bars_quant_research/diagnostics",
+      "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_hist_bars_quant_research/lineage"
+    },
+    {
+      "grant_id": "grant_macro_quant_research",
+      "entry_id": "macro_indicator_monthly_cn_cpi",
+      "role_id": "quant_researcher",
+      "purpose": "research",
+      "permission_scope": "research_public",
+      "workflow_id": "market_data_access_and_permission_management",
+      "valid_from": "2026-03-01",
+      "valid_until": "2026-12-31",
+      "workspace_target": "desktop_shell.workspace",
+      "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_macro_quant_research/diagnostics",
+      "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_macro_quant_research/lineage"
+    },
+    {
+      "grant_id": "grant_tick_feature_quant_research",
+      "entry_id": "futures_tick_trades_cffex_if",
+      "role_id": "quant_researcher",
+      "purpose": "feature_engineering",
+      "permission_scope": "research_restricted",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "valid_from": "2026-03-16",
+      "valid_until": "2026-12-31",
+      "workspace_target": "project_space",
+      "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_tick_feature_quant_research/diagnostics",
+      "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_tick_feature_quant_research/lineage"
+    },
+    {
+      "grant_id": "grant_order_book_derivatives_engineer",
+      "entry_id": "options_l2_order_book_sse50etf",
+      "role_id": "financial_engineering_algorithm_engineer",
+      "purpose": "pricing_research",
+      "permission_scope": "desk_restricted",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "valid_from": "2026-03-16",
+      "valid_until": "2026-12-31",
+      "workspace_target": "project_space",
+      "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_order_book_derivatives_engineer/diagnostics",
+      "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_order_book_derivatives_engineer/lineage"
+    },
+    {
+      "grant_id": "grant_curve_panel_rates_engineer",
+      "entry_id": "cny_irs_yield_curve_panel",
+      "role_id": "financial_engineering_algorithm_engineer",
+      "purpose": "curve_calibration",
+      "permission_scope": "desk_restricted",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "valid_from": "2026-03-16",
+      "valid_until": "2026-12-31",
+      "workspace_target": "project_space",
+      "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_curve_panel_rates_engineer/diagnostics",
+      "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_curve_panel_rates_engineer/lineage"
+    },
+    {
+      "grant_id": "grant_factor_pack_quant_research",
+      "entry_id": "cn_equity_style_factor_pack",
+      "role_id": "quant_researcher",
+      "purpose": "factor_research",
+      "permission_scope": "research_restricted",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "valid_from": "2026-03-16",
+      "valid_until": "2026-12-31",
+      "workspace_target": "desktop_shell.workspace",
+      "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_factor_pack_quant_research/diagnostics",
+      "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_factor_pack_quant_research/lineage"
+    }
+  ],
+  "access_strategy_contracts": [
+    {
+      "strategy_id": "access_strategy.market_data_access_and_permission_management.quant_researcher",
+      "workflow_id": "market_data_access_and_permission_management",
+      "role_id": "quant_researcher",
+      "workflow_binding_id": "binding_market_data_access_and_permission_management",
+      "access_profile_id": "market_data_access_quant_researcher",
+      "calendar_id": "cn_trading_calendar_core",
+      "directory_asset_id": "market_data_catalog",
+      "access_registry_id": "dataset_access_grant",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant"
+      ],
+      "workflow_outputs": [
+        "market_data_catalog",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "required_permission_scopes": [
+        "research_public",
+        "research_restricted",
+        "desk_restricted"
+      ],
+      "requested_entry_ids": [
+        "historical_equity_1d_bars_cn_a",
+        "macro_indicator_monthly_cn_cpi"
+      ],
+      "requested_purposes": [
+        "research",
+        "research"
+      ],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "workspace_target": "task_scheduler",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_READY"
+    },
+    {
+      "strategy_id": "access_strategy.sequence_cleaning_and_feature_construction.quant_researcher",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "role_id": "quant_researcher",
+      "workflow_binding_id": "binding_sequence_cleaning_and_feature_construction",
+      "access_profile_id": "sequence_feature_quant_researcher",
+      "calendar_id": "cn_trading_calendar_core",
+      "directory_asset_id": "market_data_catalog",
+      "access_registry_id": "dataset_access_grant",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library"
+      ],
+      "workflow_outputs": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "required_permission_scopes": [
+        "research_public",
+        "research_restricted"
+      ],
+      "requested_entry_ids": [
+        "futures_tick_trades_cffex_if",
+        "cn_equity_style_factor_pack"
+      ],
+      "requested_purposes": [
+        "feature_engineering",
+        "factor_research"
+      ],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "workspace_target": "desktop_shell.workspace",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_READY"
+    },
+    {
+      "strategy_id": "access_strategy.pricing_and_calibration_experiments.financial_engineering_algorithm_engineer",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "role_id": "financial_engineering_algorithm_engineer",
+      "workflow_binding_id": "binding_pricing_and_calibration_experiments",
+      "access_profile_id": "pricing_calibration_engineer",
+      "calendar_id": "cn_trading_calendar_core",
+      "directory_asset_id": "market_data_catalog",
+      "access_registry_id": "dataset_access_grant",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "workflow_outputs": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "required_permission_scopes": [
+        "desk_restricted",
+        "research_restricted"
+      ],
+      "requested_entry_ids": [
+        "options_l2_order_book_sse50etf",
+        "cny_irs_yield_curve_panel"
+      ],
+      "requested_purposes": [
+        "pricing_research",
+        "curve_calibration"
+      ],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "workspace_target": "project_space",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_READY"
+    }
+  ],
+  "trading_calendar_sessions": [
+    {
+      "session_date": "2026-03-16",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "session_date": "2026-03-17",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "session_date": "2026-03-18",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "session_date": "2026-03-19",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "session_date": "2026-03-20",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "session_date": "2026-03-23",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "session_date": "2026-03-24",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "session_date": "2026-03-25",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "session_date": "2026-03-26",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "session_date": "2026-03-27",
+      "open_time": "09:30:00",
+      "close_time": "15:00:00",
+      "session_kind": "regular",
+      "settlement_cutoff": "15:30:00",
+      "timezone": "Asia/Shanghai"
+    }
+  ],
+  "trading_calendar_workflow_schedule_examples": [
+    {
+      "workflow_id": "market_data_access_and_permission_management",
+      "anchor_date": "2026-03-21",
+      "effective_session_date": "2026-03-23",
+      "previous_session_date": "2026-03-20",
+      "next_session_date": "2026-03-24",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "task_scheduler",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant"
+      ],
+      "outputs": [
+        "market_data_catalog",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-21",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "market_data_access_and_permission_management",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "task_scheduler"
+          }
+        }
+      ]
+    },
+    {
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "anchor_date": "2026-03-20",
+      "effective_session_date": "2026-03-20",
+      "previous_session_date": "2026-03-19",
+      "next_session_date": "2026-03-23",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "desktop_shell.workspace",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library"
+      ],
+      "outputs": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLL_READY",
+          "severity": "info",
+          "message": "anchor date is already a trading session",
+          "context": {
+            "anchor_date": "2026-03-20"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "effective_session_date": "2026-03-20",
+            "workspace_target": "desktop_shell.workspace"
+          }
+        }
+      ]
+    },
+    {
+      "workflow_id": "pricing_and_calibration_experiments",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "previous_session_date": "2026-03-20",
+      "next_session_date": "2026-03-24",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "project_space",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "outputs": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "pricing_and_calibration_experiments",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "project_space"
+          }
+        }
+      ]
+    }
+  ],
+  "yield_curve_panel_diagnostics_summary": {
+    "warehouse_id": "cny_irs_yield_curve_panel_warehouse",
+    "latest_version_id": "curve.cny_irs.20260320.v3",
+    "total_version_count": 3,
+    "passing_version_count": 2,
+    "warning_version_count": 1,
+    "failing_version_count": 0,
+    "metadata_asset": "fixed_income/yield_curve_panel_warehouse/metadata",
+    "diagnostics_asset": "fixed_income/yield_curve_panel_warehouse/diagnostics",
+    "lineage_asset": "fixed_income/yield_curve_panel_warehouse/lineage"
+  },
+  "acceptance_cases": [
+    "option_research_us_equity_surface",
+    "fixed_income_cny_curve_pack",
+    "permissioned_tick_to_feature_pipeline",
+    "corporate_action_adjustment_benchmark",
+    "volatility_surface_interpolation_benchmark",
+    "yield_curve_fitting_bridge_validation"
+  ],
+  "template_assets": [
+    "documentation/market_data_directory_contract",
+    "templates/trading_calendar_roll_workflow",
+    "public_samples/option_research_us_equity_surface",
+    "public_samples/fixed_income_cny_curve_pack",
+    "templates/yield_curve_panel_diagnostic_archive",
+    "templates/factor_library_exposure_bundle",
+    "performance_profiles/hardware_promotion_evaluation",
+    "bridge_plans/external_reference_exit"
+  ],
+  "external_reference_exit_plans": [
+    {
+      "reference_project": "QuantLib",
+      "scope": "workflow organization and acceptance threshold comparison",
+      "exit_condition": "all public pricing and calibration samples pass on self-owned implementations"
+    },
+    {
+      "reference_project": "statsmodels",
+      "scope": "object model hints and template asset wording only",
+      "exit_condition": "formal object names and report templates are consumed without external runtime dependency"
+    },
+    {
+      "reference_project": "Zipline",
+      "scope": "capability threshold and format compatibility samples",
+      "exit_condition": "CSV/TSV, vendor snapshot, calendar, and factor workflows run through self-owned assets"
+    }
+  ],
+  "asset_paths": [
+    "rsrc/hala-finance/assets/market_data_foundation_freeze.json",
+    "market_data_directory/access_strategy_registry",
+    "foundation_readiness/market_data_foundation_readiness",
+    "market_data_directory/trading_calendar_service/trading_calendar_schedule_feedback_bundle"
+  ]
+}

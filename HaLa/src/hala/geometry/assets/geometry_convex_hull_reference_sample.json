@@ -1,0 +1,14 @@
+{
+  "sample_id": "geometry_convex_hull_reference",
+  "points": [
+    [0.0, 0.0],
+    [2.0, 0.0],
+    [2.0, 2.0],
+    [0.0, 2.0],
+    [1.0, 1.0],
+    [0.5, 1.5],
+    [1.5, 0.5]
+  ],
+  "expected_hull_vertex_count": 4,
+  "expected_hull_area": 4.0
+}

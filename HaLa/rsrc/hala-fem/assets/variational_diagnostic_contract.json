@@ -1,0 +1,253 @@
+{
+  "asset_path": "rsrc/hala-fem/assets/variational_diagnostic_contract.json",
+  "category": "diagnostic_contract",
+  "commitment": "public_mainline",
+  "diagnostics": [
+    {
+      "code": "HALA_FEM_FOUNDATION_DOCUMENT_FROZEN",
+      "context": {
+        "asset_path": "rsrc/hala-fem/assets/variational_diagnostic_contract.json",
+        "category": "diagnostic_contract",
+        "document_id": "diagnostic_contract.weak_form_variational_framework"
+      },
+      "message": "foundation-freeze document asset has been formalized for stable reuse",
+      "severity": "info"
+    }
+  ],
+  "display_name": "Weak Form Diagnostic Contract",
+  "document_id": "diagnostic_contract.weak_form_variational_framework",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [],
+  "related_capabilities": [
+    "formal_weak_form_object",
+    "formal_constraint_record",
+    "formal_interpretation_report"
+  ],
+  "required_assets": [
+    "rsrc/hala-fem/assets/variational_foundation_freeze.json",
+    "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+    "rsrc/hala-fem/workspace_entry/variational_workspace_entry.json"
+  ],
+  "schema_version": 1,
+  "sections": {
+    "diagnostic_tag_groups": {
+      "constraint_record": [
+        "boundary_confirmation",
+        "shared_runtime_error_model",
+        "weak_boundary_confirmation"
+      ],
+      "interpretation_report": [
+        "shared_runtime_error_model",
+        "diagnostic_tag_reuse",
+        "reference_check"
+      ],
+      "weak_form_object": [
+        "diagnostic_tag_reuse",
+        "shared_runtime_error_model",
+        "tensor_sparse_container_reuse"
+      ]
+    },
+    "forbidden_private_forks": [
+      "private FEM exception envelopes are not allowed on the public workflow",
+      "private FEM cache-only diagnostics are not allowed when shared runtime tags already exist",
+      "private sparse/tensor operator exit points are not allowed for formal object publication"
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "shared_reuse_points": [
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "shared_runtime_error_model",
+          "formal_object_contract"
+        ],
+        "foundation_asset": "runtime.error_model",
+        "foundation_owner": "unified_runtime_and_error_model",
+        "purpose": "reuse the shared runtime error envelope for weak-form parsing, assembly validation, and result-package publication",
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_runtime_error_model",
+        "reuse_kind": "error_model",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "shared_runtime_error_model",
+          "shared_diagnostic_tags"
+        ],
+        "foundation_asset": "runtime.diagnostic_tags",
+        "foundation_owner": "unified_runtime_and_error_model",
+        "purpose": "reuse the shared diagnostic taxonomy for weak boundary confirmation, solver stability, and interpretation report wording",
+        "required_objects": [
+          "weak_form_object",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_runtime_diagnostic_tags",
+        "reuse_kind": "diagnostic_tags",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "shared_object_pool",
+          "assembly_cache_reuse"
+        ],
+        "foundation_asset": "memory.object_pool",
+        "foundation_owner": "unified_memory_allocator_and_object_pool",
+        "purpose": "reuse the shared object-pool policy for transient assembly buffers and solver-cache lifetimes instead of a private FEM cache model",
+        "required_objects": [
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_memory_object_pool",
+        "reuse_kind": "allocation",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "tensor_sparse_container",
+          "formal_asset_pack"
+        ],
+        "foundation_asset": "array.tensor_sparse_container",
+        "foundation_owner": "array_tensor_and_sparse_container",
+        "purpose": "reuse the shared tensor and sparse-container contract for coefficient fields, local matrices, and result/cache payload transport",
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_tensor_sparse_container",
+        "reuse_kind": "tensor_sparse_container",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "numeric_special_function_core",
+          "reference_check"
+        ],
+        "foundation_asset": "numeric.special_function_core",
+        "foundation_owner": "numeric_and_special_function_core",
+        "purpose": "reuse the shared numeric kernel path for quadrature evaluation, basis-related coefficients, and postprocess reference checks",
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_numeric_special_function_core",
+        "reuse_kind": "numeric_kernel",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      }
+    ],
+    "workflow_requirements": [
+      {
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "outputs": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "required_objects": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+      },
+      {
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "outputs": [
+          "variational_formulation_archive"
+        ],
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive"
+        ],
+        "workflow_id": "geometry_mesh_and_material_asset_loading"
+      },
+      {
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "outputs": [
+          "interpretation_report",
+          "result_object_pack",
+          "assembly_solve_cache_pack",
+          "workspace_entry"
+        ],
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "workflow_id": "discretization_strategy_and_solver_configuration"
+      }
+    ]
+  },
+  "stage": "foundation_freeze",
+  "summary": "Freezes the shared runtime error model, diagnostic tags, and reuse-point rules that the weak-form surface must follow during modeling, assembly, solve, and result interpretation.",
+  "version_tag": "hala.fem.variational.v1",
+  "workflow_lanes": [
+    "pde_modeling_and_weak_boundary_confirmation",
+    "geometry_mesh_and_material_asset_loading",
+    "discretization_strategy_and_solver_configuration"
+  ]
+}

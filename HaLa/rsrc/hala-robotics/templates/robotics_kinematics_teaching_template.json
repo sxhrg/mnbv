@@ -1,0 +1,24 @@
+{
+  "object_type": "hala.robotics_kinematics_template_asset",
+  "template_id": "robotics_kinematics_teaching",
+  "scenario": "robotics_kinematics_teaching_sample",
+  "workflow_id": "robot_modeling_and_task_boundary_confirmation",
+  "reference_profile": "ros2_workflow_reference",
+  "condition_metric_id": "reciprocal_nonzero_jacobian_condition",
+  "required_objects": [
+    "kinematics_object",
+    "joint_parameter_table",
+    "pose_record",
+    "explain_report"
+  ],
+  "output_packages": [
+    "robot_and_task_result_object_package",
+    "planning_and_perception_cache_package"
+  ],
+  "audience": [
+    "robotics_algorithm_engineer",
+    "robotics_application_researcher"
+  ],
+  "public_example": true,
+  "sample_asset": "rsrc/hala-robotics/freeze-stage/teaching_planar_2r.json"
+}

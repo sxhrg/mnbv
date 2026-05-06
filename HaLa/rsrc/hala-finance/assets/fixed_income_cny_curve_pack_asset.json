@@ -1,0 +1,831 @@
+{
+  "asset_id": "fixed_income_cny_curve_pack",
+  "display_name": "Fixed Income CNY Curve Pack",
+  "asset_path": "public_samples/fixed_income_cny_curve_pack",
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1",
+  "stage_deliverable": {
+    "deliverable_id": "freeze_rates_public_sample",
+    "deliverable_kind": "public_sample",
+    "asset_path": "public_samples/fixed_income_cny_curve_pack",
+    "owner_workflow": "pricing_and_calibration_experiments",
+    "commitment": "public_mainline",
+    "public_sample": true,
+    "diagnostic_code": "HALA_FINANCE_MARKET_DATA_DELIVERABLE_SAMPLE_READY"
+  },
+  "acceptance_case": {
+    "case_id": "fixed_income_cny_curve_pack",
+    "scenario_name": "Fixed income and yield curve analysis sample for CNY IRS",
+    "primary_workflow": "pricing_and_calibration_experiments",
+    "required_objects": [
+      "market_data_catalog",
+      "trading_calendar_service",
+      "yield_curve_panel_warehouse",
+      "factor_exposure_report"
+    ],
+    "metric_focus": [
+      "pricing_correctness_and_numerical_stability",
+      "risk_consistency"
+    ],
+    "asset_path": "public_samples/fixed_income_cny_curve_pack",
+    "public_sample": true
+  },
+  "acceptance_gates": [
+    {
+      "gate_id": "pricing_correctness_and_numerical_stability",
+      "dimension": "pricing_correctness_and_numerical_stability",
+      "metric_id": "max_relative_curve_or_surface_error",
+      "comparator": "<=",
+      "threshold": 1e-08,
+      "unit": "relative_error",
+      "evidence_asset": "public_samples/option_research_us_equity_surface"
+    },
+    {
+      "gate_id": "risk_consistency",
+      "dimension": "risk_consistency",
+      "metric_id": "cross_workflow_risk_delta_gap",
+      "comparator": "<=",
+      "threshold": 0.5,
+      "unit": "bp",
+      "evidence_asset": "public_samples/fixed_income_cny_curve_pack"
+    }
+  ],
+  "workflow_session_asset_bundle": {
+    "bundle_id": "workflow_session_asset_bundle.pricing_and_calibration_experiments.financial_engineering_algorithm_engineer.2026-03-23",
+    "asset_path": "market_data_directory/workflow_session_asset_bundle/pricing_and_calibration_experiments/financial_engineering_algorithm_engineer/2026-03-23",
+    "workflow_id": "pricing_and_calibration_experiments",
+    "role_id": "financial_engineering_algorithm_engineer",
+    "anchor_date": "2026-03-22",
+    "effective_session_date": "2026-03-23",
+    "schedule": {
+      "workflow_id": "pricing_and_calibration_experiments",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "previous_session_date": "2026-03-20",
+      "next_session_date": "2026-03-24",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "project_space",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "outputs": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "pricing_and_calibration_experiments",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "project_space"
+          }
+        }
+      ]
+    },
+    "catalog_entries": [
+      {
+        "entry_id": "futures_tick_trades_cffex_if",
+        "data_kind": "tick_trades",
+        "provider": "vendor_snapshot_gateway",
+        "permission_scope": "research_restricted",
+        "formats": [
+          "csv",
+          "parquet",
+          "vendor_snapshot"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if",
+        "latest_version_tag": "ticks.cffex_if.202603.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/lineage"
+      },
+      {
+        "entry_id": "options_l2_order_book_sse50etf",
+        "data_kind": "order_book",
+        "provider": "vendor_snapshot_gateway",
+        "permission_scope": "desk_restricted",
+        "formats": [
+          "parquet",
+          "arrow",
+          "vendor_snapshot"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf",
+        "latest_version_tag": "orderbook.sse50etf.202603.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/lineage"
+      },
+      {
+        "entry_id": "cny_irs_yield_curve_panel",
+        "data_kind": "yield_curve_panel",
+        "provider": "self_owned_curve_builder",
+        "permission_scope": "desk_restricted",
+        "formats": [
+          "parquet",
+          "arrow",
+          "hdf5"
+        ],
+        "asset_path": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel",
+        "latest_version_tag": "curve.cny_irs.20260320.v3",
+        "diagnostic_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/diagnostics",
+        "lineage_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/lineage"
+      },
+      {
+        "entry_id": "cn_equity_style_factor_pack",
+        "data_kind": "custom_factor",
+        "provider": "self_owned_factor_pipeline",
+        "permission_scope": "research_restricted",
+        "formats": [
+          "csv",
+          "parquet",
+          "arrow",
+          "hdf5"
+        ],
+        "asset_path": "factor_research/factor_library/cn_equity_style_factor_pack",
+        "latest_version_tag": "factors.cn_style.20260320.v2",
+        "diagnostic_asset": "factor_research/factor_library/cn_equity_style_factor_pack/diagnostics",
+        "lineage_asset": "factor_research/factor_library/cn_equity_style_factor_pack/lineage"
+      }
+    ],
+    "access_profile": {
+      "profile_id": "pricing_calibration_engineer",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "role_id": "financial_engineering_algorithm_engineer",
+      "requests": [
+        {
+          "entry_id": "options_l2_order_book_sse50etf",
+          "purpose": "pricing_research"
+        },
+        {
+          "entry_id": "cny_irs_yield_curve_panel",
+          "purpose": "curve_calibration"
+        }
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY"
+    },
+    "access_decisions": [
+      {
+        "requested_entry_id": "options_l2_order_book_sse50etf",
+        "role_id": "financial_engineering_algorithm_engineer",
+        "purpose": "pricing_research",
+        "session_date": "2026-03-23",
+        "authorized": true,
+        "matched_grant_id": "grant_order_book_derivatives_engineer",
+        "permission_scope": "desk_restricted",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+            "severity": "info",
+            "message": "dataset access is authorized by the frozen grant registry",
+            "context": {
+              "grant_id": "grant_order_book_derivatives_engineer",
+              "workflow_id": "pricing_and_calibration_experiments"
+            }
+          }
+        ]
+      },
+      {
+        "requested_entry_id": "cny_irs_yield_curve_panel",
+        "role_id": "financial_engineering_algorithm_engineer",
+        "purpose": "curve_calibration",
+        "session_date": "2026-03-23",
+        "authorized": true,
+        "matched_grant_id": "grant_curve_panel_rates_engineer",
+        "permission_scope": "desk_restricted",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+            "severity": "info",
+            "message": "dataset access is authorized by the frozen grant registry",
+            "context": {
+              "grant_id": "grant_curve_panel_rates_engineer",
+              "workflow_id": "pricing_and_calibration_experiments"
+            }
+          }
+        ]
+      }
+    ],
+    "authorized_entry_ids": [
+      "options_l2_order_book_sse50etf",
+      "cny_irs_yield_curve_panel"
+    ],
+    "denied_entry_ids": [],
+    "served_assets": [
+      "market_data_catalog",
+      "trading_calendar_service",
+      "yield_curve_panel_warehouse",
+      "factor_exposure_report"
+    ],
+    "factor_library": null,
+    "yield_curve_version": {
+      "version_id": "curve.cny_irs.20260320.v3",
+      "asof_date": "2026-03-20",
+      "source_batch": "curve_batch_20260320_1730",
+      "diagnostic_status": "pass",
+      "lineage_hash": "lineage-c62e4ad2",
+      "storage_layout": "parquet_arrow_dense_panel"
+    },
+    "factor_exposure_report": {
+      "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+      "factor_set_id": "cn_equity_style_factor_pack",
+      "universe_id": "cn_a_large_cap",
+      "asof_date": "2026-03-20",
+      "methodology_version": "hala.factor.exposure.v1",
+      "exposures": [
+        {
+          "factor_id": "value_book_to_price",
+          "net_exposure": 0.84,
+          "gross_exposure": 0.91,
+          "diagnostic_tag": "stable"
+        },
+        {
+          "factor_id": "quality_return_on_equity",
+          "net_exposure": 0.37,
+          "gross_exposure": 0.44,
+          "diagnostic_tag": "stable"
+        },
+        {
+          "factor_id": "low_volatility_63d",
+          "net_exposure": -0.29,
+          "gross_exposure": 0.35,
+          "diagnostic_tag": "stable"
+        },
+        {
+          "factor_id": "liquidity_turnover_21d",
+          "net_exposure": 0.18,
+          "gross_exposure": 0.27,
+          "diagnostic_tag": "watch"
+        }
+      ],
+      "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+      "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+          "severity": "info",
+          "message": "exposure report carries diagnostics and lineage references",
+          "context": {
+            "factor_count": 4
+          }
+        }
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1",
+      "asset_path": "factor_research/exposure_reports/latest"
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+        "severity": "warning",
+        "message": "anchor date is not a trading session and was rolled forward to the next session",
+        "context": {
+          "anchor_date": "2026-03-22",
+          "effective_session_date": "2026-03-23"
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+        "severity": "info",
+        "message": "workflow schedule is bound to the trading calendar service",
+        "context": {
+          "workflow_id": "pricing_and_calibration_experiments",
+          "effective_session_date": "2026-03-23",
+          "workspace_target": "project_space"
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY",
+        "severity": "info",
+        "message": "workflow access profile is frozen for the requested role",
+        "context": {
+          "profile_id": "pricing_calibration_engineer",
+          "workflow_id": "pricing_and_calibration_experiments",
+          "role_id": "financial_engineering_algorithm_engineer",
+          "request_count": 2
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_CURVE_VERSION_RESOLVED",
+        "severity": "info",
+        "message": "workflow asset bundle resolved the yield curve panel version for the effective session",
+        "context": {
+          "workflow_id": "pricing_and_calibration_experiments",
+          "effective_session_date": "2026-03-23",
+          "version_id": "curve.cny_irs.20260320.v3"
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_FACTOR_REPORT_RESOLVED",
+        "severity": "info",
+        "message": "workflow asset bundle resolved the factor exposure report for the effective session",
+        "context": {
+          "workflow_id": "pricing_and_calibration_experiments",
+          "effective_session_date": "2026-03-23",
+          "report_id": "factor_exposure.cn_a.large_cap.2026-03-20"
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SESSION_ASSET_BUNDLE_READY",
+        "severity": "info",
+        "message": "workflow session asset bundle resolved schedule, permissions, and concrete assets for the requested role",
+        "context": {
+          "workflow_id": "pricing_and_calibration_experiments",
+          "role_id": "financial_engineering_algorithm_engineer",
+          "effective_session_date": "2026-03-23",
+          "authorized_entry_count": 2,
+          "catalog_entry_count": 4
+        }
+      }
+    ]
+  },
+  "market_data_entry": {
+    "entry_id": "cny_irs_yield_curve_panel",
+    "data_kind": "yield_curve_panel",
+    "provider": "self_owned_curve_builder",
+    "permission_scope": "desk_restricted",
+    "formats": [
+      "parquet",
+      "arrow",
+      "hdf5"
+    ],
+    "asset_path": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel",
+    "latest_version_tag": "curve.cny_irs.20260320.v3",
+    "diagnostic_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/diagnostics",
+    "lineage_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/lineage"
+  },
+  "yield_curve_panel_warehouse": {
+    "warehouse_id": "cny_irs_yield_curve_panel_warehouse",
+    "curve_family": "irs_zero_curve",
+    "currency": "CNY",
+    "versions": [
+      {
+        "version_id": "curve.cny_irs.20260318.v1",
+        "asof_date": "2026-03-18",
+        "source_batch": "curve_batch_20260318_1730",
+        "diagnostic_status": "pass_with_warnings",
+        "lineage_hash": "lineage-a91f3c5d",
+        "storage_layout": "parquet_arrow_dense_panel"
+      },
+      {
+        "version_id": "curve.cny_irs.20260319.v2",
+        "asof_date": "2026-03-19",
+        "source_batch": "curve_batch_20260319_1730",
+        "diagnostic_status": "pass",
+        "lineage_hash": "lineage-b83c1f04",
+        "storage_layout": "parquet_arrow_dense_panel"
+      },
+      {
+        "version_id": "curve.cny_irs.20260320.v3",
+        "asof_date": "2026-03-20",
+        "source_batch": "curve_batch_20260320_1730",
+        "diagnostic_status": "pass",
+        "lineage_hash": "lineage-c62e4ad2",
+        "storage_layout": "parquet_arrow_dense_panel"
+      }
+    ],
+    "metadata_asset": "fixed_income/yield_curve_panel_warehouse/metadata",
+    "diagnostics_asset": "fixed_income/yield_curve_panel_warehouse/diagnostics",
+    "lineage_asset": "fixed_income/yield_curve_panel_warehouse/lineage",
+    "unit": "percent",
+    "storage_layout": "parquet_arrow_hdf5",
+    "interpolation_policy": "shape_preserving_linear_in_log_discount",
+    "workspace_targets": [
+      "project_space",
+      "desktop_shell.workspace"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_YIELD_PANEL_VERSION_TRACE_READY",
+        "severity": "info",
+        "message": "yield curve panel warehouse retains metadata, diagnostics, and lineage versions",
+        "context": {
+          "versions": 3
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "fixed_income/yield_curve_panel_warehouse"
+  },
+  "yield_curve_panel_diagnostics_summary": {
+    "warehouse_id": "cny_irs_yield_curve_panel_warehouse",
+    "latest_version_id": "curve.cny_irs.20260320.v3",
+    "total_version_count": 3,
+    "passing_version_count": 2,
+    "warning_version_count": 1,
+    "failing_version_count": 0,
+    "metadata_asset": "fixed_income/yield_curve_panel_warehouse/metadata",
+    "diagnostics_asset": "fixed_income/yield_curve_panel_warehouse/diagnostics",
+    "lineage_asset": "fixed_income/yield_curve_panel_warehouse/lineage"
+  },
+  "latest_panel_version": {
+    "version_id": "curve.cny_irs.20260320.v3",
+    "asof_date": "2026-03-20",
+    "source_batch": "curve_batch_20260320_1730",
+    "diagnostic_status": "pass",
+    "lineage_hash": "lineage-c62e4ad2",
+    "storage_layout": "parquet_arrow_dense_panel"
+  },
+  "yield_curve_quotes": [
+    {
+      "quote_id": "curve_fit_access_3m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.25,
+      "zero_rate_percent": 1.82,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_access_6m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.5,
+      "zero_rate_percent": 1.865,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_access_12m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 1.0,
+      "zero_rate_percent": 1.94,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_access_24m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 2.0,
+      "zero_rate_percent": 2.08,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_access_60m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 5.0,
+      "zero_rate_percent": 2.325,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_feature_3m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.25,
+      "zero_rate_percent": 1.822,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_feature_6m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.5,
+      "zero_rate_percent": 1.867,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_feature_12m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 1.0,
+      "zero_rate_percent": 1.943,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_feature_24m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 2.0,
+      "zero_rate_percent": 2.083,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_feature_60m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 5.0,
+      "zero_rate_percent": 2.328,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_pricing_3m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.25,
+      "zero_rate_percent": 1.819,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_pricing_6m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.5,
+      "zero_rate_percent": 1.864,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_pricing_12m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 1.0,
+      "zero_rate_percent": 1.939,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_pricing_24m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 2.0,
+      "zero_rate_percent": 2.081,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    },
+    {
+      "quote_id": "curve_fit_pricing_60m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 5.0,
+      "zero_rate_percent": 2.327,
+      "source_asset": "fixed_income/yield_curve_panel_warehouse",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_QUOTE_READY"
+    }
+  ],
+  "yield_curve_queries": [
+    {
+      "query_id": "curve_fit_query_3m",
+      "tenor_years": 0.25
+    },
+    {
+      "query_id": "curve_fit_query_9m",
+      "tenor_years": 0.75
+    },
+    {
+      "query_id": "curve_fit_query_18m",
+      "tenor_years": 1.5
+    },
+    {
+      "query_id": "curve_fit_query_42m",
+      "tenor_years": 3.5
+    },
+    {
+      "query_id": "curve_fit_query_60m",
+      "tenor_years": 5.0
+    }
+  ],
+  "yield_curve_reference_rows": [
+    {
+      "query_id": "curve_fit_query_3m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.25,
+      "fitted_zero_rate_percent": 1.82,
+      "discount_factor": 0.995460335568,
+      "lower_anchor_tenor_years": 0.25,
+      "upper_anchor_tenor_years": 0.25,
+      "interpolation_mode": "exact_match",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_3m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.25,
+      "fitted_zero_rate_percent": 1.822,
+      "discount_factor": 0.995455358279,
+      "lower_anchor_tenor_years": 0.25,
+      "upper_anchor_tenor_years": 0.25,
+      "interpolation_mode": "exact_match",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_3m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.25,
+      "fitted_zero_rate_percent": 1.819,
+      "discount_factor": 0.995462824222,
+      "lower_anchor_tenor_years": 0.25,
+      "upper_anchor_tenor_years": 0.25,
+      "interpolation_mode": "exact_match",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_9m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.75,
+      "fitted_zero_rate_percent": 1.915,
+      "discount_factor": 0.985740148685,
+      "lower_anchor_tenor_years": 0.5,
+      "upper_anchor_tenor_years": 1.0,
+      "interpolation_mode": "log_discount_linear",
+      "cross_workflow_delta_gap_bps": 0.366666666667,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_9m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.75,
+      "fitted_zero_rate_percent": 1.917666666667,
+      "discount_factor": 0.985720434079,
+      "lower_anchor_tenor_years": 0.5,
+      "upper_anchor_tenor_years": 1.0,
+      "interpolation_mode": "log_discount_linear",
+      "cross_workflow_delta_gap_bps": 0.366666666667,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_9m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 0.75,
+      "fitted_zero_rate_percent": 1.914,
+      "discount_factor": 0.985747541764,
+      "lower_anchor_tenor_years": 0.5,
+      "upper_anchor_tenor_years": 1.0,
+      "interpolation_mode": "log_discount_linear",
+      "cross_workflow_delta_gap_bps": 0.366666666667,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_18m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 1.5,
+      "fitted_zero_rate_percent": 2.033333333333,
+      "discount_factor": 0.969960432067,
+      "lower_anchor_tenor_years": 1.0,
+      "upper_anchor_tenor_years": 2.0,
+      "interpolation_mode": "log_discount_linear",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_18m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 1.5,
+      "fitted_zero_rate_percent": 2.036333333333,
+      "discount_factor": 0.96991678483,
+      "lower_anchor_tenor_years": 1.0,
+      "upper_anchor_tenor_years": 2.0,
+      "interpolation_mode": "log_discount_linear",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_18m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 1.5,
+      "fitted_zero_rate_percent": 2.033666666667,
+      "discount_factor": 0.969955582277,
+      "lower_anchor_tenor_years": 1.0,
+      "upper_anchor_tenor_years": 2.0,
+      "interpolation_mode": "log_discount_linear",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_42m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 3.5,
+      "fitted_zero_rate_percent": 2.255,
+      "discount_factor": 0.924109230038,
+      "lower_anchor_tenor_years": 2.0,
+      "upper_anchor_tenor_years": 5.0,
+      "interpolation_mode": "log_discount_linear",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_42m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 3.5,
+      "fitted_zero_rate_percent": 2.258,
+      "discount_factor": 0.924012203663,
+      "lower_anchor_tenor_years": 2.0,
+      "upper_anchor_tenor_years": 5.0,
+      "interpolation_mode": "log_discount_linear",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_42m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 3.5,
+      "fitted_zero_rate_percent": 2.256714285714,
+      "discount_factor": 0.924053785148,
+      "lower_anchor_tenor_years": 2.0,
+      "upper_anchor_tenor_years": 5.0,
+      "interpolation_mode": "log_discount_linear",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_60m",
+      "workflow_id": "market_data_access_and_permission_management",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 5.0,
+      "fitted_zero_rate_percent": 2.325,
+      "discount_factor": 0.890252632317,
+      "lower_anchor_tenor_years": 5.0,
+      "upper_anchor_tenor_years": 5.0,
+      "interpolation_mode": "exact_match",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_60m",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 5.0,
+      "fitted_zero_rate_percent": 2.328,
+      "discount_factor": 0.890119104437,
+      "lower_anchor_tenor_years": 5.0,
+      "upper_anchor_tenor_years": 5.0,
+      "interpolation_mode": "exact_match",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    },
+    {
+      "query_id": "curve_fit_query_60m",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "version_id": "curve.cny_irs.20260320.v3",
+      "tenor_years": 5.0,
+      "fitted_zero_rate_percent": 2.327,
+      "discount_factor": 0.890163611505,
+      "lower_anchor_tenor_years": 5.0,
+      "upper_anchor_tenor_years": 5.0,
+      "interpolation_mode": "exact_match",
+      "cross_workflow_delta_gap_bps": 0.3,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_FIT_READY"
+    }
+  ],
+  "factor_exposure_report_summary": {
+    "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+    "factor_set_id": "cn_equity_style_factor_pack",
+    "universe_id": "cn_a_large_cap",
+    "factor_count": 4,
+    "watch_factor_count": 1,
+    "largest_abs_exposure": 0.84,
+    "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+    "lineage_asset": "factor_research/exposure_reports/latest/lineage"
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_FIXED_INCOME_PUBLIC_SAMPLE_READY",
+      "severity": "info",
+      "message": "fixed income curve pack is frozen with panel traceability and curve-fitting reference rows",
+      "context": {
+        "anchor_date": "2026-03-22",
+        "effective_session_date": "2026-03-23",
+        "quote_count": 15,
+        "query_count": 5
+      }
+    }
+  ],
+  "template_asset": {
+    "template_id": "fixed_income_cny_curve_pack",
+    "scenario": "Public sample for fixed income and yield curve analysis",
+    "workflow_id": "pricing_and_calibration_experiments",
+    "asset_path": "public_samples/fixed_income_cny_curve_pack",
+    "commitment": "public_mainline",
+    "reference_profile": "quantlib_workflow_reference"
+  }
+}

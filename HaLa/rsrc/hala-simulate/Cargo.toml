@@ -1,0 +1,12 @@
+[package]
+name = "hala-simulate"
+version = "0.1.0"
+edition = "2021"
+description = "Discrete-event simulation, Monte Carlo, system dynamics"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-stats = { path = "../hala-stats" }
+ndarray = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }

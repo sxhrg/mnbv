@@ -1,0 +1,1178 @@
+{
+  "asset_id": "workflow_session_bundle_archive",
+  "asset_path": "market_data_directory/workflow_session_asset_bundle/archive",
+  "anchor_date": "2026-03-22",
+  "public_workflows": [
+    "market_data_access_and_permission_management",
+    "sequence_cleaning_and_feature_construction",
+    "pricing_and_calibration_experiments"
+  ],
+  "covered_workflows": [
+    "market_data_access_and_permission_management",
+    "sequence_cleaning_and_feature_construction",
+    "pricing_and_calibration_experiments"
+  ],
+  "uncovered_workflows": [],
+  "coverage_ratio": 1.0,
+  "bundle_count": 3,
+  "workflow_ids": [
+    "market_data_access_and_permission_management",
+    "sequence_cleaning_and_feature_construction",
+    "pricing_and_calibration_experiments"
+  ],
+  "role_ids": [
+    "quant_researcher",
+    "financial_engineering_algorithm_engineer"
+  ],
+  "effective_session_dates": [
+    "2026-03-23"
+  ],
+  "workspace_targets": [
+    "task_scheduler",
+    "desktop_shell.workspace",
+    "project_space"
+  ],
+  "served_assets": [
+    "market_data_catalog",
+    "trading_calendar_service",
+    "dataset_access_grant",
+    "market_data_access_strategy",
+    "factor_library",
+    "factor_exposure_report",
+    "yield_curve_panel_warehouse"
+  ],
+  "authorized_entry_count": 6,
+  "denied_entry_count": 0,
+  "bundles": [
+    {
+      "bundle_id": "workflow_session_asset_bundle.market_data_access_and_permission_management.quant_researcher.2026-03-23",
+      "asset_path": "market_data_directory/workflow_session_asset_bundle/market_data_access_and_permission_management/quant_researcher/2026-03-23",
+      "workflow_id": "market_data_access_and_permission_management",
+      "role_id": "quant_researcher",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "schedule": {
+        "workflow_id": "market_data_access_and_permission_management",
+        "anchor_date": "2026-03-22",
+        "effective_session_date": "2026-03-23",
+        "previous_session_date": "2026-03-20",
+        "next_session_date": "2026-03-24",
+        "settlement_cutoff": "15:30:00",
+        "workspace_target": "task_scheduler",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "dataset_access_grant"
+        ],
+        "outputs": [
+          "market_data_catalog",
+          "dataset_access_grant",
+          "market_data_access_strategy"
+        ],
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+            "severity": "warning",
+            "message": "anchor date is not a trading session and was rolled forward to the next session",
+            "context": {
+              "anchor_date": "2026-03-22",
+              "effective_session_date": "2026-03-23"
+            }
+          },
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+            "severity": "info",
+            "message": "workflow schedule is bound to the trading calendar service",
+            "context": {
+              "workflow_id": "market_data_access_and_permission_management",
+              "effective_session_date": "2026-03-23",
+              "workspace_target": "task_scheduler"
+            }
+          }
+        ]
+      },
+      "catalog_entries": [
+        {
+          "entry_id": "historical_equity_1d_bars_cn_a",
+          "data_kind": "historical_bars",
+          "provider": "self_owned_csv_import",
+          "permission_scope": "research_public",
+          "formats": [
+            "csv",
+            "tsv",
+            "parquet",
+            "arrow"
+          ],
+          "asset_path": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a",
+          "latest_version_tag": "bars.cn_a.2026q1.v1",
+          "diagnostic_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/diagnostics",
+          "lineage_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/lineage"
+        },
+        {
+          "entry_id": "macro_indicator_monthly_cn_cpi",
+          "data_kind": "macro_indicator",
+          "provider": "self_owned_tsv_import",
+          "permission_scope": "research_public",
+          "formats": [
+            "csv",
+            "tsv",
+            "hdf5"
+          ],
+          "asset_path": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi",
+          "latest_version_tag": "macro.cn_cpi.2026m02.v1",
+          "diagnostic_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/diagnostics",
+          "lineage_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/lineage"
+        },
+        {
+          "entry_id": "futures_tick_trades_cffex_if",
+          "data_kind": "tick_trades",
+          "provider": "vendor_snapshot_gateway",
+          "permission_scope": "research_restricted",
+          "formats": [
+            "csv",
+            "parquet",
+            "vendor_snapshot"
+          ],
+          "asset_path": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if",
+          "latest_version_tag": "ticks.cffex_if.202603.v1",
+          "diagnostic_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/diagnostics",
+          "lineage_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/lineage"
+        },
+        {
+          "entry_id": "options_l2_order_book_sse50etf",
+          "data_kind": "order_book",
+          "provider": "vendor_snapshot_gateway",
+          "permission_scope": "desk_restricted",
+          "formats": [
+            "parquet",
+            "arrow",
+            "vendor_snapshot"
+          ],
+          "asset_path": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf",
+          "latest_version_tag": "orderbook.sse50etf.202603.v1",
+          "diagnostic_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/diagnostics",
+          "lineage_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/lineage"
+        },
+        {
+          "entry_id": "cny_irs_yield_curve_panel",
+          "data_kind": "yield_curve_panel",
+          "provider": "self_owned_curve_builder",
+          "permission_scope": "desk_restricted",
+          "formats": [
+            "parquet",
+            "arrow",
+            "hdf5"
+          ],
+          "asset_path": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel",
+          "latest_version_tag": "curve.cny_irs.20260320.v3",
+          "diagnostic_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/diagnostics",
+          "lineage_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/lineage"
+        },
+        {
+          "entry_id": "cn_equity_style_factor_pack",
+          "data_kind": "custom_factor",
+          "provider": "self_owned_factor_pipeline",
+          "permission_scope": "research_restricted",
+          "formats": [
+            "csv",
+            "parquet",
+            "arrow",
+            "hdf5"
+          ],
+          "asset_path": "factor_research/factor_library/cn_equity_style_factor_pack",
+          "latest_version_tag": "factors.cn_style.20260320.v2",
+          "diagnostic_asset": "factor_research/factor_library/cn_equity_style_factor_pack/diagnostics",
+          "lineage_asset": "factor_research/factor_library/cn_equity_style_factor_pack/lineage"
+        }
+      ],
+      "access_profile": {
+        "profile_id": "market_data_access_quant_researcher",
+        "workflow_id": "market_data_access_and_permission_management",
+        "role_id": "quant_researcher",
+        "requests": [
+          {
+            "entry_id": "historical_equity_1d_bars_cn_a",
+            "purpose": "research",
+            "requested_format": "csv"
+          },
+          {
+            "entry_id": "macro_indicator_monthly_cn_cpi",
+            "purpose": "research",
+            "requested_format": "hdf5"
+          }
+        ],
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY"
+      },
+      "access_decisions": [
+        {
+          "requested_entry_id": "historical_equity_1d_bars_cn_a",
+          "role_id": "quant_researcher",
+          "purpose": "research",
+          "session_date": "2026-03-23",
+          "authorized": true,
+          "matched_grant_id": "grant_hist_bars_quant_research",
+          "permission_scope": "research_public",
+          "workflow_id": "market_data_access_and_permission_management",
+          "requested_format": null,
+          "format_contract_id": null,
+          "diagnostics": [
+            {
+              "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+              "severity": "info",
+              "message": "dataset access is authorized by the frozen grant registry",
+              "context": {
+                "grant_id": "grant_hist_bars_quant_research",
+                "workflow_id": "market_data_access_and_permission_management",
+                "requested_format": null
+              }
+            }
+          ]
+        },
+        {
+          "requested_entry_id": "macro_indicator_monthly_cn_cpi",
+          "role_id": "quant_researcher",
+          "purpose": "research",
+          "session_date": "2026-03-23",
+          "authorized": true,
+          "matched_grant_id": "grant_macro_quant_research",
+          "permission_scope": "research_public",
+          "workflow_id": "market_data_access_and_permission_management",
+          "requested_format": null,
+          "format_contract_id": null,
+          "diagnostics": [
+            {
+              "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+              "severity": "info",
+              "message": "dataset access is authorized by the frozen grant registry",
+              "context": {
+                "grant_id": "grant_macro_quant_research",
+                "workflow_id": "market_data_access_and_permission_management",
+                "requested_format": null
+              }
+            }
+          ]
+        }
+      ],
+      "authorized_entry_ids": [
+        "historical_equity_1d_bars_cn_a",
+        "macro_indicator_monthly_cn_cpi"
+      ],
+      "denied_entry_ids": [],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "factor_library": null,
+      "yield_curve_version": null,
+      "factor_exposure_report": null,
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "market_data_access_and_permission_management",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "task_scheduler"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY",
+          "severity": "info",
+          "message": "workflow access profile is frozen for the requested role",
+          "context": {
+            "profile_id": "market_data_access_quant_researcher",
+            "workflow_id": "market_data_access_and_permission_management",
+            "role_id": "quant_researcher",
+            "request_count": 2
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SESSION_ASSET_BUNDLE_READY",
+          "severity": "info",
+          "message": "workflow session asset bundle resolved schedule, permissions, and concrete assets for the requested role",
+          "context": {
+            "workflow_id": "market_data_access_and_permission_management",
+            "role_id": "quant_researcher",
+            "effective_session_date": "2026-03-23",
+            "authorized_entry_count": 2,
+            "catalog_entry_count": 6
+          }
+        }
+      ]
+    },
+    {
+      "bundle_id": "workflow_session_asset_bundle.sequence_cleaning_and_feature_construction.quant_researcher.2026-03-23",
+      "asset_path": "market_data_directory/workflow_session_asset_bundle/sequence_cleaning_and_feature_construction/quant_researcher/2026-03-23",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "role_id": "quant_researcher",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "schedule": {
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "anchor_date": "2026-03-22",
+        "effective_session_date": "2026-03-23",
+        "previous_session_date": "2026-03-20",
+        "next_session_date": "2026-03-24",
+        "settlement_cutoff": "15:30:00",
+        "workspace_target": "desktop_shell.workspace",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "factor_library"
+        ],
+        "outputs": [
+          "factor_library",
+          "factor_exposure_report"
+        ],
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+            "severity": "warning",
+            "message": "anchor date is not a trading session and was rolled forward to the next session",
+            "context": {
+              "anchor_date": "2026-03-22",
+              "effective_session_date": "2026-03-23"
+            }
+          },
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+            "severity": "info",
+            "message": "workflow schedule is bound to the trading calendar service",
+            "context": {
+              "workflow_id": "sequence_cleaning_and_feature_construction",
+              "effective_session_date": "2026-03-23",
+              "workspace_target": "desktop_shell.workspace"
+            }
+          }
+        ]
+      },
+      "catalog_entries": [
+        {
+          "entry_id": "historical_equity_1d_bars_cn_a",
+          "data_kind": "historical_bars",
+          "provider": "self_owned_csv_import",
+          "permission_scope": "research_public",
+          "formats": [
+            "csv",
+            "tsv",
+            "parquet",
+            "arrow"
+          ],
+          "asset_path": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a",
+          "latest_version_tag": "bars.cn_a.2026q1.v1",
+          "diagnostic_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/diagnostics",
+          "lineage_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/lineage"
+        },
+        {
+          "entry_id": "macro_indicator_monthly_cn_cpi",
+          "data_kind": "macro_indicator",
+          "provider": "self_owned_tsv_import",
+          "permission_scope": "research_public",
+          "formats": [
+            "csv",
+            "tsv",
+            "hdf5"
+          ],
+          "asset_path": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi",
+          "latest_version_tag": "macro.cn_cpi.2026m02.v1",
+          "diagnostic_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/diagnostics",
+          "lineage_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/lineage"
+        },
+        {
+          "entry_id": "futures_tick_trades_cffex_if",
+          "data_kind": "tick_trades",
+          "provider": "vendor_snapshot_gateway",
+          "permission_scope": "research_restricted",
+          "formats": [
+            "csv",
+            "parquet",
+            "vendor_snapshot"
+          ],
+          "asset_path": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if",
+          "latest_version_tag": "ticks.cffex_if.202603.v1",
+          "diagnostic_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/diagnostics",
+          "lineage_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/lineage"
+        },
+        {
+          "entry_id": "cn_equity_style_factor_pack",
+          "data_kind": "custom_factor",
+          "provider": "self_owned_factor_pipeline",
+          "permission_scope": "research_restricted",
+          "formats": [
+            "csv",
+            "parquet",
+            "arrow",
+            "hdf5"
+          ],
+          "asset_path": "factor_research/factor_library/cn_equity_style_factor_pack",
+          "latest_version_tag": "factors.cn_style.20260320.v2",
+          "diagnostic_asset": "factor_research/factor_library/cn_equity_style_factor_pack/diagnostics",
+          "lineage_asset": "factor_research/factor_library/cn_equity_style_factor_pack/lineage"
+        }
+      ],
+      "access_profile": {
+        "profile_id": "sequence_feature_quant_researcher",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "role_id": "quant_researcher",
+        "requests": [
+          {
+            "entry_id": "futures_tick_trades_cffex_if",
+            "purpose": "feature_engineering",
+            "requested_format": "vendor_snapshot"
+          },
+          {
+            "entry_id": "cn_equity_style_factor_pack",
+            "purpose": "factor_research",
+            "requested_format": "parquet"
+          }
+        ],
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY"
+      },
+      "access_decisions": [
+        {
+          "requested_entry_id": "futures_tick_trades_cffex_if",
+          "role_id": "quant_researcher",
+          "purpose": "feature_engineering",
+          "session_date": "2026-03-23",
+          "authorized": true,
+          "matched_grant_id": "grant_tick_feature_quant_research",
+          "permission_scope": "research_restricted",
+          "workflow_id": "sequence_cleaning_and_feature_construction",
+          "requested_format": null,
+          "format_contract_id": null,
+          "diagnostics": [
+            {
+              "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+              "severity": "info",
+              "message": "dataset access is authorized by the frozen grant registry",
+              "context": {
+                "grant_id": "grant_tick_feature_quant_research",
+                "workflow_id": "sequence_cleaning_and_feature_construction",
+                "requested_format": null
+              }
+            }
+          ]
+        },
+        {
+          "requested_entry_id": "cn_equity_style_factor_pack",
+          "role_id": "quant_researcher",
+          "purpose": "factor_research",
+          "session_date": "2026-03-23",
+          "authorized": true,
+          "matched_grant_id": "grant_factor_pack_quant_research",
+          "permission_scope": "research_restricted",
+          "workflow_id": "sequence_cleaning_and_feature_construction",
+          "requested_format": null,
+          "format_contract_id": null,
+          "diagnostics": [
+            {
+              "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+              "severity": "info",
+              "message": "dataset access is authorized by the frozen grant registry",
+              "context": {
+                "grant_id": "grant_factor_pack_quant_research",
+                "workflow_id": "sequence_cleaning_and_feature_construction",
+                "requested_format": null
+              }
+            }
+          ]
+        }
+      ],
+      "authorized_entry_ids": [
+        "futures_tick_trades_cffex_if",
+        "cn_equity_style_factor_pack"
+      ],
+      "denied_entry_ids": [],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "factor_library": {
+        "asset_id": "factor_library",
+        "factor_set_id": "cn_equity_style_factor_pack",
+        "factors": [
+          {
+            "factor_id": "value_book_to_price",
+            "display_name": "Book To Price",
+            "category": "value",
+            "frequency": "daily",
+            "owner_role": "quant_researcher",
+            "methodology_asset": "factor_research/factor_library/value_book_to_price/methodology",
+            "metadata_asset": "factor_research/factor_library/value_book_to_price/metadata",
+            "exposure_report_asset": "factor_research/exposure_reports/latest"
+          },
+          {
+            "factor_id": "quality_return_on_equity",
+            "display_name": "Return On Equity",
+            "category": "quality",
+            "frequency": "daily",
+            "owner_role": "quant_researcher",
+            "methodology_asset": "factor_research/factor_library/quality_return_on_equity/methodology",
+            "metadata_asset": "factor_research/factor_library/quality_return_on_equity/metadata",
+            "exposure_report_asset": "factor_research/exposure_reports/latest"
+          },
+          {
+            "factor_id": "low_volatility_63d",
+            "display_name": "Low Volatility 63d",
+            "category": "low_volatility",
+            "frequency": "daily",
+            "owner_role": "quant_researcher",
+            "methodology_asset": "factor_research/factor_library/low_volatility_63d/methodology",
+            "metadata_asset": "factor_research/factor_library/low_volatility_63d/metadata",
+            "exposure_report_asset": "factor_research/exposure_reports/latest"
+          },
+          {
+            "factor_id": "liquidity_turnover_21d",
+            "display_name": "Turnover 21d",
+            "category": "liquidity",
+            "frequency": "daily",
+            "owner_role": "quant_researcher",
+            "methodology_asset": "factor_research/factor_library/liquidity_turnover_21d/methodology",
+            "metadata_asset": "factor_research/factor_library/liquidity_turnover_21d/metadata",
+            "exposure_report_asset": "factor_research/exposure_reports/latest"
+          }
+        ],
+        "supported_workflows": [
+          "sequence_cleaning_and_feature_construction",
+          "pricing_and_calibration_experiments"
+        ],
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_FACTOR_LIBRARY_OBJECT_FROZEN",
+            "severity": "info",
+            "message": "factor library and exposure report are formal object types",
+            "context": {
+              "factor_count": 4
+            }
+          }
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.finance.market_data.foundation.v1",
+        "asset_path": "factor_research/factor_library"
+      },
+      "yield_curve_version": null,
+      "factor_exposure_report": {
+        "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+        "factor_set_id": "cn_equity_style_factor_pack",
+        "universe_id": "cn_a_large_cap",
+        "asof_date": "2026-03-20",
+        "methodology_version": "hala.factor.exposure.v1",
+        "exposures": [
+          {
+            "factor_id": "value_book_to_price",
+            "net_exposure": 0.84,
+            "gross_exposure": 0.91,
+            "diagnostic_tag": "stable"
+          },
+          {
+            "factor_id": "quality_return_on_equity",
+            "net_exposure": 0.37,
+            "gross_exposure": 0.44,
+            "diagnostic_tag": "stable"
+          },
+          {
+            "factor_id": "low_volatility_63d",
+            "net_exposure": -0.29,
+            "gross_exposure": 0.35,
+            "diagnostic_tag": "stable"
+          },
+          {
+            "factor_id": "liquidity_turnover_21d",
+            "net_exposure": 0.18,
+            "gross_exposure": 0.27,
+            "diagnostic_tag": "watch"
+          }
+        ],
+        "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+        "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+            "severity": "info",
+            "message": "exposure report carries diagnostics and lineage references",
+            "context": {
+              "factor_count": 4
+            }
+          }
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.finance.market_data.foundation.v1",
+        "asset_path": "factor_research/exposure_reports/latest"
+      },
+      "factor_library_exposure_bundle": {
+        "asset_id": "factor_library_exposure_bundle",
+        "display_name": "Factor Library Exposure Bundle",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "factor_library": {
+          "asset_id": "factor_library",
+          "factor_set_id": "cn_equity_style_factor_pack",
+          "factors": [
+            {
+              "factor_id": "value_book_to_price",
+              "display_name": "Book To Price",
+              "category": "value",
+              "frequency": "daily",
+              "owner_role": "quant_researcher",
+              "methodology_asset": "factor_research/factor_library/value_book_to_price/methodology",
+              "metadata_asset": "factor_research/factor_library/value_book_to_price/metadata",
+              "exposure_report_asset": "factor_research/exposure_reports/latest"
+            },
+            {
+              "factor_id": "quality_return_on_equity",
+              "display_name": "Return On Equity",
+              "category": "quality",
+              "frequency": "daily",
+              "owner_role": "quant_researcher",
+              "methodology_asset": "factor_research/factor_library/quality_return_on_equity/methodology",
+              "metadata_asset": "factor_research/factor_library/quality_return_on_equity/metadata",
+              "exposure_report_asset": "factor_research/exposure_reports/latest"
+            },
+            {
+              "factor_id": "low_volatility_63d",
+              "display_name": "Low Volatility 63d",
+              "category": "low_volatility",
+              "frequency": "daily",
+              "owner_role": "quant_researcher",
+              "methodology_asset": "factor_research/factor_library/low_volatility_63d/methodology",
+              "metadata_asset": "factor_research/factor_library/low_volatility_63d/metadata",
+              "exposure_report_asset": "factor_research/exposure_reports/latest"
+            },
+            {
+              "factor_id": "liquidity_turnover_21d",
+              "display_name": "Turnover 21d",
+              "category": "liquidity",
+              "frequency": "daily",
+              "owner_role": "quant_researcher",
+              "methodology_asset": "factor_research/factor_library/liquidity_turnover_21d/methodology",
+              "metadata_asset": "factor_research/factor_library/liquidity_turnover_21d/metadata",
+              "exposure_report_asset": "factor_research/exposure_reports/latest"
+            }
+          ],
+          "supported_workflows": [
+            "sequence_cleaning_and_feature_construction",
+            "pricing_and_calibration_experiments"
+          ],
+          "diagnostics": [
+            {
+              "code": "HALA_FINANCE_FACTOR_LIBRARY_OBJECT_FROZEN",
+              "severity": "info",
+              "message": "factor library and exposure report are formal object types",
+              "context": {
+                "factor_count": 4
+              }
+            }
+          ],
+          "schema_version": 1,
+          "version_tag": "hala.finance.market_data.foundation.v1",
+          "asset_path": "factor_research/factor_library"
+        },
+        "factor_exposure_report": {
+          "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+          "factor_set_id": "cn_equity_style_factor_pack",
+          "universe_id": "cn_a_large_cap",
+          "asof_date": "2026-03-20",
+          "methodology_version": "hala.factor.exposure.v1",
+          "exposures": [
+            {
+              "factor_id": "value_book_to_price",
+              "net_exposure": 0.84,
+              "gross_exposure": 0.91,
+              "diagnostic_tag": "stable"
+            },
+            {
+              "factor_id": "quality_return_on_equity",
+              "net_exposure": 0.37,
+              "gross_exposure": 0.44,
+              "diagnostic_tag": "stable"
+            },
+            {
+              "factor_id": "low_volatility_63d",
+              "net_exposure": -0.29,
+              "gross_exposure": 0.35,
+              "diagnostic_tag": "stable"
+            },
+            {
+              "factor_id": "liquidity_turnover_21d",
+              "net_exposure": 0.18,
+              "gross_exposure": 0.27,
+              "diagnostic_tag": "watch"
+            }
+          ],
+          "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+          "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+          "diagnostics": [
+            {
+              "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+              "severity": "info",
+              "message": "exposure report carries diagnostics and lineage references",
+              "context": {
+                "factor_count": 4
+              }
+            }
+          ],
+          "schema_version": 1,
+          "version_tag": "hala.finance.market_data.foundation.v1",
+          "asset_path": "factor_research/exposure_reports/latest"
+        },
+        "factor_exposure_report_summary": {
+          "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+          "factor_set_id": "cn_equity_style_factor_pack",
+          "universe_id": "cn_a_large_cap",
+          "factor_count": 4,
+          "watch_factor_count": 1,
+          "largest_abs_exposure": 0.84,
+          "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+          "lineage_asset": "factor_research/exposure_reports/latest/lineage"
+        },
+        "frozen_formal_objects": [
+          "factor_library",
+          "factor_exposure_report"
+        ],
+        "factor_ids": [
+          "value_book_to_price",
+          "quality_return_on_equity",
+          "low_volatility_63d",
+          "liquidity_turnover_21d"
+        ],
+        "watch_factor_ids": [
+          "liquidity_turnover_21d"
+        ],
+        "template_consumers": [
+          "desktop_shell.workspace",
+          "project_space"
+        ],
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_FACTOR_LIBRARY_EXPOSURE_BUNDLE_READY",
+            "severity": "info",
+            "message": "factor library and exposure report are frozen as a reusable template bundle",
+            "context": {
+              "factor_count": 4,
+              "watch_factor_count": 1,
+              "workflow_id": "sequence_cleaning_and_feature_construction"
+            }
+          }
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.finance.market_data.foundation.v1",
+        "asset_path": "templates/factor_library_exposure_bundle"
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "desktop_shell.workspace"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY",
+          "severity": "info",
+          "message": "workflow access profile is frozen for the requested role",
+          "context": {
+            "profile_id": "sequence_feature_quant_researcher",
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "role_id": "quant_researcher",
+            "request_count": 2
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_FACTOR_LIBRARY_RESOLVED",
+          "severity": "info",
+          "message": "workflow asset bundle resolved the factor library for the requested workflow session",
+          "context": {
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "effective_session_date": "2026-03-23",
+            "factor_set_id": "cn_equity_style_factor_pack",
+            "factor_count": 4
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_FACTOR_REPORT_RESOLVED",
+          "severity": "info",
+          "message": "workflow asset bundle resolved the factor exposure report for the effective session",
+          "context": {
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "effective_session_date": "2026-03-23",
+            "report_id": "factor_exposure.cn_a.large_cap.2026-03-20"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_FACTOR_BUNDLE_RESOLVED",
+          "severity": "info",
+          "message": "workflow session asset bundle promoted factor assets into the reusable factor bundle",
+          "context": {
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "effective_session_date": "2026-03-23",
+            "factor_count": 4,
+            "watch_factor_count": 1
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SESSION_ASSET_BUNDLE_READY",
+          "severity": "info",
+          "message": "workflow session asset bundle resolved schedule, permissions, and concrete assets for the requested role",
+          "context": {
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "role_id": "quant_researcher",
+            "effective_session_date": "2026-03-23",
+            "authorized_entry_count": 2,
+            "catalog_entry_count": 4
+          }
+        }
+      ]
+    },
+    {
+      "bundle_id": "workflow_session_asset_bundle.pricing_and_calibration_experiments.financial_engineering_algorithm_engineer.2026-03-23",
+      "asset_path": "market_data_directory/workflow_session_asset_bundle/pricing_and_calibration_experiments/financial_engineering_algorithm_engineer/2026-03-23",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "role_id": "financial_engineering_algorithm_engineer",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "schedule": {
+        "workflow_id": "pricing_and_calibration_experiments",
+        "anchor_date": "2026-03-22",
+        "effective_session_date": "2026-03-23",
+        "previous_session_date": "2026-03-20",
+        "next_session_date": "2026-03-24",
+        "settlement_cutoff": "15:30:00",
+        "workspace_target": "project_space",
+        "required_objects": [
+          "market_data_catalog",
+          "trading_calendar_service",
+          "yield_curve_panel_warehouse",
+          "factor_exposure_report"
+        ],
+        "outputs": [
+          "yield_curve_panel_warehouse",
+          "factor_exposure_report"
+        ],
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+            "severity": "warning",
+            "message": "anchor date is not a trading session and was rolled forward to the next session",
+            "context": {
+              "anchor_date": "2026-03-22",
+              "effective_session_date": "2026-03-23"
+            }
+          },
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+            "severity": "info",
+            "message": "workflow schedule is bound to the trading calendar service",
+            "context": {
+              "workflow_id": "pricing_and_calibration_experiments",
+              "effective_session_date": "2026-03-23",
+              "workspace_target": "project_space"
+            }
+          }
+        ]
+      },
+      "catalog_entries": [
+        {
+          "entry_id": "futures_tick_trades_cffex_if",
+          "data_kind": "tick_trades",
+          "provider": "vendor_snapshot_gateway",
+          "permission_scope": "research_restricted",
+          "formats": [
+            "csv",
+            "parquet",
+            "vendor_snapshot"
+          ],
+          "asset_path": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if",
+          "latest_version_tag": "ticks.cffex_if.202603.v1",
+          "diagnostic_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/diagnostics",
+          "lineage_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/lineage"
+        },
+        {
+          "entry_id": "options_l2_order_book_sse50etf",
+          "data_kind": "order_book",
+          "provider": "vendor_snapshot_gateway",
+          "permission_scope": "desk_restricted",
+          "formats": [
+            "parquet",
+            "arrow",
+            "vendor_snapshot"
+          ],
+          "asset_path": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf",
+          "latest_version_tag": "orderbook.sse50etf.202603.v1",
+          "diagnostic_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/diagnostics",
+          "lineage_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/lineage"
+        },
+        {
+          "entry_id": "cny_irs_yield_curve_panel",
+          "data_kind": "yield_curve_panel",
+          "provider": "self_owned_curve_builder",
+          "permission_scope": "desk_restricted",
+          "formats": [
+            "parquet",
+            "arrow",
+            "hdf5"
+          ],
+          "asset_path": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel",
+          "latest_version_tag": "curve.cny_irs.20260320.v3",
+          "diagnostic_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/diagnostics",
+          "lineage_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/lineage"
+        },
+        {
+          "entry_id": "cn_equity_style_factor_pack",
+          "data_kind": "custom_factor",
+          "provider": "self_owned_factor_pipeline",
+          "permission_scope": "research_restricted",
+          "formats": [
+            "csv",
+            "parquet",
+            "arrow",
+            "hdf5"
+          ],
+          "asset_path": "factor_research/factor_library/cn_equity_style_factor_pack",
+          "latest_version_tag": "factors.cn_style.20260320.v2",
+          "diagnostic_asset": "factor_research/factor_library/cn_equity_style_factor_pack/diagnostics",
+          "lineage_asset": "factor_research/factor_library/cn_equity_style_factor_pack/lineage"
+        }
+      ],
+      "access_profile": {
+        "profile_id": "pricing_calibration_engineer",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "role_id": "financial_engineering_algorithm_engineer",
+        "requests": [
+          {
+            "entry_id": "options_l2_order_book_sse50etf",
+            "purpose": "pricing_research",
+            "requested_format": "vendor_snapshot"
+          },
+          {
+            "entry_id": "cny_irs_yield_curve_panel",
+            "purpose": "curve_calibration",
+            "requested_format": "hdf5"
+          }
+        ],
+        "diagnostic_code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY"
+      },
+      "access_decisions": [
+        {
+          "requested_entry_id": "options_l2_order_book_sse50etf",
+          "role_id": "financial_engineering_algorithm_engineer",
+          "purpose": "pricing_research",
+          "session_date": "2026-03-23",
+          "authorized": true,
+          "matched_grant_id": "grant_order_book_derivatives_engineer",
+          "permission_scope": "desk_restricted",
+          "workflow_id": "pricing_and_calibration_experiments",
+          "requested_format": null,
+          "format_contract_id": null,
+          "diagnostics": [
+            {
+              "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+              "severity": "info",
+              "message": "dataset access is authorized by the frozen grant registry",
+              "context": {
+                "grant_id": "grant_order_book_derivatives_engineer",
+                "workflow_id": "pricing_and_calibration_experiments",
+                "requested_format": null
+              }
+            }
+          ]
+        },
+        {
+          "requested_entry_id": "cny_irs_yield_curve_panel",
+          "role_id": "financial_engineering_algorithm_engineer",
+          "purpose": "curve_calibration",
+          "session_date": "2026-03-23",
+          "authorized": true,
+          "matched_grant_id": "grant_curve_panel_rates_engineer",
+          "permission_scope": "desk_restricted",
+          "workflow_id": "pricing_and_calibration_experiments",
+          "requested_format": null,
+          "format_contract_id": null,
+          "diagnostics": [
+            {
+              "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+              "severity": "info",
+              "message": "dataset access is authorized by the frozen grant registry",
+              "context": {
+                "grant_id": "grant_curve_panel_rates_engineer",
+                "workflow_id": "pricing_and_calibration_experiments",
+                "requested_format": null
+              }
+            }
+          ]
+        }
+      ],
+      "authorized_entry_ids": [
+        "options_l2_order_book_sse50etf",
+        "cny_irs_yield_curve_panel"
+      ],
+      "denied_entry_ids": [],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "factor_library": null,
+      "yield_curve_version": {
+        "version_id": "curve.cny_irs.20260320.v3",
+        "asof_date": "2026-03-20",
+        "source_batch": "curve_batch_20260320_1730",
+        "diagnostic_status": "pass",
+        "lineage_hash": "lineage-c62e4ad2",
+        "storage_layout": "parquet_arrow_dense_panel"
+      },
+      "factor_exposure_report": {
+        "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+        "factor_set_id": "cn_equity_style_factor_pack",
+        "universe_id": "cn_a_large_cap",
+        "asof_date": "2026-03-20",
+        "methodology_version": "hala.factor.exposure.v1",
+        "exposures": [
+          {
+            "factor_id": "value_book_to_price",
+            "net_exposure": 0.84,
+            "gross_exposure": 0.91,
+            "diagnostic_tag": "stable"
+          },
+          {
+            "factor_id": "quality_return_on_equity",
+            "net_exposure": 0.37,
+            "gross_exposure": 0.44,
+            "diagnostic_tag": "stable"
+          },
+          {
+            "factor_id": "low_volatility_63d",
+            "net_exposure": -0.29,
+            "gross_exposure": 0.35,
+            "diagnostic_tag": "stable"
+          },
+          {
+            "factor_id": "liquidity_turnover_21d",
+            "net_exposure": 0.18,
+            "gross_exposure": 0.27,
+            "diagnostic_tag": "watch"
+          }
+        ],
+        "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+        "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+            "severity": "info",
+            "message": "exposure report carries diagnostics and lineage references",
+            "context": {
+              "factor_count": 4
+            }
+          }
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.finance.market_data.foundation.v1",
+        "asset_path": "factor_research/exposure_reports/latest"
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "pricing_and_calibration_experiments",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "project_space"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY",
+          "severity": "info",
+          "message": "workflow access profile is frozen for the requested role",
+          "context": {
+            "profile_id": "pricing_calibration_engineer",
+            "workflow_id": "pricing_and_calibration_experiments",
+            "role_id": "financial_engineering_algorithm_engineer",
+            "request_count": 2
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_CURVE_VERSION_RESOLVED",
+          "severity": "info",
+          "message": "workflow asset bundle resolved the yield curve panel version for the effective session",
+          "context": {
+            "workflow_id": "pricing_and_calibration_experiments",
+            "effective_session_date": "2026-03-23",
+            "version_id": "curve.cny_irs.20260320.v3"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_FACTOR_REPORT_RESOLVED",
+          "severity": "info",
+          "message": "workflow asset bundle resolved the factor exposure report for the effective session",
+          "context": {
+            "workflow_id": "pricing_and_calibration_experiments",
+            "effective_session_date": "2026-03-23",
+            "report_id": "factor_exposure.cn_a.large_cap.2026-03-20"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SESSION_ASSET_BUNDLE_READY",
+          "severity": "info",
+          "message": "workflow session asset bundle resolved schedule, permissions, and concrete assets for the requested role",
+          "context": {
+            "workflow_id": "pricing_and_calibration_experiments",
+            "role_id": "financial_engineering_algorithm_engineer",
+            "effective_session_date": "2026-03-23",
+            "authorized_entry_count": 2,
+            "catalog_entry_count": 4
+          }
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SESSION_ARCHIVE_READY",
+      "severity": "info",
+      "message": "workflow session archive freezes real workflow bundles for every public foundation lane",
+      "context": {
+        "anchor_date": "2026-03-22",
+        "bundle_count": 3,
+        "coverage_ratio": 1.0,
+        "authorized_entry_count": 6
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1"
+}

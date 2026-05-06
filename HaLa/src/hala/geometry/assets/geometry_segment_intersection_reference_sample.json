@@ -1,0 +1,55 @@
+{
+  "sample_id": "geometry_segment_intersection_reference",
+  "cases": [
+    {
+      "case_id": "crossing_interior",
+      "segment1": {
+        "endpoints": [[0.0, 0.0], [2.0, 2.0]]
+      },
+      "segment2": {
+        "endpoints": [[0.0, 2.0], [2.0, 0.0]]
+      },
+      "expected_intersection": [1.0, 1.0]
+    },
+    {
+      "case_id": "collinear_endpoint_touch",
+      "segment1": {
+        "endpoints": [[0.0, 0.0], [2.0, 0.0]]
+      },
+      "segment2": {
+        "endpoints": [[2.0, 0.0], [4.0, 0.0]]
+      },
+      "expected_intersection": [2.0, 0.0]
+    },
+    {
+      "case_id": "degenerate_point_segment_contact",
+      "segment1": {
+        "endpoints": [[1.0, 1.0], [1.0, 1.0]]
+      },
+      "segment2": {
+        "endpoints": [[0.0, 1.0], [2.0, 1.0]]
+      },
+      "expected_intersection": [1.0, 1.0]
+    },
+    {
+      "case_id": "non_unique_overlap_rejected",
+      "segment1": {
+        "endpoints": [[0.0, 0.0], [3.0, 0.0]]
+      },
+      "segment2": {
+        "endpoints": [[1.0, 0.0], [4.0, 0.0]]
+      },
+      "expected_intersection": null
+    },
+    {
+      "case_id": "parallel_disjoint_rejected",
+      "segment1": {
+        "endpoints": [[0.0, 0.0], [1.0, 0.0]]
+      },
+      "segment2": {
+        "endpoints": [[0.0, 1.0], [1.0, 1.0]]
+      },
+      "expected_intersection": null
+    }
+  ]
+}

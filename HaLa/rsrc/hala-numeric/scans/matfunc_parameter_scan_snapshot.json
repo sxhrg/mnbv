@@ -1,0 +1,19 @@
+{
+  "snapshot_id": "scan_snapshot.matfunc_foundation",
+  "function_ids": [
+    "expm",
+    "logm",
+    "sqrtm"
+  ],
+  "operator_norms": [
+    1.3817732906760363,
+    0.9999999999999998,
+    2.0
+  ],
+  "residuals": [
+    0.0,
+    2.220446049250313e-16,
+    0.0
+  ],
+  "route": "hala://diagnostic/numeric/matfunc/parameter-scan-snapshot"
+}

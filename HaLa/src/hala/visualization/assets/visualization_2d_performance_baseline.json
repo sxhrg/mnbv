@@ -1,0 +1,74 @@
+{
+  "object_type": "hala.visualization_2d_performance_baseline",
+  "version_tag": "hala.visualization.2d.foundation.v1",
+  "stage": "foundation_frozen",
+  "baseline_profiles": [
+    {
+      "profile_id": "foundation_frozen_cpu_baseline",
+      "sample_id": "vis2d_teaching_sample_case",
+      "scenario": "two_d_scientific_plot_teaching_sample",
+      "render_strategy_id": "cpu_reference",
+      "peak_render_time_ms": 12.0,
+      "regression_pass_rate": 1.0,
+      "performance_gate": "vis2d_performance_ceiling_gate",
+      "evidence_assets": [
+        "render_scene_cache_pack/plot_scene_cache",
+        "visual_regression_gallery/vis2d_teaching_sample"
+      ]
+    },
+    {
+      "profile_id": "foundation_frozen_cpu_baseline",
+      "sample_id": "vis3d_reproduction_slice_case",
+      "scenario": "three_d_visualization_research_reproduction_experiment",
+      "render_strategy_id": "cpu_reference",
+      "peak_render_time_ms": 18.0,
+      "regression_pass_rate": 1.0,
+      "performance_gate": "vis2d_performance_ceiling_gate",
+      "evidence_assets": [
+        "render_scene_cache_pack/plot_scene_cache",
+        "visual_regression_gallery/vis3d_reproduction_slice_report"
+      ]
+    },
+    {
+      "profile_id": "foundation_frozen_cpu_baseline",
+      "sample_id": "vis2d_regression_gallery_case",
+      "scenario": "visual_regression_and_sample_gallery",
+      "render_strategy_id": "cpu_reference",
+      "peak_render_time_ms": 20.0,
+      "regression_pass_rate": 1.0,
+      "performance_gate": "vis2d_performance_ceiling_gate",
+      "evidence_assets": [
+        "render_scene_cache_pack/plot_scene_cache",
+        "visual_regression_gallery/baseline_gallery"
+      ]
+    }
+  ],
+  "hardware_evaluation_lanes": [
+    {
+      "lane_id": "avx2_scientific_plot_primitive_batch",
+      "current_commitment": "internal_validation",
+      "promotion_stage": "performance_closure",
+      "benchmark_focus": "polyline, marker, and contour primitive batching",
+      "promotion_rule": "Promote only if public sample latency or frame pacing improves without changing the frozen object model."
+    },
+    {
+      "lane_id": "avx512_point_cloud_postprocess_batch",
+      "current_commitment": "internal_validation",
+      "promotion_stage": "performance_closure",
+      "benchmark_focus": "three-dimensional reproduction slice postprocess batching",
+      "promotion_rule": "Promote only if reused by the 3D reproduction workflow and the gain survives long-term regression."
+    },
+    {
+      "lane_id": "cuda_volume_slice_and_flow_render",
+      "current_commitment": "internal_validation",
+      "promotion_stage": "performance_closure",
+      "benchmark_focus": "volume slicing and flow visualization reports",
+      "promotion_rule": "Promote only if user-facing latency improves materially and whole-machine integration remains on the formal asset path."
+    }
+  ],
+  "mainline_promotion_policy": [
+    "Hardware lanes remain internal validation during foundation_frozen.",
+    "Any promotion must preserve the shared runtime, object pool, array container, and diagnostic contracts.",
+    "Performance wins count only when they improve real user workflows rather than isolated microbenchmarks."
+  ]
+}

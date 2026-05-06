@@ -1,0 +1,3004 @@
+{
+  "asset_path": "unified_desktop_shell_workspace/finite_volume_workspace_entry",
+  "diagnostics": [
+    {
+      "code": "HALA_PHYSICS_FINITE_VOLUME_CTYPES_ACTIVE",
+      "context": {
+        "available_native_backends": [
+          "c_ctypes",
+          "c_pybind"
+        ],
+        "available_native_symbols": [
+          "hala_physics_fv_control_volume_init",
+          "hala_physics_fv_flux_table_build",
+          "hala_physics_fv_discretization_record_build",
+          "hala_physics_fv_interpretation_report_build",
+          "hala_physics_fv_result_object_pack_build",
+          "hala_physics_fv_field_cache_pack_build",
+          "hala_physics_fv_regression_sample_pack_build",
+          "hala_physics_fv_workspace_entry_build",
+          "hala_physics_fv_foundation_packet",
+          "hala_physics_fv_run_acceptance_case"
+        ],
+        "dispatch_available_symbols": [
+          "hala_physics_fv_control_volume_init",
+          "hala_physics_fv_control_volume_reset",
+          "hala_physics_fv_flux_table_build",
+          "hala_physics_fv_flux_table_reset",
+          "hala_physics_fv_discretization_record_build",
+          "hala_physics_fv_discretization_record_reset",
+          "hala_physics_fv_interpretation_report_build"
+        ],
+        "dispatch_missing_symbols": [],
+        "dispatch_required_symbols": [
+          "hala_physics_fv_control_volume_init",
+          "hala_physics_fv_control_volume_reset",
+          "hala_physics_fv_flux_table_build",
+          "hala_physics_fv_flux_table_reset",
+          "hala_physics_fv_discretization_record_build",
+          "hala_physics_fv_discretization_record_reset",
+          "hala_physics_fv_interpretation_report_build"
+        ],
+        "missing_native_symbols": [],
+        "native_library_loaded": true,
+        "pack_dispatch_available_symbols": [
+          "hala_physics_fv_regression_sample_pack_build_for_sample",
+          "hala_physics_fv_regression_sample_pack_reset",
+          "hala_physics_fv_workspace_entry_build",
+          "hala_physics_fv_workspace_entry_reset"
+        ],
+        "pack_dispatch_missing_symbols": [],
+        "pack_dispatch_required_symbols": [
+          "hala_physics_fv_regression_sample_pack_build_for_sample",
+          "hala_physics_fv_regression_sample_pack_reset",
+          "hala_physics_fv_workspace_entry_build",
+          "hala_physics_fv_workspace_entry_reset"
+        ],
+        "registered_native_dispatch": true,
+        "registered_native_pack_dispatch": true,
+        "requested_backend": "c_ctypes",
+        "required_native_symbols": [
+          "hala_physics_fv_control_volume_init",
+          "hala_physics_fv_flux_table_build",
+          "hala_physics_fv_discretization_record_build",
+          "hala_physics_fv_interpretation_report_build",
+          "hala_physics_fv_result_object_pack_build",
+          "hala_physics_fv_field_cache_pack_build",
+          "hala_physics_fv_regression_sample_pack_build",
+          "hala_physics_fv_workspace_entry_build",
+          "hala_physics_fv_foundation_packet",
+          "hala_physics_fv_run_acceptance_case"
+        ]
+      },
+      "message": "physics_finite_volume surface is dispatching through the ctypes native bridge",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FOUNDATION_FROZEN",
+      "context": {
+        "runtime_alignment": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ]
+      },
+      "message": "finite-volume foundation objects are aligned with runtime, memory, and array baselines",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_OBJECT_SEMANTICS_FROZEN",
+      "context": {
+        "object_semantic_count": 4
+      },
+      "message": "finite-volume object semantics are frozen as formal contracts",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_SHARED_RECOVERY_POINTS_FROZEN",
+      "context": {
+        "shared_recovery_point_count": 4
+      },
+      "message": "finite-volume shared-foundation recovery points are frozen for document-02 writeback",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_STAGE_DELIVERABLES_FROZEN",
+      "context": {
+        "deliverable_count": 6
+      },
+      "message": "finite-volume foundation deliverables cover function, performance, diagnostics, documentation, templates, and public samples",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_ACCEPTANCE_SAMPLES_FROZEN",
+      "context": {
+        "case_ids": [
+          "teaching_scalar_transport_1d",
+          "research_mesh_import_boundary_reproduction",
+          "industrial_regression_mixing_channel"
+        ]
+      },
+      "message": "finite-volume acceptance samples are frozen before first usable capability promotion",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_WHOLE_MACHINE_ROUTE_FROZEN",
+      "context": {
+        "route_count": 3,
+        "workspace_entry_id": "workspace_entry.control_volume_finite_volume_framework"
+      },
+      "message": "finite-volume whole-machine route contracts are frozen for workspace, scheduler, and project integration",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PROMOTION_READY",
+      "context": {
+        "minimum_throughput_ratio": 1.0,
+        "promotion_target": "first_usable_capability"
+      },
+      "message": "finite-volume foundation freeze is ready for first usable capability promotion",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_REFERENCE_ANSYS_FLUENT",
+      "context": {
+        "reference_profile": "ansys_fluent_workflow_reference"
+      },
+      "message": "Ansys Fluent is retained as a workflow reference rather than an implementation dependency",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_REFERENCE_OPENFOAM",
+      "context": {
+        "reference_profile": "openfoam_capability_threshold"
+      },
+      "message": "OpenFOAM defines the capability threshold and template comparison bar only",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_REFERENCE_COMSOL",
+      "context": {
+        "reference_profile": "comsol_result_interpretation_threshold"
+      },
+      "message": "COMSOL CFD defines the result interpretation threshold only",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_ROUTE_CONTRACT_READY",
+      "context": {
+        "route_id": "desktop_shell_workspace_route",
+        "target": "unified_desktop_shell_workspace"
+      },
+      "message": "finite-volume workspace route contract is ready for whole-machine integration",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_ROUTE_CONTRACT_READY",
+      "context": {
+        "route_id": "task_scheduler_route",
+        "target": "unified_task_scheduler"
+      },
+      "message": "finite-volume workspace route contract is ready for whole-machine integration",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_ROUTE_CONTRACT_READY",
+      "context": {
+        "route_id": "project_engineering_space_route",
+        "target": "unified_project_engineering_space"
+      },
+      "message": "finite-volume workspace route contract is ready for whole-machine integration",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "mesh_asset_and_material_loading"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "mesh_asset_and_material_loading"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "solver_strategy_and_turbulence_configuration"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "solver_strategy_and_turbulence_configuration"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_WORKSPACE_ENTRY_READY",
+      "context": {
+        "entry_id": "workspace_entry.control_volume_finite_volume_framework",
+        "ready_route_count": 3,
+        "regression_sample_count": 3,
+        "route_count": 3
+      },
+      "message": "finite-volume workspace entry is ready for desktop shell, scheduler, and project integration",
+      "severity": "info"
+    }
+  ],
+  "entry_id": "workspace_entry.control_volume_finite_volume_framework",
+  "foundation_packet": {
+    "acceptance_cases": [
+      {
+        "case_id": "teaching_scalar_transport_1d",
+        "cell_centers": [
+          0.5,
+          1.5,
+          2.5,
+          3.5
+        ],
+        "cell_widths": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dt": 0.1,
+        "expected_max_balance_error": 0.05,
+        "expected_max_overshoot": 1e-06,
+        "expected_maximum": 1.0,
+        "expected_minimum": 0.0,
+        "face_diffusivity": [
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08
+        ],
+        "face_velocity": [
+          0.0,
+          0.25,
+          0.25,
+          0.25,
+          0.0
+        ],
+        "initial_field": [
+          1.0,
+          0.6,
+          0.2,
+          0.0
+        ],
+        "left_boundary": {
+          "kind": "dirichlet",
+          "value": 1.0
+        },
+        "model": "scalar_transport_1d",
+        "public": true,
+        "right_boundary": {
+          "kind": "dirichlet",
+          "value": 0.0
+        },
+        "scenario": "Control volume and finite volume teaching sample",
+        "source_term": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stage": "foundation_freeze",
+        "workflow_lanes": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "case_id": "research_mesh_import_boundary_reproduction",
+        "cell_centers": [
+          0.4,
+          1.35,
+          2.35,
+          3.6
+        ],
+        "cell_widths": [
+          0.8,
+          1.1,
+          0.9,
+          1.6
+        ],
+        "dt": 0.05,
+        "expected_max_balance_error": 0.05,
+        "expected_max_overshoot": 1e-06,
+        "expected_maximum": 360.0,
+        "expected_minimum": 300.0,
+        "face_diffusivity": [
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "face_velocity": [
+          0.0,
+          0.15,
+          0.15,
+          0.15,
+          0.15
+        ],
+        "initial_field": [
+          310.0,
+          325.0,
+          350.0,
+          360.0
+        ],
+        "left_boundary": {
+          "kind": "dirichlet",
+          "value": 300.0
+        },
+        "model": "scalar_transport_1d",
+        "public": true,
+        "right_boundary": {
+          "kind": "outflow",
+          "value": 0.0
+        },
+        "scenario": "Mesh import and boundary reproduction for research reuse",
+        "source_term": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stage": "foundation_freeze",
+        "workflow_lanes": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "case_id": "industrial_regression_mixing_channel",
+        "cell_centers": [
+          0.25,
+          0.75,
+          1.25,
+          1.75,
+          2.25,
+          2.75
+        ],
+        "cell_widths": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "dt": 0.04,
+        "expected_max_balance_error": 0.05,
+        "expected_max_overshoot": 1e-06,
+        "expected_maximum": 0.9,
+        "expected_minimum": 0.2,
+        "face_diffusivity": [
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "face_velocity": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "initial_field": [
+          0.2,
+          0.4,
+          0.9,
+          0.8,
+          0.5,
+          0.3
+        ],
+        "left_boundary": {
+          "kind": "dirichlet",
+          "value": 0.2
+        },
+        "model": "scalar_transport_1d",
+        "public": true,
+        "right_boundary": {
+          "kind": "outflow",
+          "value": 0.0
+        },
+        "scenario": "Industrial operating condition regression case pack",
+        "source_term": [
+          0.0,
+          0.01,
+          0.02,
+          0.02,
+          0.01,
+          0.0
+        ],
+        "stage": "foundation_freeze",
+        "workflow_lanes": [
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      }
+    ],
+    "acceptance_gates": [
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "fluid_thermal_result_object_package/control_volume_object",
+          "solver_and_field_cache_package/flux_table",
+          "solver_and_field_cache_package/discretization_record",
+          "fluid_thermal_result_object_package/interpretation_report"
+        ],
+        "gate_id": "functional_object_coverage",
+        "metric_id": "formal_object_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "gate_id": "workflow_coverage",
+        "metric_id": "required_workflow_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "unified_desktop_shell_workspace/finite_volume_workspace_entry",
+          "unified_task_scheduler/finite_volume_workspace_entry",
+          "unified_project_engineering_space/finite_volume_workspace_entry",
+          "rsrc/hala-physics/workspace_entry.json"
+        ],
+        "gate_id": "workspace_route_coverage",
+        "metric_id": "whole_machine_route_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "teaching_samples/control_volume_scalar_transport",
+          "research_samples/mesh_import_boundary_reproduction"
+        ],
+        "gate_id": "transport_balance_and_boundedness",
+        "metric_id": "max_balance_error_and_overshoot",
+        "threshold": 0.05,
+        "unit": "normalized_error"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "performance_ceiling",
+        "evidence_assets": [
+          "industrial_samples/regression_case_pack",
+          "performance_profiles/foundation_frozen_face_update_baseline"
+        ],
+        "gate_id": "frozen_baseline_face_updates",
+        "metric_id": "normalized_face_update_ratio",
+        "threshold": 1.0,
+        "unit": "baseline_ratio"
+      }
+    ],
+    "acceptance_thresholds": {
+      "foundation_freeze_alignment": {
+        "required_object_semantic_ids": [
+          "control_volume_object",
+          "flux_table",
+          "discretization_record",
+          "interpretation_report"
+        ],
+        "required_shared_recovery_point_ids": [
+          "runtime_diagnostic_writeback",
+          "allocator_pool_writeback",
+          "tensor_sparse_writeback",
+          "template_benchmark_writeback"
+        ]
+      },
+      "functionality_completeness": {
+        "required_frozen_objects": [
+          "control_volume_object",
+          "flux_table",
+          "discretization_record",
+          "interpretation_report"
+        ],
+        "required_public_entrypoints": [
+          "control_volume_object",
+          "flux_table",
+          "discretization_record",
+          "interpretation_report",
+          "finite_volume_formal_objects",
+          "finite_volume_workflow_contracts",
+          "finite_volume_acceptance_gates",
+          "finite_volume_template_assets",
+          "finite_volume_stage_deliverables",
+          "finite_volume_external_bridges",
+          "finite_volume_capability_contracts",
+          "finite_volume_relationship_contracts",
+          "finite_volume_promotion_rules",
+          "finite_volume_workspace_route_contracts",
+          "finite_volume_foundation_readiness",
+          "finite_volume_foundation_packet",
+          "finite_volume_foundation_commitment_ledger",
+          "finite_volume_acceptance_suite",
+          "finite_volume_result_object_packs",
+          "finite_volume_field_cache_packs",
+          "finite_volume_regression_sample_packs",
+          "finite_volume_workspace_entry"
+        ],
+        "required_stage_deliverable_categories": [
+          "function",
+          "performance",
+          "diagnostics",
+          "documentation",
+          "templates",
+          "public_samples"
+        ],
+        "required_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "required_workspace_route_targets": [
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ]
+      },
+      "numerical_stability": {
+        "global_absolute_tolerance": 1e-09,
+        "global_relative_tolerance": 1e-06,
+        "transport_thresholds": {
+          "scalar_transport_1d": {
+            "max_balance_error": 0.05,
+            "max_overshoot": 1e-06
+          }
+        }
+      },
+      "performance_ceiling": {
+        "field_cache_package_required": true,
+        "hardware_evaluation_lanes": [
+          "avx2_flux_reconstruction_evaluation",
+          "avx512_pressure_velocity_turbulence_evaluation",
+          "cuda_field_solve_postprocess_evaluation"
+        ],
+        "result_package_required": true
+      }
+    },
+    "asset_paths": [
+      "rsrc/hala-physics/assets/control_volume_finite_volume_foundation_freeze.json",
+      "rsrc/hala-physics/foundation_packet.json",
+      "rsrc/hala-physics/workspace_entry.json",
+      "rsrc/hala-physics/teaching_samples/control_volume_scalar_transport.json",
+      "rsrc/hala-physics/research_samples/mesh_import_boundary_reproduction.json",
+      "rsrc/hala-physics/industrial_samples/regression_case_pack.json",
+      "rsrc/hala-physics/performance_profiles/foundation_frozen_face_update_baseline.json",
+      "rsrc/hala-physics/performance_profiles/hardware_promotion_evaluation.json",
+      "fluid_thermal_result_object_package/result_object_pack",
+      "solver_and_field_cache_package/field_cache_pack",
+      "industrial_case_and_public_regression_package/finite_volume_sample_pack",
+      "unified_desktop_shell_workspace/finite_volume_workspace_entry",
+      "unified_task_scheduler/finite_volume_workspace_entry",
+      "unified_project_engineering_space/finite_volume_workspace_entry"
+    ],
+    "capability_contracts": [
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "formal_control_volume_object",
+        "commitment": "public_mainline",
+        "display_name": "Formal Control Volume Object",
+        "evidence_assets": [
+          "fluid_thermal_result_object_package/result_object_pack",
+          "industrial_case_and_public_regression_package/finite_volume_sample_pack"
+        ],
+        "mainline_target": "foundation_freeze",
+        "owner_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "formal_flux_table",
+        "commitment": "public_mainline",
+        "display_name": "Formal Flux Table",
+        "evidence_assets": [
+          "solver_and_field_cache_package/field_cache_pack",
+          "performance_profiles/foundation_frozen_face_update_baseline"
+        ],
+        "mainline_target": "foundation_freeze",
+        "owner_workflows": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "formal_discretization_record",
+        "commitment": "public_mainline",
+        "display_name": "Formal Discretization Record",
+        "evidence_assets": [
+          "solver_and_field_cache_package/field_cache_pack",
+          "performance_profiles/foundation_frozen_face_update_baseline"
+        ],
+        "mainline_target": "foundation_freeze",
+        "owner_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "formal_interpretation_report",
+        "commitment": "public_mainline",
+        "display_name": "Formal Interpretation Report",
+        "evidence_assets": [
+          "fluid_thermal_result_object_package/result_object_pack",
+          "industrial_case_and_public_regression_package/finite_volume_sample_pack"
+        ],
+        "mainline_target": "foundation_freeze",
+        "owner_workflows": [
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "finite_volume_result_object_packs",
+        "commitment": "public_mainline",
+        "display_name": "Finite Volume Result Object Packs",
+        "evidence_assets": [
+          "fluid_thermal_result_object_package/result_object_pack",
+          "industrial_case_and_public_regression_package/finite_volume_sample_pack"
+        ],
+        "mainline_target": "first_usable_capability",
+        "owner_workflows": [
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "finite_volume_field_cache_packs",
+        "commitment": "public_mainline",
+        "display_name": "Finite Volume Field Cache Packs",
+        "evidence_assets": [
+          "solver_and_field_cache_package/field_cache_pack",
+          "performance_profiles/foundation_frozen_face_update_baseline"
+        ],
+        "mainline_target": "first_usable_capability",
+        "owner_workflows": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "finite_volume_regression_sample_packs",
+        "commitment": "public_mainline",
+        "display_name": "Finite Volume Regression Sample Packs",
+        "evidence_assets": [
+          "industrial_case_and_public_regression_package/finite_volume_sample_pack",
+          "industrial_samples/regression_case_pack"
+        ],
+        "mainline_target": "first_usable_capability",
+        "owner_workflows": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "finite_volume_workspace_entry",
+        "commitment": "public_mainline",
+        "display_name": "Finite Volume Workspace Entry",
+        "evidence_assets": [
+          "unified_desktop_shell_workspace/finite_volume_workspace_entry",
+          "rsrc/hala-physics/workspace_entry.json"
+        ],
+        "mainline_target": "first_usable_capability",
+        "owner_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "finite_volume_workspace_route_contracts",
+        "commitment": "public_mainline",
+        "display_name": "Finite Volume Workspace Route Contracts",
+        "evidence_assets": [
+          "unified_desktop_shell_workspace/finite_volume_workspace_entry",
+          "unified_task_scheduler/finite_volume_workspace_entry",
+          "unified_project_engineering_space/finite_volume_workspace_entry",
+          "rsrc/hala-physics/workspace_entry.json"
+        ],
+        "mainline_target": "foundation_freeze",
+        "owner_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "finite_volume_foundation_readiness",
+        "commitment": "public_mainline",
+        "display_name": "Finite Volume Foundation Readiness",
+        "evidence_assets": [
+          "rsrc/hala-physics/foundation_packet.json",
+          "rsrc/hala-physics/workspace_entry.json"
+        ],
+        "mainline_target": "first_usable_capability",
+        "owner_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "external_bridge_exit_plan",
+        "commitment": "internal_validation",
+        "display_name": "External Bridge Exit Plan",
+        "evidence_assets": [
+          "rsrc/hala-physics/assets/control_volume_finite_volume_foundation_freeze.json",
+          "research_samples/mesh_import_boundary_reproduction"
+        ],
+        "mainline_target": "first_usable_capability",
+        "owner_workflows": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "avx2_flux_reconstruction_evaluation",
+        "commitment": "internal_validation",
+        "display_name": "AVX2 Flux Reconstruction Evaluation",
+        "evidence_assets": [
+          "industrial_samples/regression_case_pack",
+          "performance_profiles/foundation_frozen_face_update_baseline"
+        ],
+        "mainline_target": "performance_closure",
+        "owner_workflows": [
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "avx512_pressure_velocity_turbulence_evaluation",
+        "commitment": "internal_validation",
+        "display_name": "AVX-512 Pressure Velocity Turbulence Evaluation",
+        "evidence_assets": [
+          "industrial_samples/regression_case_pack",
+          "performance_profiles/foundation_frozen_face_update_baseline"
+        ],
+        "mainline_target": "performance_closure",
+        "owner_workflows": [
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "availability_stage": "foundation_freeze",
+        "capability_id": "cuda_field_solve_postprocess_evaluation",
+        "commitment": "internal_validation",
+        "display_name": "CUDA Field Solve And Postprocess Evaluation",
+        "evidence_assets": [
+          "industrial_case_and_public_regression_package/finite_volume_sample_pack",
+          "industrial_samples/regression_case_pack"
+        ],
+        "mainline_target": "performance_closure",
+        "owner_workflows": [
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_PHYSICS_FINITE_VOLUME_CTYPES_ACTIVE",
+        "context": {
+          "available_native_backends": [
+            "c_ctypes",
+            "c_pybind"
+          ],
+          "available_native_symbols": [
+            "hala_physics_fv_control_volume_init",
+            "hala_physics_fv_flux_table_build",
+            "hala_physics_fv_discretization_record_build",
+            "hala_physics_fv_interpretation_report_build",
+            "hala_physics_fv_result_object_pack_build",
+            "hala_physics_fv_field_cache_pack_build",
+            "hala_physics_fv_regression_sample_pack_build",
+            "hala_physics_fv_workspace_entry_build",
+            "hala_physics_fv_foundation_packet",
+            "hala_physics_fv_run_acceptance_case"
+          ],
+          "dispatch_available_symbols": [
+            "hala_physics_fv_control_volume_init",
+            "hala_physics_fv_control_volume_reset",
+            "hala_physics_fv_flux_table_build",
+            "hala_physics_fv_flux_table_reset",
+            "hala_physics_fv_discretization_record_build",
+            "hala_physics_fv_discretization_record_reset",
+            "hala_physics_fv_interpretation_report_build"
+          ],
+          "dispatch_missing_symbols": [],
+          "dispatch_required_symbols": [
+            "hala_physics_fv_control_volume_init",
+            "hala_physics_fv_control_volume_reset",
+            "hala_physics_fv_flux_table_build",
+            "hala_physics_fv_flux_table_reset",
+            "hala_physics_fv_discretization_record_build",
+            "hala_physics_fv_discretization_record_reset",
+            "hala_physics_fv_interpretation_report_build"
+          ],
+          "missing_native_symbols": [],
+          "native_library_loaded": true,
+          "pack_dispatch_available_symbols": [
+            "hala_physics_fv_regression_sample_pack_build_for_sample",
+            "hala_physics_fv_regression_sample_pack_reset",
+            "hala_physics_fv_workspace_entry_build",
+            "hala_physics_fv_workspace_entry_reset"
+          ],
+          "pack_dispatch_missing_symbols": [],
+          "pack_dispatch_required_symbols": [
+            "hala_physics_fv_regression_sample_pack_build_for_sample",
+            "hala_physics_fv_regression_sample_pack_reset",
+            "hala_physics_fv_workspace_entry_build",
+            "hala_physics_fv_workspace_entry_reset"
+          ],
+          "registered_native_dispatch": true,
+          "registered_native_pack_dispatch": true,
+          "requested_backend": "c_ctypes",
+          "required_native_symbols": [
+            "hala_physics_fv_control_volume_init",
+            "hala_physics_fv_flux_table_build",
+            "hala_physics_fv_discretization_record_build",
+            "hala_physics_fv_interpretation_report_build",
+            "hala_physics_fv_result_object_pack_build",
+            "hala_physics_fv_field_cache_pack_build",
+            "hala_physics_fv_regression_sample_pack_build",
+            "hala_physics_fv_workspace_entry_build",
+            "hala_physics_fv_foundation_packet",
+            "hala_physics_fv_run_acceptance_case"
+          ]
+        },
+        "message": "physics_finite_volume surface is dispatching through the ctypes native bridge",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_FOUNDATION_FROZEN",
+        "context": {
+          "runtime_alignment": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "memory.object_pool",
+            "array.tensor_sparse_container",
+            "numeric.special_function_core"
+          ]
+        },
+        "message": "finite-volume foundation objects are aligned with runtime, memory, and array baselines",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_OBJECT_SEMANTICS_FROZEN",
+        "context": {
+          "object_semantic_count": 4
+        },
+        "message": "finite-volume object semantics are frozen as formal contracts",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_SHARED_RECOVERY_POINTS_FROZEN",
+        "context": {
+          "shared_recovery_point_count": 4
+        },
+        "message": "finite-volume shared-foundation recovery points are frozen for document-02 writeback",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_STAGE_DELIVERABLES_FROZEN",
+        "context": {
+          "deliverable_count": 6
+        },
+        "message": "finite-volume foundation deliverables cover function, performance, diagnostics, documentation, templates, and public samples",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_ACCEPTANCE_SAMPLES_FROZEN",
+        "context": {
+          "case_ids": [
+            "teaching_scalar_transport_1d",
+            "research_mesh_import_boundary_reproduction",
+            "industrial_regression_mixing_channel"
+          ]
+        },
+        "message": "finite-volume acceptance samples are frozen before first usable capability promotion",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_WHOLE_MACHINE_ROUTE_FROZEN",
+        "context": {
+          "route_count": 3,
+          "workspace_entry_id": "workspace_entry.control_volume_finite_volume_framework"
+        },
+        "message": "finite-volume whole-machine route contracts are frozen for workspace, scheduler, and project integration",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_PROMOTION_READY",
+        "context": {
+          "minimum_throughput_ratio": 1.0,
+          "promotion_target": "first_usable_capability"
+        },
+        "message": "finite-volume foundation freeze is ready for first usable capability promotion",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_REFERENCE_ANSYS_FLUENT",
+        "context": {
+          "reference_profile": "ansys_fluent_workflow_reference"
+        },
+        "message": "Ansys Fluent is retained as a workflow reference rather than an implementation dependency",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_REFERENCE_OPENFOAM",
+        "context": {
+          "reference_profile": "openfoam_capability_threshold"
+        },
+        "message": "OpenFOAM defines the capability threshold and template comparison bar only",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_REFERENCE_COMSOL",
+        "context": {
+          "reference_profile": "comsol_result_interpretation_threshold"
+        },
+        "message": "COMSOL CFD defines the result interpretation threshold only",
+        "severity": "info"
+      }
+    ],
+    "external_bridge_policy": {
+      "ansys_fluent_reference_bridge": "workflow_reference_only",
+      "comsol_interpretation_bridge": "result_interpretation_reference_only",
+      "mesh_format_ingress_bridge": "temporary_bridge_with_exit_plan",
+      "openfoam_threshold_bridge": "capability_bar_and_template_reference_only"
+    },
+    "external_bridges": [
+      {
+        "bridge_id": "ansys_fluent_reference_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "formal workflow contracts and acceptance samples are reviewed without replaying Ansys Fluent projects",
+        "replacement_plan": "retain only frozen workflow references after hala-owned result packs and reports are validated in public workflows",
+        "scope": "workflow wording, migration review, and acceptance checklist comparison only during foundation_freeze",
+        "upstream": "ansys_fluent"
+      },
+      {
+        "bridge_id": "openfoam_threshold_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "template assets and hardware baselines are maintained without importing OpenFOAM case assets",
+        "replacement_plan": "move all retained thresholds into hala-owned template assets and performance profiles before first_usable_capability",
+        "scope": "capability bar, template threshold, and hardware promotion comparison only during foundation_freeze",
+        "upstream": "openfoam"
+      },
+      {
+        "bridge_id": "comsol_interpretation_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "interpretation reports are approved from hala-owned result objects without replaying COMSOL studies",
+        "replacement_plan": "freeze hala-owned interpretation reports and public regression samples before first_usable_capability",
+        "scope": "result interpretation threshold and explanation review only during foundation_freeze",
+        "upstream": "comsol_cfd"
+      },
+      {
+        "bridge_id": "mesh_format_ingress_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "research reproduction samples load from hala-owned mesh, boundary, and regression assets without ad-hoc bridge code",
+        "replacement_plan": "promote imported mesh and boundary assets into hala-owned result and cache packs before first_usable_capability",
+        "scope": "one-way mesh and boundary bridge for research reproduction samples during foundation_freeze only",
+        "upstream": "legacy_mesh_format"
+      }
+    ],
+    "formal_objects": [
+      {
+        "asset_path": "fluid_thermal_result_object_package/control_volume_object",
+        "commitment": "public_mainline",
+        "display_name": "Control Volume Object",
+        "integration_targets": [
+          "fluid_thermal_result_object_package",
+          "solver_and_field_cache_package",
+          "industrial_case_and_public_regression_package",
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ],
+        "object_id": "control_volume_object",
+        "required_by_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+      },
+      {
+        "asset_path": "solver_and_field_cache_package/flux_table",
+        "commitment": "public_mainline",
+        "display_name": "Flux Table",
+        "integration_targets": [
+          "fluid_thermal_result_object_package",
+          "solver_and_field_cache_package",
+          "industrial_case_and_public_regression_package",
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ],
+        "object_id": "flux_table",
+        "required_by_workflows": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+      },
+      {
+        "asset_path": "solver_and_field_cache_package/discretization_record",
+        "commitment": "public_mainline",
+        "display_name": "Discretization Record",
+        "integration_targets": [
+          "fluid_thermal_result_object_package",
+          "solver_and_field_cache_package",
+          "industrial_case_and_public_regression_package",
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ],
+        "object_id": "discretization_record",
+        "required_by_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+      },
+      {
+        "asset_path": "fluid_thermal_result_object_package/interpretation_report",
+        "commitment": "public_mainline",
+        "display_name": "Interpretation Report",
+        "integration_targets": [
+          "fluid_thermal_result_object_package",
+          "solver_and_field_cache_package",
+          "industrial_case_and_public_regression_package",
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ],
+        "object_id": "interpretation_report",
+        "required_by_workflows": [
+          "solver_strategy_and_turbulence_configuration",
+          "teaching_sample_delivery",
+          "mesh_import_boundary_reproduction"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+      }
+    ],
+    "frozen_objects": [
+      "control_volume_object",
+      "flux_table",
+      "discretization_record",
+      "interpretation_report"
+    ],
+    "hardware_evaluation_lanes": [
+      "avx2_flux_reconstruction_evaluation",
+      "avx512_pressure_velocity_turbulence_evaluation",
+      "cuda_field_solve_postprocess_evaluation"
+    ],
+    "integration_targets": [
+      "fluid_thermal_result_object_package",
+      "solver_and_field_cache_package",
+      "industrial_case_and_public_regression_package",
+      "unified_desktop_shell_workspace",
+      "unified_task_scheduler",
+      "unified_project_engineering_space"
+    ],
+    "internal_validation_capabilities": [
+      "ansys_fluent_workflow_reference",
+      "openfoam_capability_threshold",
+      "comsol_result_interpretation_threshold",
+      "avx2_flux_reconstruction_evaluation",
+      "avx512_pressure_velocity_turbulence_evaluation",
+      "cuda_field_solve_postprocess_evaluation",
+      "external_bridge_exit_plan"
+    ],
+    "object_semantics": [
+      {
+        "interpretation_focus": [
+          "cell geometry and boundary payloads are the authoritative control-volume carrier for mesh and boundary replay",
+          "geometry payloads stay allocator-backed and tensor-aligned inside the shared array boundary",
+          "control-volume identity is the frozen bridge into result object packs and whole-machine workspace routes"
+        ],
+        "object_id": "control_volume_object",
+        "package_bindings": [
+          "fluid_thermal_result_object_package/control_volume_object",
+          "fluid_thermal_result_object_package/result_object_pack"
+        ],
+        "parameter_fields": [
+          "control_volume_id",
+          "mesh_asset_id",
+          "material_asset_id",
+          "cell_centers",
+          "cell_widths",
+          "cell_volumes",
+          "face_areas",
+          "left_boundary",
+          "right_boundary"
+        ],
+        "semantic_role": "Frozen carrier for cell topology, geometry metrics, boundary semantics, and whole-machine bindings.",
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "version_semantics": "hala.physics.control_volume_fv.foundation.v1",
+        "workflow_bindings": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "interpretation_focus": [
+          "face fluxes are the authoritative cache object for mesh, material, and boundary replay diagnostics",
+          "reconstruction metadata stays frozen so AVX2 and other hardware evaluations never change public semantics",
+          "flux totals remain the stable evidence path into field cache packages"
+        ],
+        "object_id": "flux_table",
+        "package_bindings": [
+          "solver_and_field_cache_package/flux_table",
+          "solver_and_field_cache_package/field_cache_pack"
+        ],
+        "parameter_fields": [
+          "control_volume_id",
+          "reconstruction_scheme",
+          "face_velocity",
+          "face_diffusivity",
+          "convective_flux",
+          "diffusive_flux",
+          "total_flux"
+        ],
+        "semantic_role": "Frozen face-centered transport cache for reconstruction, diffusion, and total flux evidence.",
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "version_semantics": "hala.physics.control_volume_fv.foundation.v1",
+        "workflow_bindings": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "interpretation_focus": [
+          "discretization records freeze the update formula, residual trace, and transport balance evidence",
+          "pressure-velocity and turbulence fields remain public metadata even when only reference models are active",
+          "updated_field is the authoritative input to interpretation reports and regression packs"
+        ],
+        "object_id": "discretization_record",
+        "package_bindings": [
+          "solver_and_field_cache_package/discretization_record",
+          "solver_and_field_cache_package/field_cache_pack"
+        ],
+        "parameter_fields": [
+          "control_volume_id",
+          "equation_name",
+          "time_step",
+          "cfl",
+          "balance_error",
+          "residual_l1",
+          "convection_scheme",
+          "diffusion_scheme",
+          "time_integration",
+          "pressure_velocity_coupling",
+          "turbulence_model",
+          "source_term",
+          "old_field",
+          "updated_field"
+        ],
+        "semantic_role": "Frozen discrete-update record for transport balance, residual trace, and solver metadata.",
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "version_semantics": "hala.physics.control_volume_fv.foundation.v1",
+        "workflow_bindings": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ]
+      },
+      {
+        "interpretation_focus": [
+          "interpretation reports are the frozen explanation carrier for application researchers",
+          "functional, stability, and performance gates must be readable without inspecting low-level buffers",
+          "result explanations stay hala-owned even when external projects define comparison thresholds"
+        ],
+        "object_id": "interpretation_report",
+        "package_bindings": [
+          "fluid_thermal_result_object_package/interpretation_report",
+          "industrial_case_and_public_regression_package/finite_volume_sample_pack"
+        ],
+        "parameter_fields": [
+          "control_volume_id",
+          "workflow_lane",
+          "min_field",
+          "max_field",
+          "balance_error",
+          "overshoot",
+          "undershoot",
+          "throughput_ratio",
+          "functional_completeness",
+          "numerical_stability",
+          "performance_ceiling"
+        ],
+        "semantic_role": "Frozen explanation object that translates field updates into functional, stability, and performance conclusions.",
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "version_semantics": "hala.physics.control_volume_fv.foundation.v1",
+        "workflow_bindings": [
+          "solver_strategy_and_turbulence_configuration",
+          "teaching_sample_delivery",
+          "mesh_import_boundary_reproduction"
+        ]
+      }
+    ],
+    "packet": "P1-PHYSICS-FV-FOUNDATION-001",
+    "promotion_rules": [
+      {
+        "from_stage": "foundation_freeze",
+        "note": "Foundation freeze only promotes into first usable capability after all four frozen objects, all six deliverable categories, and every external bridge exit condition are validated inside hala-owned assets.",
+        "promoted_capabilities": [
+          "finite_volume_result_object_packs",
+          "finite_volume_field_cache_packs",
+          "finite_volume_regression_sample_packs",
+          "finite_volume_workspace_entry",
+          "finite_volume_foundation_readiness",
+          "external_bridge_exit_plan"
+        ],
+        "required_bridge_ids": [
+          "ansys_fluent_reference_bridge",
+          "openfoam_threshold_bridge",
+          "comsol_interpretation_bridge",
+          "mesh_format_ingress_bridge"
+        ],
+        "required_deliverable_ids": [
+          "foundation_function_contracts",
+          "foundation_performance_baseline",
+          "foundation_diagnostic_contracts",
+          "foundation_reference_documentation",
+          "foundation_template_assets",
+          "foundation_public_samples"
+        ],
+        "required_gate_ids": [
+          "functional_object_coverage",
+          "workflow_coverage",
+          "workspace_route_coverage",
+          "transport_balance_and_boundedness",
+          "frozen_baseline_face_updates"
+        ],
+        "rule_id": "foundation_freeze_to_first_usable_capability",
+        "to_stage": "first_usable_capability"
+      },
+      {
+        "from_stage": "first_usable_capability",
+        "note": "Cross-module coordination starts only after the frozen workflow entry, mesh and boundary replay path, and public regression packs run inside the formal workspace and scheduler targets.",
+        "promoted_capabilities": [
+          "workflow_fluid_object_modeling_and_boundary_confirmation",
+          "workflow_mesh_asset_and_material_loading",
+          "workflow_solver_strategy_and_turbulence_configuration"
+        ],
+        "required_bridge_ids": [
+          "mesh_format_ingress_bridge"
+        ],
+        "required_deliverable_ids": [
+          "foundation_function_contracts",
+          "foundation_diagnostic_contracts",
+          "foundation_template_assets",
+          "foundation_public_samples"
+        ],
+        "required_gate_ids": [
+          "functional_object_coverage",
+          "workflow_coverage",
+          "workspace_route_coverage",
+          "transport_balance_and_boundedness"
+        ],
+        "rule_id": "first_usable_capability_to_cross_module_coordination",
+        "to_stage": "cross_module_coordination"
+      },
+      {
+        "from_stage": "cross_module_coordination",
+        "note": "Hardware lanes only move toward performance closure after cross-module coupling is stable and the retained thresholds are no longer dependent on external project assets.",
+        "promoted_capabilities": [
+          "avx2_flux_reconstruction_evaluation",
+          "avx512_pressure_velocity_turbulence_evaluation",
+          "cuda_field_solve_postprocess_evaluation"
+        ],
+        "required_bridge_ids": [
+          "openfoam_threshold_bridge",
+          "comsol_interpretation_bridge"
+        ],
+        "required_deliverable_ids": [
+          "foundation_performance_baseline",
+          "foundation_diagnostic_contracts"
+        ],
+        "required_gate_ids": [
+          "transport_balance_and_boundedness",
+          "frozen_baseline_face_updates"
+        ],
+        "rule_id": "cross_module_coordination_to_performance_closure",
+        "to_stage": "performance_closure"
+      }
+    ],
+    "public_capabilities": [
+      "formal_control_volume_object",
+      "formal_flux_table",
+      "formal_discretization_record",
+      "formal_interpretation_report",
+      "workflow_fluid_object_modeling_and_boundary_confirmation",
+      "workflow_mesh_asset_and_material_loading",
+      "workflow_solver_strategy_and_turbulence_configuration",
+      "finite_volume_formal_objects",
+      "finite_volume_workflow_contracts",
+      "finite_volume_acceptance_gates",
+      "finite_volume_template_assets",
+      "finite_volume_stage_deliverables",
+      "finite_volume_external_bridges",
+      "finite_volume_capability_contracts",
+      "finite_volume_relationship_contracts",
+      "finite_volume_promotion_rules",
+      "finite_volume_workspace_route_contracts",
+      "finite_volume_foundation_readiness",
+      "finite_volume_foundation_packet",
+      "finite_volume_foundation_commitment_ledger",
+      "finite_volume_acceptance_suite",
+      "finite_volume_result_object_packs",
+      "finite_volume_field_cache_packs",
+      "finite_volume_regression_sample_packs",
+      "finite_volume_workspace_entry"
+    ],
+    "readiness": {
+      "blocking_items": [],
+      "bridge_exit_coverage_ratio": 1.0,
+      "current_stage": "foundation_freeze",
+      "deliverable_category_coverage_ratio": 1.0,
+      "diagnostics": [
+        {
+          "code": "HALA_PHYSICS_FV_PROMOTION_READY",
+          "context": {
+            "minimum_throughput_ratio": 1.0,
+            "promotion_target": "first_usable_capability"
+          },
+          "message": "finite-volume foundation freeze is ready for first usable capability promotion",
+          "severity": "info"
+        }
+      ],
+      "frozen_object_coverage_ratio": 1.0,
+      "gate_statuses": {
+        "external_bridge_exit_plans": true,
+        "frozen_baseline_face_updates": true,
+        "functional_object_coverage": true,
+        "object_semantics_frozen": true,
+        "shared_recovery_points_frozen": true,
+        "stage_deliverable_coverage": true,
+        "transport_balance_and_boundedness": true,
+        "workflow_coverage": true,
+        "workspace_route_coverage": true
+      },
+      "min_throughput_ratio": 1.0,
+      "object_semantic_coverage_ratio": 1.0,
+      "promotion_ready": true,
+      "promotion_target": "first_usable_capability",
+      "public_entrypoint_coverage_ratio": 1.0,
+      "shared_recovery_coverage_ratio": 1.0,
+      "workflow_coverage_ratio": 1.0,
+      "workspace_route_coverage_ratio": 1.0,
+      "worst_balance_error": 1.5221796027965561e-16,
+      "worst_overshoot": 0.0,
+      "worst_undershoot": 0.0
+    },
+    "reference_profiles": [
+      "ansys_fluent_workflow_reference",
+      "openfoam_capability_threshold",
+      "comsol_result_interpretation_threshold"
+    ],
+    "relationship_contracts": [
+      {
+        "commitment": "public_mainline",
+        "counterpart": "fluid_object_modeling_and_boundary_confirmation",
+        "evidence_assets": [
+          "fluid_thermal_result_object_package/control_volume_object",
+          "solver_and_field_cache_package/flux_table",
+          "solver_and_field_cache_package/discretization_record",
+          "fluid_thermal_result_object_package/interpretation_report"
+        ],
+        "relation_id": "workflow_fluid_object_modeling_and_boundary_confirmation",
+        "relation_kind": "workflow_service",
+        "scope": "control_volume_object and discretization_record directly support fluid object modeling and boundary confirmation during foundation_freeze and first usable capability."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "mesh_asset_and_material_loading",
+        "evidence_assets": [
+          "teaching_samples/control_volume_scalar_transport",
+          "research_samples/mesh_import_boundary_reproduction"
+        ],
+        "relation_id": "workflow_mesh_asset_and_material_loading",
+        "relation_kind": "workflow_service",
+        "scope": "control_volume_object and flux_table directly support mesh asset ingestion, material loading, and boundary replay without private cache formats."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "solver_strategy_and_turbulence_configuration",
+        "evidence_assets": [
+          "fluid_thermal_result_object_package/result_object_pack",
+          "industrial_case_and_public_regression_package/finite_volume_sample_pack"
+        ],
+        "relation_id": "workflow_solver_strategy_and_turbulence_configuration",
+        "relation_kind": "workflow_service",
+        "scope": "all four frozen objects and both pack types directly support solver strategy selection, turbulence configuration, and interpretation in the mainline workflow."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "unified_runtime_and_error_model",
+        "evidence_assets": [
+          "runtime.error_model",
+          "rsrc/hala-physics/foundation_packet.json"
+        ],
+        "relation_id": "shared_runtime_and_error_model",
+        "relation_kind": "shared_foundation_alignment",
+        "scope": "finite-volume diagnostics, gate states, and promotion readiness reuse the unified runtime error model and diagnostic tag vocabulary."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "unified_memory_allocator_and_object_pool",
+        "evidence_assets": [
+          "memory.object_pool",
+          "solver_and_field_cache_package/field_cache_pack"
+        ],
+        "relation_id": "shared_memory_allocator_and_object_pool",
+        "relation_kind": "shared_foundation_alignment",
+        "scope": "cell and face payloads must remain inside shared allocator and object pool boundaries rather than introducing private finite-volume caches."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "array_tensor_and_sparse_container",
+        "evidence_assets": [
+          "array.tensor_sparse_container",
+          "fluid_thermal_result_object_package/control_volume_object"
+        ],
+        "relation_id": "shared_array_tensor_sparse_container",
+        "relation_kind": "shared_foundation_alignment",
+        "scope": "control-volume geometry and field payloads stay tensor-aligned and do not bypass the shared array and sparse container operator exit."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "unified_desktop_shell_workspace",
+        "evidence_assets": [
+          "unified_desktop_shell_workspace/finite_volume_workspace_entry",
+          "rsrc/hala-physics/workspace_entry.json"
+        ],
+        "relation_id": "whole_machine_workspace_entry",
+        "relation_kind": "whole_machine_integration",
+        "scope": "result packs and regression packs must enter the desktop shell workspace, task scheduler, and project engineering space through one frozen workspace entry."
+      },
+      {
+        "commitment": "internal_validation",
+        "counterpart": "ansys_fluent",
+        "evidence_assets": [
+          "ansys_fluent_workflow_reference",
+          "rsrc/hala-physics/assets/control_volume_finite_volume_foundation_freeze.json"
+        ],
+        "relation_id": "reference_ansys_fluent",
+        "relation_kind": "workflow_reference_only",
+        "scope": "Ansys Fluent remains a workflow organization and migration checklist reference only and never becomes a runtime dependency."
+      },
+      {
+        "commitment": "internal_validation",
+        "counterpart": "openfoam",
+        "evidence_assets": [
+          "openfoam_capability_threshold",
+          "performance_profiles/hardware_promotion_evaluation"
+        ],
+        "relation_id": "reference_openfoam",
+        "relation_kind": "capability_threshold_reference_only",
+        "scope": "OpenFOAM is used only to calibrate capability thresholds, template assets, and hardware evaluation bars during foundation_freeze."
+      },
+      {
+        "commitment": "internal_validation",
+        "counterpart": "comsol_cfd",
+        "evidence_assets": [
+          "comsol_result_interpretation_threshold",
+          "fluid_thermal_result_object_package/interpretation_report"
+        ],
+        "relation_id": "reference_comsol_cfd",
+        "relation_kind": "result_interpretation_reference_only",
+        "scope": "COMSOL CFD is used only to define explanation and interpretation thresholds for public regression reports."
+      }
+    ],
+    "route_contracts": [
+      {
+        "package_kinds": [
+          "result_object_pack",
+          "regression_sample_pack"
+        ],
+        "project_entry": "hala.project.physics.fv",
+        "public": true,
+        "required_objects": [
+          "control_volume_object",
+          "interpretation_report"
+        ],
+        "route_id": "desktop_shell_workspace_route",
+        "scheduler_entry": "hala.scheduler.physics.fv.results",
+        "target": "unified_desktop_shell_workspace",
+        "workflow_ids": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "workspace_entry": "hala.workspace.physics.fv"
+      },
+      {
+        "package_kinds": [
+          "field_cache_pack",
+          "regression_sample_pack"
+        ],
+        "project_entry": "hala.project.physics.fv",
+        "public": true,
+        "required_objects": [
+          "flux_table",
+          "discretization_record"
+        ],
+        "route_id": "task_scheduler_route",
+        "scheduler_entry": "hala.scheduler.physics.fv.field-cache",
+        "target": "unified_task_scheduler",
+        "workflow_ids": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "workspace_entry": "hala.workspace.physics.fv"
+      },
+      {
+        "package_kinds": [
+          "result_object_pack",
+          "field_cache_pack",
+          "regression_sample_pack"
+        ],
+        "project_entry": "hala.project.physics.fv",
+        "public": true,
+        "required_objects": [
+          "control_volume_object",
+          "flux_table",
+          "discretization_record",
+          "interpretation_report"
+        ],
+        "route_id": "project_engineering_space_route",
+        "scheduler_entry": "hala.scheduler.physics.fv.project-sync",
+        "target": "unified_project_engineering_space",
+        "workflow_ids": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "workspace_entry": "hala.workspace.physics.fv"
+      }
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "shared_foundation_alignment": {
+      "allocator_and_object_pool": "hala_alloc and hala_free aligned field buffer group",
+      "array_tensor_sparse_container": "cell and face payloads stay tensor-aligned without private shared-operator exits",
+      "numeric_special_core": "transport coefficients and reference metrics stay inside the shared numeric core boundary",
+      "runtime_error_model": "hala.core.foundation.DiagnosticRecord"
+    },
+    "shared_recovery_points": [
+      {
+        "evidence_assets": [
+          "runtime.error_model",
+          "rsrc/hala-physics/foundation_packet.json"
+        ],
+        "freeze_requirement": "Do not retain topic-private exception semantics or diagnostic vocabularies after foundation_freeze.",
+        "recovery_id": "runtime_diagnostic_writeback",
+        "shared_owner": "unified_runtime_and_error_model",
+        "source_scope": "finite-volume diagnostics, gate states, and explanation tags",
+        "trigger_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "writeback_target": "document_02.unified_runtime_and_error_model"
+      },
+      {
+        "evidence_assets": [
+          "memory.object_pool",
+          "solver_and_field_cache_package/field_cache_pack"
+        ],
+        "freeze_requirement": "Do not retain topic-private cell or face cache allocators after foundation_freeze.",
+        "recovery_id": "allocator_pool_writeback",
+        "shared_owner": "unified_memory_allocator_and_object_pool",
+        "source_scope": "control-volume, flux, and discretization intermediate buffers",
+        "trigger_workflows": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "writeback_target": "document_02.unified_memory_allocator_and_object_pool"
+      },
+      {
+        "evidence_assets": [
+          "array.tensor_sparse_container",
+          "fluid_thermal_result_object_package/control_volume_object"
+        ],
+        "freeze_requirement": "Do not bypass the shared tensor and sparse operator exit from finite-volume objects.",
+        "recovery_id": "tensor_sparse_writeback",
+        "shared_owner": "array_tensor_and_sparse_container",
+        "source_scope": "geometry tensors, field tensors, and sparse neighborhood alignment",
+        "trigger_workflows": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "writeback_target": "document_02.array_tensor_and_sparse_container"
+      },
+      {
+        "evidence_assets": [
+          "teaching_samples/control_volume_scalar_transport",
+          "research_samples/mesh_import_boundary_reproduction",
+          "performance_profiles/foundation_frozen_face_update_baseline"
+        ],
+        "freeze_requirement": "Reusable templates, diagnostics, and baselines must leave topic-private storage before first_usable_capability.",
+        "recovery_id": "template_benchmark_writeback",
+        "shared_owner": "direction_02_shared_foundation_asset_ledger",
+        "source_scope": "teaching templates, research reproduction assets, and frozen face-update baselines",
+        "trigger_workflows": [
+          "solver_strategy_and_turbulence_configuration",
+          "teaching_sample_delivery",
+          "mesh_import_boundary_reproduction"
+        ],
+        "writeback_target": "document_02.shared_template_and_benchmark_ledger"
+      }
+    ],
+    "stage": "foundation_freeze",
+    "stage_deliverables": [
+      {
+        "asset_path": "fluid_thermal_result_object_package/result_object_pack",
+        "audience": [
+          "fluid_thermal_analysis_algorithm_engineer",
+          "fluid_thermal_analysis_application_researcher"
+        ],
+        "category": "function",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_function_contracts",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "performance_profiles/foundation_frozen_face_update_baseline",
+        "audience": [
+          "fluid_thermal_analysis_algorithm_engineer"
+        ],
+        "category": "performance",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_performance_baseline",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "runtime.error_model",
+        "audience": [
+          "fluid_thermal_analysis_algorithm_engineer",
+          "fluid_thermal_analysis_application_researcher"
+        ],
+        "category": "diagnostics",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_diagnostic_contracts",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "rsrc/hala-physics/assets/control_volume_finite_volume_foundation_freeze.json",
+        "audience": [
+          "fluid_thermal_analysis_algorithm_engineer",
+          "fluid_thermal_analysis_application_researcher"
+        ],
+        "category": "documentation",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_reference_documentation",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "teaching_samples/control_volume_scalar_transport",
+        "audience": [
+          "fluid_thermal_analysis_algorithm_engineer",
+          "fluid_thermal_analysis_application_researcher"
+        ],
+        "category": "templates",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_template_assets",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "research_samples/mesh_import_boundary_reproduction",
+        "audience": [
+          "fluid_thermal_analysis_algorithm_engineer",
+          "fluid_thermal_analysis_application_researcher"
+        ],
+        "category": "public_samples",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_public_samples",
+        "stage": "foundation_freeze"
+      }
+    ],
+    "surface_packet": {
+      "available_backends": {
+        "c_ctypes": true,
+        "c_pybind": true,
+        "rust": false,
+        "zig": false
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_PHYSICS_FINITE_VOLUME_CTYPES_ACTIVE",
+          "context": {
+            "available_native_backends": [
+              "c_ctypes",
+              "c_pybind"
+            ],
+            "available_native_symbols": [
+              "hala_physics_fv_control_volume_init",
+              "hala_physics_fv_flux_table_build",
+              "hala_physics_fv_discretization_record_build",
+              "hala_physics_fv_interpretation_report_build",
+              "hala_physics_fv_result_object_pack_build",
+              "hala_physics_fv_field_cache_pack_build",
+              "hala_physics_fv_regression_sample_pack_build",
+              "hala_physics_fv_workspace_entry_build",
+              "hala_physics_fv_foundation_packet",
+              "hala_physics_fv_run_acceptance_case"
+            ],
+            "dispatch_available_symbols": [
+              "hala_physics_fv_control_volume_init",
+              "hala_physics_fv_control_volume_reset",
+              "hala_physics_fv_flux_table_build",
+              "hala_physics_fv_flux_table_reset",
+              "hala_physics_fv_discretization_record_build",
+              "hala_physics_fv_discretization_record_reset",
+              "hala_physics_fv_interpretation_report_build"
+            ],
+            "dispatch_missing_symbols": [],
+            "dispatch_required_symbols": [
+              "hala_physics_fv_control_volume_init",
+              "hala_physics_fv_control_volume_reset",
+              "hala_physics_fv_flux_table_build",
+              "hala_physics_fv_flux_table_reset",
+              "hala_physics_fv_discretization_record_build",
+              "hala_physics_fv_discretization_record_reset",
+              "hala_physics_fv_interpretation_report_build"
+            ],
+            "missing_native_symbols": [],
+            "native_library_loaded": true,
+            "pack_dispatch_available_symbols": [
+              "hala_physics_fv_regression_sample_pack_build_for_sample",
+              "hala_physics_fv_regression_sample_pack_reset",
+              "hala_physics_fv_workspace_entry_build",
+              "hala_physics_fv_workspace_entry_reset"
+            ],
+            "pack_dispatch_missing_symbols": [],
+            "pack_dispatch_required_symbols": [
+              "hala_physics_fv_regression_sample_pack_build_for_sample",
+              "hala_physics_fv_regression_sample_pack_reset",
+              "hala_physics_fv_workspace_entry_build",
+              "hala_physics_fv_workspace_entry_reset"
+            ],
+            "registered_native_dispatch": true,
+            "registered_native_pack_dispatch": true,
+            "requested_backend": "c_ctypes",
+            "required_native_symbols": [
+              "hala_physics_fv_control_volume_init",
+              "hala_physics_fv_flux_table_build",
+              "hala_physics_fv_discretization_record_build",
+              "hala_physics_fv_interpretation_report_build",
+              "hala_physics_fv_result_object_pack_build",
+              "hala_physics_fv_field_cache_pack_build",
+              "hala_physics_fv_regression_sample_pack_build",
+              "hala_physics_fv_workspace_entry_build",
+              "hala_physics_fv_foundation_packet",
+              "hala_physics_fv_run_acceptance_case"
+            ]
+          },
+          "message": "physics_finite_volume surface is dispatching through the ctypes native bridge",
+          "severity": "info"
+        }
+      ],
+      "fallback_backend": "python",
+      "native_library_loaded": true,
+      "operations": [
+        "control_volume_object",
+        "flux_table",
+        "discretization_record",
+        "interpretation_report",
+        "finite_volume_fluid_object_modeling_and_boundary_confirmation",
+        "finite_volume_mesh_asset_and_material_loading",
+        "finite_volume_solver_strategy_and_turbulence_configuration",
+        "finite_volume_formal_objects",
+        "finite_volume_workflow_contracts",
+        "finite_volume_acceptance_gates",
+        "finite_volume_template_assets",
+        "finite_volume_stage_deliverables",
+        "finite_volume_external_bridges",
+        "finite_volume_capability_contracts",
+        "finite_volume_relationship_contracts",
+        "finite_volume_promotion_rules",
+        "finite_volume_workspace_route_contracts",
+        "finite_volume_foundation_readiness",
+        "finite_volume_foundation_packet",
+        "finite_volume_foundation_commitment_ledger",
+        "finite_volume_acceptance_suite",
+        "finite_volume_result_object_packs",
+        "finite_volume_field_cache_packs",
+        "finite_volume_regression_sample_packs",
+        "finite_volume_workspace_entry"
+      ],
+      "selected_backend": "c_ctypes",
+      "surface": "physics_finite_volume"
+    },
+    "template_assets": [
+      {
+        "asset_path": "teaching_samples/control_volume_scalar_transport",
+        "commitment": "public_mainline",
+        "reference_profile": "ansys_fluent_workflow_reference",
+        "scenario": "Control volume and finite volume teaching sample",
+        "template_id": "control_volume_teaching_sample",
+        "workflow_id": "solver_strategy_and_turbulence_configuration"
+      },
+      {
+        "asset_path": "research_samples/mesh_import_boundary_reproduction",
+        "commitment": "public_mainline",
+        "reference_profile": "openfoam_capability_threshold",
+        "scenario": "Mesh import and boundary reproduction for research reuse",
+        "template_id": "mesh_import_boundary_reproduction",
+        "workflow_id": "mesh_asset_and_material_loading"
+      },
+      {
+        "asset_path": "industrial_samples/regression_case_pack",
+        "commitment": "public_mainline",
+        "reference_profile": "comsol_result_interpretation_threshold",
+        "scenario": "Industrial operating condition regression case pack",
+        "template_id": "industrial_regression_case_pack",
+        "workflow_id": "solver_strategy_and_turbulence_configuration"
+      },
+      {
+        "asset_path": "performance_profiles/hardware_promotion_evaluation",
+        "commitment": "internal_validation",
+        "reference_profile": "openfoam_capability_threshold",
+        "scenario": "AVX2 AVX512 CUDA promotion evaluation",
+        "template_id": "hardware_promotion_evaluation",
+        "workflow_id": "solver_strategy_and_turbulence_configuration"
+      }
+    ],
+    "workflows": [
+      {
+        "commitment": "public_mainline",
+        "display_name": "Fluid Object Modeling And Boundary Confirmation",
+        "outputs": [
+          "control_volume_object",
+          "discretization_record"
+        ],
+        "required_objects": [
+          "control_volume_object",
+          "discretization_record"
+        ],
+        "workflow_id": "fluid_object_modeling_and_boundary_confirmation"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Mesh Asset And Material Loading",
+        "outputs": [
+          "control_volume_object",
+          "flux_table"
+        ],
+        "required_objects": [
+          "control_volume_object",
+          "flux_table"
+        ],
+        "workflow_id": "mesh_asset_and_material_loading"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Solver Strategy And Turbulence Configuration",
+        "outputs": [
+          "discretization_record",
+          "interpretation_report"
+        ],
+        "required_objects": [
+          "control_volume_object",
+          "flux_table",
+          "discretization_record",
+          "interpretation_report"
+        ],
+        "workflow_id": "solver_strategy_and_turbulence_configuration"
+      }
+    ],
+    "workspace_entry_id": "workspace_entry.control_volume_finite_volume_framework"
+  },
+  "integration_targets": [
+    "fluid_thermal_result_object_package",
+    "solver_and_field_cache_package",
+    "industrial_case_and_public_regression_package",
+    "unified_desktop_shell_workspace",
+    "unified_task_scheduler",
+    "unified_project_engineering_space"
+  ],
+  "regression_samples": [
+    {
+      "asset_path": "industrial_case_and_public_regression_package/finite_volume_sample_pack/teaching_scalar_transport_1d",
+      "diagnostics": [
+        {
+          "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+          "context": {
+            "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+          },
+          "message": "formal finite-volume objects cover the required workflow lane",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+          "context": {
+            "throughput_ratio": 1.0
+          },
+          "message": "finite-volume face updates satisfy the frozen baseline ratio",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+          "context": {
+            "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+          },
+          "message": "formal finite-volume objects cover the required workflow lane",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+          "context": {
+            "throughput_ratio": 1.0
+          },
+          "message": "finite-volume face updates satisfy the frozen baseline ratio",
+          "severity": "info"
+        }
+      ],
+      "field_cache_pack": {
+        "asset_path": "solver_and_field_cache_package/field_cache_pack/teaching_scalar_transport_1d",
+        "baseline_face_updates": 5,
+        "diagnostics": [
+          {
+            "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+            "context": {
+              "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+            },
+            "message": "formal finite-volume objects cover the required workflow lane",
+            "severity": "info"
+          },
+          {
+            "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+            "context": {
+              "throughput_ratio": 1.0
+            },
+            "message": "finite-volume face updates satisfy the frozen baseline ratio",
+            "severity": "info"
+          }
+        ],
+        "discretization_record": {
+          "asset_path": "solver_and_field_cache_package/discretization_record/teaching_scalar_transport_1d",
+          "balance_error": 1.2335811384723962e-16,
+          "cfl": 0.025,
+          "control_volume_id": "teaching_scalar_transport_1d",
+          "convection_scheme": "upwind",
+          "diagnostics": [],
+          "diffusion_scheme": "two_point_flux",
+          "dt": 0.1,
+          "equation_name": "scalar_transport_1d",
+          "old_field": [
+            1.0,
+            0.6,
+            0.2,
+            0.0
+          ],
+          "pressure_velocity_coupling": "segregated_reference",
+          "residual_l1": 0.014100000000000003,
+          "schema_version": 1,
+          "source_term": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time_integration": "explicit_euler",
+          "turbulence_model": "laminar_reference",
+          "updated_field": [
+            0.9718,
+            0.61,
+            0.2116,
+            0.006600000000000001
+          ],
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+        },
+        "equation_name": "scalar_transport_1d",
+        "face_update_count": 5,
+        "flux_table": {
+          "asset_path": "solver_and_field_cache_package/flux_table/teaching_scalar_transport_1d",
+          "control_volume_id": "teaching_scalar_transport_1d",
+          "convective_flux": [
+            0.0,
+            0.25,
+            0.15,
+            0.05,
+            0.0
+          ],
+          "diagnostics": [],
+          "diffusive_flux": [
+            -0.0,
+            0.032,
+            0.032,
+            0.016,
+            -0.0
+          ],
+          "face_diffusivity": [
+            0.08,
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "face_velocity": [
+            0.0,
+            0.25,
+            0.25,
+            0.25,
+            0.0
+          ],
+          "reconstruction_scheme": "upwind_two_point_flux",
+          "schema_version": 1,
+          "total_flux": [
+            0.0,
+            0.28200000000000003,
+            0.182,
+            0.066,
+            0.0
+          ],
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+        },
+        "hardware_lane": "c_reference",
+        "pack_id": "field_cache_pack.teaching_scalar_transport_1d",
+        "sample_id": "teaching_scalar_transport_1d",
+        "schema_version": 1,
+        "throughput_ratio": 1.0,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+      },
+      "pack_id": "finite_volume_sample_pack.teaching_scalar_transport_1d",
+      "public": true,
+      "reference_profile": "ansys_fluent_workflow_reference",
+      "result_object_pack": {
+        "asset_path": "fluid_thermal_result_object_package/result_object_pack/teaching_scalar_transport_1d",
+        "control_volume_object": {
+          "asset_path": "fluid_thermal_result_object_package/control_volume_object/teaching_scalar_transport_1d",
+          "cell_centers": [
+            0.5,
+            1.5,
+            2.5,
+            3.5
+          ],
+          "cell_volumes": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "cell_widths": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "control_volume_id": "teaching_scalar_transport_1d",
+          "diagnostics": [],
+          "face_areas": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "integration_targets": [
+            "fluid_thermal_result_object_package",
+            "solver_and_field_cache_package",
+            "industrial_case_and_public_regression_package",
+            "unified_desktop_shell_workspace",
+            "unified_task_scheduler",
+            "unified_project_engineering_space"
+          ],
+          "left_boundary": {
+            "kind": "dirichlet",
+            "value": 1.0
+          },
+          "material_asset_id": "scalar_transport_1d",
+          "mesh_asset_id": "teaching_scalar_transport_1d",
+          "right_boundary": {
+            "kind": "dirichlet",
+            "value": 0.0
+          },
+          "schema_version": 1,
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+        },
+        "diagnostics": [
+          {
+            "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+            "context": {
+              "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+            },
+            "message": "formal finite-volume objects cover the required workflow lane",
+            "severity": "info"
+          },
+          {
+            "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+            "context": {
+              "throughput_ratio": 1.0
+            },
+            "message": "finite-volume face updates satisfy the frozen baseline ratio",
+            "severity": "info"
+          }
+        ],
+        "interpretation_report": {
+          "asset_path": "fluid_thermal_result_object_package/interpretation_report/teaching_scalar_transport_1d",
+          "control_volume_id": "teaching_scalar_transport_1d",
+          "diagnostics": [
+            {
+              "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+              "context": {
+                "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+              },
+              "message": "formal finite-volume objects cover the required workflow lane",
+              "severity": "info"
+            },
+            {
+              "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+              "context": {
+                "throughput_ratio": 1.0
+              },
+              "message": "finite-volume face updates satisfy the frozen baseline ratio",
+              "severity": "info"
+            }
+          ],
+          "gates": {
+            "functional_completeness": true,
+            "numerical_stability": true,
+            "performance_ceiling": true
+          },
+          "schema_version": 1,
+          "summary_metrics": {
+            "balance_error": 1.2335811384723962e-16,
+            "cfl": 0.025,
+            "max_field": 0.9718,
+            "min_field": 0.006600000000000001,
+            "overshoot": 0.0,
+            "residual_l1": 0.014100000000000003,
+            "throughput_ratio": 1.0,
+            "undershoot": 0.0
+          },
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+          "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+        },
+        "pack_id": "result_object_pack.teaching_scalar_transport_1d",
+        "primary_result_name": "scalar_field",
+        "result_cell_count": 4,
+        "result_preview": [
+          0.9718,
+          0.61,
+          0.2116,
+          0.006600000000000001
+        ],
+        "sample_id": "teaching_scalar_transport_1d",
+        "schema_version": 1,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+        "workflow_lanes": [
+          "fluid_object_modeling_and_boundary_confirmation",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "workspace_targets": [
+          "fluid_thermal_result_object_package",
+          "solver_and_field_cache_package",
+          "industrial_case_and_public_regression_package",
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ]
+      },
+      "sample_id": "teaching_scalar_transport_1d",
+      "scenario": "Control volume and finite volume teaching sample",
+      "schema_version": 1,
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+      "workflow_id": "fluid_object_modeling_and_boundary_confirmation"
+    },
+    {
+      "asset_path": "industrial_case_and_public_regression_package/finite_volume_sample_pack/research_mesh_import_boundary_reproduction",
+      "diagnostics": [
+        {
+          "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+          "context": {
+            "workflow_lane": "mesh_asset_and_material_loading"
+          },
+          "message": "formal finite-volume objects cover the required workflow lane",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+          "context": {
+            "throughput_ratio": 1.0
+          },
+          "message": "finite-volume face updates satisfy the frozen baseline ratio",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+          "context": {
+            "workflow_lane": "mesh_asset_and_material_loading"
+          },
+          "message": "formal finite-volume objects cover the required workflow lane",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+          "context": {
+            "throughput_ratio": 1.0
+          },
+          "message": "finite-volume face updates satisfy the frozen baseline ratio",
+          "severity": "info"
+        }
+      ],
+      "field_cache_pack": {
+        "asset_path": "solver_and_field_cache_package/field_cache_pack/research_mesh_import_boundary_reproduction",
+        "baseline_face_updates": 5,
+        "diagnostics": [
+          {
+            "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+            "context": {
+              "workflow_lane": "mesh_asset_and_material_loading"
+            },
+            "message": "formal finite-volume objects cover the required workflow lane",
+            "severity": "info"
+          },
+          {
+            "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+            "context": {
+              "throughput_ratio": 1.0
+            },
+            "message": "finite-volume face updates satisfy the frozen baseline ratio",
+            "severity": "info"
+          }
+        ],
+        "discretization_record": {
+          "asset_path": "solver_and_field_cache_package/discretization_record/research_mesh_import_boundary_reproduction",
+          "balance_error": 1.5193696989190248e-16,
+          "cfl": 0.009375,
+          "control_volume_id": "research_mesh_import_boundary_reproduction",
+          "convection_scheme": "upwind",
+          "diagnostics": [],
+          "diffusion_scheme": "two_point_flux",
+          "dt": 0.05,
+          "equation_name": "scalar_transport_1d",
+          "old_field": [
+            310.0,
+            325.0,
+            350.0,
+            360.0
+          ],
+          "pressure_velocity_coupling": "segregated_reference",
+          "residual_l1": 0.8328257908027439,
+          "schema_version": 1,
+          "source_term": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time_integration": "explicit_euler",
+          "turbulence_model": "laminar_reference",
+          "updated_field": [
+            307.0649671052632,
+            324.91866028708137,
+            349.74444444444447,
+            359.940625
+          ],
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+        },
+        "equation_name": "scalar_transport_1d",
+        "face_update_count": 5,
+        "flux_table": {
+          "asset_path": "solver_and_field_cache_package/flux_table/research_mesh_import_boundary_reproduction",
+          "control_volume_id": "research_mesh_import_boundary_reproduction",
+          "convective_flux": [
+            0.0,
+            46.5,
+            48.75,
+            52.5,
+            54.0
+          ],
+          "diagnostics": [],
+          "diffusive_flux": [
+            -1.25,
+            -0.7894736842105263,
+            -1.25,
+            -0.4,
+            -0.0
+          ],
+          "face_diffusivity": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "face_velocity": [
+            0.0,
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "reconstruction_scheme": "upwind_two_point_flux",
+          "schema_version": 1,
+          "total_flux": [
+            -1.25,
+            45.71052631578947,
+            47.5,
+            52.1,
+            54.0
+          ],
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+        },
+        "hardware_lane": "c_reference",
+        "pack_id": "field_cache_pack.research_mesh_import_boundary_reproduction",
+        "sample_id": "research_mesh_import_boundary_reproduction",
+        "schema_version": 1,
+        "throughput_ratio": 1.0,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+      },
+      "pack_id": "finite_volume_sample_pack.research_mesh_import_boundary_reprodu",
+      "public": true,
+      "reference_profile": "openfoam_capability_threshold",
+      "result_object_pack": {
+        "asset_path": "fluid_thermal_result_object_package/result_object_pack/research_mesh_import_boundary_reproduction",
+        "control_volume_object": {
+          "asset_path": "fluid_thermal_result_object_package/control_volume_object/research_mesh_import_boundary_reproduction",
+          "cell_centers": [
+            0.4,
+            1.35,
+            2.35,
+            3.6
+          ],
+          "cell_volumes": [
+            0.8,
+            1.1,
+            0.9,
+            1.6
+          ],
+          "cell_widths": [
+            0.8,
+            1.1,
+            0.9,
+            1.6
+          ],
+          "control_volume_id": "research_mesh_import_boundary_reproduction",
+          "diagnostics": [],
+          "face_areas": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "integration_targets": [
+            "fluid_thermal_result_object_package",
+            "solver_and_field_cache_package",
+            "industrial_case_and_public_regression_package",
+            "unified_desktop_shell_workspace",
+            "unified_task_scheduler",
+            "unified_project_engineering_space"
+          ],
+          "left_boundary": {
+            "kind": "dirichlet",
+            "value": 300.0
+          },
+          "material_asset_id": "scalar_transport_1d",
+          "mesh_asset_id": "research_mesh_import_boundary_reproduction",
+          "right_boundary": {
+            "kind": "outflow",
+            "value": 0.0
+          },
+          "schema_version": 1,
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+        },
+        "diagnostics": [
+          {
+            "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+            "context": {
+              "workflow_lane": "mesh_asset_and_material_loading"
+            },
+            "message": "formal finite-volume objects cover the required workflow lane",
+            "severity": "info"
+          },
+          {
+            "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+            "context": {
+              "throughput_ratio": 1.0
+            },
+            "message": "finite-volume face updates satisfy the frozen baseline ratio",
+            "severity": "info"
+          }
+        ],
+        "interpretation_report": {
+          "asset_path": "fluid_thermal_result_object_package/interpretation_report/research_mesh_import_boundary_reproduction",
+          "control_volume_id": "research_mesh_import_boundary_reproduction",
+          "diagnostics": [
+            {
+              "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+              "context": {
+                "workflow_lane": "mesh_asset_and_material_loading"
+              },
+              "message": "formal finite-volume objects cover the required workflow lane",
+              "severity": "info"
+            },
+            {
+              "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+              "context": {
+                "throughput_ratio": 1.0
+              },
+              "message": "finite-volume face updates satisfy the frozen baseline ratio",
+              "severity": "info"
+            }
+          ],
+          "gates": {
+            "functional_completeness": true,
+            "numerical_stability": true,
+            "performance_ceiling": true
+          },
+          "schema_version": 1,
+          "summary_metrics": {
+            "balance_error": 1.5193696989190248e-16,
+            "cfl": 0.009375,
+            "max_field": 359.940625,
+            "min_field": 307.0649671052632,
+            "overshoot": 0.0,
+            "residual_l1": 0.8328257908027439,
+            "throughput_ratio": 1.0,
+            "undershoot": 0.0
+          },
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+          "workflow_lane": "mesh_asset_and_material_loading"
+        },
+        "pack_id": "result_object_pack.research_mesh_import_boundary_reproduction",
+        "primary_result_name": "scalar_field",
+        "result_cell_count": 4,
+        "result_preview": [
+          307.0649671052632,
+          324.91866028708137,
+          349.74444444444447,
+          359.940625
+        ],
+        "sample_id": "research_mesh_import_boundary_reproduction",
+        "schema_version": 1,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+        "workflow_lanes": [
+          "mesh_asset_and_material_loading",
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "workspace_targets": [
+          "fluid_thermal_result_object_package",
+          "solver_and_field_cache_package",
+          "industrial_case_and_public_regression_package",
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ]
+      },
+      "sample_id": "research_mesh_import_boundary_reproduction",
+      "scenario": "Mesh import and boundary reproduction for research reuse",
+      "schema_version": 1,
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+      "workflow_id": "mesh_asset_and_material_loading"
+    },
+    {
+      "asset_path": "industrial_case_and_public_regression_package/finite_volume_sample_pack/industrial_regression_mixing_channel",
+      "diagnostics": [
+        {
+          "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+          "context": {
+            "workflow_lane": "solver_strategy_and_turbulence_configuration"
+          },
+          "message": "formal finite-volume objects cover the required workflow lane",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+          "context": {
+            "throughput_ratio": 1.0
+          },
+          "message": "finite-volume face updates satisfy the frozen baseline ratio",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+          "context": {
+            "workflow_lane": "solver_strategy_and_turbulence_configuration"
+          },
+          "message": "formal finite-volume objects cover the required workflow lane",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+          "context": {
+            "throughput_ratio": 1.0
+          },
+          "message": "finite-volume face updates satisfy the frozen baseline ratio",
+          "severity": "info"
+        }
+      ],
+      "field_cache_pack": {
+        "asset_path": "solver_and_field_cache_package/field_cache_pack/industrial_regression_mixing_channel",
+        "baseline_face_updates": 7,
+        "diagnostics": [
+          {
+            "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+            "context": {
+              "workflow_lane": "solver_strategy_and_turbulence_configuration"
+            },
+            "message": "formal finite-volume objects cover the required workflow lane",
+            "severity": "info"
+          },
+          {
+            "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+            "context": {
+              "throughput_ratio": 1.0
+            },
+            "message": "finite-volume face updates satisfy the frozen baseline ratio",
+            "severity": "info"
+          }
+        ],
+        "discretization_record": {
+          "asset_path": "solver_and_field_cache_package/discretization_record/industrial_regression_mixing_channel",
+          "balance_error": 0.0,
+          "cfl": 0.008,
+          "control_volume_id": "industrial_regression_mixing_channel",
+          "convection_scheme": "upwind",
+          "diagnostics": [],
+          "diffusion_scheme": "two_point_flux",
+          "dt": 0.04,
+          "equation_name": "scalar_transport_1d",
+          "old_field": [
+            0.2,
+            0.4,
+            0.9,
+            0.8,
+            0.5,
+            0.3
+          ],
+          "pressure_velocity_coupling": "segregated_reference",
+          "residual_l1": 0.0020533333333333467,
+          "schema_version": 1,
+          "source_term": [
+            0.0,
+            0.01,
+            0.02,
+            0.02,
+            0.01,
+            0.0
+          ],
+          "time_integration": "explicit_euler",
+          "turbulence_model": "laminar_reference",
+          "updated_field": [
+            0.20064,
+            0.39976000000000006,
+            0.89488,
+            0.8009600000000001,
+            0.50312,
+            0.30224
+          ],
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+        },
+        "equation_name": "scalar_transport_1d",
+        "face_update_count": 7,
+        "flux_table": {
+          "asset_path": "solver_and_field_cache_package/flux_table/industrial_regression_mixing_channel",
+          "control_volume_id": "industrial_regression_mixing_channel",
+          "convective_flux": [
+            0.020000000000000004,
+            0.020000000000000004,
+            0.04000000000000001,
+            0.09000000000000001,
+            0.08000000000000002,
+            0.05,
+            0.03
+          ],
+          "diagnostics": [],
+          "diffusive_flux": [
+            -0.0,
+            -0.008,
+            -0.02,
+            0.003999999999999999,
+            0.012000000000000002,
+            0.008,
+            -0.0
+          ],
+          "face_diffusivity": [
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02
+          ],
+          "face_velocity": [
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "reconstruction_scheme": "upwind_two_point_flux",
+          "schema_version": 1,
+          "total_flux": [
+            0.020000000000000004,
+            0.012000000000000004,
+            0.020000000000000007,
+            0.09400000000000001,
+            0.09200000000000001,
+            0.058,
+            0.03
+          ],
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+        },
+        "hardware_lane": "c_reference",
+        "pack_id": "field_cache_pack.industrial_regression_mixing_channel",
+        "sample_id": "industrial_regression_mixing_channel",
+        "schema_version": 1,
+        "throughput_ratio": 1.0,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+      },
+      "pack_id": "finite_volume_sample_pack.industrial_regression_mixing_channel",
+      "public": true,
+      "reference_profile": "comsol_result_interpretation_threshold",
+      "result_object_pack": {
+        "asset_path": "fluid_thermal_result_object_package/result_object_pack/industrial_regression_mixing_channel",
+        "control_volume_object": {
+          "asset_path": "fluid_thermal_result_object_package/control_volume_object/industrial_regression_mixing_channel",
+          "cell_centers": [
+            0.25,
+            0.75,
+            1.25,
+            1.75,
+            2.25,
+            2.75
+          ],
+          "cell_volumes": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "cell_widths": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "control_volume_id": "industrial_regression_mixing_channel",
+          "diagnostics": [],
+          "face_areas": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "integration_targets": [
+            "fluid_thermal_result_object_package",
+            "solver_and_field_cache_package",
+            "industrial_case_and_public_regression_package",
+            "unified_desktop_shell_workspace",
+            "unified_task_scheduler",
+            "unified_project_engineering_space"
+          ],
+          "left_boundary": {
+            "kind": "dirichlet",
+            "value": 0.2
+          },
+          "material_asset_id": "scalar_transport_1d",
+          "mesh_asset_id": "industrial_regression_mixing_channel",
+          "right_boundary": {
+            "kind": "outflow",
+            "value": 0.0
+          },
+          "schema_version": 1,
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+        },
+        "diagnostics": [
+          {
+            "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+            "context": {
+              "workflow_lane": "solver_strategy_and_turbulence_configuration"
+            },
+            "message": "formal finite-volume objects cover the required workflow lane",
+            "severity": "info"
+          },
+          {
+            "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+            "context": {
+              "throughput_ratio": 1.0
+            },
+            "message": "finite-volume face updates satisfy the frozen baseline ratio",
+            "severity": "info"
+          }
+        ],
+        "interpretation_report": {
+          "asset_path": "fluid_thermal_result_object_package/interpretation_report/industrial_regression_mixing_channel",
+          "control_volume_id": "industrial_regression_mixing_channel",
+          "diagnostics": [
+            {
+              "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+              "context": {
+                "workflow_lane": "solver_strategy_and_turbulence_configuration"
+              },
+              "message": "formal finite-volume objects cover the required workflow lane",
+              "severity": "info"
+            },
+            {
+              "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+              "context": {
+                "throughput_ratio": 1.0
+              },
+              "message": "finite-volume face updates satisfy the frozen baseline ratio",
+              "severity": "info"
+            }
+          ],
+          "gates": {
+            "functional_completeness": true,
+            "numerical_stability": true,
+            "performance_ceiling": true
+          },
+          "schema_version": 1,
+          "summary_metrics": {
+            "balance_error": 0.0,
+            "cfl": 0.008,
+            "max_field": 0.89488,
+            "min_field": 0.20064,
+            "overshoot": 0.0,
+            "residual_l1": 0.0020533333333333467,
+            "throughput_ratio": 1.0,
+            "undershoot": 0.0
+          },
+          "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+          "workflow_lane": "solver_strategy_and_turbulence_configuration"
+        },
+        "pack_id": "result_object_pack.industrial_regression_mixing_channel",
+        "primary_result_name": "scalar_field",
+        "result_cell_count": 6,
+        "result_preview": [
+          0.20064,
+          0.39976000000000006,
+          0.89488,
+          0.8009600000000001,
+          0.50312,
+          0.30224
+        ],
+        "sample_id": "industrial_regression_mixing_channel",
+        "schema_version": 1,
+        "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+        "workflow_lanes": [
+          "solver_strategy_and_turbulence_configuration"
+        ],
+        "workspace_targets": [
+          "fluid_thermal_result_object_package",
+          "solver_and_field_cache_package",
+          "industrial_case_and_public_regression_package",
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ]
+      },
+      "sample_id": "industrial_regression_mixing_channel",
+      "scenario": "Industrial operating condition regression case pack",
+      "schema_version": 1,
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+      "workflow_id": "solver_strategy_and_turbulence_configuration"
+    }
+  ],
+  "route_contracts": [
+    {
+      "package_kinds": [
+        "result_object_pack",
+        "regression_sample_pack"
+      ],
+      "project_entry": "hala.project.physics.fv",
+      "public": true,
+      "required_objects": [
+        "control_volume_object",
+        "interpretation_report"
+      ],
+      "route_id": "desktop_shell_workspace_route",
+      "scheduler_entry": "hala.scheduler.physics.fv.results",
+      "target": "unified_desktop_shell_workspace",
+      "workflow_ids": [
+        "fluid_object_modeling_and_boundary_confirmation",
+        "solver_strategy_and_turbulence_configuration"
+      ],
+      "workspace_entry": "hala.workspace.physics.fv"
+    },
+    {
+      "package_kinds": [
+        "field_cache_pack",
+        "regression_sample_pack"
+      ],
+      "project_entry": "hala.project.physics.fv",
+      "public": true,
+      "required_objects": [
+        "flux_table",
+        "discretization_record"
+      ],
+      "route_id": "task_scheduler_route",
+      "scheduler_entry": "hala.scheduler.physics.fv.field-cache",
+      "target": "unified_task_scheduler",
+      "workflow_ids": [
+        "mesh_asset_and_material_loading",
+        "solver_strategy_and_turbulence_configuration"
+      ],
+      "workspace_entry": "hala.workspace.physics.fv"
+    },
+    {
+      "package_kinds": [
+        "result_object_pack",
+        "field_cache_pack",
+        "regression_sample_pack"
+      ],
+      "project_entry": "hala.project.physics.fv",
+      "public": true,
+      "required_objects": [
+        "control_volume_object",
+        "flux_table",
+        "discretization_record",
+        "interpretation_report"
+      ],
+      "route_id": "project_engineering_space_route",
+      "scheduler_entry": "hala.scheduler.physics.fv.project-sync",
+      "target": "unified_project_engineering_space",
+      "workflow_ids": [
+        "fluid_object_modeling_and_boundary_confirmation",
+        "mesh_asset_and_material_loading",
+        "solver_strategy_and_turbulence_configuration"
+      ],
+      "workspace_entry": "hala.workspace.physics.fv"
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+}

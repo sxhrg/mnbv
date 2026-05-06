@@ -1,0 +1,112 @@
+{
+  "workflow_id": "input_unit_normalization",
+  "stage": "foundation_freeze",
+  "commitment_level": "public_mainline",
+  "required_objects": [
+    "precision_family_declaration",
+    "rounding_mode_snapshot",
+    "exception_flag_record"
+  ],
+  "precision_family": {
+    "name": "float64",
+    "total_bits": 64,
+    "mantissa_bits": 52,
+    "exponent_bits": 11,
+    "exponent_bias": 1023,
+    "radix": 2,
+    "epsilon": 2.220446049250313e-16,
+    "min_positive": 5e-324,
+    "min_normal": 2.2250738585072014e-308,
+    "max_finite": 1.7976931348623157e+308,
+    "diagnostics": []
+  },
+  "rounding_snapshot": {
+    "current_mode": "nearest_even",
+    "previous_mode": "nearest_even",
+    "timestamp_ns": 0,
+    "switch_count": 0,
+    "thread_local": true
+  },
+  "exception_record": {
+    "active_flags": [],
+    "invalid": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "division_by_zero": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "overflow": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "underflow": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "inexact": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "diagnostic_tags": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "numeric.float_model"
+    ]
+  },
+  "diagnostic_tags": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "numeric.float_model"
+  ],
+  "shared_foundation_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool"
+  ],
+  "template_asset_path": "templates/input_unit_rounding_normalization",
+  "diagnostic_cache_routes": {
+    "precision_family_declaration": "误差与诊断缓存包/precision_family_declaration",
+    "rounding_mode_snapshot": "误差与诊断缓存包/rounding_mode_snapshot",
+    "exception_flag_record": "误差与诊断缓存包/exception_flag_record"
+  },
+  "workspace_entry_routes": {
+    "desktop_shell.workspace": {
+      "precision_family_declaration": "hala://desktop/numeric/float-model/result-object/precision_family_declaration",
+      "rounding_mode_snapshot": "hala://desktop/numeric/float-model/result-object/rounding_mode_snapshot",
+      "exception_flag_record": "hala://desktop/numeric/float-model/result-object/exception_flag_record"
+    },
+    "task_scheduler": {
+      "precision_family_declaration": "hala://scheduler/numeric/float-model/diagnostic-batch/precision_family_declaration",
+      "rounding_mode_snapshot": "hala://scheduler/numeric/float-model/diagnostic-batch/rounding_mode_snapshot",
+      "exception_flag_record": "hala://scheduler/numeric/float-model/diagnostic-batch/exception_flag_record"
+    },
+    "project_space": {
+      "precision_family_declaration": "hala://project/numeric/float-model-assets/precision_family_declaration",
+      "rounding_mode_snapshot": "hala://project/numeric/float-model-assets/rounding_mode_snapshot",
+      "exception_flag_record": "hala://project/numeric/float-model-assets/exception_flag_record"
+    }
+  },
+  "runtime_probed": false
+}

@@ -1,0 +1,2900 @@
+{
+  "entry_id": "workspace_entry.discrete_signal_representation",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.signal.representation.v1",
+  "schema_version": 1,
+  "foundation_freeze_asset": "rsrc/hala-signal/foundation_freeze.json",
+  "stage_manifest_asset": "rsrc/hala-signal/foundation_stage_manifest.json",
+  "acceptance_report_asset": "rsrc/hala-signal/regression_samples/signal_acceptance_report.json",
+  "public_sample_assets": [
+    "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+    "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+    "rsrc/hala-signal/regression_samples/sampling_boundary_confirmation.json",
+    "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json"
+  ],
+  "public_sample_case_ids": [
+    "signal_teaching_sine_8k",
+    "signal_research_multitone_fft",
+    "signal_nonuniform_sensor_jitter",
+    "signal_audio_comm_bpsk_burst"
+  ],
+  "public_sample_workspace_record_batches": [
+    {
+      "asset_id": "teaching_sample",
+      "case_id": "signal_teaching_sine_8k",
+      "asset_path": "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+      "records": [
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "signal_object",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "signal_id": "signal_teaching_sine_8k",
+            "name": "signal_teaching_sine_8k",
+            "domain": "time",
+            "source_kind": "stream_loader",
+            "samples": [
+              0.0,
+              0.7071067811865476,
+              1.0,
+              0.7071067811865476,
+              0.0,
+              -0.7071067811865476,
+              -1.0,
+              -0.7071067811865476
+            ],
+            "shape": [
+              8
+            ],
+            "descriptor": {
+              "name": "signal_teaching_sine_8k",
+              "shape": [
+                8
+              ],
+              "ndim": 1,
+              "size": 8,
+              "dtype": "float64",
+              "strides": [
+                8
+              ],
+              "itemsize": 8,
+              "nbytes": 64,
+              "storage_order": "row_major",
+              "contiguous": true,
+              "writeable": true,
+              "device_kind": "cpu",
+              "device_id": 0,
+              "diagnostics": []
+            },
+            "sampling_spec": {
+              "version_tag": "hala.signal.representation.v1",
+              "sample_rate": 8000.0,
+              "bit_depth": 0,
+              "dtype": "float64",
+              "num_channels": 1,
+              "channel_layout": "mono",
+              "endian": "native",
+              "nyquist_freq": 4000.0,
+              "sample_period": 0.000125,
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                  "severity": "info",
+                  "message": "sampling specification table is aligned with the shared runtime contract",
+                  "context": {
+                    "sample_rate": 8000.0,
+                    "num_channels": 1,
+                    "channel_layout": "mono"
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+            },
+            "time_axis": {
+              "version_tag": "hala.signal.representation.v1",
+              "start_time": 0.0,
+              "duration_seconds": 0.001,
+              "sample_count": 8,
+              "timebase": "relative",
+              "timestamp_precision": 1e-09,
+              "nonuniform": false,
+              "axis_preview": [],
+              "timestamps": [],
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                  "severity": "info",
+                  "message": "time axis archive uses uniform sampling semantics",
+                  "context": {
+                    "sample_count": 8,
+                    "sample_rate": 8000.0
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/time_axis_archive"
+            },
+            "units": {
+              "version_tag": "hala.signal.representation.v1",
+              "amplitude_unit": "normalized",
+              "time_unit": "second",
+              "frequency_unit": "hz",
+              "amplitude_scale": 1.0,
+              "amplitude_offset": 0.0,
+              "time_scale": 1.0,
+              "frequency_scale": 1.0,
+              "amplitude_label": "normalized",
+              "time_label": "second",
+              "frequency_label": "hz",
+              "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                  "severity": "info",
+                  "message": "unit explanation card is aligned with shared diagnostic tags",
+                  "context": {
+                    "amplitude_unit": "normalized",
+                    "time_unit": "second",
+                    "frequency_unit": "hz"
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+            },
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 8000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive uses uniform sampling semantics",
+                "context": {
+                  "sample_count": 8,
+                  "sample_rate": 8000.0
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "normalized",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                "severity": "info",
+                "message": "signal object freezes the four formal representation objects as a single carrier",
+                "context": {
+                  "signal_id": "signal_teaching_sine_8k",
+                  "domain": "time",
+                  "sample_count": 8
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "sampling_spec_table",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "sample_rate": 8000.0,
+            "bit_depth": 0,
+            "dtype": "float64",
+            "num_channels": 1,
+            "channel_layout": "mono",
+            "endian": "native",
+            "nyquist_freq": 4000.0,
+            "sample_period": 0.000125,
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 8000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "time_axis_archive",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "start_time": 0.0,
+            "duration_seconds": 0.001,
+            "sample_count": 8,
+            "timebase": "relative",
+            "timestamp_precision": 1e-09,
+            "nonuniform": false,
+            "axis_preview": [],
+            "timestamps": [],
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive uses uniform sampling semantics",
+                "context": {
+                  "sample_count": 8,
+                  "sample_rate": 8000.0
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/time_axis_archive"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "unit_explanation_card",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "amplitude_unit": "normalized",
+            "time_unit": "second",
+            "frequency_unit": "hz",
+            "amplitude_scale": 1.0,
+            "amplitude_offset": 0.0,
+            "time_scale": 1.0,
+            "frequency_scale": 1.0,
+            "amplitude_label": "normalized",
+            "time_label": "second",
+            "frequency_label": "hz",
+            "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "normalized",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "signal_result_object_pack",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "signal": {
+              "version_tag": "hala.signal.representation.v1",
+              "signal_id": "signal_teaching_sine_8k",
+              "name": "signal_teaching_sine_8k",
+              "domain": "time",
+              "source_kind": "stream_loader",
+              "samples": [
+                0.0,
+                0.7071067811865476,
+                1.0,
+                0.7071067811865476,
+                0.0,
+                -0.7071067811865476,
+                -1.0,
+                -0.7071067811865476
+              ],
+              "shape": [
+                8
+              ],
+              "descriptor": {
+                "name": "signal_teaching_sine_8k",
+                "shape": [
+                  8
+                ],
+                "ndim": 1,
+                "size": 8,
+                "dtype": "float64",
+                "strides": [
+                  8
+                ],
+                "itemsize": 8,
+                "nbytes": 64,
+                "storage_order": "row_major",
+                "contiguous": true,
+                "writeable": true,
+                "device_kind": "cpu",
+                "device_id": 0,
+                "diagnostics": []
+              },
+              "sampling_spec": {
+                "version_tag": "hala.signal.representation.v1",
+                "sample_rate": 8000.0,
+                "bit_depth": 0,
+                "dtype": "float64",
+                "num_channels": 1,
+                "channel_layout": "mono",
+                "endian": "native",
+                "nyquist_freq": 4000.0,
+                "sample_period": 0.000125,
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                    "severity": "info",
+                    "message": "sampling specification table is aligned with the shared runtime contract",
+                    "context": {
+                      "sample_rate": 8000.0,
+                      "num_channels": 1,
+                      "channel_layout": "mono"
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+              },
+              "time_axis": {
+                "version_tag": "hala.signal.representation.v1",
+                "start_time": 0.0,
+                "duration_seconds": 0.001,
+                "sample_count": 8,
+                "timebase": "relative",
+                "timestamp_precision": 1e-09,
+                "nonuniform": false,
+                "axis_preview": [],
+                "timestamps": [],
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                    "severity": "info",
+                    "message": "time axis archive uses uniform sampling semantics",
+                    "context": {
+                      "sample_count": 8,
+                      "sample_rate": 8000.0
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/time_axis_archive"
+              },
+              "units": {
+                "version_tag": "hala.signal.representation.v1",
+                "amplitude_unit": "normalized",
+                "time_unit": "second",
+                "frequency_unit": "hz",
+                "amplitude_scale": 1.0,
+                "amplitude_offset": 0.0,
+                "time_scale": 1.0,
+                "frequency_scale": 1.0,
+                "amplitude_label": "normalized",
+                "time_label": "second",
+                "frequency_label": "hz",
+                "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                    "severity": "info",
+                    "message": "unit explanation card is aligned with shared diagnostic tags",
+                    "context": {
+                      "amplitude_unit": "normalized",
+                      "time_unit": "second",
+                      "frequency_unit": "hz"
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+              },
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                  "severity": "info",
+                  "message": "sampling specification table is aligned with the shared runtime contract",
+                  "context": {
+                    "sample_rate": 8000.0,
+                    "num_channels": 1,
+                    "channel_layout": "mono"
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                  "severity": "info",
+                  "message": "time axis archive uses uniform sampling semantics",
+                  "context": {
+                    "sample_count": 8,
+                    "sample_rate": 8000.0
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                  "severity": "info",
+                  "message": "unit explanation card is aligned with shared diagnostic tags",
+                  "context": {
+                    "amplitude_unit": "normalized",
+                    "time_unit": "second",
+                    "frequency_unit": "hz"
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                  "severity": "info",
+                  "message": "signal object freezes the four formal representation objects as a single carrier",
+                  "context": {
+                    "signal_id": "signal_teaching_sine_8k",
+                    "domain": "time",
+                    "sample_count": 8
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+            },
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "workflow_bindings": [
+              "signal_object_modeling_and_sampling_boundary_confirmation",
+              "data_ingestion_and_stream_format_loading",
+              "algorithm_selection_and_chain_configuration"
+            ],
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 8000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive uses uniform sampling semantics",
+                "context": {
+                  "sample_count": 8,
+                  "sample_rate": 8000.0
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "normalized",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                "severity": "info",
+                "message": "signal object freezes the four formal representation objects as a single carrier",
+                "context": {
+                  "signal_id": "signal_teaching_sine_8k",
+                  "domain": "time",
+                  "sample_count": 8
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_RESULT_PACK_READY",
+                "severity": "info",
+                "message": "signal result object pack is ready for workspace, scheduler, and project integration",
+                "context": {
+                  "workspace_targets": [
+                    "desktop_shell.workspace",
+                    "task_scheduler",
+                    "project_space"
+                  ]
+                }
+              }
+            ],
+            "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+          }
+        }
+      ]
+    },
+    {
+      "asset_id": "research_sample",
+      "case_id": "signal_research_multitone_fft",
+      "asset_path": "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+      "records": [
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "signal_object",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "signal_id": "signal_research_multitone_fft",
+            "name": "signal_research_multitone_fft",
+            "domain": "time",
+            "source_kind": "stream_loader",
+            "samples": [
+              0.0,
+              0.8446231986207332,
+              0.8535533905932737,
+              0.19134171618254495,
+              0.0,
+              -0.19134171618254484,
+              -0.8535533905932737,
+              -0.8446231986207332,
+              -2.4492935982947064e-16,
+              0.844623198620733,
+              0.8535533905932738,
+              0.19134171618254545,
+              3.6739403974420594e-16,
+              -0.19134171618254456,
+              -0.8535533905932735,
+              -0.8446231986207333
+            ],
+            "shape": [
+              16
+            ],
+            "descriptor": {
+              "name": "signal_research_multitone_fft",
+              "shape": [
+                16
+              ],
+              "ndim": 1,
+              "size": 16,
+              "dtype": "float64",
+              "strides": [
+                8
+              ],
+              "itemsize": 8,
+              "nbytes": 128,
+              "storage_order": "row_major",
+              "contiguous": true,
+              "writeable": true,
+              "device_kind": "cpu",
+              "device_id": 0,
+              "diagnostics": []
+            },
+            "sampling_spec": {
+              "version_tag": "hala.signal.representation.v1",
+              "sample_rate": 16000.0,
+              "bit_depth": 0,
+              "dtype": "float64",
+              "num_channels": 1,
+              "channel_layout": "mono",
+              "endian": "native",
+              "nyquist_freq": 8000.0,
+              "sample_period": 6.25e-05,
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                  "severity": "info",
+                  "message": "sampling specification table is aligned with the shared runtime contract",
+                  "context": {
+                    "sample_rate": 16000.0,
+                    "num_channels": 1,
+                    "channel_layout": "mono"
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+            },
+            "time_axis": {
+              "version_tag": "hala.signal.representation.v1",
+              "start_time": 0.0,
+              "duration_seconds": 0.001,
+              "sample_count": 16,
+              "timebase": "relative",
+              "timestamp_precision": 1e-09,
+              "nonuniform": false,
+              "axis_preview": [],
+              "timestamps": [],
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                  "severity": "info",
+                  "message": "time axis archive uses uniform sampling semantics",
+                  "context": {
+                    "sample_count": 16,
+                    "sample_rate": 16000.0
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/time_axis_archive"
+            },
+            "units": {
+              "version_tag": "hala.signal.representation.v1",
+              "amplitude_unit": "volt",
+              "time_unit": "second",
+              "frequency_unit": "hz",
+              "amplitude_scale": 1.0,
+              "amplitude_offset": 0.0,
+              "time_scale": 1.0,
+              "frequency_scale": 1.0,
+              "amplitude_label": "volt",
+              "time_label": "second",
+              "frequency_label": "hz",
+              "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                  "severity": "info",
+                  "message": "unit explanation card is aligned with shared diagnostic tags",
+                  "context": {
+                    "amplitude_unit": "volt",
+                    "time_unit": "second",
+                    "frequency_unit": "hz"
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+            },
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 16000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive uses uniform sampling semantics",
+                "context": {
+                  "sample_count": 16,
+                  "sample_rate": 16000.0
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "volt",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                "severity": "info",
+                "message": "signal object freezes the four formal representation objects as a single carrier",
+                "context": {
+                  "signal_id": "signal_research_multitone_fft",
+                  "domain": "time",
+                  "sample_count": 16
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "sampling_spec_table",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "sample_rate": 16000.0,
+            "bit_depth": 0,
+            "dtype": "float64",
+            "num_channels": 1,
+            "channel_layout": "mono",
+            "endian": "native",
+            "nyquist_freq": 8000.0,
+            "sample_period": 6.25e-05,
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 16000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "time_axis_archive",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "start_time": 0.0,
+            "duration_seconds": 0.001,
+            "sample_count": 16,
+            "timebase": "relative",
+            "timestamp_precision": 1e-09,
+            "nonuniform": false,
+            "axis_preview": [],
+            "timestamps": [],
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive uses uniform sampling semantics",
+                "context": {
+                  "sample_count": 16,
+                  "sample_rate": 16000.0
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/time_axis_archive"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "unit_explanation_card",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "amplitude_unit": "volt",
+            "time_unit": "second",
+            "frequency_unit": "hz",
+            "amplitude_scale": 1.0,
+            "amplitude_offset": 0.0,
+            "time_scale": 1.0,
+            "frequency_scale": 1.0,
+            "amplitude_label": "volt",
+            "time_label": "second",
+            "frequency_label": "hz",
+            "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "volt",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "signal_result_object_pack",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "signal": {
+              "version_tag": "hala.signal.representation.v1",
+              "signal_id": "signal_research_multitone_fft",
+              "name": "signal_research_multitone_fft",
+              "domain": "time",
+              "source_kind": "stream_loader",
+              "samples": [
+                0.0,
+                0.8446231986207332,
+                0.8535533905932737,
+                0.19134171618254495,
+                0.0,
+                -0.19134171618254484,
+                -0.8535533905932737,
+                -0.8446231986207332,
+                -2.4492935982947064e-16,
+                0.844623198620733,
+                0.8535533905932738,
+                0.19134171618254545,
+                3.6739403974420594e-16,
+                -0.19134171618254456,
+                -0.8535533905932735,
+                -0.8446231986207333
+              ],
+              "shape": [
+                16
+              ],
+              "descriptor": {
+                "name": "signal_research_multitone_fft",
+                "shape": [
+                  16
+                ],
+                "ndim": 1,
+                "size": 16,
+                "dtype": "float64",
+                "strides": [
+                  8
+                ],
+                "itemsize": 8,
+                "nbytes": 128,
+                "storage_order": "row_major",
+                "contiguous": true,
+                "writeable": true,
+                "device_kind": "cpu",
+                "device_id": 0,
+                "diagnostics": []
+              },
+              "sampling_spec": {
+                "version_tag": "hala.signal.representation.v1",
+                "sample_rate": 16000.0,
+                "bit_depth": 0,
+                "dtype": "float64",
+                "num_channels": 1,
+                "channel_layout": "mono",
+                "endian": "native",
+                "nyquist_freq": 8000.0,
+                "sample_period": 6.25e-05,
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                    "severity": "info",
+                    "message": "sampling specification table is aligned with the shared runtime contract",
+                    "context": {
+                      "sample_rate": 16000.0,
+                      "num_channels": 1,
+                      "channel_layout": "mono"
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+              },
+              "time_axis": {
+                "version_tag": "hala.signal.representation.v1",
+                "start_time": 0.0,
+                "duration_seconds": 0.001,
+                "sample_count": 16,
+                "timebase": "relative",
+                "timestamp_precision": 1e-09,
+                "nonuniform": false,
+                "axis_preview": [],
+                "timestamps": [],
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                    "severity": "info",
+                    "message": "time axis archive uses uniform sampling semantics",
+                    "context": {
+                      "sample_count": 16,
+                      "sample_rate": 16000.0
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/time_axis_archive"
+              },
+              "units": {
+                "version_tag": "hala.signal.representation.v1",
+                "amplitude_unit": "volt",
+                "time_unit": "second",
+                "frequency_unit": "hz",
+                "amplitude_scale": 1.0,
+                "amplitude_offset": 0.0,
+                "time_scale": 1.0,
+                "frequency_scale": 1.0,
+                "amplitude_label": "volt",
+                "time_label": "second",
+                "frequency_label": "hz",
+                "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                    "severity": "info",
+                    "message": "unit explanation card is aligned with shared diagnostic tags",
+                    "context": {
+                      "amplitude_unit": "volt",
+                      "time_unit": "second",
+                      "frequency_unit": "hz"
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+              },
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                  "severity": "info",
+                  "message": "sampling specification table is aligned with the shared runtime contract",
+                  "context": {
+                    "sample_rate": 16000.0,
+                    "num_channels": 1,
+                    "channel_layout": "mono"
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                  "severity": "info",
+                  "message": "time axis archive uses uniform sampling semantics",
+                  "context": {
+                    "sample_count": 16,
+                    "sample_rate": 16000.0
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                  "severity": "info",
+                  "message": "unit explanation card is aligned with shared diagnostic tags",
+                  "context": {
+                    "amplitude_unit": "volt",
+                    "time_unit": "second",
+                    "frequency_unit": "hz"
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                  "severity": "info",
+                  "message": "signal object freezes the four formal representation objects as a single carrier",
+                  "context": {
+                    "signal_id": "signal_research_multitone_fft",
+                    "domain": "time",
+                    "sample_count": 16
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+            },
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "workflow_bindings": [
+              "signal_object_modeling_and_sampling_boundary_confirmation",
+              "data_ingestion_and_stream_format_loading",
+              "algorithm_selection_and_chain_configuration"
+            ],
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 16000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive uses uniform sampling semantics",
+                "context": {
+                  "sample_count": 16,
+                  "sample_rate": 16000.0
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "volt",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                "severity": "info",
+                "message": "signal object freezes the four formal representation objects as a single carrier",
+                "context": {
+                  "signal_id": "signal_research_multitone_fft",
+                  "domain": "time",
+                  "sample_count": 16
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_RESULT_PACK_READY",
+                "severity": "info",
+                "message": "signal result object pack is ready for workspace, scheduler, and project integration",
+                "context": {
+                  "workspace_targets": [
+                    "desktop_shell.workspace",
+                    "task_scheduler",
+                    "project_space"
+                  ]
+                }
+              }
+            ],
+            "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+          }
+        }
+      ]
+    },
+    {
+      "asset_id": "sampling_boundary_sample",
+      "case_id": "signal_nonuniform_sensor_jitter",
+      "asset_path": "rsrc/hala-signal/regression_samples/sampling_boundary_confirmation.json",
+      "records": [
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "signal_object",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "signal_id": "signal_nonuniform_sensor_jitter",
+            "name": "signal_nonuniform_sensor_jitter",
+            "domain": "time",
+            "source_kind": "stream_loader",
+            "samples": [
+              0.0,
+              0.15,
+              0.29,
+              0.46,
+              0.51,
+              0.44,
+              0.18,
+              -0.05
+            ],
+            "shape": [
+              8
+            ],
+            "descriptor": {
+              "name": "signal_nonuniform_sensor_jitter",
+              "shape": [
+                8
+              ],
+              "ndim": 1,
+              "size": 8,
+              "dtype": "float64",
+              "strides": [
+                8
+              ],
+              "itemsize": 8,
+              "nbytes": 64,
+              "storage_order": "row_major",
+              "contiguous": true,
+              "writeable": true,
+              "device_kind": "cpu",
+              "device_id": 0,
+              "diagnostics": []
+            },
+            "sampling_spec": {
+              "version_tag": "hala.signal.representation.v1",
+              "sample_rate": 12000.0,
+              "bit_depth": 0,
+              "dtype": "float64",
+              "num_channels": 1,
+              "channel_layout": "mono",
+              "endian": "native",
+              "nyquist_freq": 6000.0,
+              "sample_period": 8.333333333333333e-05,
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                  "severity": "info",
+                  "message": "sampling specification table is aligned with the shared runtime contract",
+                  "context": {
+                    "sample_rate": 12000.0,
+                    "num_channels": 1,
+                    "channel_layout": "mono"
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+            },
+            "time_axis": {
+              "version_tag": "hala.signal.representation.v1",
+              "start_time": 0.0,
+              "duration_seconds": 0.000608,
+              "sample_count": 8,
+              "timebase": "relative",
+              "timestamp_precision": 1e-09,
+              "nonuniform": true,
+              "axis_preview": [
+                0.0,
+                8.1e-05,
+                0.000166,
+                0.000252,
+                0.000339,
+                0.000428,
+                0.000516,
+                0.000608
+              ],
+              "timestamps": [
+                0.0,
+                8.1e-05,
+                0.000166,
+                0.000252,
+                0.000339,
+                0.000428,
+                0.000516,
+                0.000608
+              ],
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_NONUNIFORM_TIME_AXIS",
+                  "severity": "info",
+                  "message": "time axis archive freezes a nonuniform sampling boundary",
+                  "context": {
+                    "sample_count": 8,
+                    "preview": [
+                      0.0,
+                      8.1e-05,
+                      0.000166,
+                      0.000252,
+                      0.000339,
+                      0.000428,
+                      0.000516,
+                      0.000608
+                    ]
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/time_axis_archive"
+            },
+            "units": {
+              "version_tag": "hala.signal.representation.v1",
+              "amplitude_unit": "volt",
+              "time_unit": "second",
+              "frequency_unit": "hz",
+              "amplitude_scale": 1.0,
+              "amplitude_offset": 0.0,
+              "time_scale": 1.0,
+              "frequency_scale": 1.0,
+              "amplitude_label": "volt",
+              "time_label": "second",
+              "frequency_label": "hz",
+              "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                  "severity": "info",
+                  "message": "unit explanation card is aligned with shared diagnostic tags",
+                  "context": {
+                    "amplitude_unit": "volt",
+                    "time_unit": "second",
+                    "frequency_unit": "hz"
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+            },
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 12000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_NONUNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive freezes a nonuniform sampling boundary",
+                "context": {
+                  "sample_count": 8,
+                  "preview": [
+                    0.0,
+                    8.1e-05,
+                    0.000166,
+                    0.000252,
+                    0.000339,
+                    0.000428,
+                    0.000516,
+                    0.000608
+                  ]
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "volt",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                "severity": "info",
+                "message": "signal object freezes the four formal representation objects as a single carrier",
+                "context": {
+                  "signal_id": "signal_nonuniform_sensor_jitter",
+                  "domain": "time",
+                  "sample_count": 8
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "sampling_spec_table",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "sample_rate": 12000.0,
+            "bit_depth": 0,
+            "dtype": "float64",
+            "num_channels": 1,
+            "channel_layout": "mono",
+            "endian": "native",
+            "nyquist_freq": 6000.0,
+            "sample_period": 8.333333333333333e-05,
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 12000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "time_axis_archive",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "start_time": 0.0,
+            "duration_seconds": 0.000608,
+            "sample_count": 8,
+            "timebase": "relative",
+            "timestamp_precision": 1e-09,
+            "nonuniform": true,
+            "axis_preview": [
+              0.0,
+              8.1e-05,
+              0.000166,
+              0.000252,
+              0.000339,
+              0.000428,
+              0.000516,
+              0.000608
+            ],
+            "timestamps": [
+              0.0,
+              8.1e-05,
+              0.000166,
+              0.000252,
+              0.000339,
+              0.000428,
+              0.000516,
+              0.000608
+            ],
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_NONUNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive freezes a nonuniform sampling boundary",
+                "context": {
+                  "sample_count": 8,
+                  "preview": [
+                    0.0,
+                    8.1e-05,
+                    0.000166,
+                    0.000252,
+                    0.000339,
+                    0.000428,
+                    0.000516,
+                    0.000608
+                  ]
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/time_axis_archive"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "unit_explanation_card",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "amplitude_unit": "volt",
+            "time_unit": "second",
+            "frequency_unit": "hz",
+            "amplitude_scale": 1.0,
+            "amplitude_offset": 0.0,
+            "time_scale": 1.0,
+            "frequency_scale": 1.0,
+            "amplitude_label": "volt",
+            "time_label": "second",
+            "frequency_label": "hz",
+            "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "volt",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "signal_result_object_pack",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "signal": {
+              "version_tag": "hala.signal.representation.v1",
+              "signal_id": "signal_nonuniform_sensor_jitter",
+              "name": "signal_nonuniform_sensor_jitter",
+              "domain": "time",
+              "source_kind": "stream_loader",
+              "samples": [
+                0.0,
+                0.15,
+                0.29,
+                0.46,
+                0.51,
+                0.44,
+                0.18,
+                -0.05
+              ],
+              "shape": [
+                8
+              ],
+              "descriptor": {
+                "name": "signal_nonuniform_sensor_jitter",
+                "shape": [
+                  8
+                ],
+                "ndim": 1,
+                "size": 8,
+                "dtype": "float64",
+                "strides": [
+                  8
+                ],
+                "itemsize": 8,
+                "nbytes": 64,
+                "storage_order": "row_major",
+                "contiguous": true,
+                "writeable": true,
+                "device_kind": "cpu",
+                "device_id": 0,
+                "diagnostics": []
+              },
+              "sampling_spec": {
+                "version_tag": "hala.signal.representation.v1",
+                "sample_rate": 12000.0,
+                "bit_depth": 0,
+                "dtype": "float64",
+                "num_channels": 1,
+                "channel_layout": "mono",
+                "endian": "native",
+                "nyquist_freq": 6000.0,
+                "sample_period": 8.333333333333333e-05,
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                    "severity": "info",
+                    "message": "sampling specification table is aligned with the shared runtime contract",
+                    "context": {
+                      "sample_rate": 12000.0,
+                      "num_channels": 1,
+                      "channel_layout": "mono"
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+              },
+              "time_axis": {
+                "version_tag": "hala.signal.representation.v1",
+                "start_time": 0.0,
+                "duration_seconds": 0.000608,
+                "sample_count": 8,
+                "timebase": "relative",
+                "timestamp_precision": 1e-09,
+                "nonuniform": true,
+                "axis_preview": [
+                  0.0,
+                  8.1e-05,
+                  0.000166,
+                  0.000252,
+                  0.000339,
+                  0.000428,
+                  0.000516,
+                  0.000608
+                ],
+                "timestamps": [
+                  0.0,
+                  8.1e-05,
+                  0.000166,
+                  0.000252,
+                  0.000339,
+                  0.000428,
+                  0.000516,
+                  0.000608
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_NONUNIFORM_TIME_AXIS",
+                    "severity": "info",
+                    "message": "time axis archive freezes a nonuniform sampling boundary",
+                    "context": {
+                      "sample_count": 8,
+                      "preview": [
+                        0.0,
+                        8.1e-05,
+                        0.000166,
+                        0.000252,
+                        0.000339,
+                        0.000428,
+                        0.000516,
+                        0.000608
+                      ]
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/time_axis_archive"
+              },
+              "units": {
+                "version_tag": "hala.signal.representation.v1",
+                "amplitude_unit": "volt",
+                "time_unit": "second",
+                "frequency_unit": "hz",
+                "amplitude_scale": 1.0,
+                "amplitude_offset": 0.0,
+                "time_scale": 1.0,
+                "frequency_scale": 1.0,
+                "amplitude_label": "volt",
+                "time_label": "second",
+                "frequency_label": "hz",
+                "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                    "severity": "info",
+                    "message": "unit explanation card is aligned with shared diagnostic tags",
+                    "context": {
+                      "amplitude_unit": "volt",
+                      "time_unit": "second",
+                      "frequency_unit": "hz"
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+              },
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                  "severity": "info",
+                  "message": "sampling specification table is aligned with the shared runtime contract",
+                  "context": {
+                    "sample_rate": 12000.0,
+                    "num_channels": 1,
+                    "channel_layout": "mono"
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_NONUNIFORM_TIME_AXIS",
+                  "severity": "info",
+                  "message": "time axis archive freezes a nonuniform sampling boundary",
+                  "context": {
+                    "sample_count": 8,
+                    "preview": [
+                      0.0,
+                      8.1e-05,
+                      0.000166,
+                      0.000252,
+                      0.000339,
+                      0.000428,
+                      0.000516,
+                      0.000608
+                    ]
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                  "severity": "info",
+                  "message": "unit explanation card is aligned with shared diagnostic tags",
+                  "context": {
+                    "amplitude_unit": "volt",
+                    "time_unit": "second",
+                    "frequency_unit": "hz"
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                  "severity": "info",
+                  "message": "signal object freezes the four formal representation objects as a single carrier",
+                  "context": {
+                    "signal_id": "signal_nonuniform_sensor_jitter",
+                    "domain": "time",
+                    "sample_count": 8
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+            },
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "workflow_bindings": [
+              "signal_object_modeling_and_sampling_boundary_confirmation",
+              "data_ingestion_and_stream_format_loading",
+              "algorithm_selection_and_chain_configuration"
+            ],
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 12000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_NONUNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive freezes a nonuniform sampling boundary",
+                "context": {
+                  "sample_count": 8,
+                  "preview": [
+                    0.0,
+                    8.1e-05,
+                    0.000166,
+                    0.000252,
+                    0.000339,
+                    0.000428,
+                    0.000516,
+                    0.000608
+                  ]
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "volt",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                "severity": "info",
+                "message": "signal object freezes the four formal representation objects as a single carrier",
+                "context": {
+                  "signal_id": "signal_nonuniform_sensor_jitter",
+                  "domain": "time",
+                  "sample_count": 8
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_RESULT_PACK_READY",
+                "severity": "info",
+                "message": "signal result object pack is ready for workspace, scheduler, and project integration",
+                "context": {
+                  "workspace_targets": [
+                    "desktop_shell.workspace",
+                    "task_scheduler",
+                    "project_space"
+                  ]
+                }
+              }
+            ],
+            "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+          }
+        }
+      ]
+    },
+    {
+      "asset_id": "audio_regression_sample",
+      "case_id": "signal_audio_comm_bpsk_burst",
+      "asset_path": "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json",
+      "records": [
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "signal_object",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "signal_id": "signal_audio_comm_bpsk_burst",
+            "name": "signal_audio_comm_bpsk_burst",
+            "domain": "time",
+            "source_kind": "stream_loader",
+            "samples": [
+              1.0,
+              1.0,
+              -1.0,
+              -1.0,
+              1.0,
+              1.0,
+              -1.0,
+              -1.0,
+              -1.0,
+              -1.0,
+              1.0,
+              1.0,
+              -1.0,
+              -1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              16
+            ],
+            "descriptor": {
+              "name": "signal_audio_comm_bpsk_burst",
+              "shape": [
+                16
+              ],
+              "ndim": 1,
+              "size": 16,
+              "dtype": "float64",
+              "strides": [
+                8
+              ],
+              "itemsize": 8,
+              "nbytes": 128,
+              "storage_order": "row_major",
+              "contiguous": true,
+              "writeable": true,
+              "device_kind": "cpu",
+              "device_id": 0,
+              "diagnostics": []
+            },
+            "sampling_spec": {
+              "version_tag": "hala.signal.representation.v1",
+              "sample_rate": 48000.0,
+              "bit_depth": 0,
+              "dtype": "float64",
+              "num_channels": 1,
+              "channel_layout": "mono",
+              "endian": "native",
+              "nyquist_freq": 24000.0,
+              "sample_period": 2.0833333333333333e-05,
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                  "severity": "info",
+                  "message": "sampling specification table is aligned with the shared runtime contract",
+                  "context": {
+                    "sample_rate": 48000.0,
+                    "num_channels": 1,
+                    "channel_layout": "mono"
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+            },
+            "time_axis": {
+              "version_tag": "hala.signal.representation.v1",
+              "start_time": 0.0,
+              "duration_seconds": 0.0003333333333333333,
+              "sample_count": 16,
+              "timebase": "relative",
+              "timestamp_precision": 1e-09,
+              "nonuniform": false,
+              "axis_preview": [],
+              "timestamps": [],
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                  "severity": "info",
+                  "message": "time axis archive uses uniform sampling semantics",
+                  "context": {
+                    "sample_count": 16,
+                    "sample_rate": 48000.0
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/time_axis_archive"
+            },
+            "units": {
+              "version_tag": "hala.signal.representation.v1",
+              "amplitude_unit": "normalized",
+              "time_unit": "second",
+              "frequency_unit": "hz",
+              "amplitude_scale": 1.0,
+              "amplitude_offset": 0.0,
+              "time_scale": 1.0,
+              "frequency_scale": 1.0,
+              "amplitude_label": "normalized",
+              "time_label": "second",
+              "frequency_label": "hz",
+              "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                  "severity": "info",
+                  "message": "unit explanation card is aligned with shared diagnostic tags",
+                  "context": {
+                    "amplitude_unit": "normalized",
+                    "time_unit": "second",
+                    "frequency_unit": "hz"
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+            },
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 48000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive uses uniform sampling semantics",
+                "context": {
+                  "sample_count": 16,
+                  "sample_rate": 48000.0
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "normalized",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                "severity": "info",
+                "message": "signal object freezes the four formal representation objects as a single carrier",
+                "context": {
+                  "signal_id": "signal_audio_comm_bpsk_burst",
+                  "domain": "time",
+                  "sample_count": 16
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "sampling_spec_table",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "sample_rate": 48000.0,
+            "bit_depth": 0,
+            "dtype": "float64",
+            "num_channels": 1,
+            "channel_layout": "mono",
+            "endian": "native",
+            "nyquist_freq": 24000.0,
+            "sample_period": 2.0833333333333333e-05,
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 48000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "time_axis_archive",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "start_time": 0.0,
+            "duration_seconds": 0.0003333333333333333,
+            "sample_count": 16,
+            "timebase": "relative",
+            "timestamp_precision": 1e-09,
+            "nonuniform": false,
+            "axis_preview": [],
+            "timestamps": [],
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive uses uniform sampling semantics",
+                "context": {
+                  "sample_count": 16,
+                  "sample_rate": 48000.0
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/time_axis_archive"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "unit_explanation_card",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "amplitude_unit": "normalized",
+            "time_unit": "second",
+            "frequency_unit": "hz",
+            "amplitude_scale": 1.0,
+            "amplitude_offset": 0.0,
+            "time_scale": 1.0,
+            "frequency_scale": 1.0,
+            "amplitude_label": "normalized",
+            "time_label": "second",
+            "frequency_label": "hz",
+            "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "normalized",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              }
+            ],
+            "schema_version": 1,
+            "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+          }
+        },
+        {
+          "artifact_family": "signal",
+          "artifact_kind": "signal_result_object_pack",
+          "version_tag": "hala.signal.representation.v1",
+          "payload": {
+            "version_tag": "hala.signal.representation.v1",
+            "signal": {
+              "version_tag": "hala.signal.representation.v1",
+              "signal_id": "signal_audio_comm_bpsk_burst",
+              "name": "signal_audio_comm_bpsk_burst",
+              "domain": "time",
+              "source_kind": "stream_loader",
+              "samples": [
+                1.0,
+                1.0,
+                -1.0,
+                -1.0,
+                1.0,
+                1.0,
+                -1.0,
+                -1.0,
+                -1.0,
+                -1.0,
+                1.0,
+                1.0,
+                -1.0,
+                -1.0,
+                1.0,
+                1.0
+              ],
+              "shape": [
+                16
+              ],
+              "descriptor": {
+                "name": "signal_audio_comm_bpsk_burst",
+                "shape": [
+                  16
+                ],
+                "ndim": 1,
+                "size": 16,
+                "dtype": "float64",
+                "strides": [
+                  8
+                ],
+                "itemsize": 8,
+                "nbytes": 128,
+                "storage_order": "row_major",
+                "contiguous": true,
+                "writeable": true,
+                "device_kind": "cpu",
+                "device_id": 0,
+                "diagnostics": []
+              },
+              "sampling_spec": {
+                "version_tag": "hala.signal.representation.v1",
+                "sample_rate": 48000.0,
+                "bit_depth": 0,
+                "dtype": "float64",
+                "num_channels": 1,
+                "channel_layout": "mono",
+                "endian": "native",
+                "nyquist_freq": 24000.0,
+                "sample_period": 2.0833333333333333e-05,
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                    "severity": "info",
+                    "message": "sampling specification table is aligned with the shared runtime contract",
+                    "context": {
+                      "sample_rate": 48000.0,
+                      "num_channels": 1,
+                      "channel_layout": "mono"
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/sampling_spec_table"
+              },
+              "time_axis": {
+                "version_tag": "hala.signal.representation.v1",
+                "start_time": 0.0,
+                "duration_seconds": 0.0003333333333333333,
+                "sample_count": 16,
+                "timebase": "relative",
+                "timestamp_precision": 1e-09,
+                "nonuniform": false,
+                "axis_preview": [],
+                "timestamps": [],
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                    "severity": "info",
+                    "message": "time axis archive uses uniform sampling semantics",
+                    "context": {
+                      "sample_count": 16,
+                      "sample_rate": 48000.0
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/time_axis_archive"
+              },
+              "units": {
+                "version_tag": "hala.signal.representation.v1",
+                "amplitude_unit": "normalized",
+                "time_unit": "second",
+                "frequency_unit": "hz",
+                "amplitude_scale": 1.0,
+                "amplitude_offset": 0.0,
+                "time_scale": 1.0,
+                "frequency_scale": 1.0,
+                "amplitude_label": "normalized",
+                "time_label": "second",
+                "frequency_label": "hz",
+                "interpretation": "Discrete signal amplitude, time and frequency annotations share the runtime-wide diagnostic and unit semantics.",
+                "diagnostics": [
+                  {
+                    "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                    "severity": "info",
+                    "message": "unit explanation card is aligned with shared diagnostic tags",
+                    "context": {
+                      "amplitude_unit": "normalized",
+                      "time_unit": "second",
+                      "frequency_unit": "hz"
+                    }
+                  }
+                ],
+                "schema_version": 1,
+                "asset_path": "signal_link_result_object_pack/unit_explanation_card"
+              },
+              "diagnostics": [
+                {
+                  "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                  "severity": "info",
+                  "message": "sampling specification table is aligned with the shared runtime contract",
+                  "context": {
+                    "sample_rate": 48000.0,
+                    "num_channels": 1,
+                    "channel_layout": "mono"
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                  "severity": "info",
+                  "message": "time axis archive uses uniform sampling semantics",
+                  "context": {
+                    "sample_count": 16,
+                    "sample_rate": 48000.0
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                  "severity": "info",
+                  "message": "unit explanation card is aligned with shared diagnostic tags",
+                  "context": {
+                    "amplitude_unit": "normalized",
+                    "time_unit": "second",
+                    "frequency_unit": "hz"
+                  }
+                },
+                {
+                  "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                  "severity": "info",
+                  "message": "signal object freezes the four formal representation objects as a single carrier",
+                  "context": {
+                    "signal_id": "signal_audio_comm_bpsk_burst",
+                    "domain": "time",
+                    "sample_count": 16
+                  }
+                }
+              ],
+              "schema_version": 1,
+              "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+            },
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "workflow_bindings": [
+              "signal_object_modeling_and_sampling_boundary_confirmation",
+              "data_ingestion_and_stream_format_loading",
+              "algorithm_selection_and_chain_configuration"
+            ],
+            "diagnostics": [
+              {
+                "code": "HALA_SIGNAL_SAMPLING_SPEC_FROZEN",
+                "severity": "info",
+                "message": "sampling specification table is aligned with the shared runtime contract",
+                "context": {
+                  "sample_rate": 48000.0,
+                  "num_channels": 1,
+                  "channel_layout": "mono"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIFORM_TIME_AXIS",
+                "severity": "info",
+                "message": "time axis archive uses uniform sampling semantics",
+                "context": {
+                  "sample_count": 16,
+                  "sample_rate": 48000.0
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_UNIT_CARD_FROZEN",
+                "severity": "info",
+                "message": "unit explanation card is aligned with shared diagnostic tags",
+                "context": {
+                  "amplitude_unit": "normalized",
+                  "time_unit": "second",
+                  "frequency_unit": "hz"
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_OBJECT_FROZEN",
+                "severity": "info",
+                "message": "signal object freezes the four formal representation objects as a single carrier",
+                "context": {
+                  "signal_id": "signal_audio_comm_bpsk_burst",
+                  "domain": "time",
+                  "sample_count": 16
+                }
+              },
+              {
+                "code": "HALA_SIGNAL_RESULT_PACK_READY",
+                "severity": "info",
+                "message": "signal result object pack is ready for workspace, scheduler, and project integration",
+                "context": {
+                  "workspace_targets": [
+                    "desktop_shell.workspace",
+                    "task_scheduler",
+                    "project_space"
+                  ]
+                }
+              }
+            ],
+            "asset_path": "signal_link_result_object_pack/discrete_signal_object"
+          }
+        }
+      ]
+    }
+  ],
+  "performance_profile_asset": "rsrc/hala-signal/performance_profiles/discrete_signal_serialization_baseline.json",
+  "native_contract_surface": {
+    "contract_id": "signal_native_foundation_contract_surface",
+    "required_exports": [
+      "hala_signal_schema_version",
+      "hala_signal_wire_version",
+      "hala_signal_version_tag",
+      "hala_signal_result_object_pack_route",
+      "hala_signal_spectrum_cache_pack_route",
+      "hala_signal_audio_regression_pack_route",
+      "hala_signal_acceptance_report_route",
+      "hala_signal_performance_profile_route",
+      "hala_signal_foundation_manifest_route",
+      "hala_signal_workspace_entry_route",
+      "hala_signal_task_scheduler_route",
+      "hala_signal_project_space_route",
+      "hala_signal_foundation_stage",
+      "hala_signal_public_capability_count",
+      "hala_signal_public_capability",
+      "hala_signal_internal_validation_capability_count",
+      "hala_signal_internal_validation_capability",
+      "hala_signal_integration_target_count",
+      "hala_signal_integration_target",
+      "hala_signal_hardware_lane_count",
+      "hala_signal_hardware_lane",
+      "hala_signal_asset_path_count",
+      "hala_signal_asset_path",
+      "hala_signal_reference_profile_count",
+      "hala_signal_reference_profile",
+      "hala_signal_shared_foundation_alignment_count",
+      "hala_signal_shared_foundation_alignment_get",
+      "hala_signal_formal_object_count",
+      "hala_signal_formal_object_get",
+      "hala_signal_workflow_contract_count",
+      "hala_signal_workflow_contract_get",
+      "hala_signal_acceptance_gate_count",
+      "hala_signal_acceptance_gate_get",
+      "hala_signal_acceptance_case_count",
+      "hala_signal_acceptance_case_get",
+      "hala_signal_template_asset_count",
+      "hala_signal_template_asset_get",
+      "hala_signal_stage_deliverable_count",
+      "hala_signal_stage_deliverable_get",
+      "hala_signal_capability_contract_count",
+      "hala_signal_capability_contract_get",
+      "hala_signal_relationship_contract_count",
+      "hala_signal_relationship_contract_get",
+      "hala_signal_delivery_contract_count",
+      "hala_signal_delivery_contract_get",
+      "hala_signal_user_role_contract_count",
+      "hala_signal_user_role_contract_get",
+      "hala_signal_acceptance_threshold_profile_get",
+      "hala_signal_external_bridge_plan_get",
+      "hala_signal_native_contract_surface_get",
+      "hala_signal_foundation_integrity_report_get",
+      "hala_signal_first_usable_readiness_report_get"
+    ],
+    "parity_sections": [
+      "schema_version",
+      "version_tag",
+      "stage",
+      "native_asset_route_surface",
+      "public_capabilities",
+      "internal_validation_capabilities",
+      "integration_targets",
+      "hardware_evaluation_lanes",
+      "asset_paths",
+      "reference_profiles",
+      "formal_objects",
+      "workflows",
+      "acceptance_gates",
+      "acceptance_cases",
+      "template_assets",
+      "stage_deliverables",
+      "shared_foundation_alignment",
+      "capability_commitments",
+      "relationship_contracts",
+      "delivery_checklist",
+      "user_role_profiles",
+      "acceptance_thresholds",
+      "external_bridge_plan"
+    ],
+    "source_contract_files": [
+      "csrc/signal/hala_signal_object.h",
+      "csrc/signal/signal_object.cpp"
+    ],
+    "rebuild_required_when_missing": true,
+    "diagnostics": [
+      {
+        "code": "HALA_SIGNAL_NATIVE_CONTRACT_SURFACE_FROZEN",
+        "severity": "info",
+        "message": "native signal contract surface freezes the required export set for parity checks and rebuild gates",
+        "context": {
+          "required_export_count": 52,
+          "parity_section_count": 23,
+          "source_contract_files": [
+            "csrc/signal/hala_signal_object.h",
+            "csrc/signal/signal_object.cpp"
+          ]
+        }
+      }
+    ],
+    "version_tag": "hala.signal.representation.v1"
+  },
+  "native_asset_route_surface": {
+    "surface_id": "signal_native_asset_route_surface",
+    "wire_version": 2,
+    "result_object_pack_route": "signal_link_result_object_pack/discrete_signal_object",
+    "spectrum_cache_pack_route": "spectrum_timefreq_cache_pack/discrete_signal_object",
+    "audio_regression_pack_route": "audio_communication_regression_pack/bpsk_frame_baseline",
+    "acceptance_report_route": "regression_samples/signal_acceptance_report",
+    "performance_profile_route": "performance_profiles/discrete_signal_serialization_baseline",
+    "foundation_manifest_route": "foundation_stage_manifest/discrete_signal_representation",
+    "workspace_entry_route": "desktop_shell.workspace/discrete_signal_workspace_entry",
+    "task_scheduler_route": "task_scheduler/discrete_signal_workflow_dispatch",
+    "project_space_route": "project_space/discrete_signal_artifact_entry",
+    "formal_object_routes": {
+      "signal_object": "signal_link_result_object_pack/discrete_signal_object",
+      "sampling_spec_table": "signal_link_result_object_pack/sampling_spec_table",
+      "time_axis_archive": "signal_link_result_object_pack/time_axis_archive",
+      "unit_explanation_card": "signal_link_result_object_pack/unit_explanation_card"
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_SIGNAL_NATIVE_ASSET_ROUTE_SURFACE_FROZEN",
+        "severity": "info",
+        "message": "native signal asset route surface freezes the wire version, formal object carriers and whole-machine logical routes",
+        "context": {
+          "wire_version": 2,
+          "route_count": 13,
+          "formal_object_route_count": 4
+        }
+      }
+    ],
+    "version_tag": "hala.signal.representation.v1"
+  },
+  "native_promotion_helper_surface": {
+    "surface_id": "signal_native_promotion_helper_surface",
+    "loader_entrypoint_ids": [
+      "signal_native_stream_load_file",
+      "signal_native_load_wav_file",
+      "signal_native_load_wav_memory"
+    ],
+    "asset_helper_ids": [
+      "signal_native_load_acceptance_asset",
+      "signal_native_load_formal_object",
+      "signal_native_result_object_pack_for_asset",
+      "signal_native_workspace_records_for_asset",
+      "signal_native_workflow_bundle_for_asset",
+      "signal_native_modeling_workflow_bundle_for_asset",
+      "signal_native_ingestion_workflow_bundle_for_asset",
+      "signal_native_algorithm_workflow_bundle_for_asset"
+    ],
+    "stream_file_helper_ids": [
+      "signal_native_load_formal_object_from_stream_file",
+      "signal_native_result_object_pack_from_stream_file",
+      "signal_native_workspace_records_from_stream_file",
+      "signal_native_workflow_bundle_from_stream_file",
+      "signal_native_modeling_workflow_bundle_from_stream_file",
+      "signal_native_ingestion_workflow_bundle_from_stream_file",
+      "signal_native_algorithm_workflow_bundle_from_stream_file"
+    ],
+    "wav_file_helper_ids": [
+      "signal_native_load_formal_object_from_wav_file",
+      "signal_native_result_object_pack_from_wav_file",
+      "signal_native_workspace_records_from_wav_file",
+      "signal_native_workflow_bundle_from_wav_file",
+      "signal_native_modeling_workflow_bundle_from_wav_file",
+      "signal_native_ingestion_workflow_bundle_from_wav_file",
+      "signal_native_algorithm_workflow_bundle_from_wav_file"
+    ],
+    "wav_memory_helper_ids": [
+      "signal_native_load_formal_object_from_wav_memory",
+      "signal_native_result_object_pack_from_wav_memory",
+      "signal_native_workspace_records_from_wav_memory",
+      "signal_native_workflow_bundle_from_wav_memory",
+      "signal_native_modeling_workflow_bundle_from_wav_memory",
+      "signal_native_ingestion_workflow_bundle_from_wav_memory",
+      "signal_native_algorithm_workflow_bundle_from_wav_memory"
+    ],
+    "formal_object_ids": [
+      "signal_object",
+      "sampling_spec_table",
+      "time_axis_archive",
+      "unit_explanation_card"
+    ],
+    "workflow_ids": [
+      "signal_object_modeling_and_sampling_boundary_confirmation",
+      "data_ingestion_and_stream_format_loading",
+      "algorithm_selection_and_chain_configuration"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_SIGNAL_NATIVE_PROMOTION_HELPER_SURFACE_FROZEN",
+        "severity": "info",
+        "message": "native signal promotion helper surface freezes the asset, stream-file, wav-file and wav-memory helper families",
+        "context": {
+          "loader_entrypoint_count": 3,
+          "asset_helper_count": 8,
+          "stream_file_helper_count": 7,
+          "wav_file_helper_count": 7,
+          "wav_memory_helper_count": 7,
+          "formal_object_count": 4,
+          "workflow_count": 3
+        }
+      }
+    ],
+    "version_tag": "hala.signal.representation.v1"
+  },
+  "native_source_contract_snapshot": {
+    "public_capabilities": [
+      "signal_object",
+      "sampling_spec_table",
+      "time_axis_archive",
+      "unit_explanation_card",
+      "signal_result_object_pack",
+      "signal_spectrum_cache_pack",
+      "foundation_stage_deliverables",
+      "signal_modeling_workflow_bundle",
+      "signal_ingestion_workflow_bundle",
+      "signal_algorithm_workflow_bundle",
+      "signal_acceptance_suite",
+      "signal_acceptance_report",
+      "signal_foundation_freeze",
+      "signal_workspace_entry"
+    ],
+    "internal_validation_capabilities": [
+      "matlab_signal_processing_workflow_reference",
+      "communications_toolbox_result_interpretation_reference",
+      "gnuradio_stream_template_reference",
+      "avx2_fir_iir_batch_evaluation",
+      "avx512_fft_array_batch_evaluation",
+      "cuda_spectrum_radar_batch_evaluation",
+      "signal_external_bridge_plan",
+      "external_format_bridge_exit_plan"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "hardware_evaluation_lanes": [
+      "avx2_fir_iir_batch_evaluation",
+      "avx512_fft_array_batch_evaluation",
+      "cuda_spectrum_radar_batch_evaluation"
+    ],
+    "asset_paths": [
+      "rsrc/hala-signal/assets/discrete_signal_foundation_freeze.json",
+      "rsrc/hala-signal/foundation_freeze.json",
+      "rsrc/hala-signal/foundation_stage_manifest.json",
+      "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+      "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+      "rsrc/hala-signal/regression_samples/sampling_boundary_confirmation.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json",
+      "rsrc/hala-signal/regression_samples/signal_acceptance_report.json",
+      "rsrc/hala-signal/performance_profiles/discrete_signal_serialization_baseline.json",
+      "rsrc/hala-signal/workspace_entry/signal_workspace_entry.json"
+    ],
+    "reference_profiles": [
+      "communications_toolbox_result_interpretation_reference",
+      "gnuradio_stream_template_reference",
+      "matlab_signal_processing_workflow_reference"
+    ]
+  },
+  "external_bridge_plan": {
+    "bridge_id": "signal_external_format_bridge",
+    "active_bridge": "matlab mat import bridge for validation assets only",
+    "scope": [
+      "matlab_mat_bridge"
+    ],
+    "blocks_first_usable": false,
+    "replacement_stage": "first_usable_capability",
+    "replacement_plan": "promote native signal result object and stream loader before first usable capability",
+    "exit_conditions": [
+      "all public acceptance assets roundtrip through native signal object packages only",
+      "native_signal_result_object_pack_roundtrip"
+    ],
+    "commitment": "internal_validation",
+    "diagnostics": [
+      {
+        "code": "HALA_SIGNAL_EXTERNAL_BRIDGE_SCOPE",
+        "severity": "warning",
+        "message": "temporary external signal bridges remain limited to validation and asset migration lanes",
+        "context": {
+          "scope": "matlab mat import bridge for validation assets only"
+        }
+      },
+      {
+        "code": "HALA_SIGNAL_EXTERNAL_BRIDGE_REPLACEMENT",
+        "severity": "info",
+        "message": "native signal object and stream loader promotion is the required replacement path",
+        "context": {
+          "replacement_plan": "promote native signal result object and stream loader before first usable capability"
+        }
+      },
+      {
+        "code": "HALA_SIGNAL_EXTERNAL_BRIDGE_EXIT",
+        "severity": "info",
+        "message": "external bridges must exit once all public assets roundtrip through the native signal packages",
+        "context": {
+          "exit_condition": "all public acceptance assets roundtrip through native signal object packages only"
+        }
+      }
+    ],
+    "version_tag": "hala.signal.representation.v1"
+  },
+  "shared_foundation_alignment": {
+    "runtime_error_model": "hala.core.foundation.DiagnosticRecord",
+    "allocator_and_object_pool": "reuse shared contiguous numpy or native array storage without private cache semantics",
+    "array_tensor_sparse_container": "reuse dense descriptor and array diagnostics for signal containers",
+    "numeric_special_core": "reuse shared numeric helpers for window, spectrum and unit normalization"
+  },
+  "formal_object_routes": {
+    "signal_object": "signal_link_result_object_pack/discrete_signal_object",
+    "sampling_spec_table": "signal_link_result_object_pack/sampling_spec_table",
+    "time_axis_archive": "signal_link_result_object_pack/time_axis_archive",
+    "unit_explanation_card": "signal_link_result_object_pack/unit_explanation_card"
+  },
+  "workflow_ids": [
+    "signal_object_modeling_and_sampling_boundary_confirmation",
+    "data_ingestion_and_stream_format_loading",
+    "algorithm_selection_and_chain_configuration"
+  ],
+  "reference_profiles": [
+    "communications_toolbox_result_interpretation_reference",
+    "gnuradio_stream_template_reference",
+    "matlab_signal_processing_workflow_reference"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "delivery_ids": [
+    "functional_delivery_bundle",
+    "performance_delivery_bundle",
+    "diagnostic_delivery_bundle",
+    "documentation_delivery_bundle",
+    "template_delivery_bundle",
+    "public_sample_delivery_bundle"
+  ],
+  "user_role_ids": [
+    "signal_algorithm_engineer",
+    "signal_application_researcher"
+  ],
+  "delivery_coverage": {
+    "functionality": [
+      "rsrc/hala-signal/assets/discrete_signal_foundation_freeze.json",
+      "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+      "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json"
+    ],
+    "performance": [
+      "rsrc/hala-signal/performance_profiles/discrete_signal_serialization_baseline.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json",
+      "avx2_fir_iir_batch_evaluation",
+      "avx512_fft_array_batch_evaluation",
+      "cuda_spectrum_radar_batch_evaluation"
+    ],
+    "diagnostics": [
+      "rsrc/hala-signal/foundation_freeze.json",
+      "rsrc/hala-signal/regression_samples/signal_acceptance_report.json"
+    ],
+    "documentation": [
+      "rsrc/hala-signal/assets/discrete_signal_foundation_freeze.json",
+      "rsrc/hala-signal/foundation_freeze.json",
+      "rsrc/hala-signal/foundation_stage_manifest.json",
+      "rsrc/hala-signal/workspace_entry/signal_workspace_entry.json"
+    ],
+    "templates": [
+      "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+      "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json",
+      "rsrc/hala-signal/performance_profiles/discrete_signal_serialization_baseline.json"
+    ],
+    "public_samples": [
+      "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+      "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+      "rsrc/hala-signal/regression_samples/sampling_boundary_confirmation.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json"
+    ],
+    "public_capabilities": [
+      "signal_object",
+      "sampling_spec_table",
+      "time_axis_archive",
+      "unit_explanation_card",
+      "signal_result_object_pack",
+      "signal_spectrum_cache_pack",
+      "foundation_stage_deliverables",
+      "signal_modeling_workflow_bundle",
+      "signal_ingestion_workflow_bundle",
+      "signal_algorithm_workflow_bundle",
+      "signal_acceptance_suite",
+      "signal_acceptance_report",
+      "signal_foundation_freeze",
+      "signal_workspace_entry"
+    ],
+    "internal_validation_capabilities": [
+      "matlab_signal_processing_workflow_reference",
+      "communications_toolbox_result_interpretation_reference",
+      "gnuradio_stream_template_reference",
+      "avx2_fir_iir_batch_evaluation",
+      "avx512_fft_array_batch_evaluation",
+      "cuda_spectrum_radar_batch_evaluation",
+      "signal_external_bridge_plan",
+      "external_format_bridge_exit_plan"
+    ]
+  },
+  "foundation_integrity_report": {
+    "report_id": "signal_foundation_integrity_report",
+    "passes": true,
+    "issues": [],
+    "checked_workflows": [
+      "signal_object_modeling_and_sampling_boundary_confirmation",
+      "data_ingestion_and_stream_format_loading",
+      "algorithm_selection_and_chain_configuration"
+    ],
+    "checked_native_contract_exports": [
+      "hala_signal_schema_version",
+      "hala_signal_wire_version",
+      "hala_signal_version_tag",
+      "hala_signal_result_object_pack_route",
+      "hala_signal_spectrum_cache_pack_route",
+      "hala_signal_audio_regression_pack_route",
+      "hala_signal_acceptance_report_route",
+      "hala_signal_performance_profile_route",
+      "hala_signal_foundation_manifest_route",
+      "hala_signal_workspace_entry_route",
+      "hala_signal_task_scheduler_route",
+      "hala_signal_project_space_route",
+      "hala_signal_foundation_stage",
+      "hala_signal_public_capability_count",
+      "hala_signal_public_capability",
+      "hala_signal_internal_validation_capability_count",
+      "hala_signal_internal_validation_capability",
+      "hala_signal_integration_target_count",
+      "hala_signal_integration_target",
+      "hala_signal_hardware_lane_count",
+      "hala_signal_hardware_lane",
+      "hala_signal_asset_path_count",
+      "hala_signal_asset_path",
+      "hala_signal_reference_profile_count",
+      "hala_signal_reference_profile",
+      "hala_signal_shared_foundation_alignment_count",
+      "hala_signal_shared_foundation_alignment_get",
+      "hala_signal_formal_object_count",
+      "hala_signal_formal_object_get",
+      "hala_signal_workflow_contract_count",
+      "hala_signal_workflow_contract_get",
+      "hala_signal_acceptance_gate_count",
+      "hala_signal_acceptance_gate_get",
+      "hala_signal_acceptance_case_count",
+      "hala_signal_acceptance_case_get",
+      "hala_signal_template_asset_count",
+      "hala_signal_template_asset_get",
+      "hala_signal_stage_deliverable_count",
+      "hala_signal_stage_deliverable_get",
+      "hala_signal_capability_contract_count",
+      "hala_signal_capability_contract_get",
+      "hala_signal_relationship_contract_count",
+      "hala_signal_relationship_contract_get",
+      "hala_signal_delivery_contract_count",
+      "hala_signal_delivery_contract_get",
+      "hala_signal_user_role_contract_count",
+      "hala_signal_user_role_contract_get",
+      "hala_signal_acceptance_threshold_profile_get",
+      "hala_signal_external_bridge_plan_get",
+      "hala_signal_native_contract_surface_get",
+      "hala_signal_foundation_integrity_report_get",
+      "hala_signal_first_usable_readiness_report_get"
+    ],
+    "checked_native_parity_sections": [
+      "schema_version",
+      "version_tag",
+      "stage",
+      "native_asset_route_surface",
+      "public_capabilities",
+      "internal_validation_capabilities",
+      "integration_targets",
+      "hardware_evaluation_lanes",
+      "asset_paths",
+      "reference_profiles",
+      "formal_objects",
+      "workflows",
+      "acceptance_gates",
+      "acceptance_cases",
+      "template_assets",
+      "stage_deliverables",
+      "shared_foundation_alignment",
+      "capability_commitments",
+      "relationship_contracts",
+      "delivery_checklist",
+      "user_role_profiles",
+      "acceptance_thresholds",
+      "external_bridge_plan"
+    ],
+    "checked_native_asset_route_keys": [
+      "result_object_pack_route",
+      "spectrum_cache_pack_route",
+      "audio_regression_pack_route",
+      "acceptance_report_route",
+      "performance_profile_route",
+      "foundation_manifest_route",
+      "workspace_entry_route",
+      "task_scheduler_route",
+      "project_space_route"
+    ],
+    "checked_native_wire_version": 2,
+    "checked_native_source_contract_files": [
+      "csrc/signal/hala_signal_object.h",
+      "csrc/signal/signal_object.cpp"
+    ],
+    "checked_native_source_snapshot_sections": [
+      "public_capabilities",
+      "internal_validation_capabilities",
+      "integration_targets",
+      "hardware_evaluation_lanes",
+      "asset_paths",
+      "reference_profiles"
+    ],
+    "native_source_mismatched_sections": [],
+    "checked_shared_foundation_alignment_keys": [
+      "allocator_and_object_pool",
+      "array_tensor_sparse_container",
+      "numeric_special_core",
+      "runtime_error_model"
+    ],
+    "checked_relationship_ids": [
+      "modeling_workflow_direct_service",
+      "ingestion_workflow_direct_service",
+      "algorithm_workflow_direct_service",
+      "matlab_signal_processing_toolbox_reference",
+      "matlab_communications_toolbox_reference",
+      "gnuradio_reference",
+      "unified_runtime_error_model_dependency",
+      "unified_allocator_dependency",
+      "array_tensor_container_dependency",
+      "numeric_special_core_dependency"
+    ],
+    "checked_reference_profiles": [
+      "communications_toolbox_result_interpretation_reference",
+      "gnuradio_stream_template_reference",
+      "matlab_signal_processing_workflow_reference"
+    ],
+    "checked_delivery_categories": [
+      "functionality",
+      "performance",
+      "diagnostics",
+      "documentation",
+      "templates",
+      "public_samples"
+    ],
+    "checked_external_bridge_scope": [
+      "matlab_mat_bridge"
+    ],
+    "checked_external_bridge_exit_conditions": [
+      "all public acceptance assets roundtrip through native signal object packages only",
+      "native_signal_result_object_pack_roundtrip"
+    ],
+    "checked_template_count": 4,
+    "required_formal_object_ids": [
+      "signal_object",
+      "sampling_spec_table",
+      "time_axis_archive",
+      "unit_explanation_card"
+    ],
+    "required_asset_routes": [
+      "rsrc/hala-signal/assets/discrete_signal_foundation_freeze.json",
+      "rsrc/hala-signal/foundation_freeze.json",
+      "rsrc/hala-signal/foundation_stage_manifest.json",
+      "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+      "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+      "rsrc/hala-signal/regression_samples/sampling_boundary_confirmation.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json",
+      "rsrc/hala-signal/regression_samples/signal_acceptance_report.json",
+      "rsrc/hala-signal/performance_profiles/discrete_signal_serialization_baseline.json",
+      "rsrc/hala-signal/workspace_entry/signal_workspace_entry.json"
+    ],
+    "public_sample_case_ids": [
+      "signal_teaching_sine_8k",
+      "signal_research_multitone_fft",
+      "signal_nonuniform_sensor_jitter",
+      "signal_audio_comm_bpsk_burst"
+    ],
+    "delivery_count": 6,
+    "stage_deliverable_count": 8,
+    "reference_profile_count": 3,
+    "integration_target_count": 3,
+    "version_tag": "hala.signal.representation.v1"
+  },
+  "first_usable_readiness_report": {
+    "report_id": "signal_first_usable_readiness_report",
+    "current_stage": "foundation_freeze",
+    "target_stage": "first_usable_capability",
+    "target_stage_focus": "promote native signal result object and stream loader before first usable capability",
+    "status": "ready",
+    "foundation_integrity_passes": true,
+    "acceptance_all_passed": true,
+    "public_capability_count": 14,
+    "internal_validation_capability_count": 8,
+    "deliverable_count": 8,
+    "integration_target_count": 3,
+    "reference_profile_count": 3,
+    "hardware_evaluation_lane_count": 3,
+    "native_promotion_evidence": {
+      "report_id": "signal_native_public_roundtrip_report",
+      "case_reports": [
+        {
+          "case_id": "signal_teaching_sine_8k",
+          "asset_path": "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+          "public": true,
+          "sample_rate": 8000.0,
+          "sample_count": 8,
+          "num_channels": 1,
+          "serialized_bytes": 484,
+          "roundtrip_relative_error": 0.0,
+          "metadata_stable": true,
+          "passed": true,
+          "diagnostics": [
+            {
+              "code": "HALA_SIGNAL_NATIVE_ROUNDTRIP_RESULT",
+              "severity": "info",
+              "message": "native signal roundtrip preserved the frozen acceptance case",
+              "context": {
+                "case_id": "signal_teaching_sine_8k",
+                "serialized_bytes": 484,
+                "roundtrip_relative_error": 0.0,
+                "tolerance": 1e-12
+              }
+            }
+          ],
+          "version_tag": "hala.signal.representation.v1"
+        },
+        {
+          "case_id": "signal_research_multitone_fft",
+          "asset_path": "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+          "public": true,
+          "sample_rate": 16000.0,
+          "sample_count": 16,
+          "num_channels": 1,
+          "serialized_bytes": 548,
+          "roundtrip_relative_error": 0.0,
+          "metadata_stable": true,
+          "passed": true,
+          "diagnostics": [
+            {
+              "code": "HALA_SIGNAL_NATIVE_ROUNDTRIP_RESULT",
+              "severity": "info",
+              "message": "native signal roundtrip preserved the frozen acceptance case",
+              "context": {
+                "case_id": "signal_research_multitone_fft",
+                "serialized_bytes": 548,
+                "roundtrip_relative_error": 0.0,
+                "tolerance": 1e-12
+              }
+            }
+          ],
+          "version_tag": "hala.signal.representation.v1"
+        },
+        {
+          "case_id": "signal_nonuniform_sensor_jitter",
+          "asset_path": "rsrc/hala-signal/regression_samples/sampling_boundary_confirmation.json",
+          "public": true,
+          "sample_rate": 12000.0,
+          "sample_count": 8,
+          "num_channels": 1,
+          "serialized_bytes": 548,
+          "roundtrip_relative_error": 0.0,
+          "metadata_stable": true,
+          "passed": true,
+          "diagnostics": [
+            {
+              "code": "HALA_SIGNAL_NATIVE_ROUNDTRIP_RESULT",
+              "severity": "info",
+              "message": "native signal roundtrip preserved the frozen acceptance case",
+              "context": {
+                "case_id": "signal_nonuniform_sensor_jitter",
+                "serialized_bytes": 548,
+                "roundtrip_relative_error": 0.0,
+                "tolerance": 1e-12
+              }
+            }
+          ],
+          "version_tag": "hala.signal.representation.v1"
+        },
+        {
+          "case_id": "signal_audio_comm_bpsk_burst",
+          "asset_path": "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json",
+          "public": true,
+          "sample_rate": 48000.0,
+          "sample_count": 16,
+          "num_channels": 1,
+          "serialized_bytes": 548,
+          "roundtrip_relative_error": 0.0,
+          "metadata_stable": true,
+          "passed": true,
+          "diagnostics": [
+            {
+              "code": "HALA_SIGNAL_NATIVE_ROUNDTRIP_RESULT",
+              "severity": "info",
+              "message": "native signal roundtrip preserved the frozen acceptance case",
+              "context": {
+                "case_id": "signal_audio_comm_bpsk_burst",
+                "serialized_bytes": 548,
+                "roundtrip_relative_error": 0.0,
+                "tolerance": 1e-12
+              }
+            }
+          ],
+          "version_tag": "hala.signal.representation.v1"
+        }
+      ],
+      "max_roundtrip_relative_error": 0.0,
+      "max_serialized_bytes": 548,
+      "passed": true,
+      "diagnostics": [
+        {
+          "code": "HALA_SIGNAL_NATIVE_PUBLIC_ROUNDTRIP",
+          "severity": "info",
+          "message": "native signal roundtrip covers every requested frozen public sample",
+          "context": {
+            "case_count": 4,
+            "max_roundtrip_relative_error": 0.0,
+            "max_serialized_bytes": 548,
+            "public_only": true
+          }
+        }
+      ],
+      "version_tag": "hala.signal.representation.v1"
+    },
+    "pending_promotion_capability_ids": [],
+    "blocking_bridge_ids": [],
+    "missing_delivery_categories": [],
+    "blocking_reasons": [],
+    "version_tag": "hala.signal.representation.v1"
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_SIGNAL_WORKSPACE_ENTRY_FROZEN",
+      "severity": "info",
+      "message": "discrete signal workspace entry is frozen for desktop shell, task scheduler and project routing",
+      "context": {
+        "public_sample_count": 4,
+        "acceptance_report_asset": "rsrc/hala-signal/regression_samples/signal_acceptance_report.json",
+        "native_contract_export_count": 52,
+        "native_source_contract_section_count": 6,
+        "shared_foundation_alignment_count": 4,
+        "ready_delivery_count": 6,
+        "foundation_integrity_passes": true,
+        "first_usable_status": "ready"
+      }
+    }
+  ]
+}

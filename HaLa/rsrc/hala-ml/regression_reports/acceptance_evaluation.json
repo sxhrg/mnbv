@@ -1,0 +1,123 @@
+{
+  "asset_path": "regression_reports/acceptance_evaluation.json",
+  "diagnostic_count": 10,
+  "diagnostics": [
+    {
+      "code": "HALA_ML_AUTODIFF_EXPERIMENT_SAMPLE",
+      "context": {
+        "sample_id": "autodiff_experiment_boundary_confirmation"
+      },
+      "message": "experiment-boundary sample is frozen as a public object-modeling and task-boundary asset",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_INGRESS_SAMPLE",
+      "context": {
+        "sample_id": "autodiff_data_ingress_sample_loading"
+      },
+      "message": "data-ingress sample is frozen as a public asset-loading and trace-routing asset",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_PUBLIC_SAMPLE",
+      "context": {
+        "sample_id": "autodiff_teaching_sample"
+      },
+      "message": "teaching sample is frozen as a public regression and onboarding asset",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_RESEARCH_SAMPLE",
+      "context": {
+        "sample_id": "computation_graph_execution_graph_reproduction"
+      },
+      "message": "research reproduction sample is frozen as a public execution-graph comparison asset",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 1.0,
+        "comparator": ">=",
+        "gate_id": "formal_object_coverage",
+        "metric_id": "formal_object_coverage_ratio",
+        "threshold": 1.0
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 1.0,
+        "comparator": ">=",
+        "gate_id": "required_workflow_coverage",
+        "metric_id": "required_workflow_coverage_ratio",
+        "threshold": 1.0
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 3.92785907131e-10,
+        "comparator": "<=",
+        "gate_id": "derivative_consistency_relative_error",
+        "metric_id": "max_relative_error",
+        "threshold": 1e-06
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 8.73612293617e-12,
+        "comparator": "<=",
+        "gate_id": "derivative_consistency_absolute_error",
+        "metric_id": "max_absolute_error",
+        "threshold": 1e-08
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 1.0,
+        "comparator": ">=",
+        "gate_id": "frozen_baseline_throughput",
+        "metric_id": "normalized_throughput_to_frozen_baseline",
+        "threshold": 1.0
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_SUITE_PASSED",
+      "context": {
+        "failing_gate_ids": [],
+        "sample_count": 4
+      },
+      "message": "tensor autodiff acceptance suite passed",
+      "severity": "info"
+    }
+  ],
+  "evaluated_sample_count": 4,
+  "failing_gate_count": 0,
+  "failing_gate_ids": [],
+  "functional_completeness_passed": true,
+  "metrics": {
+    "formal_object_coverage_ratio": 1.0,
+    "max_absolute_error": 8.73612293617e-12,
+    "max_relative_error": 3.92785907131e-10,
+    "normalized_throughput_to_frozen_baseline": 1.0,
+    "required_workflow_coverage_ratio": 1.0
+  },
+  "numerical_stability_passed": true,
+  "passed": true,
+  "performance_ceiling_passed": true,
+  "schema_version": 1,
+  "version_tag": "hala.ml.autodiff.foundation.v1"
+}

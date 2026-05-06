@@ -1,0 +1,77 @@
+{
+  "entry_id": "workspace_entry.numeric_units_foundation",
+  "integration_targets": [
+    "publish_distribution",
+    "desktop_shell_workspace",
+    "task_scheduler"
+  ],
+  "formal_object_entry_routes": {
+    "publish_distribution": {
+      "unit_system_registry": "hala://distribution/numeric/units/unit_system_registry",
+      "dimension_constraint_card": "hala://distribution/numeric/units/dimension_constraint_card",
+      "auto_conversion_record": "hala://distribution/numeric/units/auto_conversion_record",
+      "violation_diagnostic_evidence": "hala://distribution/numeric/units/violation_diagnostic_evidence"
+    },
+    "desktop_shell_workspace": {
+      "unit_system_registry": "hala://desktop/numeric/units/unit_system_registry",
+      "dimension_constraint_card": "hala://desktop/numeric/units/dimension_constraint_card",
+      "auto_conversion_record": "hala://desktop/numeric/units/auto_conversion_record",
+      "violation_diagnostic_evidence": "hala://desktop/numeric/units/violation_diagnostic_evidence"
+    },
+    "task_scheduler": {
+      "unit_system_registry": "hala://scheduler/numeric/units/unit_system_registry",
+      "dimension_constraint_card": "hala://scheduler/numeric/units/dimension_constraint_card",
+      "auto_conversion_record": "hala://scheduler/numeric/units/auto_conversion_record",
+      "violation_diagnostic_evidence": "hala://scheduler/numeric/units/violation_diagnostic_evidence"
+    }
+  },
+  "route_contracts": [
+    {
+      "route_id": "units_publish_distribution_contract",
+      "target_surface": "publish_distribution",
+      "required_objects": [
+        "unit_system_registry",
+        "dimension_constraint_card",
+        "auto_conversion_record",
+        "violation_diagnostic_evidence"
+      ],
+      "asset_bundle": "distribution_manifest.units_foundation",
+      "summary": "offline distribution must ship the unit registry, constraint cards, conversion audit, and violation evidence with stable ids and template references"
+    },
+    {
+      "route_id": "units_desktop_workspace_contract",
+      "target_surface": "desktop_shell_workspace",
+      "required_objects": [
+        "unit_system_registry",
+        "dimension_constraint_card"
+      ],
+      "asset_bundle": "help_template.units_foundation",
+      "summary": "desktop workspace must surface canonical unit selection and dimension-constraint guidance as first-class input-normalization assets"
+    },
+    {
+      "route_id": "units_task_scheduler_contract",
+      "target_surface": "task_scheduler",
+      "required_objects": [
+        "dimension_constraint_card",
+        "auto_conversion_record",
+        "violation_diagnostic_evidence"
+      ],
+      "asset_bundle": "numeric_result_pack.units_foundation",
+      "summary": "task scheduler must preserve conversion audit and violation diagnostics so batch runs remain reproducible and reviewable"
+    }
+  ],
+  "template_assets": [
+    "units_float_model_teaching_template",
+    "units_error_propagation_repro_template"
+  ],
+  "public_sample_packages": [
+    "units_public_samples"
+  ],
+  "distribution_manifests": [
+    "distribution_manifest.units_foundation"
+  ],
+  "public_sample_ids": [
+    "float_model_units_teaching_sample",
+    "error_propagation_units_repro_sample"
+  ]
+}

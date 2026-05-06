@@ -1,0 +1,723 @@
+{
+  "acceptance_gates": [
+    {
+      "actual": 0.0,
+      "comparator": "<=",
+      "dimension": "numerical_stability",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_impulse_response_sample.json"
+      ],
+      "gate_id": "fft_impulse_response_error",
+      "metric_id": "impulse_magnitude_max_error",
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "abs_error"
+    },
+    {
+      "actual": 2.220446049250313e-16,
+      "comparator": "<=",
+      "dimension": "numerical_stability",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_roundtrip_reference_sample.json"
+      ],
+      "gate_id": "fft_roundtrip_error",
+      "metric_id": "roundtrip_max_error",
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "abs_error"
+    },
+    {
+      "actual": 0.0,
+      "comparator": "<=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json"
+      ],
+      "gate_id": "fft_power_spectrum_peak_alignment",
+      "metric_id": "power_spectrum_peak_frequency_error_hz",
+      "passed": true,
+      "threshold": 0.5,
+      "unit": "Hz"
+    }
+  ],
+  "acceptance_report": {
+    "diagnostics": [
+      {
+        "code": "HALA_FFT_ACCEPTANCE_GATES_PASSED",
+        "context": {
+          "gate_count": 3
+        },
+        "message": "fft foundation-freeze acceptance gates matched the frozen thresholds",
+        "severity": "info"
+      }
+    ],
+    "metrics": {
+      "impulse_magnitude_max_error": 0.0,
+      "power_spectrum_peak_frequency_error_hz": 0.0,
+      "roundtrip_max_error": 2.220446049250313e-16
+    },
+    "passed": true
+  },
+  "acceptance_samples": [
+    {
+      "asset_path": "src/hala/fft/assets/fft_impulse_response_sample.json",
+      "gate_ids": [
+        "fft_impulse_response_error"
+      ],
+      "reference_profile": "matlab_communications_toolbox_reference_only_lane",
+      "sample_id": "fft_impulse_response",
+      "title": "Impulse spectrum reference",
+      "workflow_ids": [
+        "data_ingestion_and_stream_format_loading"
+      ],
+      "workflow_role": "stream_ingress_reference"
+    },
+    {
+      "asset_path": "src/hala/fft/assets/fft_roundtrip_reference_sample.json",
+      "gate_ids": [
+        "fft_roundtrip_error"
+      ],
+      "reference_profile": "matlab_communications_toolbox_reference_only_lane",
+      "sample_id": "fft_roundtrip_reference",
+      "title": "Roundtrip reconstruction reference",
+      "workflow_ids": [
+        "algorithm_selection_and_chain_configuration"
+      ],
+      "workflow_role": "algorithm_chain_regression"
+    },
+    {
+      "asset_path": "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json",
+      "gate_ids": [
+        "fft_power_spectrum_peak_alignment"
+      ],
+      "reference_profile": "matlab_communications_toolbox_reference_only_lane",
+      "sample_id": "fft_single_tone_power_spectrum",
+      "title": "Single-tone power spectrum reference",
+      "workflow_ids": [
+        "execution_scheduling_and_realtime_pipeline_running"
+      ],
+      "workflow_role": "realtime_pipeline_peak_validation"
+    }
+  ],
+  "asset_manifest": {
+    "foundation_freeze": "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+    "public_sample:fft_impulse_response": "src/hala/fft/assets/fft_impulse_response_sample.json",
+    "public_sample:fft_roundtrip_reference": "src/hala/fft/assets/fft_roundtrip_reference_sample.json",
+    "public_sample:fft_single_tone_power_spectrum": "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json",
+    "workspace_entry": "src/hala/fft/assets/fft_workspace_entry.json"
+  },
+  "asset_paths": [
+    "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+    "src/hala/fft/assets/fft_workspace_entry.json",
+    "src/hala/fft/assets/fft_impulse_response_sample.json",
+    "src/hala/fft/assets/fft_roundtrip_reference_sample.json",
+    "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json",
+    "src/hala/fft/assets/fft_foundation_packet.json"
+  ],
+  "capability_commitments": [
+    {
+      "capability_id": "fft_foundation_freeze",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "display_name": "FFT Foundation Freeze",
+      "disposition": "frozen_public",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+        "src/hala/fft/assets/fft_workspace_entry.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "mainline_decision_stage": "foundation_freeze",
+      "served_workflows": [
+        "data_ingestion_and_stream_format_loading",
+        "algorithm_selection_and_chain_configuration",
+        "execution_scheduling_and_realtime_pipeline_running"
+      ]
+    },
+    {
+      "capability_id": "workflow_data_ingestion_and_stream_format_loading",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "display_name": "FFT Stream Ingress Workflow",
+      "disposition": "frozen_public",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_impulse_response_sample.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "project_space"
+      ],
+      "mainline_decision_stage": "foundation_freeze",
+      "served_workflows": [
+        "data_ingestion_and_stream_format_loading"
+      ]
+    },
+    {
+      "capability_id": "workflow_algorithm_selection_and_chain_configuration",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "display_name": "FFT Chain Configuration Workflow",
+      "disposition": "frozen_public",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_roundtrip_reference_sample.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "project_space"
+      ],
+      "mainline_decision_stage": "foundation_freeze",
+      "served_workflows": [
+        "algorithm_selection_and_chain_configuration"
+      ]
+    },
+    {
+      "capability_id": "workflow_execution_scheduling_and_realtime_pipeline_running",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "display_name": "FFT Realtime Pipeline Workflow",
+      "disposition": "frozen_public",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "mainline_decision_stage": "foundation_freeze",
+      "served_workflows": [
+        "execution_scheduling_and_realtime_pipeline_running"
+      ]
+    },
+    {
+      "capability_id": "fft_foundation_packet_compatibility_alias",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "display_name": "FFT Legacy Packet Alias",
+      "disposition": "compatibility_alias",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_foundation_packet.json"
+      ],
+      "integration_targets": [],
+      "mainline_decision_stage": "foundation_freeze",
+      "served_workflows": [
+        "data_ingestion_and_stream_format_loading",
+        "algorithm_selection_and_chain_configuration",
+        "execution_scheduling_and_realtime_pipeline_running"
+      ]
+    }
+  ],
+  "compatibility_alias_assets": {
+    "fft_foundation_packet": "src/hala/fft/assets/fft_foundation_packet.json"
+  },
+  "compatibility_aliases": {
+    "fft_foundation_manifest": "fft_foundation_freeze_manifest",
+    "fft_foundation_packet": "fft_foundation_freeze",
+    "foundation_packet": "foundation_freeze"
+  },
+  "delivery_checklist": [
+    {
+      "acceptance_gates": [
+        "fft_impulse_response_error",
+        "fft_roundtrip_error"
+      ],
+      "asset_paths": [
+        "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+        "src/hala/fft/assets/fft_workspace_entry.json"
+      ],
+      "category": "functionality",
+      "commitment": "public_mainline",
+      "delivery_id": "fft_delivery_functionality",
+      "ready": true,
+      "summary": "formal objects, workflows, and capability commitments are frozen on the existing FFT surface"
+    },
+    {
+      "acceptance_gates": [
+        "fft_power_spectrum_peak_alignment"
+      ],
+      "asset_paths": [
+        "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json"
+      ],
+      "category": "performance",
+      "commitment": "public_mainline",
+      "delivery_id": "fft_delivery_performance",
+      "ready": true,
+      "summary": "scalar peak-alignment baseline is frozen for pipeline and scheduling discussions without widening the algorithm lane"
+    },
+    {
+      "acceptance_gates": [
+        "fft_impulse_response_error",
+        "fft_roundtrip_error",
+        "fft_power_spectrum_peak_alignment"
+      ],
+      "asset_paths": [
+        "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+        "src/hala/fft/assets/fft_workspace_entry.json"
+      ],
+      "category": "diagnostics",
+      "commitment": "public_mainline",
+      "delivery_id": "fft_delivery_diagnostics",
+      "ready": true,
+      "summary": "acceptance diagnostics are frozen around impulse, roundtrip, and peak-alignment evidence"
+    },
+    {
+      "acceptance_gates": [],
+      "asset_paths": [
+        "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+        "src/hala/fft/assets/fft_workspace_entry.json"
+      ],
+      "category": "documentation",
+      "commitment": "public_mainline",
+      "delivery_id": "fft_delivery_documentation",
+      "ready": true,
+      "summary": "foundation-freeze and workspace entry documents now describe the public FFT contract instead of the packet-era surface"
+    },
+    {
+      "acceptance_gates": [],
+      "asset_paths": [
+        "src/hala/fft/assets/fft_workspace_entry.json"
+      ],
+      "category": "templates",
+      "commitment": "public_mainline",
+      "delivery_id": "fft_delivery_templates",
+      "ready": true,
+      "summary": "workflow templates stay implicit in the frozen workspace entry until first-usable promotion"
+    },
+    {
+      "acceptance_gates": [
+        "fft_impulse_response_error",
+        "fft_roundtrip_error",
+        "fft_power_spectrum_peak_alignment"
+      ],
+      "asset_paths": [
+        "src/hala/fft/assets/fft_impulse_response_sample.json",
+        "src/hala/fft/assets/fft_roundtrip_reference_sample.json",
+        "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json"
+      ],
+      "category": "public_samples",
+      "commitment": "public_mainline",
+      "delivery_id": "fft_delivery_public_samples",
+      "ready": true,
+      "summary": "three public samples freeze the ingress, chain configuration, and realtime pipeline story without adding new algorithms"
+    }
+  ],
+  "delivery_coverage": {
+    "diagnostics": true,
+    "documentation": true,
+    "functionality": true,
+    "internal_validation_capabilities": [
+      "fft_foundation_packet",
+      "fft_foundation_manifest",
+      "fft_asset",
+      "fft_assets",
+      "fft_generated_assets",
+      "fft_compare_generated_to_shipped_assets"
+    ],
+    "performance": true,
+    "public_capabilities": [
+      "fft_surface_packet",
+      "fft_foundation_freeze",
+      "fft_foundation_freeze_manifest",
+      "fft_workspace_entry",
+      "fft_asset_manifest",
+      "fft_load_formal_asset",
+      "fft_acceptance_gates",
+      "fft_acceptance_samples",
+      "fft_acceptance_report",
+      "fft_capability_commitments",
+      "fft_relationship_matrix",
+      "fft_delivery_checklist",
+      "fft_delivery_coverage",
+      "fft_reference_profiles",
+      "fft_shared_foundation_alignment",
+      "power_spectrum",
+      "spectrogram",
+      "hilbert"
+    ],
+    "public_samples": true,
+    "templates": true
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FFT_REFERENCE_LANE_IS_REFERENCE_ONLY",
+      "context": {
+        "reference_lane": "MATLAB Communications Toolbox"
+      },
+      "message": "MATLAB Communications Toolbox is frozen as a reference-only lane for FFT and spectral analysis",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FFT_COMPATIBILITY_ALIASES_CONTAINED",
+      "context": {
+        "asset_names": [
+          "foundation_freeze",
+          "public_sample:fft_impulse_response",
+          "public_sample:fft_roundtrip_reference",
+          "public_sample:fft_single_tone_power_spectrum",
+          "workspace_entry"
+        ]
+      },
+      "message": "legacy packet aliases are retained only for compatibility and not advertised as the formal public surface",
+      "severity": "info"
+    }
+  ],
+  "formal_objects": [
+    {
+      "asset_path": "fft_signal_frame",
+      "commitment": "public_mainline",
+      "display_name": "FFT Signal Frame",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "fft_signal_frame",
+      "required_by_workflows": [
+        "data_ingestion_and_stream_format_loading",
+        "execution_scheduling_and_realtime_pipeline_running"
+      ],
+      "schema_version": 1,
+      "version_semantics": "hala.fft.foundation.v1"
+    },
+    {
+      "asset_path": "fft_stream_format_record",
+      "commitment": "public_mainline",
+      "display_name": "FFT Stream Format Record",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "fft_stream_format_record",
+      "required_by_workflows": [
+        "data_ingestion_and_stream_format_loading",
+        "algorithm_selection_and_chain_configuration"
+      ],
+      "schema_version": 1,
+      "version_semantics": "hala.fft.foundation.v1"
+    },
+    {
+      "asset_path": "fft_chain_configuration",
+      "commitment": "public_mainline",
+      "display_name": "FFT Chain Configuration",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "fft_chain_configuration",
+      "required_by_workflows": [
+        "algorithm_selection_and_chain_configuration",
+        "execution_scheduling_and_realtime_pipeline_running"
+      ],
+      "schema_version": 1,
+      "version_semantics": "hala.fft.foundation.v1"
+    },
+    {
+      "asset_path": "fft_spectrum_result",
+      "commitment": "public_mainline",
+      "display_name": "FFT Spectrum Result",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "fft_spectrum_result",
+      "required_by_workflows": [
+        "algorithm_selection_and_chain_configuration",
+        "execution_scheduling_and_realtime_pipeline_running"
+      ],
+      "schema_version": 1,
+      "version_semantics": "hala.fft.foundation.v1"
+    },
+    {
+      "asset_path": "fft_execution_schedule",
+      "commitment": "public_mainline",
+      "display_name": "FFT Execution Schedule",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "fft_execution_schedule",
+      "required_by_workflows": [
+        "execution_scheduling_and_realtime_pipeline_running"
+      ],
+      "schema_version": 1,
+      "version_semantics": "hala.fft.foundation.v1"
+    }
+  ],
+  "internal_validation_capabilities": [
+    "fft_foundation_packet",
+    "fft_foundation_manifest",
+    "fft_asset",
+    "fft_assets",
+    "fft_generated_assets",
+    "fft_compare_generated_to_shipped_assets"
+  ],
+  "object_type": "hala.fft.foundation_freeze_manifest",
+  "packet": "P1-FFT-FOUNDATION-001",
+  "public_capabilities": [
+    "fft_surface_packet",
+    "fft_foundation_freeze",
+    "fft_foundation_freeze_manifest",
+    "fft_workspace_entry",
+    "fft_asset_manifest",
+    "fft_load_formal_asset",
+    "fft_acceptance_gates",
+    "fft_acceptance_samples",
+    "fft_acceptance_report",
+    "fft_capability_commitments",
+    "fft_relationship_matrix",
+    "fft_delivery_checklist",
+    "fft_delivery_coverage",
+    "fft_reference_profiles",
+    "fft_shared_foundation_alignment",
+    "power_spectrum",
+    "spectrogram",
+    "hilbert"
+  ],
+  "reference_profiles": [
+    "matlab_communications_toolbox_reference_only_lane"
+  ],
+  "relationship_matrix": [
+    {
+      "counterpart_id": "data_ingestion_and_stream_format_loading",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_impulse_response_sample.json",
+        "src/hala/fft/assets/fft_workspace_entry.json"
+      ],
+      "relationship_id": "fft_to_stream_ingress_workflow",
+      "relationship_type": "workflow_service",
+      "summary": "FFT stream ingress freezes signal frames and format records before any transform plan is selected."
+    },
+    {
+      "counterpart_id": "algorithm_selection_and_chain_configuration",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_roundtrip_reference_sample.json",
+        "src/hala/fft/assets/fft_foundation_freeze_manifest.json"
+      ],
+      "relationship_id": "fft_to_chain_configuration_workflow",
+      "relationship_type": "workflow_service",
+      "summary": "FFT chain configuration freezes transform family selection and spectrum result packaging without introducing new algorithm surface."
+    },
+    {
+      "counterpart_id": "execution_scheduling_and_realtime_pipeline_running",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json",
+        "src/hala/parallel/assets/scheduler_foundation_packet.json"
+      ],
+      "relationship_id": "fft_to_realtime_pipeline_workflow",
+      "relationship_type": "workflow_service",
+      "summary": "FFT execution scheduling freezes realtime pipeline orchestration as a workflow contract backed by the current scalar FFT surface."
+    },
+    {
+      "counterpart_id": "MATLAB Communications Toolbox",
+      "evidence_assets": [
+        "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+        "src/hala/fft/assets/fft_workspace_entry.json"
+      ],
+      "relationship_id": "fft_to_matlab_communications_toolbox_reference",
+      "relationship_type": "reference_only",
+      "summary": "MATLAB Communications Toolbox remains reference-only for result interpretation and workflow comparison; frozen public objects and assets stay hala-owned."
+    },
+    {
+      "counterpart_id": "unified_memory_allocator_and_object_pool",
+      "evidence_assets": [
+        "src/hala/core/runtime.py",
+        "src/hala/core/foundation.py"
+      ],
+      "relationship_id": "fft_to_unified_memory_allocator_and_object_pool",
+      "relationship_type": "shared_foundation_dependency",
+      "summary": "FFT frames and transient work buffers must reuse the shared allocator and object pool semantics."
+    },
+    {
+      "counterpart_id": "array_tensor_and_sparse_container",
+      "evidence_assets": [
+        "src/hala/core/foundation.py",
+        "src/hala/fft/foundation.py"
+      ],
+      "relationship_id": "fft_to_array_tensor_and_sparse_container",
+      "relationship_type": "shared_foundation_dependency",
+      "summary": "FFT ingress and spectral outputs must travel through shared dense, tensor, and sparse container descriptors."
+    },
+    {
+      "counterpart_id": "numeric_and_special_function_core",
+      "evidence_assets": [
+        "src/hala/numeric/fft.py",
+        "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json"
+      ],
+      "relationship_id": "fft_to_numeric_and_special_function_core",
+      "relationship_type": "shared_foundation_dependency",
+      "summary": "FFT normalization, windowing, and spectrum metrics must reuse the shared numeric and special-function core."
+    },
+    {
+      "counterpart_id": "linear_algebra_and_sparse_solve",
+      "evidence_assets": [
+        "src/hala/linalg/foundation.py",
+        "src/hala/fft/assets/fft_foundation_freeze_manifest.json"
+      ],
+      "relationship_id": "fft_to_linear_algebra_and_sparse_solve",
+      "relationship_type": "shared_foundation_dependency",
+      "summary": "FFT freeze scaffolding points batched transforms and downstream spectral operators at the shared linear algebra and sparse solve lane."
+    }
+  ],
+  "shared_foundation_alignment": [
+    {
+      "alignment_key": "unified_memory_allocator_and_object_pool",
+      "alignment_value": "reuse hala.core runtime allocation and object pool semantics for FFT frames and cached plans"
+    },
+    {
+      "alignment_key": "array_tensor_and_sparse_container",
+      "alignment_value": "reuse shared dense array, tensor view, and sparse container descriptors for ingress and spectrum outputs"
+    },
+    {
+      "alignment_key": "numeric_and_special_function_core",
+      "alignment_value": "reuse shared numeric kernels for normalization, window scaling, and stable spectral postprocessing"
+    },
+    {
+      "alignment_key": "linear_algebra_and_sparse_solve",
+      "alignment_value": "reuse shared linear algebra and sparse solve contracts for batched transforms and downstream spectral operators"
+    }
+  ],
+  "stage": "foundation_freeze",
+  "surface_packet": {
+    "available_backends": {
+      "c_ctypes": true,
+      "c_pybind": true,
+      "rust": false,
+      "zig": false
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_FFT_CTYPES_ACTIVE",
+        "context": {
+          "backend": "c_ctypes"
+        },
+        "message": "fft surface is dispatching through the ctypes native bridge",
+        "severity": "info"
+      }
+    ],
+    "fallback_backend": "python",
+    "native_library_loaded": true,
+    "operations": [
+      "fft",
+      "ifft",
+      "fft2",
+      "ifft2",
+      "fftn",
+      "ifftn",
+      "rfft",
+      "irfft",
+      "rfft2",
+      "irfft2",
+      "fftfreq",
+      "rfftfreq",
+      "fftshift",
+      "ifftshift",
+      "power_spectrum",
+      "spectrogram",
+      "hilbert"
+    ],
+    "selected_backend": "c_ctypes",
+    "surface": "fft"
+  },
+  "version_semantics": "hala.fft.foundation.v1",
+  "workflows": [
+    {
+      "commitment": "public_mainline",
+      "display_name": "Data Ingestion And Stream Format Loading",
+      "outputs": [
+        "fft_signal_frame",
+        "fft_stream_format_record"
+      ],
+      "reference_profile": "matlab_communications_toolbox_reference_only_lane",
+      "required_objects": [
+        "fft_signal_frame",
+        "fft_stream_format_record"
+      ],
+      "workflow_id": "data_ingestion_and_stream_format_loading"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "Algorithm Selection And Chain Configuration",
+      "outputs": [
+        "fft_chain_configuration",
+        "fft_spectrum_result"
+      ],
+      "reference_profile": "matlab_communications_toolbox_reference_only_lane",
+      "required_objects": [
+        "fft_stream_format_record",
+        "fft_chain_configuration"
+      ],
+      "workflow_id": "algorithm_selection_and_chain_configuration"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "Execution Scheduling And Realtime Pipeline Running",
+      "outputs": [
+        "fft_execution_schedule",
+        "fft_spectrum_result"
+      ],
+      "reference_profile": "matlab_communications_toolbox_reference_only_lane",
+      "required_objects": [
+        "fft_signal_frame",
+        "fft_chain_configuration",
+        "fft_execution_schedule"
+      ],
+      "workflow_id": "execution_scheduling_and_realtime_pipeline_running"
+    }
+  ],
+  "workspace_entry": {
+    "acceptance_report": {
+      "diagnostics": [
+        {
+          "code": "HALA_FFT_ACCEPTANCE_GATES_PASSED",
+          "context": {
+            "gate_count": 3
+          },
+          "message": "fft foundation-freeze acceptance gates matched the frozen thresholds",
+          "severity": "info"
+        }
+      ],
+      "metrics": {
+        "impulse_magnitude_max_error": 0.0,
+        "power_spectrum_peak_frequency_error_hz": 0.0,
+        "roundtrip_max_error": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    "asset_manifest": {
+      "foundation_freeze": "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+      "public_sample:fft_impulse_response": "src/hala/fft/assets/fft_impulse_response_sample.json",
+      "public_sample:fft_roundtrip_reference": "src/hala/fft/assets/fft_roundtrip_reference_sample.json",
+      "public_sample:fft_single_tone_power_spectrum": "src/hala/fft/assets/fft_single_tone_power_spectrum_sample.json",
+      "workspace_entry": "src/hala/fft/assets/fft_workspace_entry.json"
+    },
+    "display_name": "FFT And Spectral Analysis Foundation Workspace",
+    "entry_id": "workspace_entry.fft.signal_analysis",
+    "focus_workflows": [
+      "data_ingestion_and_stream_format_loading",
+      "algorithm_selection_and_chain_configuration",
+      "execution_scheduling_and_realtime_pipeline_running"
+    ],
+    "foundation_freeze_asset": "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+    "public_sample_ids": [
+      "fft_impulse_response",
+      "fft_roundtrip_reference",
+      "fft_single_tone_power_spectrum"
+    ],
+    "reference_profiles": [
+      "matlab_communications_toolbox_reference_only_lane"
+    ],
+    "workflow_ids": [
+      "data_ingestion_and_stream_format_loading",
+      "algorithm_selection_and_chain_configuration",
+      "execution_scheduling_and_realtime_pipeline_running"
+    ]
+  },
+  "workspace_entry_id": "workspace_entry.fft.signal_analysis"
+}

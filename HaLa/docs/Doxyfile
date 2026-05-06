@@ -1,0 +1,62 @@
+# Doxyfile for HaLa Project
+
+PROJECT_NAME           = "HaLa"
+PROJECT_NUMBER         = "1.0.0"
+PROJECT_BRIEF          = "High-performance Algorithm Library"
+OUTPUT_DIRECTORY       = ./api
+CREATE_SUBDIRS         = YES
+
+# Input settings
+INPUT                  = ../csrc ../src
+FILE_PATTERNS          = *.c *.h *.cpp *.hpp *.py
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */build/* */tmp/* */.tmp/* */test/*
+
+# Output settings
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_XML           = YES
+HTML_OUTPUT            = html
+XML_OUTPUT             = xml
+
+# Documentation extraction
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+
+# Source browsing
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+# Preprocessing
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = NO
+SEARCH_INCLUDES        = YES
+
+# Diagrams
+HAVE_DOT               = YES
+CLASS_DIAGRAMS         = YES
+COLLABORATION_GRAPH    = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+GRAPHICAL_HIERARCHY    = YES
+DIRECTORY_GRAPH        = YES
+
+# Search engine
+SEARCHENGINE           = YES
+SERVER_BASED_SEARCH    = NO
+
+# Language settings
+OPTIMIZE_OUTPUT_FOR_C  = YES
+OPTIMIZE_OUTPUT_JAVA   = NO
+
+# Warnings
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES

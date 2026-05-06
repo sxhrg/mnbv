@@ -1,0 +1,9 @@
+{
+  "archive_id": "report_archive.series_foundation",
+  "acceptance_axes": [
+    "memory_envelope",
+    "error_diagnostics",
+    "documentation_usability"
+  ],
+  "route": "hala://report/numeric/series/archive"
+}

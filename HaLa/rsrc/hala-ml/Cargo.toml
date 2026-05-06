@@ -1,0 +1,14 @@
+[package]
+name = "hala-ml"
+version = "0.1.0"
+edition = "2021"
+description = "Classification, clustering, regression, dimensionality reduction"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-linalg = { path = "../hala-linalg" }
+hala-optim = { path = "../hala-optim" }
+hala-stats = { path = "../hala-stats" }
+ndarray = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }

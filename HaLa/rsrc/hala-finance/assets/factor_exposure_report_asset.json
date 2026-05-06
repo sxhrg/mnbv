@@ -1,0 +1,48 @@
+{
+  "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+  "factor_set_id": "cn_equity_style_factor_pack",
+  "universe_id": "cn_a_large_cap",
+  "asof_date": "2026-03-20",
+  "methodology_version": "hala.factor.exposure.v1",
+  "exposures": [
+    {
+      "factor_id": "value_book_to_price",
+      "net_exposure": 0.84,
+      "gross_exposure": 0.91,
+      "diagnostic_tag": "stable"
+    },
+    {
+      "factor_id": "quality_return_on_equity",
+      "net_exposure": 0.37,
+      "gross_exposure": 0.44,
+      "diagnostic_tag": "stable"
+    },
+    {
+      "factor_id": "low_volatility_63d",
+      "net_exposure": -0.29,
+      "gross_exposure": 0.35,
+      "diagnostic_tag": "stable"
+    },
+    {
+      "factor_id": "liquidity_turnover_21d",
+      "net_exposure": 0.18,
+      "gross_exposure": 0.27,
+      "diagnostic_tag": "watch"
+    }
+  ],
+  "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+  "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+      "severity": "info",
+      "message": "exposure report carries diagnostics and lineage references",
+      "context": {
+        "factor_count": 4
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1",
+  "asset_path": "factor_research/exposure_reports/latest"
+}

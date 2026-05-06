@@ -1,0 +1,10 @@
+{
+  "packet": "P1-MEMPOOL-FOUNDATION-001",
+  "passed": true,
+  "gates": {
+    "page_pool_total_bytes_consistency": true,
+    "object_pool_utilization_consistency": true,
+    "fragmentation_ratio_bounds": true,
+    "lease_and_leak_bookkeeping": true
+  }
+}

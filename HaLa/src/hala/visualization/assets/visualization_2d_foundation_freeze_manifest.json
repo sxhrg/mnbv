@@ -1,0 +1,371 @@
+{
+  "object_type": "hala.visualization_2d_foundation_freeze_manifest",
+  "packet": "P1-VIS2D-FOUNDATION-001",
+  "stage": "foundation_frozen",
+  "version_tag": "hala.visualization.2d.foundation.v1",
+  "asset_files": [
+    "visualization_2d_acceptance_gates",
+    "visualization_2d_acceptance_samples",
+    "visualization_2d_capability_commitments",
+    "visualization_2d_backflow_contract",
+    "visualization_2d_relationship_contracts",
+    "visualization_2d_diagnostic_contracts",
+    "visualization_2d_external_bridge_plan",
+    "visualization_2d_performance_baseline",
+    "visualization_2d_foundation_freeze_manifest",
+    "visualization_2d_workspace_templates"
+  ],
+  "formal_governance_assets": {
+    "capability_commitments": "visualization_2d_capability_commitments",
+    "backflow_contract": "visualization_2d_backflow_contract",
+    "relationship_contracts": "visualization_2d_relationship_contracts",
+    "diagnostic_contracts": "visualization_2d_diagnostic_contracts",
+    "external_bridge_plan": "visualization_2d_external_bridge_plan",
+    "performance_baseline": "visualization_2d_performance_baseline",
+    "workspace_templates": "visualization_2d_workspace_templates"
+  },
+  "public_capabilities": [
+    "formal_chart_object",
+    "formal_axis_config_table",
+    "formal_series_style_archive",
+    "formal_result_description_card",
+    "result_object_package_entry",
+    "scene_cache_package_entry",
+    "visual_regression_gallery_entry"
+  ],
+  "internal_validation_only_capabilities": [
+    "matlab_graphics_workflow_reference",
+    "mathematica_notebook_result_explanation_threshold",
+    "vtk_result_interpretation_threshold",
+    "avx2_primitive_batch_evaluation",
+    "avx512_point_cloud_postprocess_evaluation",
+    "cuda_flow_render_evaluation",
+    "external_bridge_exit_plan"
+  ],
+  "formal_objects": [
+    {
+      "object_id": "chart_object",
+      "display_name": "Chart Object",
+      "asset_path": "visualization_result_object_pack/chart_object",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "result_object_modeling_and_expression_boundary_confirmation",
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_id": "axis_config_table",
+      "display_name": "Axis Config Table",
+      "asset_path": "render_scene_cache_pack/axis_config_table",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_id": "series_style_archive",
+      "display_name": "Series Style Archive",
+      "asset_path": "render_scene_cache_pack/series_style_archive",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "render_strategy_and_graphic_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_id": "result_description_card",
+      "display_name": "Result Description Card",
+      "asset_path": "visualization_result_object_pack/result_description_card",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "result_object_modeling_and_expression_boundary_confirmation",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "formal_asset_packs": [
+    {
+      "pack_id": "visualization_result_object_pack",
+      "asset_path": "visualization_result_object_pack",
+      "contained_assets": [
+        "visualization_result_object_pack/chart_object",
+        "visualization_result_object_pack/result_description_card",
+        "visualization_result_object_pack/plot_result_package"
+      ],
+      "reuse_workflows": [
+        "result_object_modeling_and_expression_boundary_confirmation",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "pack_id": "render_scene_cache_pack",
+      "asset_path": "render_scene_cache_pack",
+      "contained_assets": [
+        "render_scene_cache_pack/axis_config_table",
+        "render_scene_cache_pack/series_style_archive",
+        "render_scene_cache_pack/plot_scene_cache"
+      ],
+      "reuse_workflows": [
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "pack_id": "visual_regression_gallery",
+      "asset_path": "visual_regression_gallery",
+      "contained_assets": [
+        "visual_regression_gallery/vis2d_teaching_sample",
+        "visual_regression_gallery/vis3d_reproduction_slice_report",
+        "visual_regression_gallery/baseline_gallery"
+      ],
+      "reuse_workflows": [
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "workflows_served": [
+    {
+      "workflow_id": "result_object_modeling_and_expression_boundary_confirmation",
+      "display_name": "Result Object Modeling And Expression Boundary Confirmation",
+      "required_objects": [
+        "chart_object",
+        "result_description_card"
+      ],
+      "outputs": [
+        "chart_object",
+        "result_description_card"
+      ],
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_graphics_workflow_reference"
+    },
+    {
+      "workflow_id": "data_ingress_and_view_asset_loading",
+      "display_name": "Data Ingress And View Asset Loading",
+      "required_objects": [
+        "chart_object",
+        "axis_config_table"
+      ],
+      "outputs": [
+        "chart_object",
+        "axis_config_table",
+        "scene_cache_package"
+      ],
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_graphics_workflow_reference"
+    },
+    {
+      "workflow_id": "render_strategy_and_graphic_configuration",
+      "display_name": "Render Strategy And Graphic Configuration",
+      "required_objects": [
+        "chart_object",
+        "axis_config_table",
+        "series_style_archive",
+        "result_description_card"
+      ],
+      "outputs": [
+        "result_object_package",
+        "scene_cache_package",
+        "visual_regression_gallery"
+      ],
+      "commitment": "public_mainline",
+      "reference_profile": "vtk_visual_result_interpretation_threshold"
+    }
+  ],
+  "template_assets": [
+    {
+      "template_id": "vis2d_teaching_sample",
+      "scenario": "two_d_scientific_plot_teaching_sample",
+      "workflow_id": "render_strategy_and_graphic_configuration",
+      "asset_path": "visual_regression_gallery/vis2d_teaching_sample",
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_graphics_workflow_reference",
+      "public_example": true
+    },
+    {
+      "template_id": "vis3d_reproduction_slice_report",
+      "scenario": "three_d_visualization_research_reproduction_experiment",
+      "workflow_id": "render_strategy_and_graphic_configuration",
+      "asset_path": "visual_regression_gallery/vis3d_reproduction_slice_report",
+      "commitment": "public_mainline",
+      "reference_profile": "vtk_visual_result_interpretation_threshold",
+      "public_example": true
+    },
+    {
+      "template_id": "visual_regression_baseline_gallery",
+      "scenario": "visual_regression_and_sample_gallery",
+      "workflow_id": "data_ingress_and_view_asset_loading",
+      "asset_path": "visual_regression_gallery/baseline_gallery",
+      "commitment": "internal_validation",
+      "reference_profile": "mathematica_notebook_visual_explanation_threshold",
+      "public_example": false
+    }
+  ],
+  "stage_deliverables": [
+    {
+      "deliverable_id": "foundation_function_contracts",
+      "category": "function",
+      "asset_path": "visualization_2d_capability_commitments",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "visualization_algorithm_engineer",
+        "visualization_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_performance_baseline",
+      "category": "performance",
+      "asset_path": "visualization_2d_performance_baseline",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "visualization_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_diagnostic_contracts",
+      "category": "diagnostics",
+      "asset_path": "visualization_2d_diagnostic_contracts",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "visualization_algorithm_engineer",
+        "visualization_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_reference_documentation",
+      "category": "documentation",
+      "asset_path": "visualization_2d_relationship_contracts",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "visualization_algorithm_engineer",
+        "visualization_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_backflow_contract",
+      "category": "documentation",
+      "asset_path": "visualization_2d_backflow_contract",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "visualization_algorithm_engineer",
+        "visualization_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_template_assets",
+      "category": "templates",
+      "asset_path": "visualization_2d_workspace_templates",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "visualization_algorithm_engineer",
+        "visualization_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_public_samples",
+      "category": "public_samples",
+      "asset_path": "visualization_2d_acceptance_samples",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "visualization_algorithm_engineer",
+        "visualization_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_workspace_entry",
+      "category": "integration",
+      "asset_path": "workspace_entry.visualization_2d_foundation",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "visualization_algorithm_engineer",
+        "visualization_application_researcher"
+      ]
+    }
+  ],
+  "external_bridges": [],
+  "asset_paths": [
+    "visualization_result_object_pack",
+    "render_scene_cache_pack",
+    "visual_regression_gallery",
+    "performance_profiles/foundation_frozen_cpu_baseline"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "shared_foundation_alignment": {
+    "error_model": "runtime.error_model",
+    "diagnostic_tags": "runtime.diagnostic_tags",
+    "memory_pool": "memory.object_pool",
+    "tensor_sparse_container": "array.tensor_sparse_container",
+    "numeric_core": "numeric.special_function_core"
+  },
+  "reference_profiles": [
+    "matlab_graphics_workflow_reference",
+    "mathematica_notebook_visual_explanation_threshold",
+    "vtk_visual_result_interpretation_threshold"
+  ],
+  "workspace_entry_id": "workspace_entry.visualization_2d_foundation",
+  "backflow_contract_asset": "visualization_2d_backflow_contract",
+  "foundation_backflow_targets": [
+    "document_02/shared_visualization_object_contracts/visualization_2d_formal_object_bundle",
+    "document_02/unified_runtime_and_error_model/visualization_2d_error_model",
+    "document_02/unified_runtime_and_error_model/visualization_2d_diagnostic_tags",
+    "document_02/unified_memory_allocator_and_object_pool/visualization_2d_scene_cache_pooling_contract",
+    "document_02/array_tensor_and_sparse_container/visualization_2d_series_binding_exchange",
+    "document_02/numeric_and_special_function_core/visualization_2d_analytical_sample_kernels",
+    "document_02/shared_workflow_templates/visualization_2d_teaching_and_reproduction_templates",
+    "document_02/shared_performance_baselines/visualization_2d_render_regression_baseline"
+  ],
+  "public_sample_ids": [
+    "vis2d_teaching_sample_case",
+    "vis3d_reproduction_slice_case"
+  ],
+  "stage_exit_criteria": [
+    "formal object semantics frozen",
+    "capability commitments and relationship contracts archived as project assets",
+    "diagnostic contracts, performance baseline, and document-02 backflow contract archived with acceptance evidence",
+    "template asset and workspace entry archived without ad-hoc scripts",
+    "shared reuse points and document-02 writeback targets frozen",
+    "bridge scope and exit conditions documented",
+    "desktop shell workspace, task scheduler, and project space routing frozen"
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_scientific_plot_primitive_batch",
+    "avx512_point_cloud_postprocess_batch",
+    "cuda_volume_slice_and_flow_render"
+  ]
+}

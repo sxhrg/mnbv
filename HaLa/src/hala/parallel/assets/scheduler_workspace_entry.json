@@ -1,0 +1,129 @@
+{
+  "object_type": "hala.scheduler_workspace_entry",
+  "version": "1.0.0-foundation-freeze",
+  "entry_id": "workspace_entry.task_scheduler_foundation",
+  "display_name": "Task Scheduler Foundation Workspace",
+  "stage": "foundation_freeze",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "unified_task_scheduler",
+    "project_space"
+  ],
+  "view_assets": [
+    "assets/task_graph_definition_spec.json",
+    "assets/thread_pool_config_templates.json",
+    "assets/device_capability_catalog_template.json",
+    "assets/device_topology_snapshot_template.json",
+    "assets/gpu_job_ticket_template.json",
+    "assets/operator_promotion_list.json",
+    "assets/scheduler_acceptance_gates.json",
+    "assets/scheduler_acceptance_samples.json",
+    "assets/scheduler_foundation_freeze_manifest.json",
+    "assets/scheduler_foundation_packet.json",
+    "assets/scheduler_workspace_entry.json",
+    "workflow_runtime/task_graph_snapshot.json",
+    "workflow_runtime/schedule_log.json",
+    "workflow_runtime/scheduler_topology_chain.json",
+    "workflow_runtime/device_capability_catalog.json",
+    "workflow_runtime/device_topology_snapshot.json",
+    "workflow_runtime/gpu_job_ticket.json",
+    "workflow_runtime/scheduler_acceptance_profile.json",
+    "workflow_runtime/scheduler_acceptance_evidence.json"
+  ],
+  "compare_assets": [
+    "assets/task_graph_definition_spec.json",
+    "assets/thread_pool_config_templates.json",
+    "assets/device_capability_catalog_template.json",
+    "assets/device_topology_snapshot_template.json",
+    "assets/gpu_job_ticket_template.json",
+    "assets/operator_promotion_list.json",
+    "assets/scheduler_acceptance_gates.json",
+    "assets/scheduler_acceptance_samples.json",
+    "assets/scheduler_foundation_freeze_manifest.json",
+    "assets/scheduler_foundation_packet.json",
+    "assets/scheduler_workspace_entry.json",
+    "workflow_runtime/task_graph_snapshot.json",
+    "workflow_runtime/schedule_log.json",
+    "workflow_runtime/scheduler_topology_chain.json",
+    "workflow_runtime/device_capability_catalog.json",
+    "workflow_runtime/device_topology_snapshot.json",
+    "workflow_runtime/gpu_job_ticket.json",
+    "workflow_runtime/scheduler_acceptance_profile.json",
+    "workflow_runtime/scheduler_acceptance_evidence.json"
+  ],
+  "archive_assets": [
+    "assets",
+    "asset_manifest.json",
+    "formal_objects.json",
+    "workspace_entry.json",
+    "foundation_integrity_report.json",
+    "first_usable_readiness_report.json",
+    "workflow_runtime",
+    "workflow_bundles"
+  ],
+  "routes": [
+    {
+      "route_id": "hala.scheduler.foundation.desktop_workspace",
+      "target": "desktop_shell.workspace",
+      "source": "workflow_bundles",
+      "object_types": [
+        "hala.scheduler_workspace_entry",
+        "hala.task_graph_definition_spec",
+        "hala.thread_pool_config_template_set",
+        "hala.thread_pool_config_template",
+        "hala.operator_promotion_list",
+        "hala.scheduler_acceptance_gates",
+        "hala.scheduler_acceptance_sample_set",
+        "hala.scheduler_foundation_freeze_manifest",
+        "hala.scheduler_foundation_packet",
+        "hala.task_graph_snapshot",
+        "hala.schedule_log",
+        "hala.scheduler_topology_chain",
+        "hala.device_capability_catalog",
+        "hala.device_topology_snapshot",
+        "hala.gpu_job_ticket",
+        "hala.scheduler_acceptance_profile",
+        "hala.scheduler_acceptance_evidence"
+      ]
+    },
+    {
+      "route_id": "hala.scheduler.foundation.unified_scheduler",
+      "target": "unified_task_scheduler",
+      "source": "workflow_runtime",
+      "object_types": [
+        "hala.task_graph_snapshot",
+        "hala.schedule_log",
+        "hala.scheduler_topology_chain",
+        "hala.device_capability_catalog",
+        "hala.device_topology_snapshot",
+        "hala.gpu_job_ticket",
+        "hala.scheduler_acceptance_profile",
+        "hala.scheduler_acceptance_evidence"
+      ]
+    },
+    {
+      "route_id": "hala.scheduler.foundation.project_space",
+      "target": "project_space",
+      "source": "workflow_bundles",
+      "object_types": [
+        "hala.scheduler_workspace_entry",
+        "hala.task_graph_definition_spec",
+        "hala.thread_pool_config_template_set",
+        "hala.thread_pool_config_template",
+        "hala.operator_promotion_list",
+        "hala.scheduler_acceptance_gates",
+        "hala.scheduler_acceptance_sample_set",
+        "hala.scheduler_foundation_freeze_manifest",
+        "hala.scheduler_foundation_packet",
+        "hala.task_graph_snapshot",
+        "hala.schedule_log",
+        "hala.scheduler_topology_chain",
+        "hala.device_capability_catalog",
+        "hala.device_topology_snapshot",
+        "hala.gpu_job_ticket",
+        "hala.scheduler_acceptance_profile",
+        "hala.scheduler_acceptance_evidence"
+      ]
+    }
+  ]
+}

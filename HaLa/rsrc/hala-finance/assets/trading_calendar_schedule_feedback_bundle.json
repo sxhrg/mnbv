@@ -1,0 +1,171 @@
+{
+  "asset_id": "trading_calendar_schedule_feedback_bundle",
+  "asset_path": "market_data_directory/trading_calendar_service/trading_calendar_schedule_feedback_bundle",
+  "anchor_date": "2026-03-22",
+  "calendar_id": "cn_trading_calendar_core",
+  "public_workflows": [
+    "market_data_access_and_permission_management",
+    "sequence_cleaning_and_feature_construction",
+    "pricing_and_calibration_experiments"
+  ],
+  "schedules": [
+    {
+      "workflow_id": "market_data_access_and_permission_management",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "previous_session_date": "2026-03-20",
+      "next_session_date": "2026-03-24",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "task_scheduler",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant"
+      ],
+      "outputs": [
+        "market_data_catalog",
+        "dataset_access_grant"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "market_data_access_and_permission_management",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "task_scheduler"
+          }
+        }
+      ]
+    },
+    {
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "previous_session_date": "2026-03-20",
+      "next_session_date": "2026-03-24",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "desktop_shell.workspace",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library"
+      ],
+      "outputs": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "desktop_shell.workspace"
+          }
+        }
+      ]
+    },
+    {
+      "workflow_id": "pricing_and_calibration_experiments",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "previous_session_date": "2026-03-20",
+      "next_session_date": "2026-03-24",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "project_space",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "outputs": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "pricing_and_calibration_experiments",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "project_space"
+          }
+        }
+      ]
+    }
+  ],
+  "covered_workflows": [
+    "market_data_access_and_permission_management",
+    "sequence_cleaning_and_feature_construction",
+    "pricing_and_calibration_experiments"
+  ],
+  "uncovered_workflows": [],
+  "coverage_ratio": 1.0,
+  "evidence_bindings": [
+    "binding_market_data_access_and_permission_management",
+    "binding_sequence_cleaning_and_feature_construction",
+    "binding_pricing_and_calibration_experiments"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_TRADING_CALENDAR_WORKFLOW_SERVICE_COVERAGE_READY",
+      "severity": "info",
+      "message": "the trading calendar service directly serves every public workflow in the foundation stage",
+      "context": {
+        "covered_workflow_count": 3,
+        "public_workflow_count": 3,
+        "coverage_ratio": 1.0
+      }
+    },
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_TRADING_CALENDAR_FEEDBACK_BUNDLE_READY",
+      "severity": "info",
+      "message": "the trading calendar feedback bundle freezes normalized workflow schedules, coverage, and evidence bindings for all public workflows",
+      "context": {
+        "anchor_date": "2026-03-22",
+        "public_schedule_count": 3,
+        "covered_workflow_count": 3,
+        "public_workflow_count": 3,
+        "coverage_ratio": 1.0,
+        "evidence_binding_count": 3,
+        "asset_path": "market_data_directory/trading_calendar_service/trading_calendar_schedule_feedback_bundle"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1"
+}

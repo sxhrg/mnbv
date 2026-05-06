@@ -1,0 +1,152 @@
+{
+  "entry_id": "workspace_entry.dense_linalg_core",
+  "workspace_entry_id": "workspace_entry.dense_linalg_core",
+  "version_tag": "dense-linalg.foundation.v1",
+  "stage": "foundation_freeze",
+  "foundation_packet": "P1-LINALG-FOUNDATION-001",
+  "resource_asset_path": "rsrc/hala-linalg/workspace-entry/dense_linalg_workspace_entry.json",
+  "foundation_packet_asset": "rsrc/hala-linalg/assets/dense_linalg_foundation_freeze.json",
+  "task_sheet_asset": "rsrc/hala-linalg/assets/dense_linalg_task_sheet.jsonl",
+  "workspace_asset_path": "desktop_shell.workspace/dense_linalg_workspace_entry",
+  "route_count": 3,
+  "public_sample_count": 8,
+  "ready": true,
+  "status": "ready",
+  "integration_targets": [
+    "unified_desktop_shell_workspace",
+    "unified_task_scheduler",
+    "unified_project_engineering_space"
+  ],
+  "formal_objects": [
+    "matrix_property_archive",
+    "layout_descriptor",
+    "workspace_budget_table",
+    "result_validation_report"
+  ],
+  "capability_contract_ids": [
+    "matrix_property_archive",
+    "layout_descriptor",
+    "workspace_budget_table",
+    "result_validation_report",
+    "dense_linalg_workspace_entry",
+    "native_symmetric_eigh_path",
+    "native_general_eig_path",
+    "avx2_small_matrix_lane",
+    "avx512_dense_factor_lane",
+    "cuda_tensor_contraction_lane"
+  ],
+  "shared_writeback_item_ids": [
+    "writeback.matrix_property_archive_contract",
+    "writeback.layout_descriptor_and_sparse_materialization_diagnostics",
+    "writeback.workspace_allocator_budget_templates",
+    "writeback.validation_threshold_templates"
+  ],
+  "task_ids": [
+    "task.dense_linalg.teaching.001",
+    "task.dense_linalg.research.001",
+    "task.dense_linalg.loading.001"
+  ],
+  "regression_sample_ids": [
+    "dense_teaching_lu_3x3",
+    "dense_research_qr_hilbert_4",
+    "dense_research_cholesky_spd_4",
+    "dense_research_ldl_indefinite_3",
+    "dense_research_svd_rank_drop_4x3",
+    "dense_research_eigh_symmetric_3",
+    "dense_loading_solve_rhs_bundle",
+    "dense_loading_lstsq_tall_bundle"
+  ],
+  "acceptance_gate_ids": [
+    "public_entrypoint_coverage",
+    "formal_object_coverage",
+    "workflow_contract_coverage",
+    "public_template_and_task_coverage",
+    "public_task_sheet_coverage",
+    "public_acceptance_case_pass",
+    "validation_metric_ceiling",
+    "workspace_budget_peak_bound",
+    "workspace_budget_recommended_bound"
+  ],
+  "acceptance_case_ids": [
+    "dense_teaching_lu_3x3",
+    "dense_research_qr_hilbert_4",
+    "dense_research_cholesky_spd_4",
+    "dense_research_ldl_indefinite_3",
+    "dense_research_svd_rank_drop_4x3",
+    "dense_research_eigh_symmetric_3",
+    "dense_loading_solve_rhs_bundle",
+    "dense_loading_lstsq_tall_bundle"
+  ],
+  "supported_package_kinds": [
+    "linear_algebra_result_object_package/result_object_pack",
+    "decomposition_workspace_cache_package/workspace_cache_pack",
+    "sparse_tensor_regression_example_package/dense_linalg_sample_pack"
+  ],
+  "workspace_routes": [
+    {
+      "route_id": "dense_linalg.desktop_workspace_entry",
+      "target": "unified_desktop_shell_workspace",
+      "entry_target": "hala.workspace.dense_linalg",
+      "package_id": "linear_algebra_result_object_package/result_object_pack",
+      "required_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ],
+      "diagnostic_tags": [
+        "workspace_entry_ready",
+        "formal_objects_frozen",
+        "public_mainline"
+      ]
+    },
+    {
+      "route_id": "dense_linalg.task_scheduler_entry",
+      "target": "unified_task_scheduler",
+      "entry_target": "hala.scheduler.dense_linalg",
+      "package_id": "decomposition_workspace_cache_package/workspace_cache_pack",
+      "required_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ],
+      "diagnostic_tags": [
+        "scheduler_entry_ready",
+        "formal_objects_frozen",
+        "public_mainline"
+      ]
+    },
+    {
+      "route_id": "dense_linalg.project_space_entry",
+      "target": "unified_project_engineering_space",
+      "entry_target": "hala.project.dense_linalg",
+      "package_id": "sparse_tensor_regression_example_package/dense_linalg_sample_pack",
+      "required_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ],
+      "diagnostic_tags": [
+        "project_entry_ready",
+        "public_sample_ready",
+        "public_mainline"
+      ]
+    }
+  ],
+  "acceptance_report_asset": "sparse_tensor_regression_example_package/acceptance_report",
+  "foundation_readiness_asset": "foundation_readiness/dense_linalg_foundation_readiness",
+  "diagnostics": [
+    {
+      "code": "HALA_LINALG_WORKSPACE_ENTRY_READY",
+      "severity": "info",
+      "message": "dense-linalg workspace entry static asset is aligned to the frozen foundation packet, task sheet, and public regression samples",
+        "context": {
+          "entry_id": "workspace_entry.dense_linalg_core",
+          "route_count": 3,
+          "public_sample_count": 8
+        }
+      }
+    ]
+}

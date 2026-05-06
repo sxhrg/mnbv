@@ -1,0 +1,12 @@
+[package]
+name = "hala_containers"
+version = "0.1.0"
+edition = "2021"
+description = "HaLa Phase 1 dense container contracts"
+
+[dependencies]
+hala_runtime = { path = "../hala_runtime" }
+
+[[test]]
+name = "test_shape_layout"
+path = "../../tests/phase1/containers/test_shape_layout.rs"

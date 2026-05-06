@@ -1,0 +1,30 @@
+{
+  "sample_bundle": "quadrature_public_samples",
+  "stage": "foundation_freeze",
+  "samples": [
+    {
+      "sample_id": "quadrature_interactive_tuning_sample",
+      "user_role": "平台架构师",
+      "workflow": "algorithm_selection_error_budgeting",
+      "summary": "inspect integration-domain, subinterval-tree, and adaptive-trace evidence while tuning tolerances interactively",
+      "frozen_objects": [
+        "integration_domain_object",
+        "subinterval_tree_record",
+        "error_accumulation_table",
+        "adaptive_trace_record"
+      ]
+    },
+    {
+      "sample_id": "quadrature_regression_report_sample",
+      "user_role": "性能工程师",
+      "workflow": "numeric_object_precision_confirmation",
+      "summary": "replay error-table and trace evidence as a long-term regression and reporting sample",
+      "frozen_objects": [
+        "integration_domain_object",
+        "subinterval_tree_record",
+        "error_accumulation_table",
+        "adaptive_trace_record"
+      ]
+    }
+  ]
+}

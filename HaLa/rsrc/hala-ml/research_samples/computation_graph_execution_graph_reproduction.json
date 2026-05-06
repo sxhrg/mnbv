@@ -1,0 +1,115 @@
+{
+  "asset_path": "research_samples/computation_graph_execution_graph_reproduction.json",
+  "backpropagation_trace": {
+    "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+    "gradient_norm_preview": [
+      1.0,
+      0.5,
+      0.443567506323,
+      0.323887186736,
+      0.0,
+      0.323887186736,
+      0.216694461725,
+      0.200030609229,
+      0.0
+    ],
+    "graph_id": "computation_graph_execution_graph_reproduction",
+    "max_depth": 6,
+    "operations": [
+      "mean",
+      "tanh",
+      "log",
+      "add",
+      "leaf",
+      "pow_scalar",
+      "matmul",
+      "leaf",
+      "leaf"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "visit_count": 9,
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "computation_graph_snapshot": {
+    "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+    "edge_count": 8,
+    "graph_id": "computation_graph_execution_graph_reproduction",
+    "leaf_count": 3,
+    "max_depth": 6,
+    "node_count": 9,
+    "op_histogram": {
+      "add": 1,
+      "leaf": 3,
+      "log": 1,
+      "matmul": 1,
+      "mean": 1,
+      "pow_scalar": 1,
+      "tanh": 1
+    },
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "derivative_consistency_report": {
+    "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+    "checked_entries": 4,
+    "failed_entries": 0,
+    "graph_id": "computation_graph_execution_graph_reproduction",
+    "max_abs_error": 8.6011510414e-12,
+    "max_rel_error": 3.92785907131e-10,
+    "passed": true,
+    "schema_version": 1,
+    "tolerance_abs": 1e-08,
+    "tolerance_rel": 1e-06,
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_ML_AUTODIFF_RESEARCH_SAMPLE",
+      "context": {
+        "sample_id": "computation_graph_execution_graph_reproduction"
+      },
+      "message": "research reproduction sample is frozen as a public execution-graph comparison asset",
+      "severity": "info"
+    }
+  ],
+  "documentation_asset": "research_samples/computation_graph_execution_graph_reproduction.json",
+  "gradient_object": {
+    "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+    "l2_norm": 0.200030609229,
+    "max_abs": 0.139130883817,
+    "parameter_name": "research_theta",
+    "schema_version": 1,
+    "tensor_shape": [
+      2,
+      2
+    ],
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "public": true,
+  "reference_profile": "jax_result_explanation_threshold",
+  "sample_id": "computation_graph_execution_graph_reproduction",
+  "scenario": "Computation graph and execution graph research reproduction",
+  "schema_version": 1,
+  "version_tag": "hala.ml.autodiff.foundation.v1",
+  "workflow_id": "model_selection_and_training_configuration"
+}

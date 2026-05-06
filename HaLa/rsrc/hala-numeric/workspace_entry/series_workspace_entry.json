@@ -1,0 +1,35 @@
+{
+  "entry_id": "workspace_entry.numeric_series_foundation",
+  "integration_targets": [
+    "unified_data_catalog",
+    "unified_visualization_report_system",
+    "unified_log_diagnostic_center"
+  ],
+  "formal_object_entry_routes": {
+    "unified_data_catalog": {
+      "series_term_cache": "hala://data/numeric/series/series_term_cache",
+      "convergence_criterion_card": "hala://data/numeric/series/convergence_criterion_card",
+      "acceleration_strategy_record": "hala://data/numeric/series/acceleration_strategy_record",
+      "truncation_error_description": "hala://data/numeric/series/truncation_error_description"
+    },
+    "unified_visualization_report_system": {
+      "series_term_cache": "hala://report/numeric/series/series_term_cache",
+      "convergence_criterion_card": "hala://report/numeric/series/convergence_criterion_card",
+      "acceleration_strategy_record": "hala://report/numeric/series/acceleration_strategy_record",
+      "truncation_error_description": "hala://report/numeric/series/truncation_error_description"
+    },
+    "unified_log_diagnostic_center": {
+      "series_term_cache": "hala://diagnostic/numeric/series/series_term_cache",
+      "convergence_criterion_card": "hala://diagnostic/numeric/series/convergence_criterion_card",
+      "acceleration_strategy_record": "hala://diagnostic/numeric/series/acceleration_strategy_record",
+      "truncation_error_description": "hala://diagnostic/numeric/series/truncation_error_description"
+    }
+  },
+  "template_assets": [
+    "series_batch_template",
+    "series_report_template"
+  ],
+  "public_sample_packages": [
+    "series_public_samples"
+  ]
+}

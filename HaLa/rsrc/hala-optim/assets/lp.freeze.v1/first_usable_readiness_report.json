@@ -1,0 +1,95 @@
+{
+  "acceptance_all_passed": true,
+  "blocking_bridge_ids": [
+    "external_bridge_exit_plan"
+  ],
+  "blocking_reasons": [
+    "native_shadow_validation",
+    "pending_promotions",
+    "external_bridges"
+  ],
+  "current_stage": "foundation_frozen",
+  "deliverable_count": 9,
+  "diagnostics": [
+    {
+      "code": "HALA_LP_EXTERNAL_BRIDGE_SCOPE",
+      "context": {
+        "active_bridge": "internal_validation_only",
+        "scope": [
+          "internal_validation_only",
+          "matlab_optimization_toolbox_workflow_reference",
+          "gurobi_capability_threshold",
+          "cplex_result_interpretation_threshold",
+          "native_shadow_validation"
+        ]
+      },
+      "message": "LP first-usable promotion still carries internal-validation bridge scope for reference-profile alignment and native shadow validation",
+      "severity": "warning"
+    },
+    {
+      "code": "HALA_LP_EXTERNAL_BRIDGE_REPLACEMENT",
+      "context": {
+        "replacement_plan": "replace_external_bridge_with_self_developed_lp_qp_assets_before_first_usable_capability"
+      },
+      "message": "LP first-usable promotion requires replacing the remaining bridge scope with self-developed public solver assets",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_EXTERNAL_BRIDGE_EXIT",
+      "context": {
+        "exit_condition": "all_public_workflows_run_through_hala_lp_frozen_objects_and_self_developed_solver_paths"
+      },
+      "message": "LP external bridge scope must exit before first usable capability promotion completes",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_FIRST_USABLE_NATIVE_BLOCKED",
+      "context": {
+        "native_bridge_reason": "native bridge observation is intentionally disabled during foundation-frozen asset assembly",
+        "native_shadow_case_count": 0,
+        "native_shadow_match_case_count": 0,
+        "native_shadow_match_ratio": 0.0
+      },
+      "message": "native LP coverage has not yet demonstrated full first-usable readiness across the public acceptance set",
+      "severity": "warning"
+    },
+    {
+      "code": "HALA_LP_FIRST_USABLE_BLOCKED",
+      "context": {
+        "blocking_bridge_ids": [
+          "external_bridge_exit_plan"
+        ],
+        "blocking_reasons": [
+          "native_shadow_validation",
+          "pending_promotions",
+          "external_bridges"
+        ],
+        "pending_promotion_capability_ids": [
+          "revised_simplex_profile"
+        ]
+      },
+      "message": "LP first-usable capability promotion remains blocked",
+      "severity": "warning"
+    }
+  ],
+  "formal_object_coverage_ratio": 1.0,
+  "hardware_evaluation_lane_count": 4,
+  "integration_target_count": 3,
+  "internal_validation_capability_count": 10,
+  "native_shadow_case_count": 0,
+  "native_shadow_match_case_count": 0,
+  "native_shadow_match_ratio": 0.0,
+  "pending_promotion_capability_ids": [
+    "revised_simplex_profile"
+  ],
+  "public_capability_count": 13,
+  "reference_profile_count": 3,
+  "report_id": "lp_first_usable_readiness_report",
+  "status": "blocked",
+  "target_stage": "first_usable_capability",
+  "target_stage_focus": "replace_external_bridge_with_self_developed_lp_qp_assets_before_first_usable_capability",
+  "version_tag": "hala.optim.lp.freeze.v1",
+  "workflow_coverage_ratio": 1.0,
+  "workflow_output_coverage_ratio": 1.0,
+  "workspace_route_coverage_ratio": 1.0
+}

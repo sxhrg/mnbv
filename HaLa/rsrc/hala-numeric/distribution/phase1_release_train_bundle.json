@@ -1,0 +1,91 @@
+{
+  "release_candidate_id": "release_candidate.2026.03",
+  "summary": "freeze the phase1 release-train bundle so convergence records, release gates, switch batches, and dispatch schedule stay versioned together",
+  "direction_convergence": [
+    {
+      "direction_id": "direction.finance",
+      "workspace_entry_id": "workspace_entry.direction01.release_candidate",
+      "freeze_tag": "freeze.finance.v1",
+      "integrated": true,
+      "summary": "finance converged"
+    },
+    {
+      "direction_id": "direction.graph",
+      "workspace_entry_id": "workspace_entry.direction01.release_candidate",
+      "freeze_tag": "freeze.graph.v1",
+      "integrated": true,
+      "summary": "graph converged"
+    }
+  ],
+  "integration_calendar": [
+    {
+      "milestone_id": "milestone.integration.freeze",
+      "scheduled_date": "2026-03-25",
+      "workflow_id": "workflow.master_application_integration",
+      "direction_ids": [
+        "direction.finance",
+        "direction.graph"
+      ]
+    }
+  ],
+  "release_batches": [
+    {
+      "batch_id": "batch.rc.2026.03.primary",
+      "package_id": "package.enterprise.full",
+      "release_candidate_id": "release_candidate.2026.03",
+      "version_line": "2026.03",
+      "direction_ids": [
+        "direction.finance",
+        "direction.graph"
+      ],
+      "milestone_ids": [
+        "milestone.integration.freeze"
+      ],
+      "gates": [
+        {
+          "gate": "direction_freeze",
+          "state": "passed",
+          "evidence_ref": "gate.direction",
+          "summary": "direction freeze passed"
+        },
+        {
+          "gate": "algorithm_library_freeze",
+          "state": "passed",
+          "evidence_ref": "gate.algorithm",
+          "summary": "algorithm library freeze passed"
+        },
+        {
+          "gate": "installation_freeze",
+          "state": "passed",
+          "evidence_ref": "gate.install",
+          "summary": "installation freeze passed"
+        },
+        {
+          "gate": "help_freeze",
+          "state": "passed",
+          "evidence_ref": "gate.help",
+          "summary": "help freeze passed"
+        },
+        {
+          "gate": "regression_freeze",
+          "state": "passed",
+          "evidence_ref": "gate.regression",
+          "summary": "regression freeze passed"
+        }
+      ]
+    }
+  ],
+  "release_train_schedules": [
+    {
+      "train_id": "train.2026.03.primary",
+      "release_candidate_id": "release_candidate.2026.03",
+      "dispatch_window": "2026-03-25T10:00:00Z/2026-03-26T10:00:00Z",
+      "batch_ids": [
+        "batch.rc.2026.03.primary"
+      ],
+      "milestone_ids": [
+        "milestone.integration.freeze"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "name": "exception_flag_record_batch_replay",
+  "scenario": "native exception record batch replay",
+  "workflow_binding": "algorithm_error_budgeting",
+  "asset_route": "误差与诊断缓存包/exception_flag_record_batch_replay",
+  "summary": "retains the internal validation lane for replaying frozen exception evidence through the native scheduler-facing path",
+  "snapshot": {
+    "current_mode": "nearest_away",
+    "previous_mode": "nearest_even",
+    "timestamp_ns": 0,
+    "switch_count": 1,
+    "thread_local": true
+  },
+  "reference_archive": {
+    "computed": 0.0,
+    "reference": 0.0,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "ulp_error": 0,
+    "tolerance_abs": 0.0,
+    "tolerance_rel": 0.0,
+    "tolerance_ulp": 0,
+    "within_abs_tol": true,
+    "within_rel_tol": true,
+    "within_ulp_tol": true,
+    "both_nan": false,
+    "both_inf": false,
+    "passed": true,
+    "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FLOAT_MODEL_EXCEPTION_BATCH_REPLAY_SAMPLE",
+      "severity": "info",
+      "message": "internal validation freezes the native exception batch-replay path so shared exception evidence survives scheduler-style replays",
+      "context": {
+        "batch_size": 256,
+        "replayed_exceptions": [
+          "invalid",
+          "division_by_zero",
+          "overflow",
+          "underflow",
+          "inexact"
+        ],
+        "trigger_count_by_exception": {
+          "invalid": 256,
+          "division_by_zero": 256,
+          "overflow": 256,
+          "underflow": 256,
+          "inexact": 256
+        },
+        "first_trigger_locations": {
+          "invalid": "batch-invalid",
+          "division_by_zero": "batch-divzero",
+          "overflow": "batch-overflow",
+          "underflow": "batch-underflow",
+          "inexact": "batch-inexact"
+        },
+        "native_probe_source": "frozen_baseline",
+        "native_probe_batch_size": 256,
+        "native_probe_active_exception_count": 5,
+        "native_probe_replayed_exceptions": [
+          "invalid",
+          "division_by_zero",
+          "overflow",
+          "underflow",
+          "inexact"
+        ],
+        "native_probe_trigger_count_by_exception": {
+          "invalid": 256,
+          "division_by_zero": 256,
+          "overflow": 256,
+          "underflow": 256,
+          "inexact": 256
+        },
+        "native_probe_first_trigger_locations": {
+          "invalid": "batch-invalid",
+          "division_by_zero": "batch-divzero",
+          "overflow": "batch-overflow",
+          "underflow": "batch-underflow",
+          "inexact": "batch-inexact"
+        },
+        "required_objects": [
+          "rounding_mode_snapshot",
+          "exception_flag_record"
+        ],
+        "evidence_batch_size": 256,
+        "evidence_active_exception_count": 5,
+        "evidence_replayed_exceptions": [
+          "invalid",
+          "division_by_zero",
+          "overflow",
+          "underflow",
+          "inexact"
+        ],
+        "evidence_trigger_count_by_exception": {
+          "invalid": 256,
+          "division_by_zero": 256,
+          "overflow": 256,
+          "underflow": 256,
+          "inexact": 256
+        },
+        "evidence_first_trigger_locations": {
+          "invalid": "batch-invalid",
+          "division_by_zero": "batch-divzero",
+          "overflow": "batch-overflow",
+          "underflow": "batch-underflow",
+          "inexact": "batch-inexact"
+        }
+      }
+    }
+  ],
+  "commitment_level": "internal_validation",
+  "workspace_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ]
+}

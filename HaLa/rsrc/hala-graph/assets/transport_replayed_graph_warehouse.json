@@ -1,0 +1,179 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "metadata": {
+    "schema_version": 1,
+    "revision": 2,
+    "lineage_revision": 1,
+    "object_kind": "graph_object_warehouse",
+    "source_format": "csr_binary",
+    "directed": false,
+    "dynamic_graph": true,
+    "multi_attribute": true,
+    "object_id": "graph-warehouse-transport-replayed-v1",
+    "project_id": "hala-graph",
+    "workspace_id": "graph-freeze",
+    "object_name": "transport_graph_warehouse_replayed",
+    "stage": "base_freeze",
+    "scenario": "transport_network",
+    "created_at": "2026-03-22",
+    "updated_at": "2026-03-22",
+    "producer": "hala_graph.foundation"
+  },
+  "workspace_object_kind": "graph_object_warehouse",
+  "formal_asset_path": "rsrc/hala-graph/assets/transport_replayed_graph_warehouse.json",
+  "compare_group": "transport_network_replay",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "acceptance_case_ids": [
+    "transport_replay_path_chain"
+  ],
+  "exportable_formats": [
+    "graphml",
+    "gexf",
+    "csr_binary",
+    "csc_binary",
+    "node_table",
+    "edge_table"
+  ],
+  "node_fields": [
+    {
+      "name": "label",
+      "kind": "text_utf8",
+      "unit": "",
+      "encoding": "utf-8",
+      "precision": "text"
+    },
+    {
+      "name": "zone",
+      "kind": "text_utf8",
+      "unit": "",
+      "encoding": "utf-8",
+      "precision": "text"
+    }
+  ],
+  "edge_fields": [
+    {
+      "name": "road_type",
+      "kind": "text_utf8",
+      "unit": "",
+      "encoding": "utf-8",
+      "precision": "text"
+    },
+    {
+      "name": "speed_limit",
+      "kind": "float64",
+      "unit": "kmh",
+      "encoding": "ieee754",
+      "precision": "f64"
+    },
+    {
+      "name": "travel_time",
+      "kind": "float64",
+      "unit": "minute",
+      "encoding": "ieee754",
+      "precision": "f64"
+    }
+  ],
+  "nodes": [
+    { "node_id": 0, "active": true, "attributes": { "label": "A", "zone": "north" } },
+    { "node_id": 1, "active": true, "attributes": { "label": "B", "zone": "north" } },
+    { "node_id": 2, "active": true, "attributes": { "label": "C", "zone": "center" } },
+    { "node_id": 3, "active": true, "attributes": { "label": "D", "zone": "south" } },
+    { "node_id": 4, "active": true, "attributes": { "label": "E", "zone": "south" } }
+  ],
+  "edges": [
+    {
+      "src": 0,
+      "dst": 1,
+      "weight": 4.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "road_type": "arterial", "speed_limit": 60.0, "travel_time": 4.0 }
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "weight": 3.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "road_type": "arterial", "speed_limit": 50.0, "travel_time": 3.0 }
+    },
+    {
+      "src": 2,
+      "dst": 3,
+      "weight": 2.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "road_type": "collector", "speed_limit": 40.0, "travel_time": 2.0 }
+    },
+    {
+      "src": 3,
+      "dst": 4,
+      "weight": 2.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "road_type": "collector", "speed_limit": 40.0, "travel_time": 2.0 }
+    },
+    {
+      "src": 0,
+      "dst": 4,
+      "weight": 6.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 1200,
+      "attributes": { "road_type": "express", "speed_limit": 65.0, "travel_time": 6.0 }
+    },
+    {
+      "src": 1,
+      "dst": 4,
+      "weight": 8.0,
+      "active": false,
+      "time_begin": 0,
+      "time_end": 2000,
+      "attributes": { "road_type": "ring", "speed_limit": 70.0, "travel_time": 8.0 }
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "weight": 5.0,
+      "active": true,
+      "time_begin": 3000,
+      "time_end": 3000,
+      "attributes": { "road_type": "connector", "speed_limit": 55.0, "travel_time": 5.0 }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_REPLAY_RESULT_FROZEN",
+      "severity": "info",
+      "message": "transport replay result warehouse is frozen for path and compression comparison",
+      "context": {
+        "object_id": "graph-warehouse-transport-replayed-v1",
+        "active_edge_count": 6
+      }
+    }
+  ],
+  "version_trace": [
+    {
+      "step_index": 0,
+      "stage": "warehouse_frozen",
+      "input_object_id": "",
+      "output_object_id": "graph-warehouse-transport-base-v1",
+      "note": "transport base warehouse frozen"
+    },
+    {
+      "step_index": 1,
+      "stage": "replay_applied",
+      "input_object_id": "graph-warehouse-transport-base-v1",
+      "output_object_id": "graph-warehouse-transport-replayed-v1",
+      "note": "dynamic replay applied to produce the replayed warehouse"
+    }
+  ]
+}

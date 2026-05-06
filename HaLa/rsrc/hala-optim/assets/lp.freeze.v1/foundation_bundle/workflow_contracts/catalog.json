@@ -1,0 +1,67 @@
+[
+  {
+    "commitment": "public_mainline",
+    "display_name": "Optimization Object Modeling and Constraint Boundary Confirmation",
+    "entrypoint": "hala_lp_model_object_create",
+    "output_bindings": {
+      "constraint_matrix_archive": "model.constraint_archive",
+      "lp_model_object": "model"
+    },
+    "outputs": [
+      "lp_model_object",
+      "constraint_matrix_archive"
+    ],
+    "required_objects": [
+      "lp_model_object",
+      "constraint_matrix_archive"
+    ],
+    "workflow_id": "optimization_object_modeling_and_constraint_boundary_confirmation"
+  },
+  {
+    "commitment": "public_mainline",
+    "display_name": "Problem Data Preparation and Model Loading",
+    "entrypoint": "hala_lp_run_workflow",
+    "output_bindings": {
+      "constraint_matrix_archive": "result_bundle.model.constraint_archive",
+      "lp_model_object": "result_bundle.model",
+      "solve_log_cache_bundle": "log_bundle"
+    },
+    "outputs": [
+      "lp_model_object",
+      "constraint_matrix_archive",
+      "solve_log_cache_bundle"
+    ],
+    "required_objects": [
+      "lp_model_object",
+      "constraint_matrix_archive",
+      "solve_log_cache_bundle"
+    ],
+    "workflow_id": "problem_data_preparation_and_model_loading"
+  },
+  {
+    "commitment": "public_mainline",
+    "display_name": "Solver Selection and Stopping Criteria Configuration",
+    "entrypoint": "hala_lp_run_workflow",
+    "output_bindings": {
+      "basis_record": "result_bundle.basis_record",
+      "optimality_report": "result_bundle.optimality_report",
+      "result_object_bundle": "result_bundle",
+      "solve_log_cache_bundle": "log_bundle"
+    },
+    "outputs": [
+      "basis_record",
+      "optimality_report",
+      "result_object_bundle",
+      "solve_log_cache_bundle"
+    ],
+    "required_objects": [
+      "lp_model_object",
+      "constraint_matrix_archive",
+      "solve_log_cache_bundle",
+      "basis_record",
+      "optimality_report",
+      "result_object_bundle"
+    ],
+    "workflow_id": "solver_selection_and_stopping_criteria_configuration"
+  }
+]

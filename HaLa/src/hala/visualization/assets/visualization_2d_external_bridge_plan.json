@@ -1,0 +1,30 @@
+{
+  "object_type": "hala.visualization_2d_external_bridge_plan",
+  "packet": "P1-VIS2D-FOUNDATION-001",
+  "stage": "foundation_frozen",
+  "version_tag": "hala.visualization.2d.foundation.v1",
+  "bridge_id": "vis2d_native_preview_exit_archive",
+  "active_bridge": "native_workspace_preview_surface",
+  "scope": [
+    "native_archive_and_preview_surface"
+  ],
+  "replacement_stage": "first_usable_capability",
+  "exit_conditions": [
+    "formal_asset_archive_writer_covers_chart_axis_style_description_package",
+    "native_svg_preview_covers_public_samples_and_regression_gallery",
+    "workspace_preview_surface_replaces_optional_matplotlib_bridge"
+  ],
+  "commitment": "internal_validation",
+  "diagnostics": [
+    {
+      "code": "HALA_VIS2D_EXTERNAL_BRIDGE_EXIT_ARCHIVED",
+      "severity": "info",
+      "message": "native archive writers, native svg preview, and the workspace preview surface have retired the temporary bridge set; the archived bridge-exit plan remains as promotion evidence",
+      "context": {
+        "bridge_exit_plan": "vis2d_native_preview_exit_archive",
+        "active_surface": "native_workspace_preview_surface",
+        "replacement_stage": "first_usable_capability"
+      }
+    }
+  ]
+}

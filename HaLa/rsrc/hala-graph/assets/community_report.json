@@ -1,0 +1,69 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "metadata": {
+    "schema_version": 1,
+    "revision": 1,
+    "lineage_revision": 1,
+    "object_kind": "community_discovery_report",
+    "source_format": "csr_binary",
+    "directed": false,
+    "dynamic_graph": false,
+    "multi_attribute": true,
+    "object_id": "community-report-network-v1",
+    "project_id": "hala-graph",
+    "workspace_id": "graph-freeze",
+    "object_name": "community_discovery_report",
+    "stage": "base_freeze",
+    "scenario": "community_network_mining",
+    "created_at": "2026-03-22",
+    "updated_at": "2026-03-22",
+    "producer": "hala_graph.foundation"
+  },
+  "source_object_id": "graph-warehouse-community-v1",
+  "formal_asset_path": "rsrc/hala-graph/assets/community_report.json",
+  "workflow_lanes": [
+    "community_and_structure_diagnostics",
+    "graph_import_structure_cleaning"
+  ],
+  "algorithm": "label_propagation",
+  "membership_by_node": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 2,
+    "7": 2
+  },
+  "community_count": 3,
+  "scc_count": 0,
+  "bridge_edges": [
+    [2, 3],
+    [5, 6],
+    [6, 7]
+  ],
+  "modularity": 0.5742061258105545,
+  "iteration_count": 2,
+  "status": "ok",
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_COMMUNITY_REPORT_FROZEN",
+      "severity": "info",
+      "message": "community report is frozen as a formal object with modularity and bridge diagnostics",
+      "context": {
+        "object_id": "community-report-network-v1",
+        "community_count": 3
+      }
+    }
+  ],
+  "version_trace": [
+    {
+      "step_index": 0,
+      "stage": "community_report_frozen",
+      "input_object_id": "graph-warehouse-community-v1",
+      "output_object_id": "community-report-network-v1",
+      "note": "community report frozen with membership, bridges, and modularity"
+    }
+  ]
+}

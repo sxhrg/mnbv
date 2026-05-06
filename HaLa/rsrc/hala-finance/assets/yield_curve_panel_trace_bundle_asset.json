@@ -1,0 +1,109 @@
+{
+  "asset_id": "yield_curve_panel_trace_bundle",
+  "asset_path": "fixed_income/yield_curve_panel_warehouse/yield_curve_panel_trace_bundle",
+  "return_path": {
+    "asset_id": "yield_curve_panel_trace_bundle",
+    "return_target": "yield_curve_panel_warehouse",
+    "source_workflows": [
+      "pricing_and_calibration_experiments"
+    ],
+    "required_stage": "foundation_frozen",
+    "archived_formats": [
+      "parquet",
+      "arrow",
+      "hdf5"
+    ],
+    "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_CURVE_PANEL_READY"
+  },
+  "yield_curve_panel_warehouse": {
+    "warehouse_id": "cny_irs_yield_curve_panel_warehouse",
+    "curve_family": "irs_zero_curve",
+    "currency": "CNY",
+    "versions": [
+      {
+        "version_id": "curve.cny_irs.20260318.v1",
+        "asof_date": "2026-03-18",
+        "source_batch": "curve_batch_20260318_1730",
+        "diagnostic_status": "pass_with_warnings",
+        "lineage_hash": "lineage-a91f3c5d",
+        "storage_layout": "parquet_arrow_dense_panel"
+      },
+      {
+        "version_id": "curve.cny_irs.20260319.v2",
+        "asof_date": "2026-03-19",
+        "source_batch": "curve_batch_20260319_1730",
+        "diagnostic_status": "pass",
+        "lineage_hash": "lineage-b83c1f04",
+        "storage_layout": "parquet_arrow_dense_panel"
+      },
+      {
+        "version_id": "curve.cny_irs.20260320.v3",
+        "asof_date": "2026-03-20",
+        "source_batch": "curve_batch_20260320_1730",
+        "diagnostic_status": "pass",
+        "lineage_hash": "lineage-c62e4ad2",
+        "storage_layout": "parquet_arrow_dense_panel"
+      }
+    ],
+    "metadata_asset": "fixed_income/yield_curve_panel_warehouse/metadata",
+    "diagnostics_asset": "fixed_income/yield_curve_panel_warehouse/diagnostics",
+    "lineage_asset": "fixed_income/yield_curve_panel_warehouse/lineage",
+    "unit": "percent",
+    "storage_layout": "parquet_arrow_hdf5",
+    "interpolation_policy": "shape_preserving_linear_in_log_discount",
+    "workspace_targets": [
+      "project_space",
+      "desktop_shell.workspace"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_YIELD_PANEL_VERSION_TRACE_READY",
+        "severity": "info",
+        "message": "yield curve panel warehouse retains metadata, diagnostics, and lineage versions",
+        "context": {
+          "versions": 3
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "fixed_income/yield_curve_panel_warehouse"
+  },
+  "diagnostics_summary": {
+    "warehouse_id": "cny_irs_yield_curve_panel_warehouse",
+    "latest_version_id": "curve.cny_irs.20260320.v3",
+    "total_version_count": 3,
+    "passing_version_count": 2,
+    "warning_version_count": 1,
+    "failing_version_count": 0,
+    "metadata_asset": "fixed_income/yield_curve_panel_warehouse/metadata",
+    "diagnostics_asset": "fixed_income/yield_curve_panel_warehouse/diagnostics",
+    "lineage_asset": "fixed_income/yield_curve_panel_warehouse/lineage"
+  },
+  "latest_version": {
+    "version_id": "curve.cny_irs.20260320.v3",
+    "asof_date": "2026-03-20",
+    "source_batch": "curve_batch_20260320_1730",
+    "diagnostic_status": "pass",
+    "lineage_hash": "lineage-c62e4ad2",
+    "storage_layout": "parquet_arrow_dense_panel"
+  },
+  "diagnostic_status_counts": {
+    "pass_with_warnings": 1,
+    "pass": 2
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_YIELD_CURVE_TRACE_BUNDLE_READY",
+      "severity": "info",
+      "message": "the yield curve panel warehouse now emits a frozen trace bundle with version, diagnostics, and lineage coverage",
+      "context": {
+        "latest_version_id": "curve.cny_irs.20260320.v3",
+        "total_version_count": 3,
+        "warning_version_count": 1
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1"
+}

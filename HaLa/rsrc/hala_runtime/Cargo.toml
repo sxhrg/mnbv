@@ -1,0 +1,8 @@
+[package]
+name = "hala_runtime"
+version = "0.1.0"
+edition = "2021"
+description = "HaLa Phase 1 runtime contracts for errors, allocation, and execution"
+
+[dependencies]
+

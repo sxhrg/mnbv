@@ -1,0 +1,96 @@
+{
+  "document_id": "exception_flag_record",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.float_model.foundation.v1",
+  "formal_object": {
+    "object_id": "exception_flag_record",
+    "display_name": "Exception Flag Record",
+    "asset_path": "数值内核结果对象包/exception_flag_record",
+    "object_kind": "diagnostic_record",
+    "commitment_level": "public_mainline",
+    "primary_workflow": "algorithm_error_budgeting",
+    "integration_target": "task_scheduler"
+  },
+  "semantics": {
+    "object_id": "exception_flag_record",
+    "display_name": "Exception Flag Record Semantics",
+    "version_tag": "hala.numeric.float_model.foundation.v1",
+    "version_semantics": "shared exception names, trigger counters, first/last trigger evidence, and diagnostic tags are frozen during foundation_freeze; changing exception meaning requires shared-runtime alignment first",
+    "parameter_contract": {
+      "active_flags": "active IEEE-style exception set reusing the shared runtime error model",
+      "invalid/division_by_zero/overflow/underflow/inexact": "per-exception detail records carrying trigger_count, first_trigger_value, last_trigger_value, first_trigger_location, first_trigger_ns, last_trigger_ns",
+      "diagnostic_tags": "must include runtime.error_model and runtime.diagnostic_tags before any topic-local tags"
+    },
+    "interpretation_contract": "records shared runtime exception evidence for normalization and error-budget workflows and must never fork a private exception taxonomy away from the unified runtime model",
+    "shared_foundation_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool"
+    ],
+    "pack_carrier_routes": {
+      "float_model_result_object_pack": "数值内核结果对象包/exception_flag_record",
+      "float_model_diagnostic_cache_pack": "误差与诊断缓存包/exception_flag_record"
+    },
+    "workspace_entry_routes": {
+      "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/exception_flag_record",
+      "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/exception_flag_record",
+      "project_space": "hala://project/numeric/float-model-assets/exception_flag_record"
+    }
+  },
+  "frozen_empty_record": {
+    "active_flags": [],
+    "invalid": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "division_by_zero": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "overflow": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "underflow": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "inexact": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "diagnostic_tags": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "numeric.float_model",
+      "native.c_core"
+    ]
+  },
+  "result_object_route": "数值内核结果对象包/exception_flag_record",
+  "diagnostic_cache_route": "误差与诊断缓存包/exception_flag_record",
+  "workspace_entry_routes": {
+    "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/exception_flag_record",
+    "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/exception_flag_record",
+    "project_space": "hala://project/numeric/float-model-assets/exception_flag_record"
+  }
+}

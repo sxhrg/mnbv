@@ -1,0 +1,504 @@
+{
+  "packet": "P1-ROOTFIND-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "schema_version": 1,
+  "version_tag": "hala.numeric.rootfind.foundation.v1",
+  "formal_objects": [
+    "root_candidate_set",
+    "bracket_record",
+    "convergence_history_card",
+    "multiplicity_discrimination_report"
+  ],
+  "formal_object_catalog": [
+    {
+      "object_id": "root_candidate_set",
+      "display_name": "根候选集合",
+      "public_object": "hala.numeric.RootSet",
+      "summary": "freeze the deduplicated candidate-set carrier that gathers verified root candidates for replay, benchmarking, and delivery",
+      "version_semantics": "candidate ordering, verification flag semantics, and deduped multiplicity meaning are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "benchmark_regression"
+      ]
+    },
+    {
+      "object_id": "bracket_record",
+      "display_name": "括区记录",
+      "public_object": "hala.numeric.RootBracket",
+      "summary": "freeze the bracket carrier used to prove sign-change validity and width evolution before solver execution",
+      "version_semantics": "endpoint meaning, validity semantics, and width/midpoint interpretation are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "performance_diagnosis_tuning"
+      ]
+    },
+    {
+      "object_id": "convergence_history_card",
+      "display_name": "收敛历程卡",
+      "public_object": "hala.numeric.RootConvergenceCard",
+      "summary": "freeze iterative history, status, final error, and convergence-rate semantics for help, diagnostics, and regression replay",
+      "version_semantics": "history entry order, solver status ids, and final-error interpretation are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "performance_diagnosis_tuning",
+        "report_template_delivery"
+      ]
+    },
+    {
+      "object_id": "multiplicity_discrimination_report",
+      "display_name": "重根判别报告",
+      "public_object": "hala.numeric.RootMultiplicityReport",
+      "summary": "freeze multiplicity confirmation, derivative evidence, and interpretation wording for stable result explanation",
+      "version_semantics": "multiplicity meaning, derivative evidence fields, and confirmation flag semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "report_template_delivery",
+        "benchmark_regression"
+      ]
+    }
+  ],
+  "formal_object_semantics": [
+    {
+      "object_id": "root_candidate_set",
+      "diagnostic_route": "hala://diagnostics/numeric/rootfind/root_candidate_set",
+      "help_route": "hala://help/numeric/rootfind/root_candidate_set",
+      "delivery_route": "hala://delivery/numeric/rootfind/root_candidate_set",
+      "summary": "root_candidate_set must remain consumable by diagnostics, help/templates, and offline delivery together"
+    },
+    {
+      "object_id": "bracket_record",
+      "diagnostic_route": "hala://diagnostics/numeric/rootfind/bracket_record",
+      "help_route": "hala://help/numeric/rootfind/bracket_record",
+      "delivery_route": "hala://delivery/numeric/rootfind/bracket_record",
+      "summary": "bracket_record must remain consumable by diagnostics, help/templates, and offline delivery together"
+    },
+    {
+      "object_id": "convergence_history_card",
+      "diagnostic_route": "hala://diagnostics/numeric/rootfind/convergence_history_card",
+      "help_route": "hala://help/numeric/rootfind/convergence_history_card",
+      "delivery_route": "hala://delivery/numeric/rootfind/convergence_history_card",
+      "summary": "convergence_history_card must remain consumable by diagnostics, help/templates, and offline delivery together"
+    },
+    {
+      "object_id": "multiplicity_discrimination_report",
+      "diagnostic_route": "hala://diagnostics/numeric/rootfind/multiplicity_discrimination_report",
+      "help_route": "hala://help/numeric/rootfind/multiplicity_discrimination_report",
+      "delivery_route": "hala://delivery/numeric/rootfind/multiplicity_discrimination_report",
+      "summary": "multiplicity_discrimination_report must remain consumable by diagnostics, help/templates, and offline delivery together"
+    }
+  ],
+  "public_capabilities": [
+    "hala.numeric.RootSet",
+    "hala.numeric.RootBracket",
+    "hala.numeric.RootConvergenceCard",
+    "hala.numeric.RootMultiplicityReport",
+    "hala.numeric.rootfind_foundation_packet"
+  ],
+  "served_roles": [
+    "产品与交付负责人",
+    "数值计算领域算法工程师"
+  ],
+  "workflow_bindings": [
+    "performance_diagnosis_tuning",
+    "report_template_delivery",
+    "benchmark_regression"
+  ],
+  "integration_targets": [
+    "diagnostic_center",
+    "help_template_system",
+    "offline_delivery"
+  ],
+  "whole_machine_routes": {
+    "diagnostic_center": "hala://diagnostics/numeric/rootfind",
+    "help_template_system": "hala://help/numeric/rootfind",
+    "offline_delivery": "hala://delivery/numeric/rootfind"
+  },
+  "acceptance_axes": [
+    {
+      "axis_id": "documentation_usability",
+      "summary": "formal samples and help-facing object semantics remain understandable and stable",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "integrability",
+      "summary": "diagnostic/help/delivery route contracts remain stable across the four frozen objects",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "version_maintainability",
+      "summary": "formal object ids, source surfaces, and asset bundle stay stable for long-term regression",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    }
+  ],
+  "root_candidate_set": [
+    {
+      "x": -1.0,
+      "fx": 0.0,
+      "error_bound": 1e-12,
+      "multiplicity": 1,
+      "verified": false
+    },
+    {
+      "x": 1.0,
+      "fx": 0.0,
+      "error_bound": 1e-12,
+      "multiplicity": 1,
+      "verified": false
+    }
+  ],
+  "bracket_record": {
+    "a": 0.0,
+    "b": 3.3800000000000003,
+    "fa": -2.0,
+    "fb": 9.424400000000002,
+    "valid": true
+  },
+  "convergence_history_card": {
+    "entries": [
+      {
+        "iteration": 0,
+        "x": 2.0,
+        "fx": 2.0,
+        "error_est": 1.0,
+        "step_size": 2.0
+      },
+      {
+        "iteration": 1,
+        "x": 1.0,
+        "fx": -1.0,
+        "error_est": 0.5,
+        "step_size": 1.0
+      },
+      {
+        "iteration": 2,
+        "x": 1.3333333333333333,
+        "fx": -0.22222222222222232,
+        "error_est": 0.33333333333333337,
+        "step_size": 0.3333333333333333
+      },
+      {
+        "iteration": 3,
+        "x": 1.419047619047619,
+        "fx": 0.013696145124716175,
+        "error_est": 0.042857142857142816,
+        "step_size": 0.08571428571428563
+      },
+      {
+        "iteration": 4,
+        "x": 1.414071510957324,
+        "fx": -0.00040176189887053404,
+        "error_est": 0.002488054045147403,
+        "step_size": 0.004976108090294806
+      },
+      {
+        "iteration": 5,
+        "x": 1.4142133199955025,
+        "fx": -6.85547298484579e-07,
+        "error_est": 0.0024171495260582043,
+        "step_size": 0.00014180903817829552
+      },
+      {
+        "iteration": 6,
+        "x": 1.4142135623731364,
+        "fx": 1.1723955140041653e-13,
+        "error_est": 1.211888169816433e-07,
+        "step_size": 2.423776339632866e-07
+      },
+      {
+        "iteration": 7,
+        "x": 1.4142135623731364,
+        "fx": 1.1723955140041653e-13,
+        "error_est": 2.5013324744804777e-13,
+        "step_size": 5.002664948960955e-13
+      }
+    ],
+    "status": "converged",
+    "final_x": 1.4142135623731364,
+    "final_fx": 1.1723955140041653e-13,
+    "final_error": 2.5013324744804777e-13,
+    "total_iterations": 8,
+    "function_evals": 9,
+    "convergence_rate": 1.3222096265767942
+  },
+  "multiplicity_discrimination_report": {
+    "x": 1.0,
+    "multiplicity": 2,
+    "f_at_root": 0.0,
+    "df_at_root": -1.1102223907333887e-16,
+    "d2f_at_root": 1.9999999998929783,
+    "confirmed": true
+  },
+  "result_object_pack": {
+    "pack_id": "rootfind_result_object_pack",
+    "formal_objects": [
+      "root_candidate_set",
+      "bracket_record",
+      "convergence_history_card",
+      "multiplicity_discrimination_report"
+    ],
+    "carrier_routes": {
+      "root_candidate_set": "hala://diagnostics/numeric/rootfind/pack/root_candidate_set",
+      "bracket_record": "hala://diagnostics/numeric/rootfind/pack/bracket_record",
+      "convergence_history_card": "hala://diagnostics/numeric/rootfind/pack/convergence_history_card",
+      "multiplicity_discrimination_report": "hala://diagnostics/numeric/rootfind/pack/multiplicity_discrimination_report"
+    }
+  },
+  "benchmark_reference_package": {
+    "package_id": "benchmark_reference.rootfind_foundation",
+    "benchmark_cases": [
+      "sqrt2_bisection",
+      "sqrt2_bracket_probe",
+      "double_root_multiplicity_probe"
+    ],
+    "reference_root_values": {
+      "sqrt2_bisection": 1.4142135623730951,
+      "double_root_multiplicity_probe": 1.0
+    },
+    "replay_route": "hala://delivery/numeric/rootfind/benchmark-reference"
+  },
+  "help_template_bundle": {
+    "bundle_id": "rootfind_help_template_bundle",
+    "stage": "foundation_freeze",
+    "templates": [
+      {
+        "asset_id": "rootfind_teaching_template",
+        "workflow": "report_template_delivery",
+        "summary": "teaching template for bracket search, convergence replay, and multiplicity interpretation",
+        "route": "hala://help/numeric/rootfind/teaching-template"
+      },
+      {
+        "asset_id": "rootfind_benchmark_template",
+        "workflow": "benchmark_regression",
+        "summary": "benchmark replay template for comparing bracket quality, iteration histories, and convergence-rate summaries",
+        "route": "hala://help/numeric/rootfind/benchmark-template"
+      }
+    ]
+  },
+  "template_assets": [
+    {
+      "asset_id": "rootfind_teaching_template",
+      "workflow": "report_template_delivery",
+      "summary": "teaching template for bracket search, convergence replay, and multiplicity interpretation",
+      "route": "hala://help/numeric/rootfind/teaching-template"
+    },
+    {
+      "asset_id": "rootfind_benchmark_template",
+      "workflow": "benchmark_regression",
+      "summary": "benchmark replay template for comparing bracket quality, iteration histories, and convergence-rate summaries",
+      "route": "hala://help/numeric/rootfind/benchmark-template"
+    }
+  ],
+  "workspace_entry": {
+    "entry_id": "workspace_entry.numeric_rootfind_foundation",
+    "integration_targets": [
+      "diagnostic_center",
+      "help_template_system",
+      "offline_delivery"
+    ],
+    "formal_object_entry_routes": {
+      "diagnostic_center": {
+        "root_candidate_set": "hala://diagnostics/numeric/rootfind/root_candidate_set",
+        "bracket_record": "hala://diagnostics/numeric/rootfind/bracket_record",
+        "convergence_history_card": "hala://diagnostics/numeric/rootfind/convergence_history_card",
+        "multiplicity_discrimination_report": "hala://diagnostics/numeric/rootfind/multiplicity_discrimination_report"
+      },
+      "help_template_system": {
+        "root_candidate_set": "hala://help/numeric/rootfind/root_candidate_set",
+        "bracket_record": "hala://help/numeric/rootfind/bracket_record",
+        "convergence_history_card": "hala://help/numeric/rootfind/convergence_history_card",
+        "multiplicity_discrimination_report": "hala://help/numeric/rootfind/multiplicity_discrimination_report"
+      },
+      "offline_delivery": {
+        "root_candidate_set": "hala://delivery/numeric/rootfind/root_candidate_set",
+        "bracket_record": "hala://delivery/numeric/rootfind/bracket_record",
+        "convergence_history_card": "hala://delivery/numeric/rootfind/convergence_history_card",
+        "multiplicity_discrimination_report": "hala://delivery/numeric/rootfind/multiplicity_discrimination_report"
+      }
+    },
+    "template_assets": [
+      "rootfind_teaching_template",
+      "rootfind_benchmark_template"
+    ],
+    "public_sample_ids": [
+      "rootfind_teaching_sample",
+      "rootfind_regression_sample"
+    ]
+  },
+  "public_samples": [
+    {
+      "sample_id": "rootfind_teaching_sample",
+      "user_role": "产品与交付负责人",
+      "workflow": "report_template_delivery",
+      "summary": "show the bracket, convergence card, and multiplicity report together as a teaching and delivery-facing explanation pack",
+      "frozen_objects": [
+        "bracket_record",
+        "convergence_history_card",
+        "multiplicity_discrimination_report"
+      ]
+    },
+    {
+      "sample_id": "rootfind_regression_sample",
+      "user_role": "数值计算领域算法工程师",
+      "workflow": "benchmark_regression",
+      "summary": "replay the deduplicated root candidate set and convergence history as a stable regression baseline",
+      "frozen_objects": [
+        "root_candidate_set",
+        "convergence_history_card"
+      ]
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "rootfind_documentation_usability_gate",
+      "dimension": "documentation_usability",
+      "threshold": {
+        "public_sample_count": 2,
+        "converged": true,
+        "multiplicity_confirmed": true
+      },
+      "summary": "foundation_freeze requires public samples plus stable converged/multiplicity evidence for teaching and delivery"
+    },
+    {
+      "gate_id": "rootfind_integrability_gate",
+      "dimension": "integrability",
+      "threshold": {
+        "integration_targets": 3,
+        "formal_object_count": 4,
+        "bracket_valid": true
+      },
+      "summary": "foundation_freeze requires all four objects to reach diagnostics, help/templates, and offline delivery together"
+    },
+    {
+      "gate_id": "rootfind_version_maintainability_gate",
+      "dimension": "version_maintainability",
+      "threshold": {
+        "deduped_root_count": 2,
+        "history_entries_min": 3,
+        "final_error_max": 1e-08
+      },
+      "summary": "foundation_freeze requires a stable deduped root set and a replayable convergence history with bounded final error"
+    }
+  ],
+  "acceptance_report": {
+    "passed": true,
+    "documentation_pass": true,
+    "integrability_pass": true,
+    "maintainability_pass": true,
+    "gate_results": [
+      {
+        "gate_id": "rootfind_documentation_usability_gate",
+        "dimension": "documentation_usability",
+        "passed": true,
+        "measured": {
+          "public_sample_count": 2,
+          "converged": true,
+          "multiplicity_confirmed": true
+        },
+        "threshold": {
+          "public_sample_count": 2,
+          "converged": true,
+          "multiplicity_confirmed": true
+        },
+        "summary": "foundation_freeze requires public samples plus stable converged/multiplicity evidence for teaching and delivery"
+      },
+      {
+        "gate_id": "rootfind_integrability_gate",
+        "dimension": "integrability",
+        "passed": true,
+        "measured": {
+          "integration_targets": 3,
+          "formal_object_count": 4,
+          "bracket_valid": true
+        },
+        "threshold": {
+          "integration_targets": 3,
+          "formal_object_count": 4,
+          "bracket_valid": true
+        },
+        "summary": "foundation_freeze requires all four objects to reach diagnostics, help/templates, and offline delivery together"
+      },
+      {
+        "gate_id": "rootfind_version_maintainability_gate",
+        "dimension": "version_maintainability",
+        "passed": true,
+        "measured": {
+          "deduped_root_count": 2,
+          "history_entries": 8,
+          "final_error": 2.5013324744804777e-13
+        },
+        "threshold": {
+          "deduped_root_count": 2,
+          "history_entries_min": 3,
+          "final_error_max": 1e-08
+        },
+        "summary": "foundation_freeze requires a stable deduped root set and a replayable convergence history with bounded final error"
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_ROOTFIND_FOUNDATION_FROZEN",
+        "severity": "info",
+        "message": "root-finding foundation packet freezes the four Topic 06 formal objects and their route contracts",
+        "context": {
+          "formal_objects": 4,
+          "integration_targets": 3
+        }
+      }
+    ]
+  },
+  "asset_paths": [
+    "rsrc/hala-numeric/assets/rootfind_foundation_freeze.json",
+    "rsrc/hala-numeric/packages/rootfind_result_object_pack.json",
+    "rsrc/hala-numeric/packages/rootfind_benchmark_reference_package.json",
+    "rsrc/hala-numeric/templates/rootfind_template_bundle.json",
+    "rsrc/hala-numeric/documentation/rootfind_foundation_contract.json",
+    "rsrc/hala-numeric/public_samples/rootfind_public_samples.json",
+    "rsrc/hala-numeric/workspace_entry/rootfind_workspace_entry.json",
+    "rsrc/hala-numeric/acceptance_reports/rootfind_foundation_freeze_regression.json"
+  ],
+  "surface_packet": {
+    "surface": "numeric_rootfind",
+    "selected_backend": "c_ctypes",
+    "fallback_backend": "python",
+    "native_library_loaded": true,
+    "available_backends": {
+      "c_ctypes": true,
+      "c_pybind": true,
+      "rust": false,
+      "zig": false
+    },
+    "operations": [
+      "bracketing",
+      "iterative_rootfinding",
+      "multiplicity_detection"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_NUMERIC_ROOTFIND_CTYPES_ACTIVE",
+        "severity": "info",
+        "message": "numeric_rootfind surface is dispatching through the ctypes native bridge",
+        "context": {
+          "backend": "c_ctypes"
+        }
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_NUMERIC_ROOTFIND_CTYPES_ACTIVE",
+      "severity": "info",
+      "message": "numeric_rootfind surface is dispatching through the ctypes native bridge",
+      "context": {
+        "backend": "c_ctypes"
+      }
+    },
+    {
+      "code": "HALA_ROOTFIND_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "root-finding foundation packet freezes the four Topic 06 formal objects and their route contracts",
+      "context": {
+        "formal_objects": 4,
+        "integration_targets": 3
+      }
+    }
+  ]
+}

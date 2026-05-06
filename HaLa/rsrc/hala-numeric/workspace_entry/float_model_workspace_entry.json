@@ -1,0 +1,94 @@
+{
+  "entry_id": "workspace_entry.numeric_float_model",
+  "asset_path": "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json",
+  "result_object_pack_asset": "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+  "diagnostic_cache_pack_asset": "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+  "acceptance_report_asset": "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json",
+  "asset_inventory": [
+    "rsrc/hala-numeric/assets/float_model_foundation_freeze.json",
+    "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+    "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+    "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+    "rsrc/hala-numeric/documentation/float_model_precision_family_declaration_object.json",
+    "rsrc/hala-numeric/documentation/float_model_rounding_mode_snapshot_object.json",
+    "rsrc/hala-numeric/documentation/float_model_exception_flag_record_object.json",
+    "rsrc/hala-numeric/documentation/float_model_reference_comparison_archive_object.json",
+    "rsrc/hala-numeric/documentation/float_model_precision_policy_confirmation_entry.json",
+    "rsrc/hala-numeric/documentation/float_model_input_unit_normalization_entry.json",
+    "rsrc/hala-numeric/documentation/float_model_algorithm_error_budgeting_entry.json",
+    "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+    "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+    "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+    "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+    "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json",
+    "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json",
+    "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json",
+    "rsrc/hala-numeric/performance_profiles/float_model_hardware_promotion_evaluation.json",
+    "rsrc/hala-numeric/bridge_plans/float_model_external_bridge_plan.json",
+    "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json",
+    "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json"
+  ],
+  "public_sample_assets": [
+    "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+    "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+    "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+    "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json"
+  ],
+  "internal_validation_sample_assets": [
+    "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json",
+    "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json"
+  ],
+  "document_asset_paths": {
+    "float_model_foundation_freeze": "rsrc/hala-numeric/assets/float_model_foundation_freeze.json",
+    "float_model_foundation_contract": "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+    "float_model_result_object_pack": "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+    "float_model_diagnostic_cache_pack": "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+    "precision_family_declaration": "rsrc/hala-numeric/documentation/float_model_precision_family_declaration_object.json",
+    "rounding_mode_snapshot": "rsrc/hala-numeric/documentation/float_model_rounding_mode_snapshot_object.json",
+    "exception_flag_record": "rsrc/hala-numeric/documentation/float_model_exception_flag_record_object.json",
+    "reference_comparison_archive": "rsrc/hala-numeric/documentation/float_model_reference_comparison_archive_object.json",
+    "precision_policy_confirmation": "rsrc/hala-numeric/documentation/float_model_precision_policy_confirmation_entry.json",
+    "input_unit_normalization": "rsrc/hala-numeric/documentation/float_model_input_unit_normalization_entry.json",
+    "algorithm_error_budgeting": "rsrc/hala-numeric/documentation/float_model_algorithm_error_budgeting_entry.json",
+    "float_model_workflow_templates": "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+    "float_model_public_samples": "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+    "float_model_teaching_sample": "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+    "input_unit_normalization_sample": "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+    "error_stability_repro_sample": "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json",
+    "reference_compare_batch_validation": "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json",
+    "exception_flag_record_batch_replay": "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json",
+    "float_model_hardware_promotion_evaluation": "rsrc/hala-numeric/performance_profiles/float_model_hardware_promotion_evaluation.json",
+    "float_model_external_bridge_plan": "rsrc/hala-numeric/bridge_plans/float_model_external_bridge_plan.json",
+    "workspace_entry.numeric_float_model": "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json",
+    "float_model_foundation_freeze_regression": "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json"
+  },
+  "formal_object_entry_routes": {
+    "desktop_shell.workspace": {
+      "precision_family_declaration": "hala://desktop/numeric/float-model/result-object/precision_family_declaration",
+      "rounding_mode_snapshot": "hala://desktop/numeric/float-model/result-object/rounding_mode_snapshot",
+      "exception_flag_record": "hala://desktop/numeric/float-model/result-object/exception_flag_record",
+      "reference_comparison_archive": "hala://desktop/numeric/float-model/result-object/reference_comparison_archive"
+    },
+    "task_scheduler": {
+      "precision_family_declaration": "hala://scheduler/numeric/float-model/diagnostic-batch/precision_family_declaration",
+      "rounding_mode_snapshot": "hala://scheduler/numeric/float-model/diagnostic-batch/rounding_mode_snapshot",
+      "exception_flag_record": "hala://scheduler/numeric/float-model/diagnostic-batch/exception_flag_record",
+      "reference_comparison_archive": "hala://scheduler/numeric/float-model/diagnostic-batch/reference_comparison_archive"
+    },
+    "project_space": {
+      "precision_family_declaration": "hala://project/numeric/float-model-assets/precision_family_declaration",
+      "rounding_mode_snapshot": "hala://project/numeric/float-model-assets/rounding_mode_snapshot",
+      "exception_flag_record": "hala://project/numeric/float-model-assets/exception_flag_record",
+      "reference_comparison_archive": "hala://project/numeric/float-model-assets/reference_comparison_archive"
+    }
+  },
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "served_roles": [
+    "数值计算领域算法工程师",
+    "数值计算应用研究者"
+  ]
+}

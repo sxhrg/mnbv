@@ -1,0 +1,210 @@
+{
+  "document_id": "matfunc_foundation_contract",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.matfunc.foundation.v1",
+  "formal_objects": [
+    "matrix_function_request_record",
+    "spectral_decomposition_cache",
+    "operator_approximation_log",
+    "error_evidence_packet"
+  ],
+  "workflow_bindings": [
+    "performance_diagnosis_hardware_tuning",
+    "report_output_teaching_template",
+    "benchmark_regression_long_term_evolution"
+  ],
+  "integration_targets": [
+    "unified_log_diagnostic_center",
+    "unified_help_template_system",
+    "unified_release_offline_distribution"
+  ],
+  "public_capabilities": [
+    "hala.numeric.expm",
+    "hala.numeric.powm",
+    "hala.numeric.logm",
+    "hala.numeric.sinm",
+    "hala.numeric.cosm",
+    "hala.numeric.sqrtm",
+    "hala.linalg.MatrixFunctionResult",
+    "hala.numeric.matfunc_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "hala_expm",
+    "hala_logm",
+    "hala_sqrtm",
+    "hala_powm",
+    "hala_matfunc"
+  ],
+  "shared_foundation_dependencies": {
+    "runtime_error_model": "reuse the shared runtime error model so matrix-function diagnostics do not fork a second exception vocabulary",
+    "tensor_container_surface": "freeze replay and evidence payloads against the shared dense container surface instead of topic-local wrappers",
+    "dense_linalg_foundation": "reuse dense-linalg decomposition, norm, and conditioning semantics for matrix-function interpretation",
+    "object_pool": "reuse pooled buffers for replay snapshots and benchmark references instead of topic-local caches"
+  },
+  "whole_machine_routes": {
+    "unified_log_diagnostic_center": "hala://diagnostic/numeric/matfunc",
+    "unified_help_template_system": "hala://help/numeric/matfunc",
+    "unified_release_offline_distribution": "hala://release/numeric/matfunc"
+  },
+  "formal_object_catalog": [
+    {
+      "object_id": "matrix_function_request_record",
+      "display_name": "Matrix Function Request Record",
+      "public_object": "hala.numeric.expm",
+      "summary": "freeze matrix-function dispatch intent, matrix shape, and scalar parameter semantics",
+      "version_semantics": "request-record semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "performance_diagnosis_hardware_tuning",
+        "report_output_teaching_template",
+        "benchmark_regression_long_term_evolution"
+      ],
+      "integration_targets": [
+        "unified_log_diagnostic_center",
+        "unified_help_template_system",
+        "unified_release_offline_distribution"
+      ]
+    },
+    {
+      "object_id": "spectral_decomposition_cache",
+      "display_name": "Spectral Decomposition Cache",
+      "public_object": "spectral_decomposition_cache",
+      "summary": "freeze decomposition-side evidence that explains matrix-function conditioning and spectral radius assumptions",
+      "version_semantics": "spectral-cache semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "performance_diagnosis_hardware_tuning",
+        "report_output_teaching_template",
+        "benchmark_regression_long_term_evolution"
+      ],
+      "integration_targets": [
+        "unified_log_diagnostic_center",
+        "unified_help_template_system",
+        "unified_release_offline_distribution"
+      ]
+    },
+    {
+      "object_id": "operator_approximation_log",
+      "display_name": "Operator Approximation Log",
+      "public_object": "operator_approximation_log",
+      "summary": "freeze approximation method, scaling count, and norm envelope used by the operator-calculus replay",
+      "version_semantics": "approximation-log semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "performance_diagnosis_hardware_tuning",
+        "report_output_teaching_template",
+        "benchmark_regression_long_term_evolution"
+      ],
+      "integration_targets": [
+        "unified_log_diagnostic_center",
+        "unified_help_template_system",
+        "unified_release_offline_distribution"
+      ]
+    },
+    {
+      "object_id": "error_evidence_packet",
+      "display_name": "Error Evidence Packet",
+      "public_object": "error_evidence_packet",
+      "summary": "freeze residual and trace-consistency evidence for report delivery and regression replay",
+      "version_semantics": "error-evidence semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "performance_diagnosis_hardware_tuning",
+        "report_output_teaching_template",
+        "benchmark_regression_long_term_evolution"
+      ],
+      "integration_targets": [
+        "unified_log_diagnostic_center",
+        "unified_help_template_system",
+        "unified_release_offline_distribution"
+      ]
+    }
+  ],
+  "acceptance_axes": [
+    {
+      "axis_id": "documentation_usability",
+      "summary": "help templates and public samples stay concise enough for teaching and delivery workflows",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "integration_readiness",
+      "summary": "parameter scans, benchmark packs, and workspace routes stay aligned with the shared whole-machine entrypoints",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "version_maintainability",
+      "summary": "frozen reference matrices remain stable enough for long-term regression and versioned replay",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "matfunc_documentation_gate",
+      "dimension": "documentation_usability",
+      "threshold": {
+        "template_count": 2,
+        "public_sample_count": 2
+      },
+      "summary": "help templates and public samples remain concise enough for real delivery workflows"
+    },
+    {
+      "gate_id": "matfunc_integration_gate",
+      "dimension": "integration_readiness",
+      "threshold": {
+        "scan_case_count": 3,
+        "benchmark_case_count": 3,
+        "integration_target_count": 3
+      },
+      "summary": "parameter scan and benchmark assets stay aligned with the whole-machine integration targets"
+    },
+    {
+      "gate_id": "matfunc_version_gate",
+      "dimension": "version_maintainability",
+      "threshold": {
+        "formal_object_count": 4,
+        "asset_path_count": 10,
+        "max_reference_residual_max": 1e-10
+      },
+      "summary": "frozen reference matrices remain numerically stable enough for long-term versioned replay"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_id": "matfunc_interactive_template",
+      "workflow": "report_output_teaching_template",
+      "summary": "template for interactive exploration, tuning notes, and matrix-function evidence review",
+      "route": "hala://help/numeric/matfunc/interactive-template"
+    },
+    {
+      "asset_id": "matfunc_regression_template",
+      "workflow": "benchmark_regression_long_term_evolution",
+      "summary": "template for benchmark replay, long-term drift tracking, and report handoff",
+      "route": "hala://help/numeric/matfunc/regression-template"
+    }
+  ],
+  "public_samples": [
+    {
+      "sample_id": "matfunc_interactive_sample",
+      "user_role": "数值计算应用研究者",
+      "workflow": "report_output_teaching_template",
+      "summary": "interactive exploration sample for matrix-function tuning, residual explanation, and classroom-style result interpretation",
+      "frozen_objects": [
+        "matrix_function_request_record",
+        "spectral_decomposition_cache",
+        "operator_approximation_log",
+        "error_evidence_packet"
+      ]
+    },
+    {
+      "sample_id": "matfunc_regression_sample",
+      "user_role": "平台架构师",
+      "workflow": "benchmark_regression_long_term_evolution",
+      "summary": "long-horizon regression sample for benchmark replay, release packaging, and versioned evidence handoff",
+      "frozen_objects": [
+        "matrix_function_request_record",
+        "spectral_decomposition_cache",
+        "operator_approximation_log",
+        "error_evidence_packet"
+      ]
+    }
+  ]
+}

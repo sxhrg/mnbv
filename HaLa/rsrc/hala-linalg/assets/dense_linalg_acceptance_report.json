@@ -1,0 +1,219 @@
+{
+  "report_id": "acceptance_report.dense_linalg_foundation",
+  "version_tag": "dense-linalg.foundation.v1",
+  "public_case_count": 8,
+  "passed_case_count": 8,
+  "failed_case_ids": [],
+  "passed": true,
+  "case_results": [
+    {
+      "case_id": "dense_teaching_lu_3x3",
+      "operation": "lu",
+      "scenario": "dense teaching sample for LU factorization",
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "reference_profile": "matlab_linear_algebra_workflow_reference",
+      "public_case": true,
+      "passed": true,
+      "result_asset_path": "linear_algebra_result_object_package/result_object_pack/dense_teaching_lu_3x3",
+      "cache_asset_path": "decomposition_workspace_cache_package/workspace_cache_pack/dense_teaching_lu_3x3",
+      "regression_asset_path": "sparse_tensor_regression_example_package/dense_linalg_sample_pack/dense_teaching_lu_3x3"
+    },
+    {
+      "case_id": "dense_research_qr_hilbert_4",
+      "operation": "qr",
+      "scenario": "Hilbert QR stability regression for research reproduction",
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "reference_profile": "eigen_blas_lapack_capability_threshold",
+      "public_case": true,
+      "passed": true,
+      "result_asset_path": "linear_algebra_result_object_package/result_object_pack/dense_research_qr_hilbert_4",
+      "cache_asset_path": "decomposition_workspace_cache_package/workspace_cache_pack/dense_research_qr_hilbert_4",
+      "regression_asset_path": "sparse_tensor_regression_example_package/dense_linalg_sample_pack/dense_research_qr_hilbert_4"
+    },
+    {
+      "case_id": "dense_research_cholesky_spd_4",
+      "operation": "cholesky",
+      "scenario": "SPD factorization baseline for Cholesky workflow",
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "reference_profile": "eigen_blas_lapack_capability_threshold",
+      "public_case": true,
+      "passed": true,
+      "result_asset_path": "linear_algebra_result_object_package/result_object_pack/dense_research_cholesky_spd_4",
+      "cache_asset_path": "decomposition_workspace_cache_package/workspace_cache_pack/dense_research_cholesky_spd_4",
+      "regression_asset_path": "sparse_tensor_regression_example_package/dense_linalg_sample_pack/dense_research_cholesky_spd_4"
+    },
+    {
+      "case_id": "dense_research_ldl_indefinite_3",
+      "operation": "ldl",
+      "scenario": "symmetric-indefinite LDL regression sample for the promoted dense decomposition surface",
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "reference_profile": "eigen_blas_lapack_capability_threshold",
+      "public_case": true,
+      "passed": true,
+      "result_asset_path": "linear_algebra_result_object_package/result_object_pack/dense_research_ldl_indefinite_3",
+      "cache_asset_path": "decomposition_workspace_cache_package/workspace_cache_pack/dense_research_ldl_indefinite_3",
+      "regression_asset_path": "sparse_tensor_regression_example_package/dense_linalg_sample_pack/dense_research_ldl_indefinite_3"
+    },
+    {
+      "case_id": "dense_research_svd_rank_drop_4x3",
+      "operation": "svd",
+      "scenario": "rank-deficient SVD regression sample",
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "reference_profile": "eigen_blas_lapack_capability_threshold",
+      "public_case": true,
+      "passed": true,
+      "result_asset_path": "linear_algebra_result_object_package/result_object_pack/dense_research_svd_rank_drop_4x3",
+      "cache_asset_path": "decomposition_workspace_cache_package/workspace_cache_pack/dense_research_svd_rank_drop_4x3",
+      "regression_asset_path": "sparse_tensor_regression_example_package/dense_linalg_sample_pack/dense_research_svd_rank_drop_4x3"
+    },
+    {
+      "case_id": "dense_research_eigh_symmetric_3",
+      "operation": "eigh",
+      "scenario": "symmetric-real eigh regression sample for the promoted dense decomposition surface",
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "reference_profile": "eigen_blas_lapack_capability_threshold",
+      "public_case": true,
+      "passed": true,
+      "result_asset_path": "linear_algebra_result_object_package/result_object_pack/dense_research_eigh_symmetric_3",
+      "cache_asset_path": "decomposition_workspace_cache_package/workspace_cache_pack/dense_research_eigh_symmetric_3",
+      "regression_asset_path": "sparse_tensor_regression_example_package/dense_linalg_sample_pack/dense_research_eigh_symmetric_3"
+    },
+    {
+      "case_id": "dense_loading_solve_rhs_bundle",
+      "operation": "solve",
+      "scenario": "dense solve sample shared with loading and strategy workflows",
+      "workflow_lanes": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "reference_profile": "matlab_linear_algebra_workflow_reference",
+      "public_case": true,
+      "passed": true,
+      "result_asset_path": "linear_algebra_result_object_package/result_object_pack/dense_loading_solve_rhs_bundle",
+      "cache_asset_path": "decomposition_workspace_cache_package/workspace_cache_pack/dense_loading_solve_rhs_bundle",
+      "regression_asset_path": "sparse_tensor_regression_example_package/dense_linalg_sample_pack/dense_loading_solve_rhs_bundle"
+    },
+    {
+      "case_id": "dense_loading_lstsq_tall_bundle",
+      "operation": "lstsq",
+      "scenario": "sparse-materialized least-squares sample shared with loading and strategy workflows",
+      "workflow_lanes": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "reference_profile": "matlab_linear_algebra_workflow_reference",
+      "public_case": true,
+      "passed": true,
+      "result_asset_path": "linear_algebra_result_object_package/result_object_pack/dense_loading_lstsq_tall_bundle",
+      "cache_asset_path": "decomposition_workspace_cache_package/workspace_cache_pack/dense_loading_lstsq_tall_bundle",
+      "regression_asset_path": "sparse_tensor_regression_example_package/dense_linalg_sample_pack/dense_loading_lstsq_tall_bundle"
+    }
+  ],
+  "gate_evaluations": [
+    {
+      "gate_id": "public_entrypoint_coverage",
+      "metric_id": "public_entrypoint_coverage_ratio",
+      "measured_value": 1.0,
+      "passed": true
+    },
+    {
+      "gate_id": "formal_object_coverage",
+      "metric_id": "formal_object_coverage_ratio",
+      "measured_value": 1.0,
+      "passed": true
+    },
+    {
+      "gate_id": "workflow_contract_coverage",
+      "metric_id": "required_workflow_coverage_ratio",
+      "measured_value": 1.0,
+      "passed": true
+    },
+    {
+      "gate_id": "public_template_and_task_coverage",
+      "metric_id": "public_template_example_ratio",
+      "measured_value": 1.0,
+      "passed": true
+    },
+    {
+      "gate_id": "public_task_sheet_coverage",
+      "metric_id": "public_task_sheet_ratio",
+      "measured_value": 1.0,
+      "passed": true
+    },
+    {
+      "gate_id": "public_acceptance_case_pass",
+      "metric_id": "public_acceptance_case_pass_ratio",
+      "measured_value": 1.0,
+      "passed": true
+    },
+    {
+      "gate_id": "validation_metric_ceiling",
+      "metric_id": "max_public_validation_ratio",
+      "measured_value": 3.0382669335548126e-07,
+      "passed": true
+    },
+    {
+      "gate_id": "workspace_budget_peak_bound",
+      "metric_id": "max_public_peak_workspace_bytes",
+      "measured_value": 912.0,
+      "passed": true
+    },
+    {
+      "gate_id": "workspace_budget_recommended_bound",
+      "metric_id": "max_public_recommended_workspace_bytes",
+      "measured_value": 592.0,
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "public_entrypoint_coverage_ratio": 1.0,
+    "formal_object_coverage_ratio": 1.0,
+    "required_workflow_coverage_ratio": 1.0,
+    "public_template_example_ratio": 1.0,
+    "public_task_sheet_ratio": 1.0,
+    "public_acceptance_case_pass_ratio": 1.0,
+    "max_public_validation_ratio": 3.0382669335548126e-07,
+    "max_public_peak_workspace_bytes": 912.0,
+    "max_public_recommended_workspace_bytes": 592.0
+  },
+  "gate_statuses": {
+    "public_entrypoint_coverage": true,
+    "formal_object_coverage": true,
+    "workflow_contract_coverage": true,
+    "public_template_and_task_coverage": true,
+    "public_task_sheet_coverage": true,
+    "public_acceptance_case_pass": true,
+    "validation_metric_ceiling": true,
+    "workspace_budget_peak_bound": true,
+    "workspace_budget_recommended_bound": true
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_LINALG_ACCEPTANCE_GATE_PASSED",
+      "severity": "info",
+      "message": "dense-linalg foundation acceptance gates are satisfied",
+      "context": {
+        "gate_count": 9
+      }
+    }
+  ],
+  "asset_path": "sparse_tensor_regression_example_package/acceptance_report"
+}

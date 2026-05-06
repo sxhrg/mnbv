@@ -1,0 +1,153 @@
+{
+  "object_type": "hala.thread_pool_config_template_set",
+  "version": "1.0.0-foundation-freeze",
+  "template_schema": {
+    "required_fields": [
+      "template_name",
+      "workflow",
+      "mainline_flow",
+      "acceptance_sample",
+      "version_trace",
+      "spin_limit",
+      "realtime_budget_us",
+      "numa_node_count",
+      "cpu",
+      "io",
+      "background",
+      "gpu_submission",
+      "numa",
+      "degradation_policy",
+      "degradation_path"
+    ],
+    "diagnostic_fields": [
+      "gpu_submission.fallback",
+      "numa.allow_cross_node_steal"
+    ],
+    "degradation_fields": [
+      "degradation_policy",
+      "degradation_path"
+    ]
+  },
+  "templates": [
+    {
+      "object_type": "hala.thread_pool_config_template",
+      "template_name": "desktop_research_batch",
+      "workflow": "desktop_research_batch",
+      "mainline_flow": "task_graph_modeling_and_execution",
+      "acceptance_sample": "desktop_research_batch",
+      "version_trace": "freeze.1",
+      "spin_limit": 4096,
+      "realtime_budget_us": 25000,
+      "numa_node_count": 2,
+      "cpu": {
+        "min_threads": 4,
+        "target_threads": 12,
+        "max_threads": 24,
+        "queue_capacity": 2048,
+        "steal_batch_size": 16
+      },
+      "io": {
+        "queue_capacity": 256,
+        "submitters": 2
+      },
+      "background": {
+        "queue_capacity": 128,
+        "max_workers": 4
+      },
+      "gpu_submission": {
+        "reserved_submitters": 2,
+        "fallback": "cpu_replay"
+      },
+      "numa": {
+        "policy": "prefer_local",
+        "allow_cross_node_steal": true
+      },
+      "degradation_policy": "prefer_cpu_batch_fallback_then_reduce_lane_width",
+      "degradation_path": [
+        "keep batch graph correctness",
+        "reduce cpu lane width",
+        "fallback gpu work to cpu replay"
+      ]
+    },
+    {
+      "object_type": "hala.thread_pool_config_template",
+      "template_name": "interactive_realtime_analysis",
+      "workflow": "interactive_realtime_analysis",
+      "mainline_flow": "thread_pool_and_work_stealing_tuning",
+      "acceptance_sample": "interactive_realtime_analysis",
+      "version_trace": "freeze.1",
+      "spin_limit": 1024,
+      "realtime_budget_us": 8000,
+      "numa_node_count": 1,
+      "cpu": {
+        "min_threads": 2,
+        "target_threads": 6,
+        "max_threads": 12,
+        "queue_capacity": 512,
+        "steal_batch_size": 2
+      },
+      "io": {
+        "queue_capacity": 96,
+        "submitters": 1
+      },
+      "background": {
+        "queue_capacity": 48,
+        "max_workers": 2
+      },
+      "gpu_submission": {
+        "reserved_submitters": 1,
+        "fallback": "inline_preview_then_cpu_replay"
+      },
+      "numa": {
+        "policy": "prefer_local",
+        "allow_cross_node_steal": false
+      },
+      "degradation_policy": "disable_cross_socket_steal_then_run_inline_for_realtime_path",
+      "degradation_path": [
+        "disable cross socket steal",
+        "keep realtime tasks local",
+        "run preview path inline"
+      ]
+    },
+    {
+      "object_type": "hala.thread_pool_config_template",
+      "template_name": "gpu_submission_recovery",
+      "workflow": "gpu_submission_recovery",
+      "mainline_flow": "gpu_job_submission_and_reclamation",
+      "acceptance_sample": "gpu_submission_recovery",
+      "version_trace": "freeze.1",
+      "spin_limit": 3072,
+      "realtime_budget_us": 12000,
+      "numa_node_count": 2,
+      "cpu": {
+        "min_threads": 3,
+        "target_threads": 8,
+        "max_threads": 16,
+        "queue_capacity": 768,
+        "steal_batch_size": 8
+      },
+      "io": {
+        "queue_capacity": 128,
+        "submitters": 2
+      },
+      "background": {
+        "queue_capacity": 64,
+        "max_workers": 3
+      },
+      "gpu_submission": {
+        "reserved_submitters": 3,
+        "fallback": "keep_submitters_alive_then_cpu_replay"
+      },
+      "numa": {
+        "policy": "interleave",
+        "allow_cross_node_steal": true
+      },
+      "degradation_policy": "keep_gpu_submitters_alive_then_fallback_to_cpu_replay",
+      "degradation_path": [
+        "preserve recovery ordering",
+        "keep gpu diagnostics complete",
+        "drop to cpu replay only after queue drain"
+      ]
+    }
+  ]
+}

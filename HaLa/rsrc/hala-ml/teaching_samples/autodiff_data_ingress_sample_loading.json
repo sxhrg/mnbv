@@ -1,0 +1,109 @@
+{
+  "asset_path": "teaching_samples/autodiff_data_ingress_sample_loading.json",
+  "backpropagation_trace": {
+    "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+    "gradient_norm_preview": [
+      1.0,
+      0.5,
+      0.5,
+      0.0,
+      0.353553390593,
+      0.488140604744,
+      0.0
+    ],
+    "graph_id": "autodiff_data_ingress_sample_loading",
+    "max_depth": 5,
+    "operations": [
+      "mean",
+      "sigmoid",
+      "add",
+      "leaf",
+      "matmul",
+      "leaf",
+      "leaf"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "visit_count": 7,
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "computation_graph_snapshot": {
+    "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+    "edge_count": 6,
+    "graph_id": "autodiff_data_ingress_sample_loading",
+    "leaf_count": 3,
+    "max_depth": 5,
+    "node_count": 7,
+    "op_histogram": {
+      "add": 1,
+      "leaf": 3,
+      "matmul": 1,
+      "mean": 1,
+      "sigmoid": 1
+    },
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "derivative_consistency_report": {
+    "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+    "checked_entries": 4,
+    "failed_entries": 0,
+    "graph_id": "autodiff_data_ingress_sample_loading",
+    "max_abs_error": 7.10246297733e-12,
+    "max_rel_error": 1.84355113062e-10,
+    "passed": true,
+    "schema_version": 1,
+    "tolerance_abs": 1e-08,
+    "tolerance_rel": 1e-06,
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_ML_AUTODIFF_INGRESS_SAMPLE",
+      "context": {
+        "sample_id": "autodiff_data_ingress_sample_loading"
+      },
+      "message": "data-ingress sample is frozen as a public asset-loading and trace-routing asset",
+      "severity": "info"
+    }
+  ],
+  "documentation_asset": "teaching_samples/autodiff_data_ingress_sample_loading.json",
+  "gradient_object": {
+    "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+    "l2_norm": 0.488140604744,
+    "max_abs": 0.3125,
+    "parameter_name": "ingress_weight",
+    "schema_version": 1,
+    "tensor_shape": [
+      2,
+      2
+    ],
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "public": true,
+  "reference_profile": "pytorch_workflow_reference",
+  "sample_id": "autodiff_data_ingress_sample_loading",
+  "scenario": "Data ingress and sample asset loading sample",
+  "schema_version": 1,
+  "version_tag": "hala.ml.autodiff.foundation.v1",
+  "workflow_id": "data_ingress_and_sample_asset_loading"
+}

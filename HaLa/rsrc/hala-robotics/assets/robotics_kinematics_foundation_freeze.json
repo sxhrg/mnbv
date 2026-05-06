@@ -1,0 +1,828 @@
+{
+  "object_type": "hala.robotics_kinematics_foundation_freeze_manifest",
+  "packet": "P1-ROBOTICS-KINEMATICS-020",
+  "stage": "foundation_freeze",
+  "version_semantics": "hala.robotics.kinematics.foundation.v1",
+  "frozen_objects": [
+    "kinematics_object",
+    "joint_parameter_table",
+    "pose_record",
+    "explain_report"
+  ],
+  "public_capabilities": [
+    "formal_kinematics_object",
+    "formal_joint_parameter_table",
+    "formal_pose_record",
+    "formal_explain_report",
+    "formal_asset_pack_contracts",
+    "foundation_stage_deliverables",
+    "workflow_robot_modeling_and_task_boundary_confirmation",
+    "workflow_scene_asset_and_sensor_loading",
+    "workflow_planning_strategy_and_control_configuration",
+    "kinematics_foundation_packet",
+    "kinematics_acceptance_suite",
+    "kinematics_workspace_entry_routes",
+    "kinematics_workspace_handoffs",
+    "kinematics_result_cache_scenario_packages"
+  ],
+  "internal_validation_only_capabilities": [
+    "ros2_workflow_reference",
+    "matlab_robotics_system_toolbox_capability_threshold",
+    "isaac_sim_result_interpretation_threshold",
+    "avx2_batch_forward_kinematics_evaluation",
+    "avx512_collision_batch_evaluation",
+    "cuda_perception_trajectory_batch_evaluation",
+    "external_bridge_exit_plan"
+  ],
+  "stage_manifest": {
+    "stage": "foundation_freeze",
+    "direct_service_workflows": [
+      "robot_modeling_and_task_boundary_confirmation",
+      "scene_asset_and_sensor_loading",
+      "planning_strategy_and_control_configuration"
+    ],
+    "integration_targets": [
+      "desktop_workspace",
+      "task_scheduler",
+      "project_engineering_space"
+    ],
+    "asset_packs": [
+      "robot_and_task_result_object_package",
+      "planning_and_perception_cache_package",
+      "industry_scene_and_regression_package"
+    ],
+    "object_level": "public_mainline",
+    "joint_parameter_table_level": "public_mainline",
+    "pose_record_level": "public_mainline",
+    "explain_report_level": "public_mainline",
+    "acceptance_level": "public_mainline",
+    "inverse_kinematics_level": "internal_only",
+    "avx2_batch_level": "internal_validation",
+    "avx512_collision_level": "internal_validation",
+    "cuda_batch_level": "internal_validation",
+    "external_bridge_required": false,
+    "reference_workflow": "ros2_workflow_reference",
+    "bridge_scope": "workflow_references_and_thresholds_only",
+    "replacement_plan": "self_hosted_formal_objects_and_samples",
+    "exit_condition": "no_external_runtime_or_format_dependency"
+  },
+  "formal_objects": [
+    {
+      "object_id": "kinematics_object",
+      "display_name": "Kinematics Object",
+      "asset_path": "robot_and_task_result_object_package/kinematics_object",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ]
+    },
+    {
+      "object_id": "joint_parameter_table",
+      "display_name": "Joint Parameter Table",
+      "asset_path": "planning_and_perception_cache_package/joint_parameter_table",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ]
+    },
+    {
+      "object_id": "pose_record",
+      "display_name": "Pose Record",
+      "asset_path": "planning_and_perception_cache_package/pose_record",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ]
+    },
+    {
+      "object_id": "explain_report",
+      "display_name": "Explain Report",
+      "asset_path": "robot_and_task_result_object_package/explain_report",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "planning_strategy_and_control_configuration"
+      ]
+    }
+  ],
+  "formal_asset_packs": [
+    {
+      "pack_id": "robot_and_task_result_object_package",
+      "asset_path": "robot_and_task_result_object_package",
+      "contained_assets": [
+        "robot_and_task_result_object_package/kinematics_object",
+        "robot_and_task_result_object_package/explain_report",
+        "robotics/task-results"
+      ],
+      "reuse_workflows": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "planning_strategy_and_control_configuration"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "pack_id": "planning_and_perception_cache_package",
+      "asset_path": "planning_and_perception_cache_package",
+      "contained_assets": [
+        "planning_and_perception_cache_package/joint_parameter_table",
+        "planning_and_perception_cache_package/pose_record",
+        "robotics/planning-cache"
+      ],
+      "reuse_workflows": [
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "pack_id": "industry_scene_and_regression_package",
+      "asset_path": "industry_scene_and_regression_package",
+      "contained_assets": [
+        "rsrc/hala-robotics/freeze-stage/teaching_planar_2r.json",
+        "rsrc/hala-robotics/freeze-stage/dynamics_replay_3r.json",
+        "rsrc/hala-robotics/freeze-stage/sensor_mount_rp.json"
+      ],
+      "reuse_workflows": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "workflows_served": [
+    {
+      "workflow_id": "robot_modeling_and_task_boundary_confirmation",
+      "display_name": "Robot Modeling And Task Boundary Confirmation",
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record",
+        "explain_report"
+      ],
+      "outputs": [
+        "robot_and_task_result_object_package",
+        "planning_and_perception_cache_package"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "scene_asset_and_sensor_loading",
+      "display_name": "Scene Asset And Sensor Loading",
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record"
+      ],
+      "outputs": [
+        "planning_and_perception_cache_package",
+        "industry_scene_and_regression_package"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "planning_strategy_and_control_configuration",
+      "display_name": "Planning Strategy And Control Configuration",
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record",
+        "explain_report"
+      ],
+      "outputs": [
+        "robot_and_task_result_object_package",
+        "planning_and_perception_cache_package",
+        "industry_scene_and_regression_package"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "formal_object_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "formal_object_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "robot_and_task_result_object_package/kinematics_object",
+        "planning_and_perception_cache_package/joint_parameter_table",
+        "planning_and_perception_cache_package/pose_record",
+        "robot_and_task_result_object_package/explain_report"
+      ]
+    },
+    {
+      "gate_id": "workflow_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "required_workflow_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ]
+    },
+    {
+      "gate_id": "pose_accuracy",
+      "dimension": "numerical_stability",
+      "metric_id": "position_and_orientation_error",
+      "comparator": "<=",
+      "threshold": 1e-09,
+      "unit": "si",
+      "evidence_assets": [
+        "rsrc/hala-robotics/freeze-stage/teaching_planar_2r.json",
+        "rsrc/hala-robotics/freeze-stage/dynamics_replay_3r.json",
+        "rsrc/hala-robotics/freeze-stage/sensor_mount_rp.json"
+      ]
+    },
+    {
+      "gate_id": "condition_margin",
+      "dimension": "numerical_stability",
+      "metric_id": "min_reciprocal_nonzero_jacobian_condition",
+      "comparator": ">=",
+      "threshold": 0.1,
+      "unit": "ratio",
+      "evidence_assets": [
+        "planning_and_perception_cache_package/pose_record"
+      ]
+    },
+    {
+      "gate_id": "runtime_budget",
+      "dimension": "performance_ceiling",
+      "metric_id": "per_case_runtime_us",
+      "comparator": "<=",
+      "threshold": 5000.0,
+      "unit": "us",
+      "evidence_assets": [
+        "rsrc/hala-robotics/performance-profiles/foundation_frozen_cpu_baseline.json",
+        "rsrc/hala-robotics/performance-profiles/hardware_promotion_evaluation.json"
+      ]
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "case_id": "robotics_kinematics_teaching_case_v1",
+      "stage": "foundation_freeze",
+      "scenario": "robotics_kinematics_teaching_sample",
+      "title": "Robot Kinematics Teaching Example",
+      "description": "Planar 2R teaching sample covering object modeling, pose capture, and report interpretation.",
+      "workflow_role": "teaching",
+      "template_id": "robotics_kinematics_teaching",
+      "builder": "hala_robotics_kinematics_sample_teaching",
+      "sample_name": "teaching_planar_2r",
+      "asset_path": "rsrc/hala-robotics/freeze-stage/teaching_planar_2r.json",
+      "workflow_lanes": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ],
+      "gate_ids": [
+        "formal_object_coverage",
+        "workflow_coverage",
+        "pose_accuracy",
+        "condition_margin",
+        "runtime_budget"
+      ],
+      "public": true
+    },
+    {
+      "case_id": "robotics_kinematics_dynamics_case_v1",
+      "stage": "foundation_freeze",
+      "scenario": "dynamics_modeling_research_reproduction",
+      "title": "Dynamics Modeling Research Reproduction",
+      "description": "Serial 3R reproduction sample used to validate numerical stability and interpretation thresholds.",
+      "workflow_role": "research_reproduction",
+      "template_id": "robotics_kinematics_dynamics_replay",
+      "builder": "hala_robotics_kinematics_sample_dynamics",
+      "sample_name": "dynamics_replay_3r",
+      "asset_path": "rsrc/hala-robotics/freeze-stage/dynamics_replay_3r.json",
+      "workflow_lanes": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ],
+      "gate_ids": [
+        "formal_object_coverage",
+        "workflow_coverage",
+        "pose_accuracy",
+        "condition_margin",
+        "runtime_budget"
+      ],
+      "public": true
+    },
+    {
+      "case_id": "robotics_kinematics_sensor_case_v1",
+      "stage": "foundation_freeze",
+      "scenario": "scene_sensor_loading_pose_capture",
+      "title": "Scene Sensor Loading Pose Capture",
+      "description": "RP sensor mount sample validating scene-asset loading, pose capture, and cache package wiring.",
+      "workflow_role": "public_sample",
+      "template_id": "robotics_kinematics_sensor_mount",
+      "builder": "hala_robotics_kinematics_sample_sensor_loading",
+      "sample_name": "sensor_mount_rp",
+      "asset_path": "rsrc/hala-robotics/freeze-stage/sensor_mount_rp.json",
+      "workflow_lanes": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ],
+      "gate_ids": [
+        "formal_object_coverage",
+        "workflow_coverage",
+        "pose_accuracy",
+        "condition_margin",
+        "runtime_budget"
+      ],
+      "public": true
+    }
+  ],
+  "public_sample_contracts": [
+    {
+      "sample_id": "robotics_kinematics_teaching_case_v1",
+      "sample_name": "teaching_planar_2r",
+      "title": "Robot Kinematics Teaching Example",
+      "sample_kind": "teaching",
+      "workflow_role": "teaching",
+      "template_id": "robotics_kinematics_teaching",
+      "reference_profile": "ros2_workflow_reference",
+      "asset_path": "rsrc/hala-robotics/freeze-stage/teaching_planar_2r.json",
+      "result_package_path": "robotics/task-results/teaching_planar_2r",
+      "cache_package_path": "robotics/planning-cache/teaching_planar_2r",
+      "scenario_package_path": "robotics/regression-samples/teaching_planar_2r",
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_engineering_space"
+      ],
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record",
+        "explain_report"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "sample_id": "robotics_kinematics_dynamics_case_v1",
+      "sample_name": "dynamics_replay_3r",
+      "title": "Dynamics Modeling Research Reproduction",
+      "sample_kind": "dynamics_replay",
+      "workflow_role": "research_reproduction",
+      "template_id": "robotics_kinematics_dynamics_replay",
+      "reference_profile": "matlab_robotics_system_toolbox_capability_threshold",
+      "asset_path": "rsrc/hala-robotics/freeze-stage/dynamics_replay_3r.json",
+      "result_package_path": "robotics/task-results/dynamics_replay_3r",
+      "cache_package_path": "robotics/planning-cache/dynamics_replay_3r",
+      "scenario_package_path": "robotics/regression-samples/dynamics_replay_3r",
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_engineering_space"
+      ],
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record",
+        "explain_report"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "sample_id": "robotics_kinematics_sensor_case_v1",
+      "sample_name": "sensor_mount_rp",
+      "title": "Scene Sensor Loading Pose Capture",
+      "sample_kind": "sensor_loading",
+      "workflow_role": "public_sample",
+      "template_id": "robotics_kinematics_sensor_mount",
+      "reference_profile": "isaac_sim_result_interpretation_threshold",
+      "asset_path": "rsrc/hala-robotics/freeze-stage/sensor_mount_rp.json",
+      "result_package_path": "robotics/task-results/sensor_mount_rp",
+      "cache_package_path": "robotics/planning-cache/sensor_mount_rp",
+      "scenario_package_path": "robotics/regression-samples/sensor_mount_rp",
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_engineering_space"
+      ],
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record",
+        "explain_report"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "template_assets": [
+    {
+      "template_id": "robotics_kinematics_teaching",
+      "scenario": "robotics_kinematics_teaching_sample",
+      "workflow_id": "robot_modeling_and_task_boundary_confirmation",
+      "asset_path": "rsrc/hala-robotics/templates/robotics_kinematics_teaching_template.json",
+      "commitment": "public_mainline",
+      "reference_profile": "ros2_workflow_reference"
+    },
+    {
+      "template_id": "robotics_kinematics_sensor_mount",
+      "scenario": "scene_sensor_loading_pose_capture",
+      "workflow_id": "scene_asset_and_sensor_loading",
+      "asset_path": "rsrc/hala-robotics/templates/robotics_kinematics_sensor_loading_template.json",
+      "commitment": "public_mainline",
+      "reference_profile": "isaac_sim_result_interpretation_threshold"
+    },
+    {
+      "template_id": "robotics_kinematics_dynamics_replay",
+      "scenario": "dynamics_modeling_research_reproduction",
+      "workflow_id": "planning_strategy_and_control_configuration",
+      "asset_path": "rsrc/hala-robotics/templates/robotics_kinematics_dynamics_replay_template.json",
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_robotics_system_toolbox_capability_threshold"
+    },
+    {
+      "template_id": "robotics_kinematics_hardware_promotion",
+      "scenario": "avx2_avx512_cuda_hardware_promotion_evaluation",
+      "workflow_id": "planning_strategy_and_control_configuration",
+      "asset_path": "rsrc/hala-robotics/performance-profiles/hardware_promotion_evaluation.json",
+      "commitment": "internal_validation",
+      "reference_profile": "matlab_robotics_system_toolbox_capability_threshold"
+    },
+    {
+      "template_id": "robotics_kinematics_external_reference_exit",
+      "scenario": "external_reference_exit_plan",
+      "workflow_id": "scene_asset_and_sensor_loading",
+      "asset_path": "rsrc/hala-robotics/bridge-plans/external_reference_exit.json",
+      "commitment": "internal_validation",
+      "reference_profile": "ros2_workflow_reference"
+    }
+  ],
+  "stage_deliverables": [
+    {
+      "deliverable_id": "foundation_function_contracts",
+      "category": "function",
+      "asset_path": "robot_and_task_result_object_package",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "robotics_algorithm_engineer",
+        "robotics_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_performance_baseline",
+      "category": "performance",
+      "asset_path": "rsrc/hala-robotics/performance-profiles/foundation_frozen_cpu_baseline.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "robotics_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_diagnostic_contracts",
+      "category": "diagnostics",
+      "asset_path": "runtime.error_model",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "robotics_algorithm_engineer",
+        "robotics_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_reference_documentation",
+      "category": "documentation",
+      "asset_path": "rsrc/hala-robotics/assets/robotics_kinematics_foundation_freeze.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "robotics_algorithm_engineer",
+        "robotics_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_template_assets",
+      "category": "templates",
+      "asset_path": "rsrc/hala-robotics/templates",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "robotics_algorithm_engineer",
+        "robotics_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_public_samples",
+      "category": "public_samples",
+      "asset_path": "rsrc/hala-robotics/freeze-stage",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "robotics_algorithm_engineer",
+        "robotics_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_workspace_entry",
+      "category": "integration",
+      "asset_path": "rsrc/hala-robotics/assets/robotics_kinematics_workspace_entry.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "robotics_algorithm_engineer",
+        "robotics_application_researcher"
+      ]
+    }
+  ],
+  "external_bridges": [
+    {
+      "bridge_id": "ros2_workflow_reference_bridge",
+      "upstream": "ROS 2",
+      "scope": "workflow organization, migration wording, and teaching-sample layout only",
+      "commitment": "internal_validation",
+      "replacement_plan": "keep self-owned formal objects and preserve ROS 2 references in templates only",
+      "exit_condition": "public workflows and teaching assets run end-to-end without ROS 2-specific assumptions"
+    },
+    {
+      "bridge_id": "matlab_capability_threshold_bridge",
+      "upstream": "MATLAB Robotics System Toolbox",
+      "scope": "capability thresholds, template wording, and result-interpretation thresholds only",
+      "commitment": "internal_validation",
+      "replacement_plan": "retain self-owned acceptance gates and keep MATLAB numbers only as benchmark evidence",
+      "exit_condition": "frozen acceptance cases and reports remain stable on self-developed implementations"
+    },
+    {
+      "bridge_id": "isaac_sim_result_interpretation_bridge",
+      "upstream": "Isaac Sim",
+      "scope": "sensor-loading interpretation standards and scenario-template wording only",
+      "commitment": "internal_validation",
+      "replacement_plan": "move public pose-capture explanations and templates to self-owned interpretation rules",
+      "exit_condition": "public sensor-loading workflows explain results without Isaac Sim bridge text"
+    }
+  ],
+  "promotion_rules": [
+    {
+      "capability_id": "inverse_kinematics",
+      "current_commitment": "internal_only",
+      "target_commitment": "public_mainline",
+      "target_stage": "first_batch_usable_capability",
+      "condition": "promote only after frozen objects, public samples, and report interpretation stay stable across long-term regression"
+    },
+    {
+      "capability_id": "avx2_batch_forward_kinematics",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "target_stage": "performance_closure",
+      "condition": "promote only when AVX2 materially improves user-visible batch-forward or local-planning latency"
+    },
+    {
+      "capability_id": "avx512_collision_batch",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "target_stage": "performance_closure",
+      "condition": "promote only when AVX-512 materially improves multi-sensor fusion and collision-batch throughput"
+    },
+    {
+      "capability_id": "cuda_perception_trajectory_batch",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "target_stage": "performance_closure",
+      "condition": "promote only when CUDA materially improves perception and trajectory batch workloads in formal user flows"
+    }
+  ],
+  "external_bridge_policy": {
+    "ros2_scope": "workflow_reference_only",
+    "matlab_scope": "capability_threshold_only",
+    "isaac_sim_scope": "result_interpretation_only",
+    "replacement_plan": "keep all public workflows, object packages, cache packages, and workspace routes on self-owned implementations",
+    "exit_condition": "desktop workspace, task scheduler, and project engineering space all ingest hala-owned packages without external bridge metadata"
+  },
+  "shared_foundation_reuse_points": [
+    {
+      "reuse_id": "kinematics_runtime_diagnostic_reuse",
+      "foundation_owner": "02_unified_runtime_and_error_model",
+      "foundation_asset": "runtime.error_model",
+      "reuse_kind": "diagnostic_contract",
+      "purpose": "Reuse the shared runtime error semantics and diagnostic tags for pose capture, acceptance execution, explanation reports, and package publication.",
+      "required_objects": [
+        "pose_record",
+        "explain_report"
+      ],
+      "workflow_lanes": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "robotics.kinematics.condition_low",
+        "robotics.kinematics.runtime_budget_exceeded"
+      ],
+      "writeback_target": "doc02.runtime.error_model",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "kinematics_object_pool_reuse",
+      "foundation_owner": "02_unified_memory_allocation_and_object_pool",
+      "foundation_asset": "memory.object_pool",
+      "reuse_kind": "allocation_contract",
+      "purpose": "Reuse the shared object pool and page pool contract for kinematics objects, joint parameter tables, and transform cache pages.",
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record"
+      ],
+      "workflow_lanes": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ],
+      "diagnostic_tags": [
+        "memory.object_pool",
+        "runtime.diagnostic_tags"
+      ],
+      "writeback_target": "doc02.memory.object_pool",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "kinematics_tensor_container_reuse",
+      "foundation_owner": "02_array_tensor_and_sparse_container",
+      "foundation_asset": "array.tensor_sparse_container",
+      "reuse_kind": "tensor_contract",
+      "purpose": "Reuse shared dense tensor descriptors for joint numeric tables, pose transforms, position vectors, and quaternion payloads.",
+      "required_objects": [
+        "joint_parameter_table",
+        "pose_record"
+      ],
+      "workflow_lanes": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ],
+      "diagnostic_tags": [
+        "array.tensor_sparse_container",
+        "runtime.diagnostic_tags"
+      ],
+      "writeback_target": "doc02.array.tensor_sparse_container",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "kinematics_numeric_condition_reuse",
+      "foundation_owner": "02_numeric_and_special_function_core",
+      "foundation_asset": "numeric.special_function_core",
+      "reuse_kind": "numeric_metric_contract",
+      "purpose": "Reuse shared numeric helpers for condition-estimate normalization, quaternion stabilization, and report-threshold interpretation.",
+      "required_objects": [
+        "pose_record",
+        "explain_report"
+      ],
+      "workflow_lanes": [
+        "robot_modeling_and_task_boundary_confirmation",
+        "scene_asset_and_sensor_loading",
+        "planning_strategy_and_control_configuration"
+      ],
+      "diagnostic_tags": [
+        "numeric.special_function_core",
+        "robotics.kinematics.rotation_drift",
+        "robotics.kinematics.condition_low"
+      ],
+      "writeback_target": "doc02.numeric.special_function_core",
+      "commitment": "public_mainline"
+    }
+  ],
+  "foundation_backflow_targets": [
+    "doc02.runtime.error_model",
+    "doc02.memory.object_pool",
+    "doc02.array.tensor_sparse_container",
+    "doc02.numeric.special_function_core"
+  ],
+  "asset_paths": [
+    "rsrc/hala-robotics/assets/robotics_kinematics_foundation_freeze.json",
+    "rsrc/hala-robotics/assets/robotics_kinematics_workspace_entry.json",
+    "rsrc/hala-robotics/freeze-stage/teaching_planar_2r.json",
+    "rsrc/hala-robotics/freeze-stage/dynamics_replay_3r.json",
+    "rsrc/hala-robotics/freeze-stage/sensor_mount_rp.json",
+    "rsrc/hala-robotics/templates/robotics_kinematics_teaching_template.json",
+    "rsrc/hala-robotics/templates/robotics_kinematics_sensor_loading_template.json",
+    "rsrc/hala-robotics/templates/robotics_kinematics_dynamics_replay_template.json",
+    "rsrc/hala-robotics/performance-profiles/foundation_frozen_cpu_baseline.json",
+    "rsrc/hala-robotics/performance-profiles/hardware_promotion_evaluation.json",
+    "rsrc/hala-robotics/bridge-plans/external_reference_exit.json"
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "integration_targets": [
+    "desktop_workspace",
+    "task_scheduler",
+    "project_engineering_space"
+  ],
+  "workspace_entry_id": "workspace_entry.robotics_kinematics_foundation",
+  "workspace_entry_routes": [
+    {
+      "route_id": "robotics.kinematics.desktop_workspace_entry",
+      "display_name": "Desktop Workspace Entry",
+      "target": "desktop_workspace",
+      "package_kinds": [
+        "robot_and_task_result_object_package",
+        "planning_and_perception_cache_package",
+        "industry_scene_and_regression_package"
+      ],
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record",
+        "explain_report"
+      ],
+      "commitment": "public_mainline",
+      "project_space_family": "hala_robotics",
+      "scheduler_lane": "hala.robotics.kinematics.foundation",
+      "public": true
+    },
+    {
+      "route_id": "robotics.kinematics.task_scheduler_entry",
+      "display_name": "Task Scheduler Entry",
+      "target": "task_scheduler",
+      "package_kinds": [
+        "robot_and_task_result_object_package",
+        "planning_and_perception_cache_package",
+        "industry_scene_and_regression_package"
+      ],
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record",
+        "explain_report"
+      ],
+      "commitment": "public_mainline",
+      "project_space_family": "hala_robotics",
+      "scheduler_lane": "hala.robotics.kinematics.foundation",
+      "public": true
+    },
+    {
+      "route_id": "robotics.kinematics.project_engineering_space_entry",
+      "display_name": "Project Engineering Space Entry",
+      "target": "project_engineering_space",
+      "package_kinds": [
+        "robot_and_task_result_object_package",
+        "planning_and_perception_cache_package",
+        "industry_scene_and_regression_package"
+      ],
+      "required_objects": [
+        "kinematics_object",
+        "joint_parameter_table",
+        "pose_record",
+        "explain_report"
+      ],
+      "commitment": "public_mainline",
+      "project_space_family": "hala_robotics",
+      "scheduler_lane": "hala.robotics.kinematics.foundation",
+      "public": true
+    }
+  ],
+  "reference_profiles": [
+    "ros2_workflow_reference",
+    "matlab_robotics_system_toolbox_capability_threshold",
+    "isaac_sim_result_interpretation_threshold"
+  ],
+  "shared_foundation_alignment": {
+    "error_model": "runtime.error_model",
+    "diagnostic_tags": "runtime.diagnostic_tags",
+    "memory_pool": "memory.object_pool",
+    "tensor_sparse_container": "array.tensor_sparse_container",
+    "numeric_core": "numeric.special_function_core"
+  },
+  "reference_alignment": {
+    "workflow_reference": "ROS 2 workflow",
+    "capability_threshold": "MATLAB Robotics System Toolbox",
+    "result_interpretation": "Isaac Sim"
+  },
+  "result_interpretation": {
+    "condition_metric_id": "reciprocal_nonzero_jacobian_condition",
+    "condition_estimate_formula": "smallest_nonzero_singular_value_over_largest_singular_value_of_geometric_jacobian",
+    "condition_estimate_range": [
+      0.0,
+      1.0
+    ],
+    "condition_low_warning_threshold": 0.12,
+    "condition_estimate_note": "joint-limit margin remains a separate frozen metric and is not folded into condition_estimate"
+  },
+  "hardware_evaluation_lanes": [
+    "self_hosted_c11_reference",
+    "avx2_batch_forward_kinematics",
+    "avx512_collision_batch",
+    "cuda_perception_trajectory_batch"
+  ]
+}

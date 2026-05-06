@@ -1,0 +1,215 @@
+{
+  "asset_path": "performance_profiles/hardware_promotion_evaluation.json",
+  "blocked_path_ids": [
+    "avx512-pattern-batch",
+    "cuda-hybrid-subtask"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_SYMBOLIC_HARDWARE_EVALUATION_PROFILE_BUILT",
+      "context": {
+        "evaluation_ready_path_ids": [
+          "avx2-token-scan",
+          "avx512-pattern-batch"
+        ],
+        "hardware_path_ids": [
+          "avx2-token-scan",
+          "avx512-pattern-batch",
+          "cuda-hybrid-subtask"
+        ]
+      },
+      "message": "hardware-promotion evaluation profile maps baseline samples, review harness readiness and gain-evidence blockers for each symbolic hardware path",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_HARDWARE_EVALUATION_REVIEW_READY",
+      "context": {
+        "evaluation_ready_path_ids": [
+          "avx2-token-scan",
+          "avx512-pattern-batch"
+        ]
+      },
+      "message": "native symbolic review harnesses are available for at least one hardware-path evaluation track",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_HARDWARE_EVALUATION_GAIN_PRESENT",
+      "context": {
+        "gain_evidence_path_ids": [
+          "avx2-token-scan"
+        ]
+      },
+      "message": "at least one hardware path has recorded user-visible gain evidence",
+      "severity": "info"
+    }
+  ],
+  "evaluation_ready_path_ids": [
+    "avx2-token-scan",
+    "avx512-pattern-batch"
+  ],
+  "frozen_objects": [
+    "expression-object",
+    "node-tag-table",
+    "shared-subexpression-index",
+    "ir-version-descriptor"
+  ],
+  "gain_evidence_path_ids": [
+    "avx2-token-scan"
+  ],
+  "hardware_paths": [
+    {
+      "path_id": "avx2-token-scan",
+      "promoted_to_mainline": true,
+      "promotion_rule": "promote-only-when-parser-latency-and-user-visible-throughput-improve",
+      "scope_name": "symbolic-lexical-scan-and-token-batch",
+      "workflows": [
+        "input-parsing-and-formula-asset-loading"
+      ]
+    },
+    {
+      "path_id": "avx512-pattern-batch",
+      "promoted_to_mainline": false,
+      "promotion_rule": "promote-only-when-rule-selection-and-batch-rewrite-show-clear-mainline-benefit",
+      "scope_name": "large-expression-pattern-matching-and-batch-rewrite",
+      "workflows": [
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    },
+    {
+      "path_id": "cuda-hybrid-subtask",
+      "promoted_to_mainline": false,
+      "promotion_rule": "promote-only-when-mixed-symbolic-numeric-workflows-win-end-to-end",
+      "scope_name": "hybrid-symbolic-numeric-subtasks",
+      "workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    }
+  ],
+  "minimum_performance_score": 0.8111111111111112,
+  "packet": "P1-SYMBOLIC-HARDWARE-EVALUATION-001",
+  "path_evaluations": [
+    {
+      "baseline_ready": true,
+      "baseline_sample_ids": [
+        "parser-research-piecewise"
+      ],
+      "blocked_by": [],
+      "evaluation_ready": true,
+      "evidence_rule": "promote-only-when-parser-latency-and-user-visible-throughput-improve",
+      "minimum_baseline_performance_score": 0.9857142857142857,
+      "path_id": "avx2-token-scan",
+      "promoted_to_mainline": true,
+      "promotion_ready": true,
+      "reference_profiles": [
+        "sympy-parser-and-asset-interpretation-threshold"
+      ],
+      "regression_window_green": true,
+      "required_workflows": [
+        "input-parsing-and-formula-asset-loading"
+      ],
+      "user_visible_gain_evidence": true
+    },
+    {
+      "baseline_ready": true,
+      "baseline_sample_ids": [
+        "hybrid-symbolic-numeric-summation"
+      ],
+      "blocked_by": [
+        "no user-visible gain evidence has been recorded for this hardware path yet"
+      ],
+      "evaluation_ready": true,
+      "evidence_rule": "promote-only-when-rule-selection-and-batch-rewrite-show-clear-mainline-benefit",
+      "minimum_baseline_performance_score": 0.8111111111111112,
+      "path_id": "avx512-pattern-batch",
+      "promoted_to_mainline": false,
+      "promotion_ready": false,
+      "reference_profiles": [
+        "maple-rule-template-and-result-interpretation-threshold"
+      ],
+      "regression_window_green": true,
+      "required_workflows": [
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "user_visible_gain_evidence": false
+    },
+    {
+      "baseline_ready": true,
+      "baseline_sample_ids": [
+        "teaching-shared-binomial",
+        "hybrid-symbolic-numeric-summation"
+      ],
+      "blocked_by": [
+        "no CUDA-backed symbolic review harness is wired into the current symbolic surface",
+        "no user-visible gain evidence has been recorded for this hardware path yet"
+      ],
+      "evaluation_ready": false,
+      "evidence_rule": "promote-only-when-mixed-symbolic-numeric-workflows-win-end-to-end",
+      "minimum_baseline_performance_score": 0.8111111111111112,
+      "path_id": "cuda-hybrid-subtask",
+      "promoted_to_mainline": false,
+      "promotion_ready": false,
+      "reference_profiles": [
+        "wolfram-mathematica-modeling-workflow",
+        "maple-rule-template-and-result-interpretation-threshold"
+      ],
+      "regression_window_green": true,
+      "required_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "user_visible_gain_evidence": false
+    }
+  ],
+  "promotion_ready_path_ids": [
+    "avx2-token-scan"
+  ],
+  "regression_window_green": true,
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "stage": "foundation_freeze",
+  "workflow_contracts": [
+    {
+      "benchmark_reference": "wolfram-mathematica-modeling-workflow",
+      "downstream_consumer": "input-parsing-and-formula-asset-loading",
+      "produced_assets": [
+        "symbolic-result-object-package",
+        "hybrid-symbolic-numeric-sample-package"
+      ],
+      "public_commitment": true,
+      "public_scope": "public-mainline",
+      "upstream_dependency": "unified-runtime-and-error-model",
+      "workflow_id": "expression-modeling-and-domain-boundary-confirmation"
+    },
+    {
+      "benchmark_reference": "sympy-parser-and-asset-interpretation-threshold",
+      "downstream_consumer": "rule-selection-and-derivation-strategy-configuration",
+      "produced_assets": [
+        "rule-and-rewrite-cache-package",
+        "hybrid-symbolic-numeric-sample-package"
+      ],
+      "public_commitment": true,
+      "public_scope": "public-mainline",
+      "upstream_dependency": "expression-modeling-and-domain-boundary-confirmation",
+      "workflow_id": "input-parsing-and-formula-asset-loading"
+    },
+    {
+      "benchmark_reference": "maple-rule-template-and-result-interpretation-threshold",
+      "downstream_consumer": "symbolic-result-object-package",
+      "produced_assets": [
+        "symbolic-result-object-package",
+        "rule-and-rewrite-cache-package",
+        "hybrid-symbolic-numeric-sample-package"
+      ],
+      "public_commitment": true,
+      "public_scope": "public-mainline",
+      "upstream_dependency": "input-parsing-and-formula-asset-loading",
+      "workflow_id": "rule-selection-and-derivation-strategy-configuration"
+    }
+  ]
+}

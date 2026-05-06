@@ -1,0 +1,20 @@
+{
+  "template_id": "knowledge_graph_import_template",
+  "version_tag": "graph.foundation.v1",
+  "scenario": "knowledge_entity_relations",
+  "workflow_lane": "graph_import_structure_cleaning",
+  "primary_object_id": "graph-warehouse-knowledge-v1",
+  "required_objects": [
+    "graph-warehouse-knowledge-v1"
+  ],
+  "expected_formats": [
+    "graphml",
+    "gexf",
+    "node_table",
+    "edge_table"
+  ],
+  "notes": [
+    "template is aligned with formal warehouse metadata and multi-attribute fields",
+    "template stays compatible with direct workspace viewing and archival"
+  ]
+}

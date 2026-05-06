@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "documentation_pass": true,
+  "integrability_pass": true,
+  "maintainability_pass": true,
+  "gate_results": [
+    {
+      "gate_id": "rootfind_documentation_usability_gate",
+      "dimension": "documentation_usability",
+      "passed": true,
+      "measured": {
+        "public_sample_count": 2,
+        "converged": true,
+        "multiplicity_confirmed": true
+      },
+      "threshold": {
+        "public_sample_count": 2,
+        "converged": true,
+        "multiplicity_confirmed": true
+      },
+      "summary": "foundation_freeze requires public samples plus stable converged/multiplicity evidence for teaching and delivery"
+    },
+    {
+      "gate_id": "rootfind_integrability_gate",
+      "dimension": "integrability",
+      "passed": true,
+      "measured": {
+        "integration_targets": 3,
+        "formal_object_count": 4,
+        "bracket_valid": true
+      },
+      "threshold": {
+        "integration_targets": 3,
+        "formal_object_count": 4,
+        "bracket_valid": true
+      },
+      "summary": "foundation_freeze requires all four objects to reach diagnostics, help/templates, and offline delivery together"
+    },
+    {
+      "gate_id": "rootfind_version_maintainability_gate",
+      "dimension": "version_maintainability",
+      "passed": true,
+      "measured": {
+        "deduped_root_count": 2,
+        "history_entries": 8,
+        "final_error": 2.5013324744804777e-13
+      },
+      "threshold": {
+        "deduped_root_count": 2,
+        "history_entries_min": 3,
+        "final_error_max": 1e-08
+      },
+      "summary": "foundation_freeze requires a stable deduped root set and a replayable convergence history with bounded final error"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_ROOTFIND_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "root-finding foundation packet freezes the four Topic 06 formal objects and their route contracts",
+      "context": {
+        "formal_objects": 4,
+        "integration_targets": 3
+      }
+    }
+  ]
+}

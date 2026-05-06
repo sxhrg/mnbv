@@ -1,0 +1,36 @@
+{
+  "entry_id": "workspace_entry.numeric_interval_foundation",
+  "integration_targets": [
+    "data_catalog",
+    "report_system",
+    "diagnostic_center"
+  ],
+  "formal_object_entry_routes": {
+    "data_catalog": {
+      "interval_object": "hala://data/numeric/interval/interval_object",
+      "bounding_error_evidence": "hala://data/numeric/interval/bounding_error_evidence",
+      "range_contraction_record": "hala://data/numeric/interval/range_contraction_record",
+      "trusted_assertion_card": "hala://data/numeric/interval/trusted_assertion_card"
+    },
+    "report_system": {
+      "interval_object": "hala://report/numeric/interval/interval_object",
+      "bounding_error_evidence": "hala://report/numeric/interval/bounding_error_evidence",
+      "range_contraction_record": "hala://report/numeric/interval/range_contraction_record",
+      "trusted_assertion_card": "hala://report/numeric/interval/trusted_assertion_card"
+    },
+    "diagnostic_center": {
+      "interval_object": "hala://diagnostics/numeric/interval/interval_object",
+      "bounding_error_evidence": "hala://diagnostics/numeric/interval/bounding_error_evidence",
+      "range_contraction_record": "hala://diagnostics/numeric/interval/range_contraction_record",
+      "trusted_assertion_card": "hala://diagnostics/numeric/interval/trusted_assertion_card"
+    }
+  },
+  "asset_bundles": [
+    "project_package.interval_foundation",
+    "report_archive.interval_foundation"
+  ],
+  "public_sample_ids": [
+    "interactive_interval_tuning",
+    "long_regression_interval_report"
+  ]
+}

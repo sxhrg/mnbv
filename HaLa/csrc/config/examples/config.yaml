@@ -1,0 +1,15 @@
+# Performance settings
+max_threads: 4
+cache_size: 1024
+
+# Debug settings
+debug_mode: false
+log_level: info
+
+# Network settings
+timeout: 30
+retry_count: 3
+
+# Output settings
+enable_compression: true
+output_format: json

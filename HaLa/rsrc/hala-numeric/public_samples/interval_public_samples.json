@@ -1,0 +1,32 @@
+{
+  "sample_bundle": "interval_public_samples",
+  "stage": "foundation_freeze",
+  "samples": [
+    {
+      "sample_id": "interactive_interval_tuning",
+      "user_role": "性能工程师",
+      "workflow": "performance_diagnostics_tuning",
+      "summary": "interactively inspect interval evidence, contraction ratios, and assertion cards while tuning a trusted-range workflow",
+      "frozen_objects": [
+        "interval_object",
+        "bounding_error_evidence",
+        "range_contraction_record",
+        "trusted_assertion_card"
+      ],
+      "asset_bundle": "project_package.interval_foundation"
+    },
+    {
+      "sample_id": "long_regression_interval_report",
+      "user_role": "质量与验收负责人",
+      "workflow": "result_interpretation_error_review",
+      "summary": "ship long-term regression and report-delivery bundles with trusted interval evidence and assertion cards preserved",
+      "frozen_objects": [
+        "interval_object",
+        "bounding_error_evidence",
+        "range_contraction_record",
+        "trusted_assertion_card"
+      ],
+      "asset_bundle": "report_archive.interval_foundation"
+    }
+  ]
+}

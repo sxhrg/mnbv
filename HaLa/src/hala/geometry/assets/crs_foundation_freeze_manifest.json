@@ -1,0 +1,568 @@
+{
+  "object_type": "hala.gis.crs_foundation_freeze_manifest",
+  "packet": "P1-GIS-CRS-FOUNDATION-001",
+  "stage": "foundation_frozen",
+  "version_semantics": "hala.gis.crs.foundation.v1",
+  "workspace_entry_id": "workspace_entry.geometry.coordinate_reference_system",
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core",
+    "optim.autodiff",
+    "scheduler.work_stealing",
+    "simd.cpu_microkernel",
+    "gpu.device_abstraction"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [
+    "arcgis_pro_workflow_reference",
+    "qgis_object_template_reference",
+    "gdal_ogr_format_compatibility_threshold"
+  ],
+  "formal_asset_manifest": {
+    "foundation_packet": "src/hala/geometry/assets/crs_foundation_packet.json",
+    "foundation_freeze_manifest": "src/hala/geometry/assets/crs_foundation_freeze_manifest.json",
+    "workspace_entry": "src/hala/geometry/assets/crs_workspace_entry.json",
+    "registry_catalog": "src/hala/geometry/assets/crs_registry_catalog.json",
+    "registry_compare_pairs": "src/hala/geometry/assets/crs_registry_compare_pairs.json",
+    "survey_area_templates": "src/hala/geometry/assets/crs_survey_area_templates.json",
+    "remote_sensing_task_sheets": "src/hala/geometry/assets/crs_remote_sensing_task_sheets.json",
+    "dem_layer_caches": "src/hala/geometry/assets/crs_dem_layer_caches.json",
+    "execution_chains": "src/hala/geometry/assets/crs_execution_chains.json",
+    "bridge_plans": "src/hala/geometry/assets/crs_bridge_plans.json",
+    "promotion_plans": "src/hala/geometry/assets/crs_promotion_plans.json",
+    "workspace_assets": "src/hala/geometry/assets/crs_workspace_assets.json",
+    "temporal_reference_contracts": "src/hala/geometry/assets/crs_temporal_reference_contracts.json"
+  },
+  "capabilities": [
+    {
+      "capability_id": "crs_registry_asset",
+      "display_name": "CRS Registry Asset",
+      "commitment": "public_mainline",
+      "promotion_stage": "foundation_frozen",
+      "status_note": "The registry is frozen as a formal workspace asset with compare and archive support."
+    },
+    {
+      "capability_id": "survey_area_template_asset",
+      "display_name": "Survey Area Template Asset",
+      "commitment": "public_mainline",
+      "promotion_stage": "foundation_frozen",
+      "status_note": "Real workflow templates are frozen for survey area preparation instead of demo-only samples."
+    },
+    {
+      "capability_id": "remote_sensing_task_sheet_asset",
+      "display_name": "Remote Sensing Task Sheet Asset",
+      "commitment": "public_mainline",
+      "promotion_stage": "foundation_frozen",
+      "status_note": "Task sheets carry metadata, diagnostics, and version traces for cross-module tracing."
+    },
+    {
+      "capability_id": "dem_layer_cache_asset",
+      "display_name": "DEM Layer Cache Asset",
+      "commitment": "public_mainline",
+      "promotion_stage": "foundation_frozen",
+      "status_note": "DEM layer cache is a named object type for workspace, reporting, and database consumers."
+    },
+    {
+      "capability_id": "projection_pipeline_evaluation",
+      "display_name": "Projection Pipeline Evaluation",
+      "commitment": "public_mainline",
+      "promotion_stage": "foundation_frozen",
+      "status_note": "Projection execution is frozen behind unified benchmark and unified failure semantics."
+    },
+    {
+      "capability_id": "temporal_reference_contracts",
+      "display_name": "Temporal Reference Contracts",
+      "commitment": "public_mainline",
+      "promotion_stage": "foundation_frozen",
+      "status_note": "Temporal frame identifiers, reference epochs, and task-to-template temporal policies are frozen as formal CRS semantics."
+    },
+    {
+      "capability_id": "ellipsoid_geodesic_mainline",
+      "display_name": "Ellipsoid Forward Inverse Geodesic Mainline",
+      "commitment": "internal_validation",
+      "promotion_stage": "first_usable",
+      "status_note": "Promote after the self-developed geodesic pack passes the surveying precision acceptance suite."
+    },
+    {
+      "capability_id": "seven_parameter_chain",
+      "display_name": "Seven Parameter Correction Chain",
+      "commitment": "internal_validation",
+      "promotion_stage": "first_usable",
+      "status_note": "Promote after stable diagnostics and baseline comparison assets are frozen."
+    },
+    {
+      "capability_id": "grid_correction_chain",
+      "display_name": "Grid Correction Chain",
+      "commitment": "internal_validation",
+      "promotion_stage": "cross_module",
+      "status_note": "Promote after grid assets integrate with import validation and task scheduling."
+    },
+    {
+      "capability_id": "hardware_promotion_evaluation",
+      "display_name": "Hardware Promotion Evaluation",
+      "commitment": "internal_validation",
+      "promotion_stage": "performance_closure",
+      "status_note": "AVX2, AVX-512, and CUDA paths stay internal until stable low-end fallback evidence is frozen."
+    }
+  ],
+  "shared_reuse_points": [
+    {
+      "reuse_id": "reuse_runtime_error_model",
+      "display_name": "Runtime Error Model And Diagnostic Tags",
+      "shared_components": "runtime.error_model;runtime.diagnostic_tags",
+      "owner_topics": "unified_runtime_and_error_model",
+      "recovered_scope": "projection failures, datum mismatch, acceptance diagnostics, and task sheet traces reuse the runtime error model and diagnostic tag namespace.",
+      "forbidden_local_scope": "Do not create a second exception language or ad hoc diagnostic tag family inside GIS CRS.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "diagnostic_tag": "crs.reuse.runtime_error_model",
+      "frozen_stage": "foundation_frozen"
+    },
+    {
+      "reuse_id": "reuse_memory_pool_and_sparse_containers",
+      "display_name": "Memory Pool And Sparse Container Reuse",
+      "shared_components": "memory.object_pool;array.tensor_sparse_container",
+      "owner_topics": "unified_memory_allocator_and_object_pool;array_tensor_and_sparse_container",
+      "recovered_scope": "Asset snapshots, intermediate coordinate batches, and DEM layer cache staging reuse shared pools and container semantics.",
+      "forbidden_local_scope": "Do not introduce a topic-local object pool, tensor wrapper, or duplicated sparse cache representation.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "diagnostic_tag": "crs.reuse.memory_container",
+      "frozen_stage": "foundation_frozen"
+    },
+    {
+      "reuse_id": "reuse_numeric_solver_core",
+      "display_name": "Numeric Special Function And Autodiff Reuse",
+      "shared_components": "numeric.special_function_core;optim.autodiff",
+      "owner_topics": "numeric_and_special_function_core;optimization_and_autodiff",
+      "recovered_scope": "Geodesic, seven-parameter, and grid correction solvers must route advanced numeric work back to shared cores.",
+      "forbidden_local_scope": "Do not fork private special-function, statistics, or optimization branches inside GIS CRS.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "diagnostic_tag": "crs.reuse.numeric_solver_core",
+      "frozen_stage": "foundation_frozen"
+    },
+    {
+      "reuse_id": "reuse_scheduler_and_hardware_promotion",
+      "display_name": "Scheduler And Hardware Promotion Reuse",
+      "shared_components": "scheduler.work_stealing;simd.cpu_microkernel;gpu.device_abstraction",
+      "owner_topics": "task_scheduler_and_work_stealing;simd_and_cpu_microkernel;gpu_backend_and_device_abstraction",
+      "recovered_scope": "Batch projection, raster resampling, and imagery block processing follow shared scheduling and hardware promotion rules.",
+      "forbidden_local_scope": "Do not ship a CRS-only scheduler, SIMD dispatch table, or GPU fallback ladder.",
+      "consumer_workflows": "vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "diagnostic_tag": "crs.reuse.scheduler_hardware",
+      "frozen_stage": "foundation_frozen"
+    }
+  ],
+  "formal_objects": [
+    {
+      "object_id": "crs_registry",
+      "display_name": "CRS Registry",
+      "object_type": "crs_registry",
+      "asset_path": "coordinate_reference_assets/crs_registry",
+      "commitment": "public_mainline",
+      "required_by_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    },
+    {
+      "object_id": "survey_area_template",
+      "display_name": "Survey Area Template",
+      "object_type": "survey_area_template",
+      "asset_path": "survey_preparation_assets/templates",
+      "commitment": "public_mainline",
+      "required_by_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;project_space"
+    },
+    {
+      "object_id": "remote_sensing_task_sheet",
+      "display_name": "Remote Sensing Task Sheet",
+      "object_type": "remote_sensing_task_sheet",
+      "asset_path": "remote_sensing_assets/task_sheets",
+      "commitment": "public_mainline",
+      "required_by_workflows": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    },
+    {
+      "object_id": "dem_layer_cache",
+      "display_name": "DEM Layer Cache",
+      "object_type": "dem_layer_cache",
+      "asset_path": "terrain_assets/dem_layer_cache",
+      "commitment": "public_mainline",
+      "required_by_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    }
+  ],
+  "workflow_contracts": [
+    {
+      "workflow_id": "coordinate_system_repository_and_survey_area_preparation",
+      "display_name": "Coordinate System Repository And Survey Area Preparation",
+      "required_objects": "crs_registry;survey_area_template;dem_layer_cache",
+      "outputs": "crs_registry;survey_area_template;dem_layer_cache",
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "vector_raster_import_and_quality_validation",
+      "display_name": "Vector Raster Import And Quality Validation",
+      "required_objects": "crs_registry;survey_area_template;dem_layer_cache",
+      "outputs": "crs_registry;dem_layer_cache",
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "display_name": "Remote Sensing Preprocessing And Thematic Interpretation",
+      "required_objects": "crs_registry;survey_area_template;remote_sensing_task_sheet;dem_layer_cache",
+      "outputs": "remote_sensing_task_sheet;dem_layer_cache",
+      "commitment": "public_mainline"
+    }
+  ],
+  "stage_deliveries": [
+    {
+      "delivery_id": "delivery_foundation_packet",
+      "stage": "foundation_frozen",
+      "category": "documentation",
+      "asset_id": "P1-GIS-CRS-FOUNDATION-001",
+      "asset_path": "foundation_packets/P1-GIS-CRS-FOUNDATION-001",
+      "commitment": "public_mainline",
+      "completion_rule": "Freeze object semantics, reuse points, acceptance samples, and integration interfaces in one formal packet.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    },
+    {
+      "delivery_id": "delivery_crs_registry",
+      "stage": "foundation_frozen",
+      "category": "formal_object",
+      "asset_id": "crs_registry",
+      "asset_path": "coordinate_reference_assets/crs_registry",
+      "commitment": "public_mainline",
+      "completion_rule": "Registry entries must be viewable, reusable, comparable, and archivable inside the unified workspace.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    },
+    {
+      "delivery_id": "delivery_survey_area_templates",
+      "stage": "foundation_frozen",
+      "category": "template",
+      "asset_id": "survey_area_template",
+      "asset_path": "survey_preparation_assets/templates",
+      "commitment": "public_mainline",
+      "completion_rule": "Templates must serve real survey and navigation workflows instead of a one-off demo.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation",
+      "integration_targets": "desktop_shell.workspace;project_space"
+    },
+    {
+      "delivery_id": "delivery_remote_sensing_task_sheets",
+      "stage": "foundation_frozen",
+      "category": "diagnostic_task_sheet",
+      "asset_id": "remote_sensing_task_sheet",
+      "asset_path": "remote_sensing_assets/task_sheets",
+      "commitment": "public_mainline",
+      "completion_rule": "Every task sheet must retain complete metadata, diagnostics, and version traces for cross-module tracing.",
+      "consumer_workflows": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    },
+    {
+      "delivery_id": "delivery_dem_layer_cache",
+      "stage": "foundation_frozen",
+      "category": "formal_object",
+      "asset_id": "dem_layer_cache",
+      "asset_path": "terrain_assets/dem_layer_cache",
+      "commitment": "public_mainline",
+      "completion_rule": "DEM layer cache must remain a named object type consumable by visualization, reports, and databases.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    },
+    {
+      "delivery_id": "delivery_quantitative_acceptance",
+      "stage": "foundation_frozen",
+      "category": "performance",
+      "asset_id": "survey_horizontal_datum_consistency",
+      "asset_path": "acceptance_samples/national_survey_control_pack",
+      "commitment": "public_mainline",
+      "completion_rule": "Frozen quantitative gates must cover surveying precision, temporal reference traceability, overlay correctness, imagery throughput, memory, and diagnostic completeness.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "task_scheduler;project_space"
+    },
+    {
+      "delivery_id": "delivery_public_samples",
+      "stage": "foundation_frozen",
+      "category": "public_sample",
+      "asset_id": "national_survey_control_pack",
+      "asset_path": "acceptance_samples/national_survey_control_pack",
+      "commitment": "public_mainline",
+      "completion_rule": "Public samples must represent national survey, urban navigation, and vector-raster overlay workflows.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;project_space"
+    },
+    {
+      "delivery_id": "delivery_trace_diagnostics",
+      "stage": "foundation_frozen",
+      "category": "diagnostic",
+      "asset_id": "diagnostic_trace_completeness",
+      "asset_path": "remote_sensing_assets/task_sheets/rs_orthorectify_national_survey_block",
+      "commitment": "public_mainline",
+      "completion_rule": "Projection and correction chains must emit unified diagnostic tags and versioned trace anchors.",
+      "consumer_workflows": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    },
+    {
+      "delivery_id": "delivery_execution_chains",
+      "stage": "foundation_frozen",
+      "category": "execution_chain",
+      "asset_id": "execution_chains",
+      "asset_path": "coordinate_reference_assets/execution_chains",
+      "commitment": "public_mainline",
+      "completion_rule": "Execution chains must remain comparable, diagnosable, and promotion-ready across geodesic, seven-parameter, grid, projection, and hardware promotion paths.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    },
+    {
+      "delivery_id": "delivery_temporal_reference_contracts",
+      "stage": "foundation_frozen",
+      "category": "documentation",
+      "asset_id": "temporal_reference_contracts",
+      "asset_path": "foundation_packets/P1-GIS-CRS-FOUNDATION-001/temporal_reference_contracts",
+      "commitment": "public_mainline",
+      "completion_rule": "Templates and task sheets must freeze temporal frame identifiers, reference epochs, and transformation policy before first usable delivery.",
+      "consumer_workflows": "coordinate_system_repository_and_survey_area_preparation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space"
+    }
+  ],
+  "acceptance_report": {
+    "stage": "foundation_frozen",
+    "gate_count": 7,
+    "passed_gate_count": 7,
+    "failed_gate_count": 0,
+    "pass_ratio": 1.0,
+    "all_passed": true,
+    "gates": [
+      {
+        "gate_id": "survey_horizontal_datum_consistency",
+        "dimension": "surveying_precision",
+        "metric_id": "max_horizontal_rmse",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "observed_value": 0.018,
+        "unit": "m",
+        "passed": true,
+        "evidence_assets": "acceptance_samples/national_survey_control_pack;coordinate_reference_assets/crs_registry/cgcs2000_geographic",
+        "diagnostic_tag": "crs.acceptance.survey_horizontal"
+      },
+      {
+        "gate_id": "survey_vertical_datum_consistency",
+        "dimension": "surveying_precision",
+        "metric_id": "max_vertical_rmse",
+        "comparator": "<=",
+        "threshold": 0.05,
+        "observed_value": 0.032,
+        "unit": "m",
+        "passed": true,
+        "evidence_assets": "acceptance_samples/national_survey_control_pack;terrain_assets/dem_layer_cache/national_survey",
+        "diagnostic_tag": "crs.acceptance.survey_vertical"
+      },
+      {
+        "gate_id": "vector_raster_overlay_correctness",
+        "dimension": "spatial_correctness",
+        "metric_id": "max_overlay_area_mismatch_ratio",
+        "comparator": "<=",
+        "threshold": 1e-06,
+        "observed_value": 5e-07,
+        "unit": "ratio",
+        "passed": true,
+        "evidence_assets": "acceptance_samples/vector_raster_overlay_pack;coordinate_reference_assets/crs_registry/archive_digest_v1",
+        "diagnostic_tag": "crs.acceptance.overlay_correctness"
+      },
+      {
+        "gate_id": "large_imagery_throughput",
+        "dimension": "imagery_throughput_memory",
+        "metric_id": "normalized_throughput_to_frozen_baseline",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "observed_value": 1.06,
+        "unit": "baseline_ratio",
+        "passed": true,
+        "evidence_assets": "performance_profiles/imagery_frozen_cpu_baseline;remote_sensing_assets/task_sheets/rs_orthorectify_national_survey_block",
+        "diagnostic_tag": "crs.acceptance.imagery_throughput"
+      },
+      {
+        "gate_id": "large_imagery_peak_memory",
+        "dimension": "imagery_throughput_memory",
+        "metric_id": "peak_memory_bytes_per_input_pixel",
+        "comparator": "<=",
+        "threshold": 96.0,
+        "observed_value": 84.0,
+        "unit": "bytes_per_pixel",
+        "passed": true,
+        "evidence_assets": "performance_profiles/imagery_frozen_cpu_baseline;terrain_assets/dem_layer_cache/remote_sensing",
+        "diagnostic_tag": "crs.acceptance.imagery_peak_memory"
+      },
+      {
+        "gate_id": "diagnostic_trace_completeness",
+        "dimension": "diagnostic_completeness",
+        "metric_id": "required_trace_fields_coverage",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "observed_value": 1.0,
+        "unit": "ratio",
+        "passed": true,
+        "evidence_assets": "remote_sensing_assets/task_sheets/rs_orthorectify_national_survey_block;remote_sensing_assets/task_sheets/rs_urban_road_network_update",
+        "diagnostic_tag": "crs.acceptance.trace_completeness"
+      },
+      {
+        "gate_id": "temporal_reference_trace_completeness",
+        "dimension": "diagnostic_completeness",
+        "metric_id": "temporal_reference_contract_coverage",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "observed_value": 1.0,
+        "unit": "ratio",
+        "passed": true,
+        "evidence_assets": "survey_preparation_assets/templates/national_land_survey_topographic_mapping;remote_sensing_assets/task_sheets/rs_urban_road_network_update",
+        "diagnostic_tag": "crs.acceptance.temporal_reference"
+      }
+    ]
+  },
+  "public_samples": [
+    {
+      "sample_id": "national_survey_control_pack",
+      "scenario": "National land survey and topographic mapping",
+      "asset_path": "acceptance_samples/national_survey_control_pack",
+      "purpose": "Datum consistency and surveying precision baseline sample.",
+      "commitment": "public_mainline"
+    },
+    {
+      "sample_id": "urban_navigation_change_pack",
+      "scenario": "Urban road network and traffic navigation",
+      "asset_path": "acceptance_samples/urban_navigation_change_pack",
+      "purpose": "Road network alignment and coordinate change tracing sample.",
+      "commitment": "public_mainline"
+    },
+    {
+      "sample_id": "vector_raster_overlay_pack",
+      "scenario": "Vector raster import and quality validation",
+      "asset_path": "acceptance_samples/vector_raster_overlay_pack",
+      "purpose": "Vector raster overlay correctness baseline sample.",
+      "commitment": "public_mainline"
+    },
+    {
+      "sample_id": "filegdb_precision_boundary",
+      "scenario": "Vector raster import and quality validation",
+      "asset_path": "import_boundary_samples/filegdb_precision_boundary",
+      "purpose": "FileGDB import boundary sample freezing version, unit, encoding, and precision declarations.",
+      "commitment": "public_mainline"
+    }
+  ],
+  "bridge_plans": [
+    {
+      "bridge_id": "bridge_epsg_seed_reference",
+      "bridge_scope": "Registry seed verification against external CRS definitions",
+      "allowed_stage": "foundation_frozen",
+      "replacement_plan": "Replace with a self-developed CRS seed compiler and archived compare digest pipeline.",
+      "exit_condition": "All public registry entries reproduce archived compare digests without external tables.",
+      "validation_reference": "coordinate_reference_assets/crs_registry/archive_digest_v1"
+    },
+    {
+      "bridge_id": "bridge_filegdb_boundary_probe",
+      "bridge_scope": "FileGDB metadata boundary sampling for import diagnostics",
+      "allowed_stage": "foundation_frozen",
+      "replacement_plan": "Replace with a self-developed FileGDB boundary reader for version, unit, encoding, and precision declarations.",
+      "exit_condition": "Formal import boundary assets capture version, unit, encoding, and precision in public samples.",
+      "validation_reference": "import_boundary_samples/filegdb_precision_boundary"
+    },
+    {
+      "bridge_id": "bridge_grid_reference_sample",
+      "bridge_scope": "Grid correction sample generation for internal validation",
+      "allowed_stage": "first_usable",
+      "replacement_plan": "Replace with a self-developed grid correction executor and archived correction grids.",
+      "exit_condition": "Grid correction chain passes acceptance gates and exposes unified diagnostics.",
+      "validation_reference": "acceptance_samples/grid_correction_comparison_pack"
+    }
+  ],
+  "promotion_plans": [
+    {
+      "promotion_id": "promote_ellipsoid_geodesic_mainline",
+      "capability_id": "ellipsoid_geodesic_mainline",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "promotion_stage": "first_usable",
+      "required_gates": "survey_horizontal_datum_consistency;survey_vertical_datum_consistency",
+      "evidence_assets": "acceptance_samples/national_survey_control_pack;coordinate_reference_assets/crs_registry/cgcs2000_geographic",
+      "exit_condition": "Promote when the self-developed geodesic implementation passes surveying precision gates and ships archived baseline comparisons."
+    },
+    {
+      "promotion_id": "promote_seven_parameter_chain",
+      "capability_id": "seven_parameter_chain",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "promotion_stage": "first_usable",
+      "required_gates": "survey_horizontal_datum_consistency;diagnostic_trace_completeness",
+      "evidence_assets": "acceptance_samples/national_survey_control_pack;acceptance_samples/grid_correction_comparison_pack",
+      "exit_condition": "Promote when seven-parameter execution emits stable diagnostics, baseline comparisons, and passes datum consistency gates."
+    },
+    {
+      "promotion_id": "promote_grid_correction_chain",
+      "capability_id": "grid_correction_chain",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "promotion_stage": "cross_module",
+      "required_gates": "vector_raster_overlay_correctness;diagnostic_trace_completeness",
+      "evidence_assets": "acceptance_samples/grid_correction_comparison_pack;import_boundary_samples/filegdb_precision_boundary",
+      "exit_condition": "Promote when grid assets integrate with import validation, overlay correctness, and unified diagnostics across workflows."
+    },
+    {
+      "promotion_id": "promote_hardware_paths",
+      "capability_id": "hardware_promotion_evaluation",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "promotion_stage": "performance_closure",
+      "required_gates": "large_imagery_throughput;large_imagery_peak_memory",
+      "evidence_assets": "performance_profiles/imagery_frozen_cpu_baseline;terrain_assets/dem_layer_cache/remote_sensing",
+      "exit_condition": "Promote AVX2, AVX-512, and CUDA paths only after high-end acceleration and low-end fallback share one stable evidence chain."
+    }
+  ],
+  "reference_relations": [
+    {
+      "relation_id": "relation_arcgis_repository_workflow",
+      "workflow_id": "coordinate_system_repository_and_survey_area_preparation",
+      "subject_id": "crs_registry",
+      "reference_profile": "arcgis_pro_workflow_reference",
+      "relation_kind": "workflow_reference",
+      "requirement_note": "Borrow mature workflow organization for coordinate system repository and survey area preparation, but keep CRS execution self-developed."
+    },
+    {
+      "relation_id": "relation_arcgis_projection_pipeline",
+      "workflow_id": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "subject_id": "projection_pipeline_evaluation",
+      "reference_profile": "arcgis_pro_workflow_reference",
+      "relation_kind": "workflow_reference",
+      "requirement_note": "Use ArcGIS Pro as a workflow acceptance reference for projection pipelines, not as a permanent implementation dependency."
+    },
+    {
+      "relation_id": "relation_qgis_template_assets",
+      "workflow_id": "coordinate_system_repository_and_survey_area_preparation",
+      "subject_id": "survey_area_template",
+      "reference_profile": "qgis_object_template_reference",
+      "relation_kind": "template_reference",
+      "requirement_note": "Learn from QGIS asset and prompt organization while keeping HaLa templates as first-class project assets."
+    },
+    {
+      "relation_id": "relation_gdal_vector_interop",
+      "workflow_id": "vector_raster_import_and_quality_validation",
+      "subject_id": "crs_registry",
+      "reference_profile": "gdal_ogr_format_compatibility_threshold",
+      "relation_kind": "interop_threshold",
+      "requirement_note": "GeoJSON, GeoPackage, Shapefile, and FileGDB boundaries must meet GDAL/OGR-level compatibility expectations."
+    },
+    {
+      "relation_id": "relation_gdal_imagery_interop",
+      "workflow_id": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "subject_id": "dem_layer_cache",
+      "reference_profile": "gdal_ogr_format_compatibility_threshold",
+      "relation_kind": "interop_threshold",
+      "requirement_note": "GeoTIFF and COG products must remain consumable by unified visualization, reports, and database pipelines."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "object_type": "hala.robotics_kinematics_sample_bundle",
+  "sample_name": "sensor_mount_rp",
+  "title": "Scene Sensor Loading Pose Capture",
+  "description": "RP sensor mount sample validating scene-asset loading, pose capture, and frozen cache/result package wiring.",
+  "sample_kind": "sensor_loading",
+  "workflow_role": "public_sample",
+  "reference_profile": "isaac_sim_result_interpretation_threshold",
+  "template_id": "robotics_kinematics_sensor_mount",
+  "asset_path": "rsrc/hala-robotics/freeze-stage/sensor_mount_rp.json",
+  "object_id": "sensor_mount_rp",
+  "robot_name": "SensorMountRP",
+  "base_frame": "world",
+  "tool_frame": "camera_optical",
+  "convention": "standard",
+  "joints": [
+    {
+      "a": 0.5,
+      "alpha": 0.0,
+      "d": 0.2,
+      "theta_offset": 0.0,
+      "lower_limit": -3.141592653589793,
+      "upper_limit": 3.141592653589793,
+      "nominal_velocity": 1.0,
+      "nominal_acceleration": 2.0,
+      "joint_name": "joint_pan",
+      "link_name": "link_mount",
+      "joint_type": "revolute"
+    },
+    {
+      "a": 0.2,
+      "alpha": 0.0,
+      "d": 0.1,
+      "theta_offset": 0.0,
+      "lower_limit": 0.0,
+      "upper_limit": 0.5,
+      "nominal_velocity": 0.4,
+      "nominal_acceleration": 0.8,
+      "joint_name": "joint_lift",
+      "link_name": "link_sensor",
+      "joint_type": "prismatic"
+    }
+  ],
+  "home_values": [
+    0.0,
+    0.1
+  ],
+  "workflow_ids": [
+    "robot_modeling_and_task_boundary_confirmation",
+    "scene_asset_and_sensor_loading",
+    "planning_strategy_and_control_configuration"
+  ],
+  "integration_targets": [
+    "desktop_workspace",
+    "task_scheduler",
+    "project_engineering_space"
+  ],
+  "asset_targets": [
+    "result_object_package",
+    "cache_package",
+    "scenario_package"
+  ],
+  "joint_values": [
+    1.5707963267948966,
+    0.15
+  ],
+  "expected_position": [
+    0.0,
+    0.7,
+    0.45
+  ],
+  "expected_quaternion": [
+    0.7071067811865476,
+    0.0,
+    0.0,
+    0.7071067811865476
+  ],
+  "position_tolerance": 1e-09,
+  "orientation_tolerance": 1e-09,
+  "condition_metric_id": "reciprocal_nonzero_jacobian_condition",
+  "min_condition_estimate": 0.8,
+  "runtime_budget_us": 2000.0,
+  "package_paths": {
+    "result": "robotics/task-results/sensor_mount_rp",
+    "cache": "robotics/planning-cache/sensor_mount_rp",
+    "scenario": "robotics/regression-samples/sensor_mount_rp"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "object_type": "hala.gpu_job_ticket",
+  "version": "1.0.0-foundation-freeze",
+  "required_fields": [
+    "ticket_id",
+    "graph_id",
+    "task_id",
+    "queue_name",
+    "kernel_name",
+    "state",
+    "dependency_count",
+    "input_bytes",
+    "output_bytes",
+    "scratch_bytes",
+    "capability_revision",
+    "submission_ordinal"
+  ],
+  "diagnostic_fields": [
+    "diagnostic_tag",
+    "correlation_id",
+    "retry_budget",
+    "version_trace"
+  ],
+  "lifecycle": [
+    "ready",
+    "dispatched",
+    "running",
+    "completed",
+    "failed",
+    "cancelled"
+  ],
+  "sample_ticket": {
+    "ticket_id": 10001,
+    "graph_id": 2001,
+    "task_id": 31,
+    "queue_name": "gpu-main-0",
+    "kernel_name": "tensor_update",
+    "state": "ready",
+    "dependency_count": 2,
+    "input_bytes": 8388608,
+    "output_bytes": 8388608,
+    "scratch_bytes": 1048576,
+    "capability_revision": 1,
+    "submission_ordinal": 3,
+    "diagnostic_tag": "foundation-freeze",
+    "correlation_id": 90001,
+    "retry_budget": 1,
+    "version_trace": "freeze.1"
+  }
+}

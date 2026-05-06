@@ -1,0 +1,47 @@
+{
+  "bridge_id": "external_reference_exit_plan",
+  "workflow_stage": "foundation_freeze",
+  "temporary_scope": "MATLAB, R and SciPy are migration and acceptance references only and never the default runtime path",
+  "replacement_plan": "freeze native result packages, cache packages and diagnostic tags before first usable capability",
+  "exit_condition": "all public workflows and sample packs pass without private exception models, private caches or bridge-only artifacts",
+  "reference_profiles": [
+    "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+    "r_methodology_capability_threshold",
+    "scipy_stats_result_interpretation_threshold"
+  ],
+  "bridge_routes": [
+    {
+      "bridge_id": "matlab_statistics_toolbox_reference",
+      "external_system": "MATLAB Statistics and Machine Learning Toolbox",
+      "scope": "workflow organization and acceptance sample comparison only",
+      "replacement_plan": "promote self-owned result object and cache package contracts as the primary workflow surface",
+      "exit_condition": "all public acceptance samples and templates run through native result packages without toolbox-shaped compatibility shims",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "bridge_id": "r_methodology_reference",
+      "external_system": "R ecosystem methodology",
+      "scope": "capability threshold and explanation wording only",
+      "replacement_plan": "retain only template wording and interpretation benchmarks while keeping implementation fully self-owned",
+      "exit_condition": "formal templates and explanation cards no longer depend on external runtime or package semantics",
+      "target_stage": "foundation_freeze"
+    },
+    {
+      "bridge_id": "scipy_stats_reference",
+      "external_system": "SciPy Stats",
+      "scope": "result interpretation and diagnostic threshold comparison only",
+      "replacement_plan": "freeze self-owned normality, outlier, and robust metric surfaces before first usable capability",
+      "exit_condition": "cache package and diagnostic tags remain stable without temporary SciPy format bridges",
+      "target_stage": "foundation_freeze"
+    }
+  ],
+  "internal_validation_capabilities": [
+    "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+    "r_methodology_reference",
+    "scipy_stats_reference",
+    "avx2_descriptive_batch_evaluation",
+    "avx512_regression_test_batch_evaluation",
+    "cuda_sampling_bayesian_subtask_evaluation",
+    "external_reference_exit_plan"
+  ]
+}

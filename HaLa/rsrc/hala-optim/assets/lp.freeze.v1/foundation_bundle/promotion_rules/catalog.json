@@ -1,0 +1,58 @@
+[
+  {
+    "capability_id": "lp_frozen_objects",
+    "condition": "lp_model_object, constraint_matrix_archive, basis_record, and optimality_report stay schema-stable and pass all three acceptance dimensions inside desktop shell workspace, task scheduler, and project space",
+    "current_commitment": "public_mainline",
+    "target_commitment": "first_usable_mainline",
+    "target_stage": "first_usable_capability"
+  },
+  {
+    "capability_id": "result_and_log_asset_packs",
+    "condition": "optimization_result_object_pack, model_and_solve_log_cache_bundle, and industrial_case_and_regression_sample_bundle are reused directly by public workflows without temporary scripts or private cache semantics",
+    "current_commitment": "public_mainline",
+    "target_commitment": "first_usable_mainline",
+    "target_stage": "first_usable_capability"
+  },
+  {
+    "capability_id": "revised_simplex_profile",
+    "condition": "the revised-simplex path uses the frozen LP objects, shared runtime diagnostics, and self-developed solver code while matching public acceptance samples and stopping-criteria contracts",
+    "current_commitment": "internal_validation",
+    "target_commitment": "public_mainline",
+    "target_stage": "first_usable_capability"
+  },
+  {
+    "capability_id": "interior_point_profile",
+    "condition": "the interior-point path completes LP and QP workflow handoff through frozen result objects, shared diagnostics, and self-developed solver assets without external bridge dependency",
+    "current_commitment": "internal_validation",
+    "target_commitment": "public_mainline",
+    "target_stage": "cross_module_coordination"
+  },
+  {
+    "capability_id": "qp_research_reproduction_template",
+    "condition": "the QP research reproduction template runs through frozen LP object carriers, formal stop-criteria configuration, and self-developed QP or LP result interpretation before public promotion",
+    "current_commitment": "internal_validation",
+    "target_commitment": "public_mainline",
+    "target_stage": "cross_module_coordination"
+  },
+  {
+    "capability_id": "avx2_small_lp_qp_batch_candidate",
+    "condition": "avx2 small LP and QP batch routing shows user-visible end-to-end latency reduction while preserving frozen object semantics and shared error-model behavior",
+    "current_commitment": "internal_validation",
+    "target_commitment": "performance_promoted",
+    "target_stage": "performance_closure"
+  },
+  {
+    "capability_id": "avx512_dense_constraint_gradient_candidate",
+    "condition": "avx512 dense-constraint and gradient batches improve supported-hardware throughput without splitting diagnostics, result interpretation, or regression evidence assets",
+    "current_commitment": "internal_validation",
+    "target_commitment": "performance_promoted",
+    "target_stage": "performance_closure"
+  },
+  {
+    "capability_id": "cuda_subproblem_parallel_candidate",
+    "condition": "cuda subproblem parallelism and large-scale heuristics reduce user wait time while the public workflow continues to round-trip through frozen LP result and log bundles",
+    "current_commitment": "internal_validation",
+    "target_commitment": "performance_promoted",
+    "target_stage": "performance_closure"
+  }
+]

@@ -1,0 +1,2178 @@
+{
+  "entry_id": "workspace_entry.stats_descriptive_robust",
+  "foundation_packet": {
+    "packet": "P1-STATS-DIRECTION07-FOUNDATION-001",
+    "stage": "foundation_freeze",
+    "semantic_version": "1.0.0",
+    "version_tag": "hala.stats.descriptive_robust.v1",
+    "public_capabilities": [
+      "statistical_summary_object",
+      "robust_metrics_table",
+      "distribution_compare_card",
+      "outlier_sample_record",
+      "stats_result_object_package",
+      "stats_estimation_test_cache_package",
+      "stats_public_sample_packages",
+      "stats_acceptance_suite",
+      "stats_foundation_packet",
+      "stats_workspace_entry"
+    ],
+    "internal_validation_capabilities": [
+      "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+      "r_methodology_reference",
+      "scipy_stats_reference",
+      "avx2_descriptive_batch_evaluation",
+      "avx512_regression_test_batch_evaluation",
+      "cuda_sampling_bayesian_subtask_evaluation",
+      "external_reference_exit_plan"
+    ],
+    "capability_commitments": [
+      {
+        "capability_id": "statistical_summary_object",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Frozen descriptive summary carrier for object modeling, cleaning normalization, and inference configuration workflows.",
+        "direct_workflows": [
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration",
+          "statistical_object_modeling_and_experiment_boundary_confirmation"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "robust_metrics_table",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Frozen robust-statistics carrier for heavy-tail, contamination, and stability-sensitive workflows.",
+        "direct_workflows": [
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration",
+          "statistical_object_modeling_and_experiment_boundary_confirmation"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "distribution_compare_card",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Frozen distribution comparison carrier for normality and reference-family interpretation.",
+        "direct_workflows": [
+          "model_selection_and_inference_configuration",
+          "statistical_object_modeling_and_experiment_boundary_confirmation"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "outlier_sample_record",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Frozen abnormal-sample carrier for cleaning and experiment-boundary confirmation.",
+        "direct_workflows": [
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration",
+          "statistical_object_modeling_and_experiment_boundary_confirmation"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "stats_result_object_package",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Primary formal package that carries summary, robust, distribution, outlier, and cache objects.",
+        "direct_workflows": [
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration",
+          "statistical_object_modeling_and_experiment_boundary_confirmation"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "stats_estimation_test_cache_package",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Formal cache package for quantiles, robust locations, and test statistics reused by downstream inference.",
+        "direct_workflows": [
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "stats_public_sample_packages",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Public sample packages that anchor teaching and replication workflows to deterministic result objects.",
+        "direct_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [
+          "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+          "r_methodology_capability_threshold",
+          "scipy_stats_result_interpretation_threshold"
+        ],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "stats_acceptance_suite",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Quantified acceptance surface for functional completeness, numerical stability, and performance ceiling.",
+        "direct_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [
+          "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+          "r_methodology_capability_threshold",
+          "scipy_stats_result_interpretation_threshold"
+        ],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "stats_foundation_packet",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Foundation-freeze packet that bundles object semantics, deliverables, bridge plans, and workflow closure.",
+        "direct_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [
+          "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+          "r_methodology_capability_threshold",
+          "scipy_stats_result_interpretation_threshold"
+        ],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "stats_workspace_entry",
+        "current_commitment": "public_mainline",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "foundation_freeze",
+        "purpose": "Formal workspace entry that routes frozen assets into desktop shell, task scheduler, and project space.",
+        "direct_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [
+          "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+          "r_methodology_capability_threshold",
+          "scipy_stats_result_interpretation_threshold"
+        ],
+        "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+        "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+        "current_commitment": "internal_validation",
+        "target_commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": null,
+        "purpose": "Workflow organization reference used to benchmark self-owned stage closure and migration samples.",
+        "direct_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "array.tensor_sparse_container"
+        ],
+        "reference_profiles": [
+          "matlab_statistics_and_machine_learning_toolbox_workflow_reference"
+        ],
+        "promotion_rule": "Never becomes the default runtime path; only workflow organization lessons may be absorbed before first usable capability.",
+        "exit_condition": "All public workflows stay on native result-object and cache-package carriers without toolbox-shaped shims.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "r_methodology_reference",
+        "current_commitment": "internal_validation",
+        "target_commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": null,
+        "purpose": "Methodology threshold reference used to calibrate templates, wording, and result interpretation standards.",
+        "direct_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "array.tensor_sparse_container"
+        ],
+        "reference_profiles": [
+          "r_methodology_capability_threshold"
+        ],
+        "promotion_rule": "Stays internal; only self-owned wording, thresholds, and examples may inherit its methodology.",
+        "exit_condition": "Templates and explanation cards no longer depend on external package semantics or runtime compatibility.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "scipy_stats_reference",
+        "current_commitment": "internal_validation",
+        "target_commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": null,
+        "purpose": "Interpretation and threshold comparison reference for normality, outlier, and robust-statistics outputs.",
+        "direct_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "array.tensor_sparse_container"
+        ],
+        "reference_profiles": [
+          "scipy_stats_result_interpretation_threshold"
+        ],
+        "promotion_rule": "Stays internal; result interpretation thresholds may be mirrored, but SciPy-shaped formats never become the default runtime surface.",
+        "exit_condition": "Diagnostic tags and cache packages remain stable without temporary SciPy bridges.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "avx2_descriptive_batch_evaluation",
+        "current_commitment": "internal_validation",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "performance_closure",
+        "purpose": "Internal evaluation lane for accelerated descriptive-statistics batch paths on AVX2-capable CPUs.",
+        "direct_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization"
+        ],
+        "integration_targets": [
+          "task_scheduler"
+        ],
+        "shared_foundation_dependencies": [
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [],
+        "promotion_rule": "Promote only in performance closure after measurable end-user throughput or latency gains are observed without changing frozen object semantics.",
+        "exit_condition": "Promotion requires acceptance-gate stability and stable routing through result packages and workspace entry.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "avx512_regression_test_batch_evaluation",
+        "current_commitment": "internal_validation",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "performance_closure",
+        "purpose": "Internal evaluation lane for AVX-512-assisted regression and hypothesis-test batch computation.",
+        "direct_workflows": [
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "task_scheduler"
+        ],
+        "shared_foundation_dependencies": [
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [],
+        "promotion_rule": "Promote only when the wider batch path produces a verified user-facing speedup and preserves diagnostics.",
+        "exit_condition": "Promotion requires stable regression/test cache packages and no drift in acceptance samples.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "cuda_sampling_bayesian_subtask_evaluation",
+        "current_commitment": "internal_validation",
+        "target_commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": "performance_closure",
+        "purpose": "Internal evaluation lane for CUDA-backed sampling or parallel Bayesian subtasks feeding later workflows.",
+        "direct_workflows": [
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "task_scheduler"
+        ],
+        "shared_foundation_dependencies": [
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reference_profiles": [],
+        "promotion_rule": "Promote only in performance closure when GPU offload improves user-visible workflow completion time and keeps object routes unchanged.",
+        "exit_condition": "Promotion requires deterministic task-scheduler integration and unchanged public result-object semantics.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "capability_id": "external_reference_exit_plan",
+        "current_commitment": "internal_validation",
+        "target_commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "promotion_stage": null,
+        "purpose": "Internal bridge-governance capability that records scope, replacement plan, and exit conditions for temporary external references.",
+        "direct_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [],
+        "shared_foundation_dependencies": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "array.tensor_sparse_container"
+        ],
+        "reference_profiles": [
+          "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+          "r_methodology_capability_threshold",
+          "scipy_stats_result_interpretation_threshold"
+        ],
+        "promotion_rule": "Stays internal; its role is to remove bridge-only artifacts before first usable capability rather than becoming a user-facing runtime surface.",
+        "exit_condition": "All public workflows and sample packs pass without private exception models, private caches, or bridge-only artifacts.",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      }
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "reference_profiles": [
+      "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+      "r_methodology_capability_threshold",
+      "scipy_stats_result_interpretation_threshold"
+    ],
+    "formal_objects": [
+      {
+        "object_id": "statistical_summary_object",
+        "display_name": "Statistical Summary Object",
+        "asset_path": "stats_result_object_package/statistical_summary_object",
+        "commitment": "public_mainline",
+        "required_by_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "object_id": "robust_metrics_table",
+        "display_name": "Robust Metrics Table",
+        "asset_path": "stats_result_object_package/robust_metrics_table",
+        "commitment": "public_mainline",
+        "required_by_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "object_id": "distribution_compare_card",
+        "display_name": "Distribution Compare Card",
+        "asset_path": "stats_result_object_package/distribution_compare_card",
+        "commitment": "public_mainline",
+        "required_by_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "object_id": "outlier_sample_record",
+        "display_name": "Outlier Sample Record",
+        "asset_path": "stats_result_object_package/outlier_sample_record",
+        "commitment": "public_mainline",
+        "required_by_workflows": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      }
+    ],
+    "workflows": [
+      {
+        "workflow_id": "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "display_name": "Statistical Object Modeling And Experiment Boundary Confirmation",
+        "required_objects": [
+          "statistical_summary_object",
+          "robust_metrics_table",
+          "distribution_compare_card",
+          "outlier_sample_record"
+        ],
+        "outputs": [
+          "stats_result_object_package"
+        ],
+        "commitment": "public_mainline"
+      },
+      {
+        "workflow_id": "data_ingestion_and_cleaning_normalization",
+        "display_name": "Data Ingestion And Cleaning Normalization",
+        "required_objects": [
+          "statistical_summary_object",
+          "robust_metrics_table",
+          "outlier_sample_record"
+        ],
+        "outputs": [
+          "stats_result_object_package",
+          "stats_estimation_test_cache_package"
+        ],
+        "commitment": "public_mainline"
+      },
+      {
+        "workflow_id": "model_selection_and_inference_configuration",
+        "display_name": "Model Selection And Inference Configuration",
+        "required_objects": [
+          "statistical_summary_object",
+          "robust_metrics_table",
+          "distribution_compare_card",
+          "outlier_sample_record"
+        ],
+        "outputs": [
+          "stats_result_object_package",
+          "stats_estimation_test_cache_package"
+        ],
+        "commitment": "public_mainline"
+      }
+    ],
+    "acceptance_suite": {
+      "suite_id": "hala_stats_acceptance_suite_definition",
+      "stage": "foundation_freeze",
+      "thresholds": {
+        "packet_id": "P1-STATS-ACCEPTANCE-SUITE-001",
+        "semantic_version": "1.0.0",
+        "workflow_stage": "foundation_freeze",
+        "functionality_minimum": 1.0,
+        "numerical_stability_maximum_drift": 1e-06,
+        "performance_minimum_observations_per_second": 2000.0,
+        "required_formal_objects": 4,
+        "required_workflows": 3,
+        "required_asset_routes": 3,
+        "required_stage_deliverable_categories": 7,
+        "required_shared_reuse_points": 4,
+        "required_backflow_targets": 4
+      },
+      "gates": [
+        {
+          "gate_id": "functional_object_coverage",
+          "dimension": "functional_completeness",
+          "metric_id": "formal_object_coverage_ratio",
+          "comparator": ">=",
+          "threshold": 1.0,
+          "unit": "ratio",
+          "evidence_assets": [
+            "stats_result_object_package/statistical_summary_object",
+            "stats_result_object_package/robust_metrics_table",
+            "stats_result_object_package/distribution_compare_card",
+            "stats_result_object_package/outlier_sample_record"
+          ]
+        },
+        {
+          "gate_id": "workflow_closure",
+          "dimension": "functional_completeness",
+          "metric_id": "required_workflow_coverage_ratio",
+          "comparator": ">=",
+          "threshold": 1.0,
+          "unit": "ratio",
+          "evidence_assets": [
+            "statistical_object_modeling_and_experiment_boundary_confirmation",
+            "data_ingestion_and_cleaning_normalization",
+            "model_selection_and_inference_configuration"
+          ]
+        },
+        {
+          "gate_id": "numerical_stability_regression",
+          "dimension": "numerical_stability",
+          "metric_id": "max_summary_and_robust_relative_drift",
+          "comparator": "<=",
+          "threshold": 1e-06,
+          "unit": "relative_error",
+          "evidence_assets": [
+            "public_samples/descriptive_teaching_case_v1.json",
+            "public_samples/distribution_family_replication_case_v1.json"
+          ]
+        },
+        {
+          "gate_id": "foundation_throughput_floor",
+          "dimension": "performance_ceiling",
+          "metric_id": "min_observations_per_second",
+          "comparator": ">=",
+          "threshold": 2000.0,
+          "unit": "observations_per_second",
+          "evidence_assets": [
+            "performance_profiles/stats_result_object_package_baseline.json"
+          ]
+        },
+        {
+          "gate_id": "shared_foundation_backflow_closure",
+          "dimension": "functional_completeness",
+          "metric_id": "shared_reuse_backflow_coverage_ratio",
+          "comparator": ">=",
+          "threshold": 1.0,
+          "unit": "ratio",
+          "evidence_assets": [
+            "documentation/stats_foundation_backflow_contract.json",
+            "documentation/stats_capability_commitment_contract.json",
+            "performance_profiles/stats_result_object_package_baseline.json"
+          ]
+        },
+        {
+          "gate_id": "foundation_stage_checklist_closure",
+          "dimension": "functional_completeness",
+          "metric_id": "stage_deliverable_category_coverage_ratio",
+          "comparator": ">=",
+          "threshold": 1.0,
+          "unit": "ratio",
+          "evidence_assets": [
+            "documentation/stats_foundation_stage_checklist.json",
+            "documentation/stats_capability_commitment_contract.json",
+            "documentation/stats_foundation_backflow_contract.json",
+            "bridge_plans/external_reference_exit.json"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "descriptive_teaching_case_v1",
+          "stage": "foundation_freeze",
+          "title": "Descriptive Statistics Teaching Sample",
+          "workflow_role": "teaching",
+          "scenario": "Compact classroom sample with one visibly extreme observation for summary and outlier workflow validation.",
+          "values": [
+            9.0,
+            10.0,
+            10.0,
+            11.0,
+            11.0,
+            12.0,
+            12.0,
+            13.0,
+            13.0,
+            14.0,
+            16.0,
+            38.0
+          ],
+          "weights": [],
+          "outlier_method": "iqr",
+          "expected_tags": [
+            "teaching_sample",
+            "outlier_visible",
+            "summary_object"
+          ],
+          "workflow_lanes": [
+            "statistical_object_modeling_and_experiment_boundary_confirmation",
+            "data_ingestion_and_cleaning_normalization"
+          ],
+          "thresholds": {
+            "numerical_stability_maximum_drift": 1e-06
+          },
+          "public": true,
+          "asset_path": "public_samples/descriptive_teaching_case_v1.json",
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1"
+        },
+        {
+          "case_id": "distribution_family_replication_case_v1",
+          "stage": "foundation_freeze",
+          "title": "Distribution Family Replication Sample",
+          "workflow_role": "research_replication",
+          "scenario": "Deterministic heavy-tail sample for robust scale, normality diagnostics, and distribution comparison workflow checks.",
+          "values": [
+            -5.8,
+            -4.2,
+            -3.6,
+            -2.9,
+            -2.4,
+            -2.1,
+            -1.8,
+            -1.5,
+            -1.1,
+            -0.9,
+            -0.7,
+            -0.4,
+            -0.2,
+            0.0,
+            0.1,
+            0.3,
+            0.5,
+            0.8,
+            1.0,
+            1.2,
+            1.4,
+            1.7,
+            2.0,
+            2.4,
+            2.9,
+            3.3,
+            3.8,
+            4.5,
+            5.2,
+            6.1,
+            7.4,
+            8.8
+          ],
+          "weights": [],
+          "outlier_method": "modified_zscore",
+          "expected_tags": [
+            "research_replication",
+            "heavy_tail",
+            "distribution_compare"
+          ],
+          "workflow_lanes": [
+            "statistical_object_modeling_and_experiment_boundary_confirmation",
+            "model_selection_and_inference_configuration"
+          ],
+          "thresholds": {
+            "numerical_stability_maximum_drift": 1e-06
+          },
+          "public": true,
+          "asset_path": "public_samples/distribution_family_replication_case_v1.json",
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1"
+        }
+      ]
+    },
+    "template_assets": [
+      {
+        "template_id": "stats_result_object_package_contract",
+        "scenario": "Formal result object package contract for summary, robust, distribution and outlier carriers",
+        "workflow_id": "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "asset_path": "documentation/stats_result_object_package_contract.json",
+        "commitment": "public_mainline",
+        "reference_profile": "matlab_statistics_and_machine_learning_toolbox_workflow_reference"
+      },
+      {
+        "template_id": "descriptive_robust_teaching_template",
+        "scenario": "Teaching template for descriptive and robust statistics",
+        "workflow_id": "data_ingestion_and_cleaning_normalization",
+        "asset_path": "templates/descriptive_robust_teaching_template.json",
+        "commitment": "public_mainline",
+        "reference_profile": "r_methodology_capability_threshold"
+      },
+      {
+        "template_id": "distribution_family_replication_template",
+        "scenario": "Research replication template for distribution family comparison",
+        "workflow_id": "model_selection_and_inference_configuration",
+        "asset_path": "templates/distribution_family_replication_template.json",
+        "commitment": "public_mainline",
+        "reference_profile": "scipy_stats_result_interpretation_threshold"
+      }
+    ],
+    "stage_deliverables": [
+      {
+        "deliverable_id": "foundation_formal_objects",
+        "category": "function",
+        "asset_path": "stats_result_object_package",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      },
+      {
+        "deliverable_id": "foundation_acceptance_report",
+        "category": "diagnostic",
+        "asset_path": "acceptance_reports/stats_foundation_freeze_regression",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      },
+      {
+        "deliverable_id": "result_object_package_contract",
+        "category": "documentation",
+        "asset_path": "documentation/stats_result_object_package_contract.json",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      },
+      {
+        "deliverable_id": "teaching_and_replication_templates",
+        "category": "template",
+        "asset_path": "templates",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      },
+      {
+        "deliverable_id": "public_sample_packages",
+        "category": "public_sample",
+        "asset_path": "public_samples",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      },
+      {
+        "deliverable_id": "workspace_entry_bundle",
+        "category": "workspace_entry",
+        "asset_path": "desktop_shell.workspace/stats_descriptive_robust_workspace_entry",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      },
+      {
+        "deliverable_id": "capability_commitment_contract",
+        "category": "documentation",
+        "asset_path": "documentation/stats_capability_commitment_contract.json",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      },
+      {
+        "deliverable_id": "shared_foundation_backflow_contract",
+        "category": "documentation",
+        "asset_path": "documentation/stats_foundation_backflow_contract.json",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      },
+      {
+        "deliverable_id": "foundation_stage_checklist",
+        "category": "documentation",
+        "asset_path": "documentation/stats_foundation_stage_checklist.json",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      },
+      {
+        "deliverable_id": "stats_result_object_package_baseline_profile",
+        "category": "performance",
+        "asset_path": "performance_profiles/stats_result_object_package_baseline.json",
+        "stage": "foundation_freeze",
+        "commitment": "public_mainline",
+        "primary_audience": [
+          "statistical_analysis_algorithm_engineer",
+          "statistical_analysis_application_researcher"
+        ]
+      }
+    ],
+    "bridge_plans": [
+      {
+        "bridge_id": "matlab_statistics_toolbox_reference",
+        "external_system": "MATLAB Statistics and Machine Learning Toolbox",
+        "scope": "workflow organization and acceptance sample comparison only",
+        "replacement_plan": "promote self-owned result object and cache package contracts as the primary workflow surface",
+        "exit_condition": "all public acceptance samples and templates run through native result packages without toolbox-shaped compatibility shims",
+        "target_stage": "first_usable_capability"
+      },
+      {
+        "bridge_id": "r_methodology_reference",
+        "external_system": "R ecosystem methodology",
+        "scope": "capability threshold and explanation wording only",
+        "replacement_plan": "retain only template wording and interpretation benchmarks while keeping implementation fully self-owned",
+        "exit_condition": "formal templates and explanation cards no longer depend on external runtime or package semantics",
+        "target_stage": "foundation_freeze"
+      },
+      {
+        "bridge_id": "scipy_stats_reference",
+        "external_system": "SciPy Stats",
+        "scope": "result interpretation and diagnostic threshold comparison only",
+        "replacement_plan": "freeze self-owned normality, outlier, and robust metric surfaces before first usable capability",
+        "exit_condition": "cache package and diagnostic tags remain stable without temporary SciPy format bridges",
+        "target_stage": "foundation_freeze"
+      }
+    ],
+    "public_samples": [
+      {
+        "packet_id": "P1-STATS-PUBLIC-SAMPLE-PACKAGE-001",
+        "semantic_version": "1.0.0",
+        "workflow_stage": "foundation_freeze",
+        "sample_id": "descriptive_teaching_case_v1",
+        "title": "Descriptive Statistics Teaching Sample",
+        "workflow_role": "teaching",
+        "description": "Compact classroom sample with one visibly extreme observation for summary and outlier workflow validation.",
+        "values": [
+          9.0,
+          10.0,
+          10.0,
+          11.0,
+          11.0,
+          12.0,
+          12.0,
+          13.0,
+          13.0,
+          14.0,
+          16.0,
+          38.0
+        ],
+        "result_package": {
+          "packet_id": "P1-STATS-RESULT-OBJECT-PACKAGE-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "topic": "descriptive_and_robust_statistics",
+          "summary": {
+            "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "sample_count": 12,
+            "effective_count": 12,
+            "missing_count": 0,
+            "nonfinite_count": 0,
+            "weighted": false,
+            "weight_sum": null,
+            "mean": 14.083333333333334,
+            "variance": 60.446969696969695,
+            "std_dev": 7.774764928727408,
+            "std_err": 2.2443813122434153,
+            "minimum": 9.0,
+            "maximum": 38.0,
+            "data_range": 29.0,
+            "median": 12.0,
+            "q1": 10.75,
+            "q3": 13.25,
+            "iqr": 2.5,
+            "skewness": 2.6953830463268202,
+            "kurtosis": 5.920330345789102,
+            "cv": 0.5520543144658514,
+            "geometric_mean": 12.96509562491375,
+            "harmonic_mean": 12.324295670308237,
+            "trimmed_mean_05": 14.083333333333334,
+            "winsorized_mean_05": 14.083333333333334,
+            "mad": 1.5,
+            "aad": 4.305555555555556,
+            "percentiles": {
+              "5%": 9.55,
+              "10%": 10.0,
+              "25%": 10.75,
+              "50%": 12.0,
+              "75%": 13.25,
+              "90%": 15.8,
+              "95%": 25.899999999999984
+            },
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "stats_result_object_package/statistical_summary_object"
+          },
+          "robust_metrics": {
+            "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "sample_count": 12,
+            "effective_count": 12,
+            "median": 12.0,
+            "mad": 1.5,
+            "normalized_mad": 2.2239,
+            "biweight_midvariance": 4.242151494816344,
+            "qn_scale": 4.7344421426457535,
+            "sn_scale": 2.5412015389168396,
+            "huber_location": 12.01127800367313,
+            "huber_scale": 1.5624550430706703,
+            "trimmed_mean_10": 12.2,
+            "trimmed_mean_20": 12.0,
+            "winsorized_variance_20": 2.5454545454545454,
+            "hodges_lehmann": 12.0,
+            "tau_scale": 2.6685753829832524,
+            "iqr": 2.5,
+            "tukey_lower_fence": 7.0,
+            "tukey_upper_fence": 17.0,
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "stats_result_object_package/robust_metrics_table"
+          },
+          "distribution_compare": {
+            "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "sample_count": 12,
+            "effective_count": 12,
+            "reference_distribution": "normal",
+            "ks_statistic": 0.3376092894281381,
+            "ks_pvalue": 0.10152726493615029,
+            "shapiro_wilk_statistic": 0.5295498242099543,
+            "shapiro_wilk_pvalue": 2.9427724222541585e-05,
+            "anderson_darling_statistic": 2.295063259919011,
+            "anderson_darling_pvalue": 8.204366174869214e-06,
+            "jarque_bera_statistic": 32.055335234487735,
+            "jarque_bera_pvalue": 1.0946427275726478e-07,
+            "lilliefors_statistic": 0.3376092894281381,
+            "lilliefors_pvalue": 0.0004876041480913867,
+            "normality_consensus_05": false,
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "stats_result_object_package/distribution_compare_card"
+          },
+          "outlier_record": {
+            "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "sample_count": 12,
+            "effective_count": 12,
+            "method": "iqr",
+            "threshold_lower": 7.0,
+            "threshold_upper": 17.0,
+            "outlier_count": 1,
+            "outlier_fraction": 0.08333333333333333,
+            "samples": [
+              {
+                "index": 11,
+                "value": 38.0,
+                "score": 3.0761916129831337,
+                "side": "high"
+              }
+            ],
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "stats_result_object_package/outlier_sample_record"
+          },
+          "cache_package": {
+            "packet_id": "P1-STATS-ESTIMATION-TEST-CACHE-PACKAGE-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "quantiles": {
+              "25%": 10.75,
+              "50%": 12.0,
+              "75%": 13.25
+            },
+            "robust_location": 12.01127800367313,
+            "robust_scale": 1.5624550430706703,
+            "normality_consensus_05": false,
+            "primary_test_statistics": {
+              "ks": 0.3376092894281381,
+              "shapiro_wilk": 0.5295498242099543,
+              "anderson_darling": 2.295063259919011,
+              "jarque_bera": 32.055335234487735,
+              "lilliefors": 0.3376092894281381
+            },
+            "primary_test_pvalues": {
+              "ks": 0.10152726493615029,
+              "shapiro_wilk": 2.9427724222541585e-05,
+              "anderson_darling": 8.204366174869214e-06,
+              "jarque_bera": 1.0946427275726478e-07,
+              "lilliefors": 0.0004876041480913867
+            },
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "estimation_and_test_cache_package"
+          },
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package",
+          "workspace_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ]
+        },
+        "diagnostics": [],
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "packet_id": "P1-STATS-PUBLIC-SAMPLE-PACKAGE-001",
+        "semantic_version": "1.0.0",
+        "workflow_stage": "foundation_freeze",
+        "sample_id": "distribution_family_replication_case_v1",
+        "title": "Distribution Family Replication Sample",
+        "workflow_role": "research_replication",
+        "description": "Deterministic heavy-tail sample for robust scale, normality diagnostics, and distribution comparison workflow checks.",
+        "values": [
+          -5.8,
+          -4.2,
+          -3.6,
+          -2.9,
+          -2.4,
+          -2.1,
+          -1.8,
+          -1.5,
+          -1.1,
+          -0.9,
+          -0.7,
+          -0.4,
+          -0.2,
+          0.0,
+          0.1,
+          0.3,
+          0.5,
+          0.8,
+          1.0,
+          1.2,
+          1.4,
+          1.7,
+          2.0,
+          2.4,
+          2.9,
+          3.3,
+          3.8,
+          4.5,
+          5.2,
+          6.1,
+          7.4,
+          8.8
+        ],
+        "result_package": {
+          "packet_id": "P1-STATS-RESULT-OBJECT-PACKAGE-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "topic": "descriptive_and_robust_statistics",
+          "summary": {
+            "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "sample_count": 32,
+            "effective_count": 32,
+            "missing_count": 0,
+            "nonfinite_count": 0,
+            "weighted": false,
+            "weight_sum": null,
+            "mean": 0.80625,
+            "variance": 10.925766129032258,
+            "std_dev": 3.305414668242437,
+            "std_err": 0.5843202816369273,
+            "minimum": -5.8,
+            "maximum": 8.8,
+            "data_range": 14.600000000000001,
+            "median": 0.4,
+            "q1": -1.2000000000000002,
+            "q3": 2.525,
+            "iqr": 3.725,
+            "skewness": 0.4378508168276589,
+            "kurtosis": 0.02540102750417539,
+            "cv": 4.099739123401472,
+            "geometric_mean": null,
+            "harmonic_mean": 0.0,
+            "trimmed_mean_05": 0.76,
+            "winsorized_mean_05": 0.8125,
+            "mad": 1.95,
+            "aad": 2.5257812499999996,
+            "percentiles": {
+              "5%": -3.87,
+              "10%": -2.85,
+              "25%": -1.2000000000000002,
+              "50%": 0.4,
+              "75%": 2.525,
+              "90%": 5.130000000000002,
+              "95%": 6.684999999999999
+            },
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "stats_result_object_package/statistical_summary_object"
+          },
+          "robust_metrics": {
+            "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "sample_count": 32,
+            "effective_count": 32,
+            "median": 0.4,
+            "mad": 1.95,
+            "normalized_mad": 2.8910699999999996,
+            "biweight_midvariance": 10.553521641852582,
+            "qn_scale": 3.640506580263211,
+            "sn_scale": 3.022646345853835,
+            "huber_location": 0.5425129613856134,
+            "huber_scale": 1.9388448075221152,
+            "trimmed_mean_10": 0.6576923076923076,
+            "trimmed_mean_20": 0.55,
+            "winsorized_variance_20": 3.8006451612903223,
+            "hodges_lehmann": 0.6499999999999999,
+            "tau_scale": 3.2631497558535454,
+            "iqr": 3.725,
+            "tukey_lower_fence": -6.7875000000000005,
+            "tukey_upper_fence": 8.1125,
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "stats_result_object_package/robust_metrics_table"
+          },
+          "distribution_compare": {
+            "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "sample_count": 32,
+            "effective_count": 32,
+            "reference_distribution": "normal",
+            "ks_statistic": 0.08497171997734643,
+            "ks_pvalue": 0.9685276647424914,
+            "shapiro_wilk_statistic": 0.9816214931957243,
+            "shapiro_wilk_pvalue": 0.8451273007249159,
+            "anderson_darling_statistic": 0.23907825336805907,
+            "anderson_darling_pvalue": 0.7796125006611885,
+            "jarque_bera_statistic": 1.0233314178464803,
+            "jarque_bera_pvalue": 0.5994961605692954,
+            "lilliefors_statistic": 0.08497171997734643,
+            "lilliefors_pvalue": 0.8546699364780743,
+            "normality_consensus_05": true,
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "stats_result_object_package/distribution_compare_card"
+          },
+          "outlier_record": {
+            "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "sample_count": 32,
+            "effective_count": 32,
+            "method": "modified_zscore",
+            "threshold_lower": -9.718606375092662,
+            "threshold_upper": 10.518606375092663,
+            "outlier_count": 0,
+            "outlier_fraction": 0.0,
+            "samples": [],
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "stats_result_object_package/outlier_sample_record"
+          },
+          "cache_package": {
+            "packet_id": "P1-STATS-ESTIMATION-TEST-CACHE-PACKAGE-001",
+            "semantic_version": "1.0.0",
+            "workflow_stage": "foundation_freeze",
+            "quantiles": {
+              "25%": -1.2000000000000002,
+              "50%": 0.4,
+              "75%": 2.525
+            },
+            "robust_location": 0.5425129613856134,
+            "robust_scale": 1.9388448075221152,
+            "normality_consensus_05": true,
+            "primary_test_statistics": {
+              "ks": 0.08497171997734643,
+              "shapiro_wilk": 0.9816214931957243,
+              "anderson_darling": 0.23907825336805907,
+              "jarque_bera": 1.0233314178464803,
+              "lilliefors": 0.08497171997734643
+            },
+            "primary_test_pvalues": {
+              "ks": 0.9685276647424914,
+              "shapiro_wilk": 0.8451273007249159,
+              "anderson_darling": 0.7796125006611885,
+              "jarque_bera": 0.5994961605692954,
+              "lilliefors": 0.8546699364780743
+            },
+            "diagnostics": [],
+            "schema_version": 1,
+            "version_tag": "hala.stats.descriptive_robust.v1",
+            "asset_path": "estimation_and_test_cache_package"
+          },
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package",
+          "workspace_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ]
+        },
+        "diagnostics": [],
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      }
+    ],
+    "shared_foundation_alignment": {
+      "runtime_error_model": "reuse hala.core.foundation.DiagnosticRecord and shared diagnostic severities instead of private exception semantics",
+      "allocator_and_object_pool": "reuse shared dense array storage and avoid private intermediate cache models",
+      "array_tensor_sparse_container": "normalize all data through shared dense descriptor and array diagnostics before result packaging",
+      "numeric_special_core": "reuse shared distribution primitives and special function surfaces for normality and distribution comparison metrics"
+    },
+    "shared_foundation_reuse_points": [
+      {
+        "reuse_id": "shared_statistical_summary_contract",
+        "foundation_owner": "document_02.shared_object_register",
+        "foundation_asset": "stats_result_object_package/statistical_summary_object",
+        "reuse_kind": "formal_object",
+        "purpose": "Write back the frozen statistical summary carrier so modeling, cleaning, and inference workflows reuse one summary-object contract.",
+        "required_objects": [
+          "statistical_summary_object"
+        ],
+        "workflow_lanes": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "diagnostic_tags": [
+          "HALA_STATS_FOUNDATION_FROZEN"
+        ],
+        "writeback_target": "document_02.shared_statistical_summary_contracts",
+        "commitment": "public_mainline",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "reuse_id": "shared_stats_diagnostic_contract",
+        "foundation_owner": "runtime.error_model",
+        "foundation_asset": "runtime.diagnostic_tags",
+        "reuse_kind": "diagnostic_contract",
+        "purpose": "Write back reusable diagnostic tags for empty-input, non-finite filtering, weight sanitation, and workspace freeze signaling.",
+        "required_objects": [
+          "statistical_summary_object",
+          "robust_metrics_table",
+          "distribution_compare_card",
+          "outlier_sample_record"
+        ],
+        "workflow_lanes": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "diagnostic_tags": [
+          "HALA_STATS_MISSING_VALUES_FILTERED",
+          "HALA_STATS_NONFINITE_VALUES_FILTERED",
+          "HALA_STATS_WEIGHT_NONFINITE_FILTERED",
+          "HALA_STATS_WEIGHT_SUM_NONPOSITIVE",
+          "HALA_STATS_WORKSPACE_ENTRY_FROZEN"
+        ],
+        "writeback_target": "document_02.shared_diagnostic_contracts",
+        "commitment": "public_mainline",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "reuse_id": "shared_descriptive_robust_teaching_template",
+        "foundation_owner": "document_02.shared_template_register",
+        "foundation_asset": "templates/descriptive_robust_teaching_template.json",
+        "reuse_kind": "workflow_template",
+        "purpose": "Write back the teaching template that standardizes descriptive-summary, robust-metric, and outlier-record handoff for repeated data-intake tasks.",
+        "required_objects": [
+          "statistical_summary_object",
+          "robust_metrics_table",
+          "outlier_sample_record"
+        ],
+        "workflow_lanes": [
+          "data_ingestion_and_cleaning_normalization",
+          "statistical_object_modeling_and_experiment_boundary_confirmation"
+        ],
+        "diagnostic_tags": [
+          "HALA_STATS_CAPABILITY_BOUNDARY_FROZEN"
+        ],
+        "writeback_target": "document_02.shared_workflow_templates",
+        "commitment": "public_mainline",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      },
+      {
+        "reuse_id": "shared_result_package_baseline_profile",
+        "foundation_owner": "document_02.shared_benchmark_register",
+        "foundation_asset": "performance_profiles/stats_result_object_package_baseline.json",
+        "reuse_kind": "benchmark_profile",
+        "purpose": "Write back the throughput floor and result-package benchmark so downstream modules reuse one baseline for package-level performance commitments.",
+        "required_objects": [
+          "statistical_summary_object",
+          "robust_metrics_table",
+          "distribution_compare_card",
+          "outlier_sample_record"
+        ],
+        "workflow_lanes": [
+          "statistical_object_modeling_and_experiment_boundary_confirmation",
+          "data_ingestion_and_cleaning_normalization",
+          "model_selection_and_inference_configuration"
+        ],
+        "diagnostic_tags": [
+          "HALA_STATS_ACCEPTANCE_PERFORMANCE_FAIL"
+        ],
+        "writeback_target": "document_02.shared_performance_baselines",
+        "commitment": "public_mainline",
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1"
+      }
+    ],
+    "foundation_backflow_targets": [
+      "document_02.shared_statistical_summary_contracts",
+      "document_02.shared_diagnostic_contracts",
+      "document_02.shared_workflow_templates",
+      "document_02.shared_performance_baselines"
+    ],
+    "hardware_evaluation_lanes": [
+      "avx2_descriptive_batch_evaluation",
+      "avx512_regression_test_batch_evaluation",
+      "cuda_sampling_bayesian_subtask_evaluation"
+    ],
+    "external_bridge_policy": {
+      "temporary_bridge_scope": "MATLAB, R and SciPy are migration and acceptance references only and never the default runtime path",
+      "replacement_plan": "freeze native result packages, cache packages and diagnostic tags before first usable capability",
+      "exit_condition": "all public workflows and sample packs pass without private exception models, private caches or bridge-only artifacts"
+    },
+    "workspace_entry_id": "workspace_entry.stats_descriptive_robust",
+    "workspace_entry_asset_path": "desktop_shell.workspace/stats_descriptive_robust_workspace_entry",
+    "asset_paths": [
+      "rsrc/hala-stats/assets/stats_foundation_freeze.json",
+      "rsrc/hala-stats/documentation/stats_result_object_package_contract.json",
+      "rsrc/hala-stats/documentation/stats_capability_commitment_contract.json",
+      "rsrc/hala-stats/documentation/stats_foundation_stage_checklist.json",
+      "rsrc/hala-stats/documentation/stats_foundation_backflow_contract.json",
+      "rsrc/hala-stats/stats_result_object_package/statistical_summary_object.json",
+      "rsrc/hala-stats/stats_result_object_package/robust_metrics_table.json",
+      "rsrc/hala-stats/stats_result_object_package/distribution_compare_card.json",
+      "rsrc/hala-stats/stats_result_object_package/outlier_sample_record.json",
+      "rsrc/hala-stats/estimation_and_test_cache_package/cache_package.json",
+      "rsrc/hala-stats/stats_result_object_package/result_interpretation.json",
+      "rsrc/hala-stats/stats_result_object_package/result_object_package.json",
+      "rsrc/hala-stats/workspace_entry/statistical_object_modeling_and_experiment_boundary_confirmation_workflow_entry.json",
+      "rsrc/hala-stats/workspace_entry/data_ingestion_and_cleaning_normalization_workflow_entry.json",
+      "rsrc/hala-stats/workspace_entry/model_selection_and_inference_configuration_workflow_entry.json",
+      "rsrc/hala-stats/templates/descriptive_robust_teaching_template.json",
+      "rsrc/hala-stats/templates/distribution_family_replication_template.json",
+      "rsrc/hala-stats/performance_profiles/stats_result_object_package_baseline.json",
+      "rsrc/hala-stats/bridge_plans/external_reference_exit.json",
+      "rsrc/hala-stats/workspace_entry/stats_workspace_entry.json",
+      "rsrc/hala-stats/acceptance_reports/stats_foundation_freeze_regression.json",
+      "rsrc/hala-stats/public_samples/descriptive_teaching_case_v1.json",
+      "rsrc/hala-stats/public_samples/distribution_family_replication_case_v1.json",
+      "rsrc/hala-stats/public_samples/descriptive_teaching_case_package_v1.json",
+      "rsrc/hala-stats/public_samples/distribution_family_replication_case_package_v1.json"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_STATS_FOUNDATION_FROZEN",
+        "severity": "info",
+        "message": "descriptive and robust statistics object semantics, stage deliverables, acceptance samples, and integration routes are frozen for the foundation stage",
+        "context": {
+          "formal_objects": 4,
+          "workflows": 3,
+          "stage_deliverables": 10
+        }
+      },
+      {
+        "code": "HALA_STATS_CAPABILITY_BOUNDARY_FROZEN",
+        "severity": "info",
+        "message": "public mainline surfaces, internal validation lanes, and promotion timing are frozen for the foundation stage",
+        "context": {
+          "public_capabilities": 10,
+          "internal_validation_capabilities": 7,
+          "capability_commitments": 17
+        }
+      },
+      {
+        "code": "HALA_STATS_STAGE_CHECKLIST_READY",
+        "severity": "info",
+        "message": "foundation-stage checklist consolidates capability boundaries, bridge exits, workflow closure, and deliverable coverage",
+        "context": {
+          "asset_path": "documentation/stats_foundation_stage_checklist.json",
+          "required_categories": 7
+        }
+      },
+      {
+        "code": "HALA_STATS_INTERNAL_VALIDATION_LANES_NOT_PUBLIC",
+        "severity": "warning",
+        "message": "hardware promotion lanes and external references remain internal validation commitments until later stages",
+        "context": {
+          "internal_validation_capabilities": 7,
+          "hardware_evaluation_lanes": 3
+        }
+      },
+      {
+        "code": "HALA_STATS_SHARED_BACKFLOW_READY",
+        "severity": "info",
+        "message": "shared reuse points and document-02 backflow targets are frozen for reusable stats objects, diagnostics, templates, and benchmarks",
+        "context": {
+          "shared_reuse_points": 4,
+          "backflow_targets": 4,
+          "backflow_contract_asset": "documentation/stats_foundation_backflow_contract.json"
+        }
+      },
+      {
+        "code": "HALA_STATS_FOUNDATION_PACKET_ALIGNED",
+        "severity": "info",
+        "message": "foundation packet identity and formal-object packet identity are frozen as separate contracts",
+        "context": {
+          "foundation_packet": "P1-STATS-DIRECTION07-FOUNDATION-001",
+          "formal_object_packet": "P1-STATS-FORMAL-OBJECTS-001"
+        }
+      }
+    ],
+    "formal_object_packet": "P1-STATS-FORMAL-OBJECTS-001",
+    "schema_version": 1
+  },
+  "public_samples": [
+    {
+      "packet_id": "P1-STATS-PUBLIC-SAMPLE-PACKAGE-001",
+      "semantic_version": "1.0.0",
+      "workflow_stage": "foundation_freeze",
+      "sample_id": "descriptive_teaching_case_v1",
+      "title": "Descriptive Statistics Teaching Sample",
+      "workflow_role": "teaching",
+      "description": "Compact classroom sample with one visibly extreme observation for summary and outlier workflow validation.",
+      "values": [
+        9.0,
+        10.0,
+        10.0,
+        11.0,
+        11.0,
+        12.0,
+        12.0,
+        13.0,
+        13.0,
+        14.0,
+        16.0,
+        38.0
+      ],
+      "result_package": {
+        "packet_id": "P1-STATS-RESULT-OBJECT-PACKAGE-001",
+        "semantic_version": "1.0.0",
+        "workflow_stage": "foundation_freeze",
+        "topic": "descriptive_and_robust_statistics",
+        "summary": {
+          "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "sample_count": 12,
+          "effective_count": 12,
+          "missing_count": 0,
+          "nonfinite_count": 0,
+          "weighted": false,
+          "weight_sum": null,
+          "mean": 14.083333333333334,
+          "variance": 60.446969696969695,
+          "std_dev": 7.774764928727408,
+          "std_err": 2.2443813122434153,
+          "minimum": 9.0,
+          "maximum": 38.0,
+          "data_range": 29.0,
+          "median": 12.0,
+          "q1": 10.75,
+          "q3": 13.25,
+          "iqr": 2.5,
+          "skewness": 2.6953830463268202,
+          "kurtosis": 5.920330345789102,
+          "cv": 0.5520543144658514,
+          "geometric_mean": 12.96509562491375,
+          "harmonic_mean": 12.324295670308237,
+          "trimmed_mean_05": 14.083333333333334,
+          "winsorized_mean_05": 14.083333333333334,
+          "mad": 1.5,
+          "aad": 4.305555555555556,
+          "percentiles": {
+            "5%": 9.55,
+            "10%": 10.0,
+            "25%": 10.75,
+            "50%": 12.0,
+            "75%": 13.25,
+            "90%": 15.8,
+            "95%": 25.899999999999984
+          },
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package/statistical_summary_object"
+        },
+        "robust_metrics": {
+          "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "sample_count": 12,
+          "effective_count": 12,
+          "median": 12.0,
+          "mad": 1.5,
+          "normalized_mad": 2.2239,
+          "biweight_midvariance": 4.242151494816344,
+          "qn_scale": 4.7344421426457535,
+          "sn_scale": 2.5412015389168396,
+          "huber_location": 12.01127800367313,
+          "huber_scale": 1.5624550430706703,
+          "trimmed_mean_10": 12.2,
+          "trimmed_mean_20": 12.0,
+          "winsorized_variance_20": 2.5454545454545454,
+          "hodges_lehmann": 12.0,
+          "tau_scale": 2.6685753829832524,
+          "iqr": 2.5,
+          "tukey_lower_fence": 7.0,
+          "tukey_upper_fence": 17.0,
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package/robust_metrics_table"
+        },
+        "distribution_compare": {
+          "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "sample_count": 12,
+          "effective_count": 12,
+          "reference_distribution": "normal",
+          "ks_statistic": 0.3376092894281381,
+          "ks_pvalue": 0.10152726493615029,
+          "shapiro_wilk_statistic": 0.5295498242099543,
+          "shapiro_wilk_pvalue": 2.9427724222541585e-05,
+          "anderson_darling_statistic": 2.295063259919011,
+          "anderson_darling_pvalue": 8.204366174869214e-06,
+          "jarque_bera_statistic": 32.055335234487735,
+          "jarque_bera_pvalue": 1.0946427275726478e-07,
+          "lilliefors_statistic": 0.3376092894281381,
+          "lilliefors_pvalue": 0.0004876041480913867,
+          "normality_consensus_05": false,
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package/distribution_compare_card"
+        },
+        "outlier_record": {
+          "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "sample_count": 12,
+          "effective_count": 12,
+          "method": "iqr",
+          "threshold_lower": 7.0,
+          "threshold_upper": 17.0,
+          "outlier_count": 1,
+          "outlier_fraction": 0.08333333333333333,
+          "samples": [
+            {
+              "index": 11,
+              "value": 38.0,
+              "score": 3.0761916129831337,
+              "side": "high"
+            }
+          ],
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package/outlier_sample_record"
+        },
+        "cache_package": {
+          "packet_id": "P1-STATS-ESTIMATION-TEST-CACHE-PACKAGE-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "quantiles": {
+            "25%": 10.75,
+            "50%": 12.0,
+            "75%": 13.25
+          },
+          "robust_location": 12.01127800367313,
+          "robust_scale": 1.5624550430706703,
+          "normality_consensus_05": false,
+          "primary_test_statistics": {
+            "ks": 0.3376092894281381,
+            "shapiro_wilk": 0.5295498242099543,
+            "anderson_darling": 2.295063259919011,
+            "jarque_bera": 32.055335234487735,
+            "lilliefors": 0.3376092894281381
+          },
+          "primary_test_pvalues": {
+            "ks": 0.10152726493615029,
+            "shapiro_wilk": 2.9427724222541585e-05,
+            "anderson_darling": 8.204366174869214e-06,
+            "jarque_bera": 1.0946427275726478e-07,
+            "lilliefors": 0.0004876041480913867
+          },
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "estimation_and_test_cache_package"
+        },
+        "diagnostics": [],
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1",
+        "asset_path": "stats_result_object_package",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "diagnostics": [],
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "packet_id": "P1-STATS-PUBLIC-SAMPLE-PACKAGE-001",
+      "semantic_version": "1.0.0",
+      "workflow_stage": "foundation_freeze",
+      "sample_id": "distribution_family_replication_case_v1",
+      "title": "Distribution Family Replication Sample",
+      "workflow_role": "research_replication",
+      "description": "Deterministic heavy-tail sample for robust scale, normality diagnostics, and distribution comparison workflow checks.",
+      "values": [
+        -5.8,
+        -4.2,
+        -3.6,
+        -2.9,
+        -2.4,
+        -2.1,
+        -1.8,
+        -1.5,
+        -1.1,
+        -0.9,
+        -0.7,
+        -0.4,
+        -0.2,
+        0.0,
+        0.1,
+        0.3,
+        0.5,
+        0.8,
+        1.0,
+        1.2,
+        1.4,
+        1.7,
+        2.0,
+        2.4,
+        2.9,
+        3.3,
+        3.8,
+        4.5,
+        5.2,
+        6.1,
+        7.4,
+        8.8
+      ],
+      "result_package": {
+        "packet_id": "P1-STATS-RESULT-OBJECT-PACKAGE-001",
+        "semantic_version": "1.0.0",
+        "workflow_stage": "foundation_freeze",
+        "topic": "descriptive_and_robust_statistics",
+        "summary": {
+          "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "sample_count": 32,
+          "effective_count": 32,
+          "missing_count": 0,
+          "nonfinite_count": 0,
+          "weighted": false,
+          "weight_sum": null,
+          "mean": 0.80625,
+          "variance": 10.925766129032258,
+          "std_dev": 3.305414668242437,
+          "std_err": 0.5843202816369273,
+          "minimum": -5.8,
+          "maximum": 8.8,
+          "data_range": 14.600000000000001,
+          "median": 0.4,
+          "q1": -1.2000000000000002,
+          "q3": 2.525,
+          "iqr": 3.725,
+          "skewness": 0.4378508168276589,
+          "kurtosis": 0.02540102750417539,
+          "cv": 4.099739123401472,
+          "geometric_mean": null,
+          "harmonic_mean": 0.0,
+          "trimmed_mean_05": 0.76,
+          "winsorized_mean_05": 0.8125,
+          "mad": 1.95,
+          "aad": 2.5257812499999996,
+          "percentiles": {
+            "5%": -3.87,
+            "10%": -2.85,
+            "25%": -1.2000000000000002,
+            "50%": 0.4,
+            "75%": 2.525,
+            "90%": 5.130000000000002,
+            "95%": 6.684999999999999
+          },
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package/statistical_summary_object"
+        },
+        "robust_metrics": {
+          "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "sample_count": 32,
+          "effective_count": 32,
+          "median": 0.4,
+          "mad": 1.95,
+          "normalized_mad": 2.8910699999999996,
+          "biweight_midvariance": 10.553521641852582,
+          "qn_scale": 3.640506580263211,
+          "sn_scale": 3.022646345853835,
+          "huber_location": 0.5425129613856134,
+          "huber_scale": 1.9388448075221152,
+          "trimmed_mean_10": 0.6576923076923076,
+          "trimmed_mean_20": 0.55,
+          "winsorized_variance_20": 3.8006451612903223,
+          "hodges_lehmann": 0.6499999999999999,
+          "tau_scale": 3.2631497558535454,
+          "iqr": 3.725,
+          "tukey_lower_fence": -6.7875000000000005,
+          "tukey_upper_fence": 8.1125,
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package/robust_metrics_table"
+        },
+        "distribution_compare": {
+          "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "sample_count": 32,
+          "effective_count": 32,
+          "reference_distribution": "normal",
+          "ks_statistic": 0.08497171997734643,
+          "ks_pvalue": 0.9685276647424914,
+          "shapiro_wilk_statistic": 0.9816214931957243,
+          "shapiro_wilk_pvalue": 0.8451273007249159,
+          "anderson_darling_statistic": 0.23907825336805907,
+          "anderson_darling_pvalue": 0.7796125006611885,
+          "jarque_bera_statistic": 1.0233314178464803,
+          "jarque_bera_pvalue": 0.5994961605692954,
+          "lilliefors_statistic": 0.08497171997734643,
+          "lilliefors_pvalue": 0.8546699364780743,
+          "normality_consensus_05": true,
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package/distribution_compare_card"
+        },
+        "outlier_record": {
+          "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "sample_count": 32,
+          "effective_count": 32,
+          "method": "modified_zscore",
+          "threshold_lower": -9.718606375092662,
+          "threshold_upper": 10.518606375092663,
+          "outlier_count": 0,
+          "outlier_fraction": 0.0,
+          "samples": [],
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "stats_result_object_package/outlier_sample_record"
+        },
+        "cache_package": {
+          "packet_id": "P1-STATS-ESTIMATION-TEST-CACHE-PACKAGE-001",
+          "semantic_version": "1.0.0",
+          "workflow_stage": "foundation_freeze",
+          "quantiles": {
+            "25%": -1.2000000000000002,
+            "50%": 0.4,
+            "75%": 2.525
+          },
+          "robust_location": 0.5425129613856134,
+          "robust_scale": 1.9388448075221152,
+          "normality_consensus_05": true,
+          "primary_test_statistics": {
+            "ks": 0.08497171997734643,
+            "shapiro_wilk": 0.9816214931957243,
+            "anderson_darling": 0.23907825336805907,
+            "jarque_bera": 1.0233314178464803,
+            "lilliefors": 0.08497171997734643
+          },
+          "primary_test_pvalues": {
+            "ks": 0.9685276647424914,
+            "shapiro_wilk": 0.8451273007249159,
+            "anderson_darling": 0.7796125006611885,
+            "jarque_bera": 0.5994961605692954,
+            "lilliefors": 0.8546699364780743
+          },
+          "diagnostics": [],
+          "schema_version": 1,
+          "version_tag": "hala.stats.descriptive_robust.v1",
+          "asset_path": "estimation_and_test_cache_package"
+        },
+        "diagnostics": [],
+        "schema_version": 1,
+        "version_tag": "hala.stats.descriptive_robust.v1",
+        "asset_path": "stats_result_object_package",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "diagnostics": [],
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    }
+  ],
+  "acceptance_report": {
+    "packet_id": "P1-STATS-ACCEPTANCE-SUITE-001",
+    "semantic_version": "1.0.0",
+    "workflow_stage": "foundation_freeze",
+    "functionality_score": 1.0,
+    "numerical_stability_drift": 9.531246139657343e-09,
+    "performance_observations_per_second": 2000.0,
+    "functionality_pass": true,
+    "numerical_stability_pass": true,
+    "performance_pass": true,
+    "sample_ids": [
+      "descriptive_teaching_case_v1",
+      "distribution_family_replication_case_v1"
+    ],
+    "diagnostics": [],
+    "schema_version": 1,
+    "version_tag": "hala.stats.descriptive_robust.v1",
+    "asset_path": "acceptance_reports/stats_foundation_freeze_regression"
+  },
+  "result_package": {
+    "entry_export": "result_package",
+    "asset_bundle_export": "hala_stats_result_object_asset_bundle",
+    "asset_writer_export": "hala_stats_write_result_object_assets",
+    "asset_path": "stats_result_object_package",
+    "written_asset": "stats_result_object_package/result_object_package.json",
+    "interpretation_asset": "stats_result_object_package/result_interpretation.json",
+    "contract_asset": "rsrc/hala-stats/documentation/stats_result_object_package_contract.json"
+  },
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "asset_inventory": {
+    "foundation_manifest": "rsrc/hala-stats/assets/stats_foundation_freeze.json",
+    "stage_checklist_asset": "rsrc/hala-stats/documentation/stats_foundation_stage_checklist.json",
+    "result_contract_asset": "rsrc/hala-stats/documentation/stats_result_object_package_contract.json",
+    "result_package_asset": "rsrc/hala-stats/stats_result_object_package/result_object_package.json",
+    "result_object_asset:summary": "rsrc/hala-stats/stats_result_object_package/statistical_summary_object.json",
+    "result_object_asset:robust_metrics": "rsrc/hala-stats/stats_result_object_package/robust_metrics_table.json",
+    "result_object_asset:distribution_compare": "rsrc/hala-stats/stats_result_object_package/distribution_compare_card.json",
+    "result_object_asset:outlier_record": "rsrc/hala-stats/stats_result_object_package/outlier_sample_record.json",
+    "cache_package_asset": "rsrc/hala-stats/estimation_and_test_cache_package/cache_package.json",
+    "result_interpretation_asset": "rsrc/hala-stats/stats_result_object_package/result_interpretation.json",
+    "capability_commitment_asset": "rsrc/hala-stats/documentation/stats_capability_commitment_contract.json",
+    "backflow_contract_asset": "rsrc/hala-stats/documentation/stats_foundation_backflow_contract.json",
+    "bridge_plan:external_reference_exit": "rsrc/hala-stats/bridge_plans/external_reference_exit.json",
+    "performance_profile:stats_result_object_package_baseline": "rsrc/hala-stats/performance_profiles/stats_result_object_package_baseline.json",
+    "workspace_entry_asset": "rsrc/hala-stats/workspace_entry/stats_workspace_entry.json",
+    "acceptance_report_asset": "rsrc/hala-stats/acceptance_reports/stats_foundation_freeze_regression.json",
+    "workflow_entry:statistical_object_modeling_and_experiment_boundary_confirmation": "rsrc/hala-stats/workspace_entry/statistical_object_modeling_and_experiment_boundary_confirmation_workflow_entry.json",
+    "workflow_entry:data_ingestion_and_cleaning_normalization": "rsrc/hala-stats/workspace_entry/data_ingestion_and_cleaning_normalization_workflow_entry.json",
+    "workflow_entry:model_selection_and_inference_configuration": "rsrc/hala-stats/workspace_entry/model_selection_and_inference_configuration_workflow_entry.json",
+    "template:stats_result_object_package_contract": "rsrc/hala-stats/documentation/stats_result_object_package_contract.json",
+    "template:descriptive_robust_teaching_template": "rsrc/hala-stats/templates/descriptive_robust_teaching_template.json",
+    "template:distribution_family_replication_template": "rsrc/hala-stats/templates/distribution_family_replication_template.json",
+    "sample_case:descriptive_teaching_case_v1": "rsrc/hala-stats/public_samples/descriptive_teaching_case_v1.json",
+    "public_sample_package:descriptive_teaching_case_v1": "rsrc/hala-stats/public_samples/descriptive_teaching_case_package_v1.json",
+    "sample_case:distribution_family_replication_case_v1": "rsrc/hala-stats/public_samples/distribution_family_replication_case_v1.json",
+    "public_sample_package:distribution_family_replication_case_v1": "rsrc/hala-stats/public_samples/distribution_family_replication_case_package_v1.json"
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_STATS_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "descriptive and robust statistics object semantics, stage deliverables, acceptance samples, and integration routes are frozen for the foundation stage",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3,
+        "stage_deliverables": 10
+      }
+    },
+    {
+      "code": "HALA_STATS_CAPABILITY_BOUNDARY_FROZEN",
+      "severity": "info",
+      "message": "public mainline surfaces, internal validation lanes, and promotion timing are frozen for the foundation stage",
+      "context": {
+        "public_capabilities": 10,
+        "internal_validation_capabilities": 7,
+        "capability_commitments": 17
+      }
+    },
+    {
+      "code": "HALA_STATS_STAGE_CHECKLIST_READY",
+      "severity": "info",
+      "message": "foundation-stage checklist consolidates capability boundaries, bridge exits, workflow closure, and deliverable coverage",
+      "context": {
+        "asset_path": "documentation/stats_foundation_stage_checklist.json",
+        "required_categories": 7
+      }
+    },
+    {
+      "code": "HALA_STATS_INTERNAL_VALIDATION_LANES_NOT_PUBLIC",
+      "severity": "warning",
+      "message": "hardware promotion lanes and external references remain internal validation commitments until later stages",
+      "context": {
+        "internal_validation_capabilities": 7,
+        "hardware_evaluation_lanes": 3
+      }
+    },
+    {
+      "code": "HALA_STATS_SHARED_BACKFLOW_READY",
+      "severity": "info",
+      "message": "shared reuse points and document-02 backflow targets are frozen for reusable stats objects, diagnostics, templates, and benchmarks",
+      "context": {
+        "shared_reuse_points": 4,
+        "backflow_targets": 4,
+        "backflow_contract_asset": "documentation/stats_foundation_backflow_contract.json"
+      }
+    },
+    {
+      "code": "HALA_STATS_FOUNDATION_PACKET_ALIGNED",
+      "severity": "info",
+      "message": "foundation packet identity and formal-object packet identity are frozen as separate contracts",
+      "context": {
+        "foundation_packet": "P1-STATS-DIRECTION07-FOUNDATION-001",
+        "formal_object_packet": "P1-STATS-FORMAL-OBJECTS-001"
+      }
+    },
+    {
+      "code": "HALA_STATS_STAGE_CHECKLIST_FROZEN",
+      "severity": "info",
+      "message": "foundation-stage checklist freezes public boundaries, internal validation lanes, and deliverable coverage for descriptive and robust statistics",
+      "context": {
+        "asset_path": "documentation/stats_foundation_stage_checklist.json",
+        "required_categories": 7,
+        "internal_validation_assets": 0
+      }
+    },
+    {
+      "code": "HALA_STATS_SHARED_BACKFLOW_FROZEN",
+      "severity": "info",
+      "message": "shared reuse points and document-02 backflow targets are frozen for descriptive and robust statistics",
+      "context": {
+        "shared_reuse_points": 4,
+        "backflow_targets": 4,
+        "backflow_contract_asset": "documentation/stats_foundation_backflow_contract.json"
+      }
+    },
+    {
+      "code": "HALA_STATS_WORKSPACE_ENTRY_FROZEN",
+      "severity": "info",
+      "message": "descriptive and robust statistics workspace entry is frozen for desktop shell, task scheduler, and project space routing",
+      "context": {
+        "entry_id": "workspace_entry.stats_descriptive_robust",
+        "public_sample_count": 2,
+        "asset_path": "desktop_shell.workspace/stats_descriptive_robust_workspace_entry"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "desktop_shell.workspace/stats_descriptive_robust_workspace_entry"
+}

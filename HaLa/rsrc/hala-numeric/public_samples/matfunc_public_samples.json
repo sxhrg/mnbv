@@ -1,0 +1,30 @@
+{
+  "sample_bundle": "matfunc_public_samples",
+  "stage": "foundation_freeze",
+  "samples": [
+    {
+      "sample_id": "matfunc_interactive_sample",
+      "user_role": "数值计算应用研究者",
+      "workflow": "report_output_teaching_template",
+      "summary": "interactive exploration sample for matrix-function tuning, residual explanation, and classroom-style result interpretation",
+      "frozen_objects": [
+        "matrix_function_request_record",
+        "spectral_decomposition_cache",
+        "operator_approximation_log",
+        "error_evidence_packet"
+      ]
+    },
+    {
+      "sample_id": "matfunc_regression_sample",
+      "user_role": "平台架构师",
+      "workflow": "benchmark_regression_long_term_evolution",
+      "summary": "long-horizon regression sample for benchmark replay, release packaging, and versioned evidence handoff",
+      "frozen_objects": [
+        "matrix_function_request_record",
+        "spectral_decomposition_cache",
+        "operator_approximation_log",
+        "error_evidence_packet"
+      ]
+    }
+  ]
+}

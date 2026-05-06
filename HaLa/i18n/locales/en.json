@@ -1,0 +1,123 @@
+{
+  "ui": {
+    "button": {
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "save": "Save",
+      "delete": "Delete",
+      "edit": "Edit",
+      "close": "Close",
+      "back": "Back",
+      "next": "Next",
+      "previous": "Previous",
+      "confirm": "Confirm",
+      "reset": "Reset",
+      "search": "Search",
+      "filter": "Filter",
+      "export": "Export",
+      "import": "Import",
+      "upload": "Upload",
+      "download": "Download"
+    },
+    "label": {
+      "name": "Name",
+      "description": "Description",
+      "status": "Status",
+      "type": "Type",
+      "date": "Date",
+      "time": "Time",
+      "user": "User",
+      "email": "Email",
+      "password": "Password",
+      "language": "Language",
+      "settings": "Settings"
+    },
+    "message": {
+      "success": "Operation completed successfully",
+      "error": "An error occurred",
+      "warning": "Warning",
+      "info": "Information",
+      "loading": "Loading...",
+      "saving": "Saving...",
+      "deleting": "Deleting...",
+      "processing": "Processing...",
+      "no_data": "No data available",
+      "confirm_delete": "Are you sure you want to delete this item?"
+    },
+    "navigation": {
+      "home": "Home",
+      "dashboard": "Dashboard",
+      "projects": "Projects",
+      "tasks": "Tasks",
+      "reports": "Reports",
+      "settings": "Settings",
+      "help": "Help",
+      "logout": "Logout"
+    }
+  },
+  "error": {
+    "network": "Network error. Please check your connection.",
+    "server": "Server error. Please try again later.",
+    "validation": "Validation error. Please check your input.",
+    "unauthorized": "Unauthorized. Please log in.",
+    "forbidden": "Access forbidden.",
+    "not_found": "Resource not found.",
+    "timeout": "Request timeout. Please try again.",
+    "unknown": "An unknown error occurred."
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Please enter a valid email address",
+    "min_length": "Minimum length is {min} characters",
+    "max_length": "Maximum length is {max} characters",
+    "numeric": "Please enter a valid number",
+    "positive": "Value must be positive",
+    "integer": "Please enter a whole number",
+    "url": "Please enter a valid URL",
+    "date": "Please enter a valid date",
+    "password_strength": "Password must contain at least 8 characters, including uppercase, lowercase, and numbers"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": "{count} minute ago",
+    "minutes_ago_plural": "{count} minutes ago",
+    "hours_ago": "{count} hour ago",
+    "hours_ago_plural": "{count} hours ago",
+    "days_ago": "{count} day ago",
+    "days_ago_plural": "{count} days ago",
+    "weeks_ago": "{count} week ago",
+    "weeks_ago_plural": "{count} weeks ago",
+    "months_ago": "{count} month ago",
+    "months_ago_plural": "{count} months ago",
+    "years_ago": "{count} year ago",
+    "years_ago_plural": "{count} years ago"
+  },
+  "units": {
+    "bytes": "Bytes",
+    "kilobytes": "KB",
+    "megabytes": "MB",
+    "gigabytes": "GB",
+    "terabytes": "TB",
+    "meters": "m",
+    "kilometers": "km",
+    "feet": "ft",
+    "miles": "mi"
+  },
+  "api": {
+    "computing": "Computing...",
+    "analyzing": "Analyzing...",
+    "optimizing": "Optimizing...",
+    "training": "Training model...",
+    "predicting": "Making predictions...",
+    "visualizing": "Generating visualization...",
+    "exporting": "Exporting results..."
+  },
+  "tutorial": {
+    "welcome": "Welcome to HaLa",
+    "getting_started": "Getting Started",
+    "basic_usage": "Basic Usage",
+    "advanced_features": "Advanced Features",
+    "examples": "Examples",
+    "documentation": "Documentation"
+  }
+}

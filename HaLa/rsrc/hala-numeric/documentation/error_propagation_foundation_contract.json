@@ -1,0 +1,161 @@
+{
+  "document_id": "error_propagation_foundation_contract",
+  "packet": "P1-ERROR-PROPAGATION-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.error_propagation.foundation.v1",
+  "formal_object_semantics": [
+    {
+      "object_id": "error_budget_table",
+      "summary": "freezes input, roundoff, truncation, cancellation, and total-error accounting for algorithm-error budgeting workflows"
+    },
+    {
+      "object_id": "condition_amplification_record",
+      "summary": "freezes condition-number, perturbation, and amplification semantics for ill-conditioned workflow review"
+    },
+    {
+      "object_id": "stability_diagnostic_card",
+      "summary": "freezes stability-level assignment, digits-lost semantics, and growth-factor interpretation"
+    },
+    {
+      "object_id": "distortion_evidence_pack",
+      "summary": "freezes distortion evidence, floating-point class labels, and digits-lost interpretation for replay"
+    },
+    {
+      "object_id": "error_propagation_tracker",
+      "summary": "freezes tracker aggregation across budget, stability, distortion evidence, and worst-condition escalation"
+    }
+  ],
+  "required_workflows": [
+    "algorithm_error_budgeting",
+    "stability_diagnosis_replay",
+    "result_distortion_review"
+  ],
+  "delivery_categories": [
+    "functionality",
+    "performance",
+    "diagnostics",
+    "documentation",
+    "templates",
+    "public_samples"
+  ],
+  "runtime_alignment": [
+    "统一运行时与错误模型",
+    "统一内存分配与对象池",
+    "数组张量与稀疏容器",
+    "数值与特殊函数核心"
+  ],
+  "integration_targets": [
+    "统一桌面壳层与工作区",
+    "统一任务调度器",
+    "统一项目与工程空间"
+  ],
+  "formal_user_roles": [
+    "数值计算领域算法工程师",
+    "数值计算应用研究者"
+  ],
+  "route_contracts": [
+    {
+      "route_id": "result_object_pack_route",
+      "target": "数值内核结果对象包",
+      "required_objects": [
+        "error_budget_table",
+        "condition_amplification_record",
+        "stability_diagnostic_card"
+      ],
+      "summary": "formal result objects must round-trip through the shared numeric result pack without private cache models"
+    },
+    {
+      "route_id": "diagnostic_cache_pack_route",
+      "target": "误差与诊断缓存包",
+      "required_objects": [
+        "distortion_evidence_pack",
+        "error_propagation_tracker"
+      ],
+      "summary": "diagnostic evidence must remain queryable from the shared diagnostic cache pack for replay and regression review"
+    },
+    {
+      "route_id": "workspace_scheduler_project_route",
+      "target": "统一桌面壳层与工作区",
+      "required_objects": [
+        "error_budget_table",
+        "condition_amplification_record",
+        "stability_diagnostic_card",
+        "distortion_evidence_pack",
+        "error_propagation_tracker"
+      ],
+      "summary": "the whole-machine entry must load the same frozen objects through workspace, scheduler, and project-space routes"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_id": "error_budget_review_template",
+      "display_name": "Error budget review template",
+      "asset_path": "templates/error_budget_review",
+      "summary": "guides algorithm-error-budget confirmation and shared diagnostic write-back"
+    },
+    {
+      "asset_id": "stability_replay_template",
+      "display_name": "Stability replay template",
+      "asset_path": "templates/stability_replay",
+      "summary": "guides stability replay, distortion review, and acceptance interpretation for cancellation-sensitive runs"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "frozen_formal_object_count_gate",
+      "dimension": "功能完整性",
+      "metric": "aligned_formal_object_count",
+      "operator": "eq",
+      "threshold": 5.0,
+      "description": "freeze exactly five formal objects before capability expansion"
+    },
+    {
+      "gate_id": "ill_condition_detection_gate",
+      "dimension": "数值稳定性",
+      "metric": "condition_number_floor",
+      "operator": "gte",
+      "threshold": 100000000.0,
+      "description": "freeze the ill-conditioned Jacobian detection baseline"
+    },
+    {
+      "gate_id": "tracker_capture_budget_gate",
+      "dimension": "性能上限",
+      "metric": "tracker_capture_ns",
+      "operator": "lte",
+      "threshold": 20000000.0,
+      "description": "reserve a bounded capture budget for tracker-state materialization on the frozen foundation path"
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "case_id": "subtraction_cancellation_case",
+      "sample_name": "error_propagation_cancellation_sample",
+      "asset_path": "误差与诊断样例包/error_propagation/cancellation_sample",
+      "summary": "freezes catastrophic subtraction cancellation as the public teaching and regression case",
+      "expected_outcomes": {
+        "cancellation_events": 1,
+        "minimum_digits_lost": 10
+      }
+    },
+    {
+      "case_id": "jacobian_ill_conditioned_case",
+      "sample_name": "error_propagation_jacobian_sample",
+      "asset_path": "误差与诊断样例包/error_propagation/jacobian_sample",
+      "summary": "freezes the ill-conditioned Jacobian review path for research reproducibility",
+      "expected_outcomes": {
+        "minimum_condition_number": 100000000.0,
+        "is_ill_conditioned": true
+      }
+    },
+    {
+      "case_id": "division_risk_case",
+      "sample_name": "error_propagation_division_risk_sample",
+      "asset_path": "误差与诊断样例包/error_propagation/division_risk_sample",
+      "summary": "freezes division-risk tracking and worst-condition escalation into the tracker packet",
+      "expected_outcomes": {
+        "minimum_worst_condition": 1000000000000000.0,
+        "tracking_enabled": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "asset_path": "workspace_session_result_object_pack",
+  "diagnostics": [
+    {
+      "code": "HALA_NOTEBOOK_SAMPLE_READY",
+      "context": {
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "session_id": "notebook-teaching-session",
+        "workflow_id": "document_and_engineering_asset_loading"
+      },
+      "message": "Interactive notebook kernel teaching sample assets are ready for frozen-stage validation",
+      "severity": "info"
+    }
+  ],
+  "execution_traces": [
+    {
+      "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+      "cell_id": "cell-001",
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "notebook.session_object",
+        "notebook.execution_trace",
+        "notebook.variable_snapshot",
+        "notebook.recovery_record"
+      ],
+      "duration_ms": 11.5,
+      "engine_profile": "python_surface",
+      "error_domain": "HALA_DOMAIN_CORE",
+      "execution_index": 1,
+      "finished_at_ns": 12500000,
+      "input_summary": "load_teaching_bundle()",
+      "output_assets": [
+        "workspace_session_result_object_pack"
+      ],
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "referenced_snapshot_ids": [],
+      "runtime_status": "HALA_OK",
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "schema_version": 1,
+      "session_id": "notebook-teaching-session",
+      "started_at_ns": 1000000,
+      "version_tag": "hala.notebook.foundation.v1",
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+    },
+    {
+      "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+      "cell_id": "cell-002",
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "notebook.session_object",
+        "notebook.execution_trace",
+        "notebook.variable_snapshot",
+        "notebook.recovery_record"
+      ],
+      "duration_ms": 32.0,
+      "engine_profile": "python_surface",
+      "error_domain": "HALA_DOMAIN_CORE",
+      "execution_index": 2,
+      "finished_at_ns": 46000000,
+      "input_summary": "run_teaching_model_and_capture_snapshot()",
+      "output_assets": [
+        "execution_recovery_cache_pack"
+      ],
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "referenced_snapshot_ids": [
+        "snap-teaching-grid",
+        "snap-teaching-error"
+      ],
+      "runtime_status": "HALA_OK",
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "schema_version": 1,
+      "session_id": "notebook-teaching-session",
+      "started_at_ns": 14000000,
+      "version_tag": "hala.notebook.foundation.v1",
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+    }
+  ],
+  "project_entry": "hala.project.interactive_notebook_kernel",
+  "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+  "schema_version": 1,
+  "session_object": {
+    "active_cell_id": "cell-003",
+    "asset_path": "workspace_session_result_object_pack/notebook_session_object",
+    "attached_documents": [
+      "workspace/docs/notebook_kernel_teaching_sample.md"
+    ],
+    "cell_order": [
+      "cell-001",
+      "cell-002",
+      "cell-003"
+    ],
+    "debug_profile_id": "debug.step",
+    "diagnostic_tags": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "notebook.session_object",
+      "notebook.execution_trace",
+      "notebook.variable_snapshot",
+      "notebook.recovery_record"
+    ],
+    "execution_profile_id": "exec.default",
+    "kernel_language": "python",
+    "kernel_name": "hala",
+    "notebook_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+    "project_entry": "hala.project.interactive_notebook_kernel",
+    "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+    "schema_version": 1,
+    "session_id": "notebook-teaching-session",
+    "version_tag": "hala.notebook.foundation.v1",
+    "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "variable_snapshots": [
+    {
+      "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+      "descriptor": {
+        "contiguous": true,
+        "device_id": 0,
+        "device_kind": "cpu",
+        "diagnostics": [],
+        "dtype": "float64",
+        "itemsize": 8,
+        "name": "variable_snapshot",
+        "nbytes": 32,
+        "ndim": 2,
+        "shape": [
+          2,
+          2
+        ],
+        "size": 4,
+        "storage_order": "row_major",
+        "strides": [
+          16,
+          8
+        ],
+        "writeable": true
+      },
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "notebook.session_object",
+        "notebook.execution_trace",
+        "notebook.variable_snapshot",
+        "notebook.recovery_record"
+      ],
+      "dtype": "float64",
+      "preview": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "runtime_status": "HALA_OK",
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "schema_version": 1,
+      "session_id": "notebook-teaching-session",
+      "shape": [
+        2,
+        2
+      ],
+      "snapshot_id": "snap-teaching-grid",
+      "storage_kind": "dense_array",
+      "variable_name": "state_grid",
+      "version_tag": "hala.notebook.foundation.v1",
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+    },
+    {
+      "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+      "descriptor": {
+        "dtype": "float64"
+      },
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "notebook.session_object",
+        "notebook.execution_trace",
+        "notebook.variable_snapshot",
+        "notebook.recovery_record"
+      ],
+      "dtype": "float64",
+      "preview": 1e-10,
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "runtime_status": "HALA_OK",
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "schema_version": 1,
+      "session_id": "notebook-teaching-session",
+      "shape": [],
+      "snapshot_id": "snap-teaching-error",
+      "storage_kind": "scalar",
+      "variable_name": "error_norm",
+      "version_tag": "hala.notebook.foundation.v1",
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+    }
+  ],
+  "version_tag": "hala.notebook.foundation.v1",
+  "workflow_outputs": [
+    "workspace_session_result_object_pack",
+    "execution_recovery_cache_pack"
+  ],
+  "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+}

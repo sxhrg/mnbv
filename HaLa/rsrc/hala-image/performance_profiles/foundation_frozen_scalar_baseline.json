@@ -1,0 +1,28 @@
+{
+  "asset_name": "image_pixel_colorspace_performance_baseline",
+  "kind": "image_performance_baseline",
+  "logical_asset_path": "performance_profiles/foundation_frozen_scalar_baseline",
+  "payload": {
+    "baseline_id": "hala.image.performance_baseline.foundation_frozen.scalar.v1",
+    "stage": "foundation_frozen",
+    "commitment": "public_mainline",
+    "profile_path": "performance_profiles/foundation_frozen_scalar_baseline",
+    "scalar_path_name": "self_developed_scalar_reference_path",
+    "workload": "srgb_lab_ycbcr_and_hsv_public_acceptance_bundle",
+    "pixels_per_batch": 4096,
+    "target_latency_ms": 2.5,
+    "target_pixels_per_second": 1600000.0,
+    "diagnostics": [
+      {
+        "code": "HALA_IMAGE_SCALAR_BASELINE_FROZEN",
+        "severity": "info",
+        "message": "scalar baseline is frozen as the performance floor for pixel and colorspace regression",
+        "context": {
+          "pixels_per_batch": 4096,
+          "target_latency_ms": 2.5
+        }
+      }
+    ]
+  },
+  "version_tag": "hala.image.pixel_colorspace.foundation.v1"
+}

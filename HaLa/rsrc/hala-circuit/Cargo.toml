@@ -1,0 +1,15 @@
+[package]
+name = "hala-circuit"
+version = "0.1.0"
+edition = "2021"
+description = "Circuit analysis, transient simulation, SPICE-like solver"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-linalg = { path = "../hala-linalg" }
+hala-sparse = { path = "../hala-sparse" }
+ndarray = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = "1"

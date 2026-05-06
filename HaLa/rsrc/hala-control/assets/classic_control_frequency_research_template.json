@@ -1,0 +1,36 @@
+{
+  "template_name": "classic_control_frequency_research_template",
+  "template_category": "frequency_toolchain_research_reproduction",
+  "object_name": "research_nonminimum_phase_frequency_case",
+  "primary_workflow": "object_loading_identification_data_prepare",
+  "boundary_tags": [
+    "research",
+    "frequency_chain",
+    "nonminimum_phase",
+    "siso"
+  ],
+  "system": {
+    "representation": "transfer_function",
+    "num": [
+      1.0,
+      -0.2
+    ],
+    "den": [
+      1.0,
+      1.4,
+      0.45,
+      0.05
+    ],
+    "dt": null
+  },
+  "regression_assets": {
+    "scenario": "frequency_toolchain_research_reproduction",
+    "sample_family": "nonminimum_phase_reference",
+    "expected_focus": [
+      "frequency_span_selection",
+      "margin_interpretation",
+      "report_reproducibility"
+    ]
+  },
+  "acceptance_profile": "classic_control_default_acceptance"
+}

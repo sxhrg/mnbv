@@ -1,0 +1,117 @@
+[
+  {
+    "asset_path": "optimization_result_object_pack/lp_model_object",
+    "commitment": "public_mainline",
+    "display_name": "LP Model Object",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "lp_model_object",
+    "required_by_workflows": [
+      "optimization_object_modeling_and_constraint_boundary_confirmation",
+      "problem_data_preparation_and_model_loading",
+      "solver_selection_and_stopping_criteria_configuration"
+    ],
+    "schema_version": "lp.freeze.v1",
+    "version_tag": "hala.optim.lp.freeze.v1"
+  },
+  {
+    "asset_path": "model_and_solve_log_cache_bundle/constraint_matrix_archive",
+    "commitment": "public_mainline",
+    "display_name": "Constraint Matrix Archive",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "constraint_matrix_archive",
+    "required_by_workflows": [
+      "optimization_object_modeling_and_constraint_boundary_confirmation",
+      "problem_data_preparation_and_model_loading",
+      "solver_selection_and_stopping_criteria_configuration"
+    ],
+    "schema_version": "lp.freeze.v1",
+    "version_tag": "hala.optim.lp.freeze.v1"
+  },
+  {
+    "asset_path": "optimization_result_object_pack/basis_record",
+    "commitment": "public_mainline",
+    "display_name": "Basis Record",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "basis_record",
+    "required_by_workflows": [
+      "solver_selection_and_stopping_criteria_configuration"
+    ],
+    "schema_version": "lp.freeze.v1",
+    "version_tag": "hala.optim.lp.freeze.v1"
+  },
+  {
+    "asset_path": "optimization_result_object_pack/optimality_report",
+    "commitment": "public_mainline",
+    "display_name": "Optimality Report",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "optimality_report",
+    "required_by_workflows": [
+      "solver_selection_and_stopping_criteria_configuration"
+    ],
+    "schema_version": "lp.freeze.v1",
+    "version_tag": "hala.optim.lp.freeze.v1"
+  },
+  {
+    "asset_path": "optimization_result_object_pack/result_object_bundle",
+    "commitment": "public_mainline",
+    "display_name": "Result Object Bundle",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "result_object_bundle",
+    "required_by_workflows": [
+      "solver_selection_and_stopping_criteria_configuration"
+    ],
+    "schema_version": "lp.freeze.v1",
+    "version_tag": "hala.optim.lp.freeze.v1"
+  },
+  {
+    "asset_path": "model_and_solve_log_cache_bundle/solve_log_cache_bundle",
+    "commitment": "public_mainline",
+    "display_name": "Solve Log Cache Bundle",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "solve_log_cache_bundle",
+    "required_by_workflows": [
+      "problem_data_preparation_and_model_loading",
+      "solver_selection_and_stopping_criteria_configuration"
+    ],
+    "schema_version": "lp.freeze.v1",
+    "version_tag": "hala.optim.lp.freeze.v1"
+  },
+  {
+    "asset_path": "industrial_case_and_regression_sample_bundle",
+    "commitment": "public_mainline",
+    "display_name": "Regression Sample Bundle",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "regression_sample_bundle",
+    "required_by_workflows": [],
+    "schema_version": "lp.freeze.v1",
+    "version_tag": "hala.optim.lp.freeze.v1"
+  }
+]

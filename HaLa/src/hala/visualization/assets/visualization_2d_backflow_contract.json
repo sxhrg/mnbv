@@ -1,0 +1,269 @@
+{
+  "object_type": "hala.visualization_2d_backflow_contract",
+  "packet": "P1-VIS2D-FOUNDATION-001",
+  "topic": "two_d_scientific_plotting",
+  "workflow_stage": "foundation_frozen",
+  "version_tag": "hala.visualization.2d.foundation.v1",
+  "asset_path": "visualization_2d_backflow_contract",
+  "foundation_freeze_ready": true,
+  "writeback_rule": "Any reusable chart object semantics, diagnostic labels, allocator contracts, tensor exchange rules, analytical sample kernels, workflow templates, or regression baselines that are repeatedly invoked by object modeling, data ingress, or render configuration must be written back to document 02 instead of remaining private to the visualization topic.",
+  "foundation_backflow_targets": [
+    "document_02/shared_visualization_object_contracts/visualization_2d_formal_object_bundle",
+    "document_02/unified_runtime_and_error_model/visualization_2d_error_model",
+    "document_02/unified_runtime_and_error_model/visualization_2d_diagnostic_tags",
+    "document_02/unified_memory_allocator_and_object_pool/visualization_2d_scene_cache_pooling_contract",
+    "document_02/array_tensor_and_sparse_container/visualization_2d_series_binding_exchange",
+    "document_02/numeric_and_special_function_core/visualization_2d_analytical_sample_kernels",
+    "document_02/shared_workflow_templates/visualization_2d_teaching_and_reproduction_templates",
+    "document_02/shared_performance_baselines/visualization_2d_render_regression_baseline"
+  ],
+  "shared_foundation_reuse_points": [
+    {
+      "reuse_id": "shared_visualization_formal_object_bundle",
+      "foundation_owner": "document_02.shared_visualization_object_contracts",
+      "foundation_asset": "visualization_result_object_pack/plot_result_package",
+      "reuse_kind": "formal_object",
+      "purpose": "Write back the frozen chart object, axis configuration, style archive, and result description carrier so the visualization mainline keeps one reusable formal object bundle.",
+      "required_objects": [
+        "chart_object",
+        "axis_config_table",
+        "series_style_archive",
+        "result_description_card"
+      ],
+      "workflow_lanes": [
+        "result_object_modeling_and_expression_boundary_confirmation",
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "writeback_target": "document_02/shared_visualization_object_contracts/visualization_2d_formal_object_bundle",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "shared_visualization_error_model_contract",
+      "foundation_owner": "runtime.error_model",
+      "foundation_asset": "runtime.error_model",
+      "reuse_kind": "error_contract",
+      "purpose": "Write back the visualization-specific failure semantics so chart, scene cache, workflow bundle, and workspace entry all reuse the unified runtime error model.",
+      "required_objects": [
+        "chart_object",
+        "axis_config_table",
+        "series_style_archive",
+        "result_description_card"
+      ],
+      "workflow_lanes": [
+        "result_object_modeling_and_expression_boundary_confirmation",
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model"
+      ],
+      "writeback_target": "document_02/unified_runtime_and_error_model/visualization_2d_error_model",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "shared_visualization_diagnostic_contract",
+      "foundation_owner": "runtime.diagnostic_tags",
+      "foundation_asset": "visualization_2d_diagnostic_contracts",
+      "reuse_kind": "diagnostic_contract",
+      "purpose": "Write back the frozen diagnostic tag set so teaching samples, reproduction slices, scheduler lanes, and workspace routes reuse one visualization diagnostic vocabulary.",
+      "required_objects": [
+        "chart_object",
+        "result_description_card"
+      ],
+      "workflow_lanes": [
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "writeback_target": "document_02/unified_runtime_and_error_model/visualization_2d_diagnostic_tags",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "shared_visualization_scene_cache_pooling_contract",
+      "foundation_owner": "memory.object_pool",
+      "foundation_asset": "render_scene_cache_pack/plot_scene_cache",
+      "reuse_kind": "allocator_contract",
+      "purpose": "Write back allocator group and object-pool reuse rules so scene cache packages stay aligned with the unified memory allocator and object-pool bottom layer.",
+      "required_objects": [
+        "axis_config_table",
+        "series_style_archive"
+      ],
+      "workflow_lanes": [
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "diagnostic_tags": [
+        "memory.object_pool"
+      ],
+      "writeback_target": "document_02/unified_memory_allocator_and_object_pool/visualization_2d_scene_cache_pooling_contract",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "shared_visualization_series_binding_exchange",
+      "foundation_owner": "array.tensor_sparse_container",
+      "foundation_asset": "visualization_result_object_pack/chart_object/series_binding",
+      "reuse_kind": "data_exchange_contract",
+      "purpose": "Write back the one-dimensional dense series binding and tensor exchange contract so data ingress and render configuration reuse the shared array container exit.",
+      "required_objects": [
+        "chart_object"
+      ],
+      "workflow_lanes": [
+        "result_object_modeling_and_expression_boundary_confirmation",
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "diagnostic_tags": [
+        "array.tensor_sparse_container"
+      ],
+      "writeback_target": "document_02/array_tensor_and_sparse_container/visualization_2d_series_binding_exchange",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "shared_visualization_analytical_sample_kernels",
+      "foundation_owner": "numeric.special_function_core",
+      "foundation_asset": "visual_regression_gallery/vis2d_teaching_sample",
+      "reuse_kind": "numeric_kernel_contract",
+      "purpose": "Write back the analytical sine, cosine, exponential decay, and envelope kernels that appear in teaching and reproduction samples so future modules reuse the numeric core instead of forking helpers.",
+      "required_objects": [
+        "chart_object",
+        "result_description_card"
+      ],
+      "workflow_lanes": [
+        "result_object_modeling_and_expression_boundary_confirmation",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "diagnostic_tags": [
+        "numeric.special_function_core"
+      ],
+      "writeback_target": "document_02/numeric_and_special_function_core/visualization_2d_analytical_sample_kernels",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "shared_visualization_teaching_and_reproduction_templates",
+      "foundation_owner": "document_02.shared_template_register",
+      "foundation_asset": "visualization_2d_workspace_templates",
+      "reuse_kind": "workflow_template",
+      "purpose": "Write back the teaching and research-reproduction template family so future visualization workflows inherit one formal sample vocabulary and preview surface expectation.",
+      "required_objects": [
+        "chart_object",
+        "axis_config_table",
+        "series_style_archive",
+        "result_description_card"
+      ],
+      "workflow_lanes": [
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.diagnostic_tags"
+      ],
+      "writeback_target": "document_02/shared_workflow_templates/visualization_2d_teaching_and_reproduction_templates",
+      "commitment": "public_mainline"
+    },
+    {
+      "reuse_id": "shared_visualization_render_regression_baseline",
+      "foundation_owner": "document_02.shared_benchmark_register",
+      "foundation_asset": "visualization_2d_performance_baseline",
+      "reuse_kind": "benchmark_profile",
+      "purpose": "Write back the render-time ceiling and regression-pass baseline so downstream visualization modules reuse one performance floor before hardware promotion.",
+      "required_objects": [
+        "chart_object",
+        "axis_config_table",
+        "series_style_archive",
+        "result_description_card"
+      ],
+      "workflow_lanes": [
+        "data_ingress_and_view_asset_loading",
+        "render_strategy_and_graphic_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.diagnostic_tags"
+      ],
+      "writeback_target": "document_02/shared_performance_baselines/visualization_2d_render_regression_baseline",
+      "commitment": "public_mainline"
+    }
+  ],
+  "required_reuse_kinds": [
+    "allocator_contract",
+    "benchmark_profile",
+    "data_exchange_contract",
+    "diagnostic_contract",
+    "error_contract",
+    "formal_object",
+    "numeric_kernel_contract",
+    "workflow_template"
+  ],
+  "workflow_relationships": [
+    {
+      "workflow_id": "result_object_modeling_and_expression_boundary_confirmation",
+      "required_objects": [
+        "chart_object",
+        "result_description_card"
+      ],
+      "outputs": [
+        "visualization_result_object_pack/chart_object",
+        "visualization_result_object_pack/result_description_card"
+      ]
+    },
+    {
+      "workflow_id": "data_ingress_and_view_asset_loading",
+      "required_objects": [
+        "chart_object",
+        "axis_config_table"
+      ],
+      "outputs": [
+        "render_scene_cache_pack/axis_config_table",
+        "render_scene_cache_pack/plot_scene_cache"
+      ]
+    },
+    {
+      "workflow_id": "render_strategy_and_graphic_configuration",
+      "required_objects": [
+        "chart_object",
+        "axis_config_table",
+        "series_style_archive",
+        "result_description_card"
+      ],
+      "outputs": [
+        "visualization_result_object_pack/plot_result_package",
+        "render_scene_cache_pack/plot_scene_cache",
+        "visual_regression_gallery"
+      ]
+    }
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "shared_foundation_alignment": {
+    "error_model": "runtime.error_model",
+    "diagnostic_tags": "runtime.diagnostic_tags",
+    "memory_pool": "memory.object_pool",
+    "tensor_sparse_container": "array.tensor_sparse_container",
+    "numeric_core": "numeric.special_function_core"
+  },
+  "external_bridge_policy": {
+    "temporary_bridge_scope": "no active bridge remains; native archive writers and native preview outputs are the only supported public path",
+    "replacement_plan": "archive the completed bridge exit so first usable capability promotion keeps evidence that native archive writers, native svg preview, and the workspace preview surface replaced the temporary bridge set",
+    "exit_condition": "satisfied by public workflow bundles, regression sample packs, and workspace entry routing operating entirely on hala-owned assets and native preview outputs"
+  },
+  "supporting_assets": [
+    "visualization_2d_capability_commitments",
+    "visualization_2d_relationship_contracts",
+    "visualization_2d_diagnostic_contracts",
+    "visualization_2d_performance_baseline",
+    "visualization_2d_acceptance_samples",
+    "visualization_2d_workspace_templates",
+    "visualization_2d_foundation_freeze_manifest"
+  ]
+}

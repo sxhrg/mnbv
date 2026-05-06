@@ -1,0 +1,18 @@
+{
+  "archive_id": "report_archive.multiprecision_foundation",
+  "report_system_route": "hala://report/numeric/multiprecision/foundation-archive",
+  "archived_formal_objects": [
+    "multiprecision_session_summary",
+    "precision_switch_trace_archive",
+    "promotion_strategy_card_record",
+    "trusted_result_archive"
+  ],
+  "trusted_result_archive_id": "archive.numeric.multiprecision.trusted-pi",
+  "switch_trace_archive_id": "trace.numeric.multiprecision.foundation",
+  "acceptance_gate_ids": [
+    "dd_native_surface_gate",
+    "session_trace_envelope_gate",
+    "trusted_archive_diagnostics_gate"
+  ],
+  "summary": "freeze the project-space replay, data-catalog trace, trusted-result evidence, and acceptance report into a report-ready archive for Topic 03"
+}

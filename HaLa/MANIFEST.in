@@ -1,0 +1,5 @@
+recursive-include rsrc *
+recursive-include src/hala *.json
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude __pycache__

@@ -1,0 +1,25 @@
+{
+  "object_type": "hala.robotics_kinematics_template_asset",
+  "template_id": "robotics_kinematics_dynamics_replay",
+  "scenario": "dynamics_modeling_research_reproduction",
+  "workflow_id": "planning_strategy_and_control_configuration",
+  "reference_profile": "matlab_robotics_system_toolbox_capability_threshold",
+  "condition_metric_id": "reciprocal_nonzero_jacobian_condition",
+  "required_objects": [
+    "kinematics_object",
+    "joint_parameter_table",
+    "pose_record",
+    "explain_report"
+  ],
+  "output_packages": [
+    "robot_and_task_result_object_package",
+    "planning_and_perception_cache_package",
+    "industry_scene_and_regression_package"
+  ],
+  "audience": [
+    "robotics_algorithm_engineer",
+    "robotics_application_researcher"
+  ],
+  "public_example": true,
+  "sample_asset": "rsrc/hala-robotics/freeze-stage/dynamics_replay_3r.json"
+}

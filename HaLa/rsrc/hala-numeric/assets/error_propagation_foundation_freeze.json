@@ -1,0 +1,347 @@
+{
+  "asset_bundle": "error_propagation_foundation_freeze",
+  "schema_version": 1,
+  "packet": "P1-ERROR-PROPAGATION-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.error_propagation.foundation.v1",
+  "version_semantics": "hala.numeric.error_propagation.foundation.v1",
+  "workspace_entry_id": "workspace_entry.numeric_error_propagation",
+  "public_capabilities": [
+    "error_budget_table_object",
+    "condition_amplification_record_object",
+    "stability_diagnostic_card_object",
+    "distortion_evidence_pack_object",
+    "error_propagation_tracker_object",
+    "error_propagation_foundation_packet",
+    "acceptance_gate_manifest",
+    "workspace_scheduler_project_routes"
+  ],
+  "required_workflows": [
+    "algorithm_error_budgeting",
+    "stability_diagnosis_replay",
+    "result_distortion_review"
+  ],
+  "formal_objects": [
+    "error_budget_table",
+    "condition_amplification_record",
+    "stability_diagnostic_card",
+    "distortion_evidence_pack",
+    "error_propagation_tracker"
+  ],
+  "runtime_alignment": [
+    "统一运行时与错误模型",
+    "统一内存分配与对象池",
+    "数组张量与稀疏容器",
+    "数值与特殊函数核心"
+  ],
+  "integration_targets": [
+    "统一桌面壳层与工作区",
+    "统一任务调度器",
+    "统一项目与工程空间"
+  ],
+  "formal_user_roles": [
+    "数值计算领域算法工程师",
+    "数值计算应用研究者"
+  ],
+  "route_contracts": [
+    {
+      "route_id": "result_object_pack_route",
+      "target": "数值内核结果对象包",
+      "required_objects": [
+        "error_budget_table",
+        "condition_amplification_record",
+        "stability_diagnostic_card"
+      ],
+      "summary": "formal result objects must round-trip through the shared numeric result pack without private cache models"
+    },
+    {
+      "route_id": "diagnostic_cache_pack_route",
+      "target": "误差与诊断缓存包",
+      "required_objects": [
+        "distortion_evidence_pack",
+        "error_propagation_tracker"
+      ],
+      "summary": "diagnostic evidence must remain queryable from the shared diagnostic cache pack for replay and regression review"
+    },
+    {
+      "route_id": "workspace_scheduler_project_route",
+      "target": "统一桌面壳层与工作区",
+      "required_objects": [
+        "error_budget_table",
+        "condition_amplification_record",
+        "stability_diagnostic_card",
+        "distortion_evidence_pack",
+        "error_propagation_tracker"
+      ],
+      "summary": "the whole-machine entry must load the same frozen objects through workspace, scheduler, and project-space routes"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_id": "error_budget_review_template",
+      "display_name": "Error budget review template",
+      "asset_path": "templates/error_budget_review",
+      "summary": "guides algorithm-error-budget confirmation and shared diagnostic write-back"
+    },
+    {
+      "asset_id": "stability_replay_template",
+      "display_name": "Stability replay template",
+      "asset_path": "templates/stability_replay",
+      "summary": "guides stability replay, distortion review, and acceptance interpretation for cancellation-sensitive runs"
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "case_id": "subtraction_cancellation_case",
+      "sample_name": "error_propagation_cancellation_sample",
+      "asset_path": "误差与诊断样例包/error_propagation/cancellation_sample",
+      "summary": "freezes catastrophic subtraction cancellation as the public teaching and regression case",
+      "expected_outcomes": {
+        "cancellation_events": 1,
+        "minimum_digits_lost": 10
+      }
+    },
+    {
+      "case_id": "jacobian_ill_conditioned_case",
+      "sample_name": "error_propagation_jacobian_sample",
+      "asset_path": "误差与诊断样例包/error_propagation/jacobian_sample",
+      "summary": "freezes the ill-conditioned Jacobian review path for research reproducibility",
+      "expected_outcomes": {
+        "minimum_condition_number": 100000000.0,
+        "is_ill_conditioned": true
+      }
+    },
+    {
+      "case_id": "division_risk_case",
+      "sample_name": "error_propagation_division_risk_sample",
+      "asset_path": "误差与诊断样例包/error_propagation/division_risk_sample",
+      "summary": "freezes division-risk tracking and worst-condition escalation into the tracker packet",
+      "expected_outcomes": {
+        "minimum_worst_condition": 1000000000000000.0,
+        "tracking_enabled": true
+      }
+    }
+  ],
+  "acceptance_report": {
+    "passed": true,
+    "functionality_pass": true,
+    "numerical_stability_pass": true,
+    "performance_pass": true,
+    "measured_metrics": {
+      "aligned_formal_object_count": 5.0,
+      "condition_number_floor": 1000000000.0000001,
+      "tracker_capture_ns": 2500000.0,
+      "tracker_cancellation_events": 1.0,
+      "tracker_worst_condition": 1000000000000000.0,
+      "distortion_evidence_count": 2.0
+    },
+    "gate_results": [
+      {
+        "gate_id": "frozen_formal_object_count_gate",
+        "dimension": "功能完整性",
+        "metric": "aligned_formal_object_count",
+        "operator": "eq",
+        "threshold": 5.0,
+        "measured_value": 5.0,
+        "passed": true,
+        "description": "freeze exactly five formal objects before capability expansion"
+      },
+      {
+        "gate_id": "ill_condition_detection_gate",
+        "dimension": "数值稳定性",
+        "metric": "condition_number_floor",
+        "operator": "gte",
+        "threshold": 100000000.0,
+        "measured_value": 1000000000.0000001,
+        "passed": true,
+        "description": "freeze the ill-conditioned Jacobian detection baseline"
+      },
+      {
+        "gate_id": "tracker_capture_budget_gate",
+        "dimension": "性能上限",
+        "metric": "tracker_capture_ns",
+        "operator": "lte",
+        "threshold": 20000000.0,
+        "measured_value": 2500000.0,
+        "passed": true,
+        "description": "reserve a bounded capture budget for tracker-state materialization on the frozen foundation path"
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_NUMERIC.ERROR_PROPAGATION_CTYPES_ACTIVE",
+        "severity": "info",
+        "message": "numeric.error_propagation surface is dispatching through the ctypes native bridge",
+        "context": {
+          "backend": "c_ctypes"
+        }
+      },
+      {
+        "code": "HALA_ERROR_PROPAGATION_NATIVE_BRIDGE_ACTIVE",
+        "severity": "info",
+        "message": "native C error-propagation core exposes the frozen formal objects required by the foundation packet",
+        "context": {
+          "aligned_objects": [
+            "error_budget_table",
+            "condition_amplification_record",
+            "stability_diagnostic_card",
+            "distortion_evidence_pack",
+            "error_propagation_tracker"
+          ]
+        }
+      },
+      {
+        "code": "HALA_ERROR_PROPAGATION_ACCEPTANCE_PASSED",
+        "severity": "info",
+        "message": "error-propagation foundation meets the quantified gates for foundation freeze",
+        "context": {
+          "functionality_pass": true,
+          "numerical_stability_pass": true,
+          "performance_pass": true
+        }
+      }
+    ]
+  },
+  "native_alignment": {
+    "backend_loaded": true,
+    "selected_backend": "c_ctypes",
+    "aligned_objects": [
+      "error_budget_table",
+      "condition_amplification_record",
+      "stability_diagnostic_card",
+      "distortion_evidence_pack",
+      "error_propagation_tracker"
+    ],
+    "budget": {
+      "input_error": 1e-15,
+      "roundoff_error": 2e-13,
+      "truncation_error": 3e-13,
+      "cancellation_error": 6e-13,
+      "total_error": 1.101e-12,
+      "relative_budget": 1e-12,
+      "budget_exceeded": true,
+      "operation_count": 3
+    },
+    "condition_record": {
+      "condition_number": 1000000000.0000001,
+      "input_perturbation": 3.14018491736755e-16,
+      "output_perturbation": 3.14018491736755e-07,
+      "amplification": 1000000000.0000001,
+      "is_ill_conditioned": true,
+      "threshold": 100000000.0,
+      "operation_name": "jacobian"
+    },
+    "stability_card": {
+      "level": "unstable",
+      "forward_error": 1e-06,
+      "backward_error": 1e-08,
+      "growth_factor": 100.0,
+      "significant_digits_lost": 1,
+      "worst_condition": 10000.0,
+      "total_operations": 2,
+      "cancellation_events": 0
+    },
+    "distortion_pack": {
+      "count": 1,
+      "capacity": 64,
+      "items": [
+        {
+          "original_value": 1.0,
+          "distorted_value": -1.0,
+          "distortion_magnitude": 2.0,
+          "digits_lost": 15,
+          "original_class": "signaling_nan",
+          "distorted_class": "negative_subnormal",
+          "cause": "sign_flip"
+        }
+      ]
+    },
+    "tracker_snapshot": {
+      "budget": {
+        "input_error": 1e-15,
+        "roundoff_error": 6.66133814775316e-16,
+        "truncation_error": 0.0,
+        "cancellation_error": 2.2204460492525337e-16,
+        "total_error": 1.8881784197005694e-15,
+        "relative_budget": 1e-12,
+        "budget_exceeded": false,
+        "operation_count": 3
+      },
+      "stability": {
+        "level": "catastrophic",
+        "forward_error": 1e+20,
+        "backward_error": 2.220446049250313e-16,
+        "growth_factor": 4.503599627370496e+35,
+        "significant_digits_lost": 35,
+        "worst_condition": 1000000000000000.0,
+        "total_operations": 3,
+        "cancellation_events": 1
+      },
+      "evidence": {
+        "count": 2,
+        "capacity": 64,
+        "items": [
+          {
+            "original_value": 1.000000000001,
+            "distorted_value": 1.000088900582341e-12,
+            "distortion_magnitude": 1.0,
+            "digits_lost": 12,
+            "original_class": "signaling_nan",
+            "distorted_class": "signaling_nan",
+            "cause": "subtraction_cancellation"
+          },
+          {
+            "original_value": 1e+20,
+            "distorted_value": 1e+20,
+            "distortion_magnitude": 0.0,
+            "digits_lost": 0,
+            "original_class": "signaling_nan",
+            "distorted_class": "signaling_nan",
+            "cause": "division_near_zero"
+          }
+        ]
+      },
+      "worst_condition": {
+        "condition_number": 1000000000000000.0,
+        "input_perturbation": 2.220446049250313e-16,
+        "output_perturbation": 1e+20,
+        "amplification": 1000000000000000.0,
+        "is_ill_conditioned": true,
+        "threshold": 100000000.0,
+        "operation_name": "div"
+      },
+      "tracking_enabled": true
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_NUMERIC.ERROR_PROPAGATION_CTYPES_ACTIVE",
+        "severity": "info",
+        "message": "numeric.error_propagation surface is dispatching through the ctypes native bridge",
+        "context": {
+          "backend": "c_ctypes"
+        }
+      },
+      {
+        "code": "HALA_ERROR_PROPAGATION_NATIVE_BRIDGE_ACTIVE",
+        "severity": "info",
+        "message": "native C error-propagation core exposes the frozen formal objects required by the foundation packet",
+        "context": {
+          "aligned_objects": [
+            "error_budget_table",
+            "condition_amplification_record",
+            "stability_diagnostic_card",
+            "distortion_evidence_pack",
+            "error_propagation_tracker"
+          ]
+        }
+      }
+    ]
+  },
+  "foundation_contract_asset": "rsrc/hala-numeric/documentation/error_propagation_foundation_contract.json",
+  "result_object_pack_asset": "rsrc/hala-numeric/packages/error_propagation_result_object_pack.json",
+  "diagnostic_cache_pack_asset": "rsrc/hala-numeric/packages/error_propagation_diagnostic_cache_pack.json",
+  "template_bundle_asset": "rsrc/hala-numeric/templates/error_propagation_workflow_templates.json",
+  "public_samples_asset": "rsrc/hala-numeric/public_samples/error_propagation_public_samples.json",
+  "workspace_entry_asset": "rsrc/hala-numeric/workspace_entry/error_propagation_workspace_entry.json",
+  "acceptance_report_asset": "rsrc/hala-numeric/acceptance_reports/error_propagation_foundation_freeze_regression.json"
+}

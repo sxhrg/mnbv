@@ -1,0 +1,13 @@
+{
+  "profile_id": "stats_result_object_package_baseline",
+  "stage": "foundation_freeze",
+  "dimension": "performance_ceiling",
+  "min_observations_per_second": 2000.0,
+  "performance_sample_size": 4096,
+  "focus": [
+    "stats_result_object_package",
+    "estimation_and_test_cache_package"
+  ],
+  "acceptance_gate": "foundation_throughput_floor",
+  "evidence_asset": "acceptance_reports/stats_foundation_freeze_regression.json"
+}

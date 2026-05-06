@@ -1,0 +1,27 @@
+{
+  "sample_bundle": "rootfind_public_samples",
+  "stage": "foundation_freeze",
+  "samples": [
+    {
+      "sample_id": "rootfind_teaching_sample",
+      "user_role": "产品与交付负责人",
+      "workflow": "report_template_delivery",
+      "summary": "show the bracket, convergence card, and multiplicity report together as a teaching and delivery-facing explanation pack",
+      "frozen_objects": [
+        "bracket_record",
+        "convergence_history_card",
+        "multiplicity_discrimination_report"
+      ]
+    },
+    {
+      "sample_id": "rootfind_regression_sample",
+      "user_role": "数值计算领域算法工程师",
+      "workflow": "benchmark_regression",
+      "summary": "replay the deduplicated root candidate set and convergence history as a stable regression baseline",
+      "frozen_objects": [
+        "root_candidate_set",
+        "convergence_history_card"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "template_id": "community_report_template",
+  "version_tag": "graph.foundation.v1",
+  "scenario": "community_network_mining",
+  "workflow_lane": "community_and_structure_diagnostics",
+  "primary_object_id": "community-report-network-v1",
+  "required_objects": [
+    "graph-warehouse-community-v1",
+    "community-report-network-v1"
+  ],
+  "expected_outputs": [
+    "membership_by_node",
+    "bridge_edges",
+    "modularity",
+    "diagnostic_trace"
+  ],
+  "notes": [
+    "template keeps community report as a formal object type",
+    "template stays aligned with import cleaning and route integration requirements"
+  ]
+}

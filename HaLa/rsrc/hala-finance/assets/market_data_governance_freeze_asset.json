@@ -1,0 +1,694 @@
+{
+  "asset_id": "market_data_governance_freeze",
+  "display_name": "Market Data Governance Freeze",
+  "asset_path": "foundation_readiness/market_data_governance_freeze",
+  "current_stage": "foundation_frozen",
+  "promotion_target": "first_usable_capability",
+  "public_mainline_capabilities": [
+    {
+      "capability_id": "unified_ingestion_and_permission_governance",
+      "display_name": "Unified Ingestion And Permission Governance",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management"
+      ],
+      "formal_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "acceptance_gate_ids": [
+        "formal_object_coverage"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "foundation_frozen"
+    },
+    {
+      "capability_id": "market_data_directory_compare_and_archive",
+      "display_name": "Market Data Directory Compare And Archive",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "market_data_catalog"
+      ],
+      "acceptance_gate_ids": [
+        "formal_object_coverage",
+        "throughput_and_memory_efficiency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "array.tensor_sparse_container"
+      ],
+      "promotion_target": "foundation_frozen"
+    },
+    {
+      "capability_id": "trading_calendar_workflow_service",
+      "display_name": "Trading Calendar Workflow Service",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "trading_calendar_service"
+      ],
+      "acceptance_gate_ids": [
+        "formal_object_coverage",
+        "public_workflow_service_coverage"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "scheduler.simd_gpu_dispatch"
+      ],
+      "promotion_target": "foundation_frozen"
+    },
+    {
+      "capability_id": "yield_curve_panel_warehouse_traceability",
+      "display_name": "Yield Curve Panel Warehouse Traceability",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "yield_curve_panel_warehouse"
+      ],
+      "acceptance_gate_ids": [
+        "pricing_correctness_and_numerical_stability",
+        "risk_consistency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "numeric.special_function_core",
+        "optim.autodiff"
+      ],
+      "promotion_target": "foundation_frozen"
+    },
+    {
+      "capability_id": "factor_library_and_exposure_report",
+      "display_name": "Factor Library And Exposure Report",
+      "commitment": "public_mainline",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "acceptance_gate_ids": [
+        "formal_object_coverage",
+        "risk_consistency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "array.tensor_sparse_container"
+      ],
+      "promotion_target": "foundation_frozen"
+    }
+  ],
+  "internal_validation_capabilities": [
+    {
+      "capability_id": "missing_value_repair",
+      "display_name": "Missing Value Repair",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "sequence_cleaning_and_feature_construction"
+      ],
+      "formal_objects": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "acceptance_gate_ids": [
+        "throughput_and_memory_efficiency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "scheduler.simd_gpu_dispatch"
+      ],
+      "promotion_target": "first_usable_capability"
+    },
+    {
+      "capability_id": "outlier_clipping",
+      "display_name": "Outlier Clipping",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "sequence_cleaning_and_feature_construction"
+      ],
+      "formal_objects": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "acceptance_gate_ids": [
+        "throughput_and_memory_efficiency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "scheduler.simd_gpu_dispatch"
+      ],
+      "promotion_target": "first_usable_capability"
+    },
+    {
+      "capability_id": "corporate_action_adjustment",
+      "display_name": "Corporate Action Adjustment",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "market_data_catalog",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "acceptance_gate_ids": [
+        "risk_consistency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "cross_module_coordination"
+    },
+    {
+      "capability_id": "volatility_surface_interpolation",
+      "display_name": "Volatility Surface Interpolation",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "yield_curve_panel_warehouse"
+      ],
+      "acceptance_gate_ids": [
+        "pricing_correctness_and_numerical_stability",
+        "throughput_and_memory_efficiency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "numeric.special_function_core",
+        "scheduler.simd_gpu_dispatch"
+      ],
+      "promotion_target": "performance_closure"
+    },
+    {
+      "capability_id": "yield_curve_fitting",
+      "display_name": "Yield Curve Fitting",
+      "commitment": "internal_validation",
+      "stage": "foundation_frozen",
+      "workflow_lanes": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "formal_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse"
+      ],
+      "acceptance_gate_ids": [
+        "pricing_correctness_and_numerical_stability",
+        "risk_consistency"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "optim.autodiff"
+      ],
+      "promotion_target": "cross_module_coordination"
+    }
+  ],
+  "workflow_contracts": [
+    {
+      "workflow_id": "market_data_access_and_permission_management",
+      "display_name": "Market Data Access And Permission Management",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant"
+      ],
+      "outputs": [
+        "market_data_catalog",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "display_name": "Sequence Cleaning And Feature Construction",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library"
+      ],
+      "outputs": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "pricing_and_calibration_experiments",
+      "display_name": "Pricing And Calibration Experiments",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "outputs": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "coordination_contracts": [
+    {
+      "contract_id": "access_permission_workflow_contract",
+      "counterpart": "market_data_access_and_permission_management",
+      "relation_kind": "primary_workflow",
+      "scope": "catalog, calendar, and access registry are the frozen source objects for intake and permission governance",
+      "frozen_decision": "directory asset, calendar schedules, access grants, and access strategies are the only public entrypoints promised in the foundation stage",
+      "shared_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_ACCESS_READY"
+    },
+    {
+      "contract_id": "sequence_feature_workflow_contract",
+      "counterpart": "sequence_cleaning_and_feature_construction",
+      "relation_kind": "downstream_workflow",
+      "scope": "permissioned tick-to-feature and factor workflows consume the frozen catalog and calendar surfaces",
+      "frozen_decision": "factor library and exposure report names are frozen and cannot be renamed during integration",
+      "shared_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_FEATURE_READY"
+    },
+    {
+      "contract_id": "pricing_calibration_workflow_contract",
+      "counterpart": "pricing_and_calibration_experiments",
+      "relation_kind": "downstream_workflow",
+      "scope": "option research and fixed-income workflows consume the frozen directory, calendar, and panel-warehouse surfaces",
+      "frozen_decision": "yield curve panel warehouse diagnostics and lineage remain traceable across pricing and calibration experiments",
+      "shared_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_PRICING_READY"
+    },
+    {
+      "contract_id": "quantlib_reference_contract",
+      "counterpart": "QuantLib",
+      "relation_kind": "external_reference",
+      "scope": "workflow organization and acceptance sample comparison only",
+      "frozen_decision": "self-owned implementations remain the mainline and the bridge exits once public pricing and calibration samples pass on self-owned code",
+      "shared_assets": [
+        "yield_curve_panel_warehouse",
+        "option_research_us_equity_surface",
+        "fixed_income_cny_curve_pack"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_QUANTLIB_READY"
+    },
+    {
+      "contract_id": "runtime_error_model_contract",
+      "counterpart": "runtime.error_model",
+      "relation_kind": "shared_foundation",
+      "scope": "ingestion, calendar rolls, panel diagnostics, and factor reports emit the unified diagnostic language",
+      "frozen_decision": "topic-private exception vocabularies and failure categories are not permitted",
+      "shared_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "yield_curve_panel_warehouse",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "frozen_stage": "foundation_frozen",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_COORDINATION_RUNTIME_READY"
+    }
+  ],
+  "promotion_rules": [
+    {
+      "lane_id": "missing_value_repair_evaluation_lane",
+      "display_name": "Missing Value Repair",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "first_usable_capability",
+      "required_acceptance_case": "permissioned_tick_to_feature_pipeline",
+      "required_gate": "throughput_and_memory_efficiency",
+      "exit_condition": "promote after the self-developed repair path passes the permissioned tick-to-feature workflow without bridge-only shortcuts",
+      "diagnostics_asset": "internal_samples/missing_value_repair_evaluation/diagnostics"
+    },
+    {
+      "lane_id": "outlier_clipping_evaluation_lane",
+      "display_name": "Outlier Clipping",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "first_usable_capability",
+      "required_acceptance_case": "permissioned_tick_to_feature_pipeline",
+      "required_gate": "throughput_and_memory_efficiency",
+      "exit_condition": "promote after the self-developed clipping path remains within the rows-per-second and bytes-per-row gates",
+      "diagnostics_asset": "internal_samples/outlier_clipping_evaluation/diagnostics"
+    },
+    {
+      "lane_id": "corporate_action_adjustment_benchmark_lane",
+      "display_name": "Corporate Action Adjustment",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "cross_module_coordination",
+      "required_acceptance_case": "corporate_action_adjustment_benchmark",
+      "required_gate": "risk_consistency",
+      "exit_condition": "promote after the adjustment chain is benchmarkable, diagnosable, and consistent across market-data, feature, and pricing workflows",
+      "diagnostics_asset": "internal_samples/corporate_action_adjustment_benchmark/diagnostics"
+    },
+    {
+      "lane_id": "volatility_surface_interpolation_benchmark_lane",
+      "display_name": "Volatility Surface Interpolation",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "performance_closure",
+      "required_acceptance_case": "volatility_surface_interpolation_benchmark",
+      "required_gate": "pricing_correctness_and_numerical_stability",
+      "exit_condition": "promote after the self-developed surface interpolation path passes the shared benchmark and unified diagnostic language without topic-private failure modes",
+      "diagnostics_asset": "internal_samples/volatility_surface_interpolation_benchmark/diagnostics"
+    },
+    {
+      "lane_id": "yield_curve_fitting_bridge_evaluation",
+      "display_name": "Yield Curve Fitting",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "stage_target": "cross_module_coordination",
+      "required_acceptance_case": "yield_curve_fitting_bridge_validation",
+      "required_gate": "risk_consistency",
+      "exit_condition": "promote after the self-developed curve fitting path is shared by market-data access, feature construction, and pricing workflows",
+      "diagnostics_asset": "internal_samples/yield_curve_fitting_bridge_validation/diagnostics"
+    }
+  ],
+  "promotion_statuses": [
+    {
+      "lane_id": "missing_value_repair_evaluation_lane",
+      "current_stage": "foundation_frozen",
+      "target_stage": "first_usable_capability",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "permissioned_tick_to_feature_pipeline",
+      "blocking_gate": "throughput_and_memory_efficiency",
+      "next_action": "promotion rule satisfied; advance missing-value repair into the first usable capability stage",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    },
+    {
+      "lane_id": "outlier_clipping_evaluation_lane",
+      "current_stage": "foundation_frozen",
+      "target_stage": "first_usable_capability",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "permissioned_tick_to_feature_pipeline",
+      "blocking_gate": "throughput_and_memory_efficiency",
+      "next_action": "promotion rule satisfied; advance outlier clipping into the first usable capability stage",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    },
+    {
+      "lane_id": "corporate_action_adjustment_benchmark_lane",
+      "current_stage": "foundation_frozen",
+      "target_stage": "cross_module_coordination",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "corporate_action_adjustment_benchmark",
+      "blocking_gate": "risk_consistency",
+      "next_action": "promotion rule satisfied; advance corporate action adjustment into cross-module coordination",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    },
+    {
+      "lane_id": "volatility_surface_interpolation_benchmark_lane",
+      "current_stage": "foundation_frozen",
+      "target_stage": "performance_closure",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "volatility_surface_interpolation_benchmark",
+      "blocking_gate": "pricing_correctness_and_numerical_stability",
+      "next_action": "promotion rule satisfied; advance volatility surface interpolation into performance closure",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    },
+    {
+      "lane_id": "yield_curve_fitting_bridge_evaluation",
+      "current_stage": "foundation_frozen",
+      "target_stage": "cross_module_coordination",
+      "ready_in_current_stage": true,
+      "blocking_acceptance_case": "yield_curve_fitting_bridge_validation",
+      "blocking_gate": "risk_consistency",
+      "next_action": "promotion rule satisfied; advance yield curve fitting into cross-module coordination",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_PROMOTION_READY"
+    }
+  ],
+  "formal_asset_return_paths": [
+    {
+      "asset_id": "market_data_directory_refresh_bundle",
+      "return_target": "market_data_catalog",
+      "source_workflows": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "json",
+        "csv",
+        "parquet"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_DIRECTORY_READY"
+    },
+    {
+      "asset_id": "trading_calendar_schedule_feedback_bundle",
+      "return_target": "trading_calendar_service",
+      "source_workflows": [
+        "market_data_access_and_permission_management",
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "json",
+        "csv"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_CALENDAR_READY"
+    },
+    {
+      "asset_id": "yield_curve_panel_trace_bundle",
+      "return_target": "yield_curve_panel_warehouse",
+      "source_workflows": [
+        "pricing_and_calibration_experiments"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "parquet",
+        "arrow",
+        "hdf5"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_CURVE_PANEL_READY"
+    },
+    {
+      "asset_id": "factor_library_trace_bundle",
+      "return_target": "factor_library",
+      "source_workflows": [
+        "sequence_cleaning_and_feature_construction"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "csv",
+        "parquet",
+        "arrow",
+        "hdf5"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_FACTOR_LIBRARY_READY"
+    },
+    {
+      "asset_id": "factor_exposure_report_trace_bundle",
+      "return_target": "factor_exposure_report",
+      "source_workflows": [
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "required_stage": "foundation_frozen",
+      "archived_formats": [
+        "json",
+        "csv",
+        "parquet"
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_FACTOR_REPORT_READY"
+    }
+  ],
+  "shared_reclaim_points": [
+    {
+      "reclaim_id": "runtime_error_model",
+      "shared_layer": "runtime.error_model",
+      "reuse_scope": "unified runtime errors and diagnostic tags for ingestion, calendar, warehouse, and report objects",
+      "owned_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "yield_curve_panel_warehouse",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "escalation_target": "hala.core.foundation.DiagnosticRecord",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_RUNTIME_READY"
+    },
+    {
+      "reclaim_id": "allocator_object_pool",
+      "shared_layer": "memory.object_pool",
+      "reuse_scope": "shared caches and staging buffers for market-data payloads and directory snapshots",
+      "owned_assets": [
+        "market_data_catalog",
+        "yield_curve_panel_warehouse",
+        "factor_library"
+      ],
+      "escalation_target": "shared reusable market-data cache groups",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_ALLOCATOR_READY"
+    },
+    {
+      "reclaim_id": "tensor_sparse_container",
+      "shared_layer": "array.tensor_sparse_container",
+      "reuse_scope": "columnar assets and sparse diagnostic overlays must stay on the shared container model",
+      "owned_assets": [
+        "market_data_catalog",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "escalation_target": "columnar assets plus sparse diagnostics tags",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_CONTAINER_READY"
+    },
+    {
+      "reclaim_id": "numeric_special_core",
+      "shared_layer": "numeric.special_function_core",
+      "reuse_scope": "curve and surface math baselines escalate to the shared numeric core instead of topic-private solvers",
+      "owned_assets": [
+        "yield_curve_panel_warehouse"
+      ],
+      "escalation_target": "self_owned_curve_surface_pipeline",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_NUMERIC_READY"
+    },
+    {
+      "reclaim_id": "optim_autodiff",
+      "shared_layer": "optim.autodiff",
+      "reuse_scope": "curve fitting and calibration promotion paths escalate into shared optimization and autodiff facilities",
+      "owned_assets": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "escalation_target": "curve_fitting_and_calibration_escalation",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_OPTIM_READY"
+    },
+    {
+      "reclaim_id": "scheduler_simd_gpu",
+      "shared_layer": "scheduler.simd_gpu_dispatch",
+      "reuse_scope": "batch, parallel, SIMD, and GPU promotions remain scheduled by the unified runtime policy",
+      "owned_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse"
+      ],
+      "escalation_target": "task_scheduler.simd_gpu_policy",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RECLAIM_SCHEDULER_READY"
+    }
+  ],
+  "bridge_plans": [
+    {
+      "bridge_id": "quantlib_reference",
+      "reference_project": "QuantLib",
+      "temporary_scope": "workflow organization and acceptance threshold comparison",
+      "self_owned_target": "self_owned_curve_surface_pipeline",
+      "exit_condition": "all public pricing and calibration samples pass on self-owned implementations",
+      "stage_target": "first_usable_capability"
+    },
+    {
+      "bridge_id": "statsmodels_reference",
+      "reference_project": "statsmodels",
+      "temporary_scope": "object model hints and template asset wording only",
+      "self_owned_target": "self_owned_object_and_template_surface",
+      "exit_condition": "formal object names and report templates are consumed without external runtime dependency",
+      "stage_target": "foundation_frozen"
+    },
+    {
+      "bridge_id": "zipline_reference",
+      "reference_project": "Zipline",
+      "temporary_scope": "capability threshold and format compatibility samples",
+      "self_owned_target": "self_owned_market_data_workflow_baseline",
+      "exit_condition": "CSV/TSV, vendor snapshot, calendar, and factor workflows run through self-owned assets",
+      "stage_target": "cross_module_coordination"
+    }
+  ],
+  "public_mainline_capability_ids": [
+    "unified_ingestion_and_permission_governance",
+    "market_data_directory_compare_and_archive",
+    "trading_calendar_workflow_service",
+    "yield_curve_panel_warehouse_traceability",
+    "factor_library_and_exposure_report"
+  ],
+  "internal_validation_capability_ids": [
+    "missing_value_repair",
+    "outlier_clipping",
+    "corporate_action_adjustment",
+    "volatility_surface_interpolation",
+    "yield_curve_fitting"
+  ],
+  "promotion_ready_lane_ids": [
+    "missing_value_repair_evaluation_lane",
+    "outlier_clipping_evaluation_lane",
+    "corporate_action_adjustment_benchmark_lane",
+    "volatility_surface_interpolation_benchmark_lane",
+    "yield_curve_fitting_bridge_evaluation"
+  ],
+  "pending_promotion_lane_ids": [],
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_GOVERNANCE_ASSET_READY",
+      "severity": "info",
+      "message": "governance freeze asset records public commitments, internal validation lanes, and shared reclaim points for the foundation stage",
+      "context": {
+        "public_mainline_count": 5,
+        "internal_validation_count": 5,
+        "reclaim_point_count": 6
+      }
+    },
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_GOVERNANCE_PROMOTION_PATHS_READY",
+      "severity": "info",
+      "message": "promotion timing for missing-value repair, outlier clipping, corporate action adjustment, and curve or surface lanes is frozen for downstream planning",
+      "context": {
+        "ready_lane_count": 5,
+        "pending_lane_count": 0,
+        "promotion_target": "first_usable_capability"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1"
+}

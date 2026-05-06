@@ -1,0 +1,23 @@
+{
+  "object_type": "hala.robotics_kinematics_performance_profile",
+  "profile_id": "hardware_promotion_evaluation",
+  "stage": "performance_closure",
+  "lanes": [
+    {
+      "lane_id": "avx2_batch_forward_kinematics",
+      "status": "internal_validation",
+      "promotion_condition": "promote only when AVX2 materially improves batch forward kinematics or local planning latency"
+    },
+    {
+      "lane_id": "avx512_collision_batch",
+      "status": "internal_validation",
+      "promotion_condition": "promote only when AVX-512 materially improves multi-sensor fusion and collision batch throughput"
+    },
+    {
+      "lane_id": "cuda_perception_trajectory_batch",
+      "status": "internal_validation",
+      "promotion_condition": "promote only when CUDA materially improves perception and trajectory batch workloads in public workflows"
+    }
+  ],
+  "reference_lane": "self_hosted_c11_reference"
+}

@@ -1,0 +1,15 @@
+{
+  "pack_id": "rootfind_result_object_pack",
+  "formal_objects": [
+    "root_candidate_set",
+    "bracket_record",
+    "convergence_history_card",
+    "multiplicity_discrimination_report"
+  ],
+  "carrier_routes": {
+    "root_candidate_set": "hala://diagnostics/numeric/rootfind/pack/root_candidate_set",
+    "bracket_record": "hala://diagnostics/numeric/rootfind/pack/bracket_record",
+    "convergence_history_card": "hala://diagnostics/numeric/rootfind/pack/convergence_history_card",
+    "multiplicity_discrimination_report": "hala://diagnostics/numeric/rootfind/pack/multiplicity_discrimination_report"
+  }
+}

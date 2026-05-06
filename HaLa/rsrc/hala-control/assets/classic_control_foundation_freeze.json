@@ -1,0 +1,1213 @@
+{
+  "packet": "P15-CLASSIC-CONTROL-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_semantics": "classic_control.foundation.v1",
+  "frozen_objects": [
+    "control_object",
+    "stability_margin_archive",
+    "frequency_response_record",
+    "explanation_report"
+  ],
+  "public_capabilities": [
+    "control_object",
+    "stability_margin_archive",
+    "frequency_response_record",
+    "explanation_report",
+    "control_identification_result_object_package",
+    "tuning_closed_loop_cache_package",
+    "bench_regression_sample_package",
+    "classic_control_teaching_template",
+    "classic_control_frequency_research_template",
+    "workspace_scheduler_project_entry",
+    "classic_control_foundation_workspace_entry",
+    "classic_control_acceptance_evaluation",
+    "classic_control_diagnostic_contract",
+    "classic_control_validate_diagnostic_contract",
+    "classic_control_shared_foundation_reuse_points",
+    "classic_control_shared_foundation_reuse_point_find",
+    "classic_control_reference_profiles",
+    "classic_control_foundation_backflow_targets",
+    "classic_control_foundation_freeze_ready"
+  ],
+  "internal_validation_only_capabilities": [
+    "matlab_workflow_reference",
+    "simulink_threshold_reference",
+    "scilab_xcos_threshold_reference",
+    "legacy_mat_csv_bridge_ingest",
+    "avx2_frequency_discrete_batch_lane",
+    "avx512_state_update_mpc_batch_lane",
+    "cuda_identification_scan_lane"
+  ],
+  "capability_commitments": [
+    {
+      "capability_id": "frozen_object_carriers",
+      "display_name": "Frozen Object Carriers",
+      "covered_capabilities": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "foundation_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "evidence_assets": [
+        "control_identification_result_object_package/control_object",
+        "control_identification_result_object_package/stability_margin_archive",
+        "control_identification_result_object_package/frequency_response_record",
+        "control_identification_result_object_package/explanation_report"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Freeze the four formal objects as the only long-lived carriers for classic-control modeling, identification preparation, and tuning workflows."
+    },
+    {
+      "capability_id": "formal_asset_packages",
+      "display_name": "Formal Asset Packages",
+      "covered_capabilities": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "foundation_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "evidence_assets": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Promote result-object, tuning-cache, and regression-sample packages as the formal asset paths instead of temporary scripts."
+    },
+    {
+      "capability_id": "templates_and_whole_machine_entry",
+      "display_name": "Templates and Whole-Machine Entry",
+      "covered_capabilities": [
+        "classic_control_teaching_template",
+        "classic_control_frequency_research_template",
+        "workspace_scheduler_project_entry",
+        "classic_control_foundation_workspace_entry"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "foundation_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-control/assets/classic_control_teaching_template.json",
+        "rsrc/hala-control/assets/classic_control_frequency_research_template.json",
+        "rsrc/hala-control/workspace-entry/classic_control_workspace_entry.json"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Freeze teaching/research templates and the unified workspace, scheduler, and project entry routes as the external workflow shell."
+    },
+    {
+      "capability_id": "acceptance_and_diagnostic_contracts",
+      "display_name": "Acceptance and Diagnostic Contracts",
+      "covered_capabilities": [
+        "classic_control_acceptance_evaluation",
+        "classic_control_diagnostic_contract",
+        "classic_control_validate_diagnostic_contract"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "foundation_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-control/assets/classic_control_default_acceptance.json",
+        "rsrc/hala-control/assets/classic_control_diagnostic_contract.json",
+        "rsrc/hala-control/assets/classic_control_performance_profile.json"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Freeze functional, numeric, and performance acceptance plus shared diagnostic tags as the only formal judgment contract."
+    },
+    {
+      "capability_id": "shared_foundation_writeback_contracts",
+      "display_name": "Shared-Foundation Writeback Contracts",
+      "covered_capabilities": [
+        "classic_control_shared_foundation_reuse_points",
+        "classic_control_shared_foundation_reuse_point_find",
+        "classic_control_reference_profiles",
+        "classic_control_foundation_backflow_targets"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "foundation_freeze",
+      "mainline_decision_stage": "cross_module_coordination",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "evidence_assets": [
+        "document_02/unified_runtime_and_error_model/classic_control_error_model",
+        "document_02/unified_runtime_and_error_model/classic_control_diagnostic_labels",
+        "document_02/unified_memory_allocator_and_object_pool/classic_control_object_cache_reuse",
+        "document_02/array_tensor_and_sparse_container/classic_control_frequency_grid_and_state_matrix_transport",
+        "document_02/numeric_and_special_function_core/classic_control_frequency_margin_numeric_kernels"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Freeze reusable shared-foundation contracts and document-02 writeback targets before cross-module expansion."
+    },
+    {
+      "capability_id": "foundation_freeze_gate",
+      "display_name": "Foundation Freeze Gate",
+      "covered_capabilities": [
+        "classic_control_foundation_freeze_ready"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "foundation_freeze",
+      "mainline_decision_stage": "foundation_freeze",
+      "disposition": "freeze_gate",
+      "served_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-control/assets/classic_control_foundation_freeze.json",
+        "rsrc/hala-control/assets/classic_control_teaching_case_package.json",
+        "rsrc/hala-control/assets/classic_control_frequency_research_case_package.json",
+        "rsrc/hala-control/assets/classic_control_result_object_case_package.json",
+        "rsrc/hala-control/assets/classic_control_tuning_cache_case_package.json"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Freeze readiness is only granted after objects, routes, acceptance samples, and shared-foundation writeback targets are all simultaneously valid."
+    },
+    {
+      "capability_id": "workflow_reference_and_bridge_lanes",
+      "display_name": "Workflow Reference and Bridge Lanes",
+      "covered_capabilities": [
+        "matlab_workflow_reference",
+        "simulink_threshold_reference",
+        "scilab_xcos_threshold_reference",
+        "legacy_mat_csv_bridge_ingest"
+      ],
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "internal_validation_only",
+      "served_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-control/assets/classic_control_foundation_freeze.json",
+        "rsrc/hala-control/assets/classic_control_teaching_case_package.json",
+        "rsrc/hala-control/assets/classic_control_frequency_research_case_package.json"
+      ],
+      "integration_targets": [],
+      "summary": "External workflow references and legacy one-way ingestion remain validation-only and must exit before first usable capability is declared."
+    },
+    {
+      "capability_id": "hardware_acceleration_validation_lanes",
+      "display_name": "Hardware Acceleration Validation Lanes",
+      "covered_capabilities": [
+        "avx2_frequency_discrete_batch_lane",
+        "avx512_state_update_mpc_batch_lane",
+        "cuda_identification_scan_lane"
+      ],
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "mainline_decision_stage": "performance_closure",
+      "disposition": "internal_validation_only",
+      "served_workflows": [
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-control/assets/classic_control_performance_profile.json"
+      ],
+      "integration_targets": [],
+      "summary": "AVX2, AVX-512, and CUDA paths remain internal until user-visible latency gains are proven during performance closure."
+    }
+  ],
+  "relationship_matrix": [
+    {
+      "relationship_id": "classic_control_to_model_boundary_workflow",
+      "counterpart_id": "control_object_model_boundary_confirm",
+      "relationship_type": "workflow_service",
+      "summary": "Modeling and boundary confirmation must emit the frozen control object, frequency response record, stability margin archive, and explanation report together.",
+      "evidence_assets": [
+        "control_identification_result_object_package",
+        "rsrc/hala-control/assets/classic_control_teaching_case_package.json"
+      ]
+    },
+    {
+      "relationship_id": "classic_control_to_identification_prep_workflow",
+      "counterpart_id": "object_loading_identification_data_prepare",
+      "relationship_type": "workflow_service",
+      "summary": "Identification preparation consumes the frozen control object and frequency assets and must keep them package-stable for regression and teaching reuse.",
+      "evidence_assets": [
+        "control_identification_result_object_package",
+        "bench_regression_sample_package",
+        "rsrc/hala-control/assets/classic_control_frequency_research_case_package.json"
+      ]
+    },
+    {
+      "relationship_id": "classic_control_to_tuning_config_workflow",
+      "counterpart_id": "controller_selection_tuning_config",
+      "relationship_type": "workflow_service",
+      "summary": "Controller selection and tuning configuration must reuse frozen objects and margin records rather than private parameter staging.",
+      "evidence_assets": [
+        "tuning_closed_loop_cache_package",
+        "control_identification_result_object_package/stability_margin_archive"
+      ]
+    },
+    {
+      "relationship_id": "classic_control_to_matlab_reference",
+      "counterpart_id": "MATLAB Control System Toolbox",
+      "relationship_type": "workflow_reference",
+      "summary": "MATLAB remains a workflow and migration reference only; public object packages, templates, and acceptance semantics stay hala-owned.",
+      "evidence_assets": [
+        "rsrc/hala-control/assets/classic_control_foundation_freeze.json",
+        "rsrc/hala-control/assets/classic_control_teaching_template.json"
+      ]
+    },
+    {
+      "relationship_id": "classic_control_to_unified_runtime",
+      "counterpart_id": "unified_runtime_and_error_model",
+      "relationship_type": "shared_foundation_dependency",
+      "summary": "Classic control must reuse the unified runtime error model and diagnostic labels instead of introducing a private exception vocabulary.",
+      "evidence_assets": [
+        "document_02/unified_runtime_and_error_model/classic_control_error_model",
+        "document_02/unified_runtime_and_error_model/classic_control_diagnostic_labels",
+        "rsrc/hala-control/assets/classic_control_diagnostic_contract.json"
+      ]
+    },
+    {
+      "relationship_id": "classic_control_to_unified_allocator",
+      "counterpart_id": "unified_memory_allocator_and_object_pool",
+      "relationship_type": "shared_foundation_dependency",
+      "summary": "Object and cache lifetime must flow through the shared allocator and object pool, not a classic-control-private cache model.",
+      "evidence_assets": [
+        "document_02/unified_memory_allocator_and_object_pool/classic_control_object_cache_reuse"
+      ]
+    },
+    {
+      "relationship_id": "classic_control_to_shared_containers",
+      "counterpart_id": "array_tensor_and_sparse_container",
+      "relationship_type": "shared_foundation_dependency",
+      "summary": "Frequency grids, transfer coefficients, and state matrices must travel through shared array and sparse-container contracts.",
+      "evidence_assets": [
+        "document_02/array_tensor_and_sparse_container/classic_control_frequency_grid_and_state_matrix_transport"
+      ]
+    },
+    {
+      "relationship_id": "classic_control_to_numeric_core",
+      "counterpart_id": "numeric_and_special_function_core",
+      "relationship_type": "shared_foundation_dependency",
+      "summary": "Bode sampling, margin extraction, and acceptance evaluation must remain aligned to the shared numeric core and special-function path.",
+      "evidence_assets": [
+        "document_02/numeric_and_special_function_core/classic_control_frequency_margin_numeric_kernels",
+        "rsrc/hala-control/assets/classic_control_performance_profile.json"
+      ]
+    },
+    {
+      "relationship_id": "classic_control_to_whole_machine_entry",
+      "counterpart_id": "whole_machine_shell_scheduler_project_space",
+      "relationship_type": "whole_machine_integration",
+      "summary": "Frozen classic-control packages are only valid when they enter the unified desktop workspace, task scheduler, and project-space routes together.",
+      "evidence_assets": [
+        "rsrc/hala-control/workspace-entry/classic_control_workspace_entry.json",
+        "rsrc/hala-control/assets/classic_control_diagnostic_contract.json"
+      ]
+    }
+  ],
+  "formal_objects": [
+    {
+      "object_id": "control_object",
+      "display_name": "Control Object",
+      "asset_path": "control_identification_result_object_package/control_object",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_id": "stability_margin_archive",
+      "display_name": "Stability Margin Archive",
+      "asset_path": "control_identification_result_object_package/stability_margin_archive",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "control_object_model_boundary_confirm",
+        "controller_selection_tuning_config"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_id": "frequency_response_record",
+      "display_name": "Frequency Response Record",
+      "asset_path": "control_identification_result_object_package/frequency_response_record",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_id": "explanation_report",
+      "display_name": "Explanation Report",
+      "asset_path": "control_identification_result_object_package/explanation_report",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "formal_asset_packs": [
+    {
+      "pack_id": "control_identification_result_object_package",
+      "display_name": "Control and Identification Result Object Package",
+      "asset_path": "control_identification_result_object_package",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "pack_id": "tuning_closed_loop_cache_package",
+      "display_name": "Tuning and Closed Loop Cache Package",
+      "asset_path": "tuning_closed_loop_cache_package",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "controller_selection_tuning_config"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "pack_id": "bench_regression_sample_package",
+      "display_name": "Bench and Regression Sample Package",
+      "asset_path": "bench_regression_sample_package",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "workflows_served": [
+    {
+      "workflow_id": "control_object_model_boundary_confirm",
+      "display_name": "Control Object Modeling and Boundary Confirmation",
+      "required_objects": [
+        "control_object",
+        "frequency_response_record",
+        "stability_margin_archive",
+        "explanation_report"
+      ],
+      "outputs": [
+        "control_identification_result_object_package"
+      ],
+      "commitment": "public_freeze"
+    },
+    {
+      "workflow_id": "object_loading_identification_data_prepare",
+      "display_name": "Object Loading and Identification Data Preparation",
+      "required_objects": [
+        "control_object",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "outputs": [
+        "control_identification_result_object_package",
+        "bench_regression_sample_package"
+      ],
+      "commitment": "public_freeze"
+    },
+    {
+      "workflow_id": "controller_selection_tuning_config",
+      "display_name": "Controller Selection and Tuning Configuration",
+      "required_objects": [
+        "control_object",
+        "frequency_response_record",
+        "stability_margin_archive",
+        "explanation_report"
+      ],
+      "outputs": [
+        "tuning_closed_loop_cache_package"
+      ],
+      "commitment": "public_freeze"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "classic_control_functional_completeness_gate",
+      "dimension": "functional_completeness",
+      "metric_id": "formal_object_linkage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "control_identification_result_object_package/control_object",
+        "control_identification_result_object_package/explanation_report",
+        "tuning_closed_loop_cache_package"
+      ]
+    },
+    {
+      "gate_id": "classic_control_package_path_gate",
+      "dimension": "functional_completeness",
+      "metric_id": "package_kind_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ]
+    },
+    {
+      "gate_id": "classic_control_numeric_stability_gate",
+      "dimension": "numeric_stability",
+      "metric_id": "finite_frequency_response_ratio",
+      "comparator": ">=",
+      "threshold": 0.99,
+      "unit": "ratio",
+      "evidence_assets": [
+        "control_identification_result_object_package/frequency_response_record",
+        "control_identification_result_object_package/stability_margin_archive"
+      ]
+    },
+    {
+      "gate_id": "classic_control_performance_ceiling_gate",
+      "dimension": "performance_ceiling",
+      "metric_id": "package_build_time_ms",
+      "comparator": "<=",
+      "threshold": 250.0,
+      "unit": "ms",
+      "evidence_assets": [
+        "control_identification_result_object_package",
+        "bench_regression_sample_package"
+      ]
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "case_id": "classic_control_teaching_case_v1",
+      "stage": "foundation_freeze",
+      "package_kind": "bench_regression_sample_package",
+      "scenario": "classic_control_teaching_example",
+      "title": "Classroom Servo Teaching Example",
+      "description": "Second-order servo teaching sample covering boundary confirmation, frequency-response interpretation, and stability-margin readout.",
+      "workflow_role": "teaching",
+      "template_id": "classic_control_teaching_template",
+      "builder": "make_teaching_example_package",
+      "asset_path": "rsrc/hala-control/assets/classic_control_teaching_case_package.json",
+      "workflow_lanes": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare"
+      ],
+      "gate_ids": [
+        "classic_control_functional_completeness_gate",
+        "classic_control_package_path_gate",
+        "classic_control_numeric_stability_gate",
+        "classic_control_performance_ceiling_gate"
+      ],
+      "public": true
+    },
+    {
+      "case_id": "classic_control_frequency_research_case_v1",
+      "stage": "foundation_freeze",
+      "package_kind": "bench_regression_sample_package",
+      "scenario": "frequency_toolchain_research_reproduction",
+      "title": "Frequency Toolchain Research Reproduction",
+      "description": "Nonminimum-phase research reproduction sample used to validate frequency-span selection, margin interpretation, and report reproducibility.",
+      "workflow_role": "research_reproduction",
+      "template_id": "classic_control_frequency_research_template",
+      "builder": "make_frequency_research_package",
+      "asset_path": "rsrc/hala-control/assets/classic_control_frequency_research_case_package.json",
+      "workflow_lanes": [
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "gate_ids": [
+        "classic_control_functional_completeness_gate",
+        "classic_control_package_path_gate",
+        "classic_control_numeric_stability_gate",
+        "classic_control_performance_ceiling_gate"
+      ],
+      "public": true
+    },
+    {
+      "case_id": "classic_control_result_object_case_v1",
+      "stage": "foundation_freeze",
+      "package_kind": "control_identification_result_object_package",
+      "scenario": "formal_result_object_path_freeze",
+      "title": "Formal Result Object Package Freeze Case",
+      "description": "Foundation-freeze result-object package used to lock modeling and identification handoff semantics on the formal package path.",
+      "workflow_role": "model_boundary_freeze",
+      "template_id": "classic_control_teaching_template",
+      "builder": "make_result_object_foundation_package",
+      "asset_path": "rsrc/hala-control/assets/classic_control_result_object_case_package.json",
+      "workflow_lanes": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare"
+      ],
+      "gate_ids": [
+        "classic_control_functional_completeness_gate",
+        "classic_control_package_path_gate",
+        "classic_control_numeric_stability_gate",
+        "classic_control_performance_ceiling_gate"
+      ],
+      "public": true
+    },
+    {
+      "case_id": "classic_control_tuning_cache_case_v1",
+      "stage": "foundation_freeze",
+      "package_kind": "tuning_closed_loop_cache_package",
+      "scenario": "controller_selection_tuning_configuration",
+      "title": "Controller Tuning Cache Example",
+      "description": "Closed-loop tuning cache sample covering controller selection, parameter freeze, and closed-loop snapshot reuse on the formal package path.",
+      "workflow_role": "tuning_configuration",
+      "template_id": "classic_control_teaching_template",
+      "builder": "make_tuning_cache_foundation_package",
+      "asset_path": "rsrc/hala-control/assets/classic_control_tuning_cache_case_package.json",
+      "workflow_lanes": [
+        "controller_selection_tuning_config"
+      ],
+      "gate_ids": [
+        "classic_control_functional_completeness_gate",
+        "classic_control_package_path_gate",
+        "classic_control_numeric_stability_gate",
+        "classic_control_performance_ceiling_gate"
+      ],
+      "public": true
+    }
+  ],
+  "template_assets": [
+    {
+      "template_id": "classic_control_teaching_template",
+      "scenario": "classic_control_teaching_example",
+      "workflow_id": "control_object_model_boundary_confirm",
+      "asset_path": "rsrc/hala-control/assets/classic_control_teaching_template.json",
+      "commitment": "public_freeze",
+      "reference_profile": "matlab_control_system_toolbox_workflow_reference",
+      "builder": "make_teaching_example_package"
+    },
+    {
+      "template_id": "classic_control_frequency_research_template",
+      "scenario": "frequency_toolchain_research_reproduction",
+      "workflow_id": "object_loading_identification_data_prepare",
+      "asset_path": "rsrc/hala-control/assets/classic_control_frequency_research_template.json",
+      "commitment": "public_freeze",
+      "reference_profile": "simulink_control_design_threshold_reference",
+      "builder": "make_frequency_research_package"
+    }
+  ],
+  "stage_deliverables": [
+    {
+      "deliverable_id": "foundation_formal_objects",
+      "category": "function",
+      "asset_path": "control_identification_result_object_package",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "control_system_algorithm_engineer",
+        "control_system_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_performance_profile",
+      "category": "performance",
+      "asset_path": "rsrc/hala-control/assets/classic_control_performance_profile.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "control_system_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_diagnostic_contract",
+      "category": "diagnostics",
+      "asset_path": "rsrc/hala-control/assets/classic_control_diagnostic_contract.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "control_system_algorithm_engineer",
+        "control_system_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_reference_documentation",
+      "category": "documentation",
+      "asset_path": "rsrc/hala-control/assets/classic_control_foundation_freeze.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "control_system_algorithm_engineer",
+        "control_system_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_template_assets",
+      "category": "templates",
+      "asset_path": "rsrc/hala-control/assets/classic_control_teaching_template.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "control_system_algorithm_engineer",
+        "control_system_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_public_samples",
+      "category": "public_samples",
+      "asset_path": "rsrc/hala-control/assets/classic_control_teaching_case_package.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "control_system_algorithm_engineer",
+        "control_system_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_workspace_entry",
+      "category": "integration",
+      "asset_path": "rsrc/hala-control/workspace-entry/classic_control_workspace_entry.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "control_system_algorithm_engineer",
+        "control_system_application_researcher"
+      ]
+    }
+  ],
+  "delivery_checklist": [
+    {
+      "delivery_id": "foundation_function_delivery",
+      "category": "function",
+      "commitment": "public_freeze",
+      "asset_paths": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "acceptance_gates": [
+        "classic_control_functional_completeness_gate",
+        "classic_control_package_path_gate"
+      ],
+      "ready": true,
+      "summary": "Formal objects and package routes are frozen for the three primary classic-control workflows."
+    },
+    {
+      "delivery_id": "foundation_performance_delivery",
+      "category": "performance",
+      "commitment": "public_freeze",
+      "asset_paths": [
+        "rsrc/hala-control/assets/classic_control_performance_profile.json"
+      ],
+      "acceptance_gates": [
+        "classic_control_performance_ceiling_gate"
+      ],
+      "ready": true,
+      "summary": "CPU baseline performance is frozen and hardware promotion remains deferred to performance closure."
+    },
+    {
+      "delivery_id": "foundation_diagnostic_delivery",
+      "category": "diagnostics",
+      "commitment": "public_freeze",
+      "asset_paths": [
+        "rsrc/hala-control/assets/classic_control_diagnostic_contract.json",
+        "rsrc/hala-control/assets/classic_control_default_acceptance.json"
+      ],
+      "acceptance_gates": [
+        "classic_control_functional_completeness_gate",
+        "classic_control_package_path_gate",
+        "classic_control_numeric_stability_gate",
+        "classic_control_performance_ceiling_gate"
+      ],
+      "ready": true,
+      "summary": "Shared diagnostic tags and acceptance-note semantics are frozen as the only valid formal judgment vocabulary."
+    },
+    {
+      "delivery_id": "foundation_documentation_delivery",
+      "category": "documentation",
+      "commitment": "public_freeze",
+      "asset_paths": [
+        "rsrc/hala-control/assets/classic_control_foundation_freeze.json"
+      ],
+      "acceptance_gates": [],
+      "ready": true,
+      "summary": "Foundation documentation freezes object semantics, bridge policy, role support, and promotion timing in a single packet."
+    },
+    {
+      "delivery_id": "foundation_template_delivery",
+      "category": "templates",
+      "commitment": "public_freeze",
+      "asset_paths": [
+        "rsrc/hala-control/assets/classic_control_teaching_template.json",
+        "rsrc/hala-control/assets/classic_control_frequency_research_template.json"
+      ],
+      "acceptance_gates": [
+        "classic_control_numeric_stability_gate"
+      ],
+      "ready": true,
+      "summary": "Teaching and research-reproduction templates are frozen as the official starting points for public scenarios."
+    },
+    {
+      "delivery_id": "foundation_public_samples_delivery",
+      "category": "public_samples",
+      "commitment": "public_freeze",
+      "asset_paths": [
+        "rsrc/hala-control/assets/classic_control_teaching_case_package.json",
+        "rsrc/hala-control/assets/classic_control_frequency_research_case_package.json",
+        "rsrc/hala-control/assets/classic_control_tuning_cache_case_package.json"
+      ],
+      "acceptance_gates": [
+        "classic_control_functional_completeness_gate",
+        "classic_control_numeric_stability_gate",
+        "classic_control_performance_ceiling_gate"
+      ],
+      "ready": true,
+      "summary": "Frozen public samples demonstrate the teaching, research, and tuning workflows as long-term regression assets."
+    },
+    {
+      "delivery_id": "foundation_integration_delivery",
+      "category": "integration",
+      "commitment": "public_freeze",
+      "asset_paths": [
+        "rsrc/hala-control/workspace-entry/classic_control_workspace_entry.json"
+      ],
+      "acceptance_gates": [
+        "classic_control_functional_completeness_gate"
+      ],
+      "ready": true,
+      "summary": "Whole-machine workspace, scheduler, and project-space routes are frozen for every public package."
+    }
+  ],
+  "user_role_profiles": [
+    {
+      "role_id": "control_system_algorithm_engineer",
+      "display_name": "Control System Algorithm Engineer",
+      "working_mode": "full_stack_formal_workflow",
+      "served_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "required_capabilities": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report",
+        "classic_control_acceptance_evaluation",
+        "classic_control_shared_foundation_reuse_points",
+        "classic_control_foundation_backflow_targets"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-control/assets/classic_control_foundation_freeze.json",
+        "rsrc/hala-control/assets/classic_control_diagnostic_contract.json",
+        "rsrc/hala-control/assets/classic_control_performance_profile.json"
+      ],
+      "summary": "Supports full formal workflow authoring, acceptance review, and shared-foundation writeback without leaving the frozen object path."
+    },
+    {
+      "role_id": "control_system_application_researcher",
+      "display_name": "Control System Application Researcher",
+      "working_mode": "workflow_oriented_consumer",
+      "served_workflows": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "required_capabilities": [
+        "control_object",
+        "frequency_response_record",
+        "explanation_report",
+        "classic_control_teaching_template",
+        "classic_control_frequency_research_template",
+        "classic_control_foundation_workspace_entry"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-control/assets/classic_control_teaching_template.json",
+        "rsrc/hala-control/assets/classic_control_frequency_research_template.json",
+        "rsrc/hala-control/assets/classic_control_teaching_case_package.json",
+        "rsrc/hala-control/workspace-entry/classic_control_workspace_entry.json"
+      ],
+      "summary": "Supports teaching and research reproduction tasks through frozen templates and workspace entry without requiring allocator, runtime, or numeric-core internals."
+    }
+  ],
+  "external_bridges": [
+    {
+      "bridge_id": "matlab_workflow_reference_bridge",
+      "upstream": "MATLAB Control System Toolbox",
+      "scope": "workflow comparison, migration wording, and acceptance-sample alignment only",
+      "commitment": "internal_validation",
+      "replacement_plan": "retain MATLAB as workflow and migration reference only while promoting hala-owned result-object, tuning-cache, and regression-sample packages before first_usable_capability",
+      "exit_condition": "all public workflows pass with hala-owned object packages, diagnostic tags, and scheduler entrypoints without MATLAB replay"
+    },
+    {
+      "bridge_id": "simulink_threshold_reference_bridge",
+      "upstream": "Simulink Control Design",
+      "scope": "capability thresholds, template wording, and result-interpretation calibration only",
+      "commitment": "internal_validation",
+      "replacement_plan": "freeze threshold wording inside hala control templates and reports during cross_module_coordination so interpretation no longer depends on external project replay",
+      "exit_condition": "frequency records, margin archives, and explanation reports express thresholds entirely through hala-owned assets"
+    },
+    {
+      "bridge_id": "legacy_mat_csv_format_bridge",
+      "upstream": "legacy_mat_csv_control_exports",
+      "scope": "one-way ingestion of historical teaching and regression baselines during foundation_freeze",
+      "commitment": "internal_validation",
+      "replacement_plan": "promote imported baselines into control_identification_result_object_package and bench_regression_sample_package before first_usable_capability",
+      "exit_condition": "formal object packs load all required teaching and research assets without ad-hoc bridge scripts"
+    }
+  ],
+  "external_bridge_policy": {
+    "temporary_bridge_scope": "external libraries and legacy formats remain limited to workflow comparison, threshold calibration, and one-way historical baseline ingestion during foundation_freeze",
+    "replacement_plan": "promote hala-owned result-object, tuning-cache, regression-sample, template, and workspace-entry assets before first_usable_capability; keep hardware acceleration lanes internal until performance_closure",
+    "exit_condition": "all public workflows, public samples, and whole-machine routes complete on hala-owned packages without MATLAB replay, legacy bridge scripts, or mandatory accelerated hardware"
+  },
+  "promotion_rules": [
+    {
+      "capability_id": "control_identification_result_object_package",
+      "current_commitment": "public_freeze",
+      "target_commitment": "mainline_ready",
+      "target_stage": "first_usable_capability",
+      "condition": "the four frozen objects remain schema-stable and pass all acceptance gates inside desktop workspace, task scheduler, and project space"
+    },
+    {
+      "capability_id": "tuning_closed_loop_cache_package",
+      "current_commitment": "public_freeze",
+      "target_commitment": "mainline_ready",
+      "target_stage": "first_usable_capability",
+      "condition": "closed-loop cache paths reuse frozen control objects and no longer rely on private parameter staging or temporary bridge metadata"
+    },
+    {
+      "capability_id": "avx2_frequency_discrete_batch_lane",
+      "current_commitment": "internal_validation",
+      "target_commitment": "mainline_ready",
+      "target_stage": "performance_closure",
+      "condition": "batched frequency and discrete-control paths demonstrate user-visible latency reduction without changing frozen object semantics"
+    },
+    {
+      "capability_id": "avx512_state_update_mpc_batch_lane",
+      "current_commitment": "internal_validation",
+      "target_commitment": "mainline_ready",
+      "target_stage": "performance_closure",
+      "condition": "state-update and mpc batches prove sustained throughput improvement on supported hardware while preserving acceptance stability"
+    },
+    {
+      "capability_id": "cuda_identification_scan_lane",
+      "current_commitment": "internal_validation",
+      "target_commitment": "mainline_ready",
+      "target_stage": "performance_closure",
+      "condition": "gpu identification and parameter scans reduce user wait time and keep hala-owned package roundtrips as the primary workflow"
+    }
+  ],
+  "shared_foundation_reuse_points": [
+    {
+      "reuse_id": "shared_runtime_error_model",
+      "foundation_owner": "unified_runtime_and_error_model",
+      "foundation_asset": "runtime.error_model",
+      "reuse_kind": "error_model",
+      "purpose": "reuse the unified error model for control-object freezing, package validation, and workspace-entry publication instead of a private exception vocabulary",
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "workflow_lanes": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "diagnostic_tags": [
+        "runtime_error_model_aligned"
+      ],
+      "writeback_target": "document_02/unified_runtime_and_error_model/classic_control_error_model",
+      "commitment": "public_freeze"
+    },
+    {
+      "reuse_id": "shared_runtime_diagnostic_labels",
+      "foundation_owner": "unified_runtime_and_error_model",
+      "foundation_asset": "runtime.diagnostic_labels",
+      "reuse_kind": "diagnostic_labels",
+      "purpose": "reuse the unified diagnostic taxonomy for frozen objects, acceptance gates, and explanation wording instead of a private label namespace",
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "workflow_lanes": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "diagnostic_tags": [
+        "diagnostic_labels_aligned"
+      ],
+      "writeback_target": "document_02/unified_runtime_and_error_model/classic_control_diagnostic_labels",
+      "commitment": "public_freeze"
+    },
+    {
+      "reuse_id": "shared_memory_object_pool",
+      "foundation_owner": "unified_memory_allocator_and_object_pool",
+      "foundation_asset": "memory.object_pool",
+      "reuse_kind": "allocation",
+      "purpose": "reuse the shared allocator and object-pool policy for frozen objects, frequency caches, and tuning package assembly instead of a private control cache model",
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record"
+      ],
+      "workflow_lanes": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "diagnostic_tags": [
+        "allocator_object_pool_aligned"
+      ],
+      "writeback_target": "document_02/unified_memory_allocator_and_object_pool/classic_control_object_cache_reuse",
+      "commitment": "public_freeze"
+    },
+    {
+      "reuse_id": "shared_array_tensor_sparse_container",
+      "foundation_owner": "array_tensor_and_sparse_container",
+      "foundation_asset": "array.tensor_sparse_container",
+      "reuse_kind": "container_transport",
+      "purpose": "reuse the shared array, tensor, and sparse-container contract for frequency grids, transfer-function coefficients, and state matrices transported through frozen packages",
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record"
+      ],
+      "workflow_lanes": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "diagnostic_tags": [
+        "array_container_reuse_target"
+      ],
+      "writeback_target": "document_02/array_tensor_and_sparse_container/classic_control_frequency_grid_and_state_matrix_transport",
+      "commitment": "public_freeze"
+    },
+    {
+      "reuse_id": "shared_numeric_special_core",
+      "foundation_owner": "numeric_and_special_function_core",
+      "foundation_asset": "numeric.special_function_core",
+      "reuse_kind": "numeric_kernel",
+      "purpose": "reuse the shared numeric core for bode sampling, stability-margin extraction, and acceptance-threshold evaluation instead of a second control-specific numeric kernel",
+      "required_objects": [
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "workflow_lanes": [
+        "control_object_model_boundary_confirm",
+        "object_loading_identification_data_prepare",
+        "controller_selection_tuning_config"
+      ],
+      "diagnostic_tags": [
+        "numeric_core_reuse_target"
+      ],
+      "writeback_target": "document_02/numeric_and_special_function_core/classic_control_frequency_margin_numeric_kernels",
+      "commitment": "public_freeze"
+    }
+  ],
+  "shared_foundation_alignment": {
+    "runtime_error_model": "hala_runtime diagnostic context and unified error model",
+    "allocator_and_object_pool": "shared allocator and object pool remain the only long-lived cache path",
+    "array_tensor_sparse_container": "frequency grids, state matrices, and regression caches must reuse shared array or sparse containers",
+    "numeric_special_core": "control numerics and future special-function helpers must flow through the shared numeric core",
+    "task_scheduler": "result packages and regression samples enter the unified scheduler and workspace routes"
+  },
+  "reference_profiles": [
+    "matlab_control_system_toolbox_workflow_reference",
+    "simulink_control_design_threshold_reference",
+    "scilab_xcos_result_interpretation_reference"
+  ],
+  "reference_alignment": {
+    "workflow_reference": "MATLAB Control System Toolbox",
+    "capability_thresholds": [
+      "Simulink Control Design",
+      "Scilab/Xcos"
+    ],
+    "implementation_policy": "self_developed_primary"
+  },
+  "integration_targets": [
+    "desktop_workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "workspace_entry_id": "workspace_entry.classic_control_foundation",
+  "workspace_entry_asset": "rsrc/hala-control/workspace-entry/classic_control_workspace_entry.json",
+  "workspace_entry_routes": [
+    {
+      "route_id": "control.classic.desktop_workspace_entry",
+      "display_name": "Desktop Workspace Entry",
+      "target": "desktop_workspace",
+      "package_kinds": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "project_space_family": "hala_control",
+      "scheduler_lane": "hala.control.classic.foundation",
+      "public": true
+    },
+    {
+      "route_id": "control.classic.task_scheduler_entry",
+      "display_name": "Task Scheduler Entry",
+      "target": "task_scheduler",
+      "package_kinds": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "project_space_family": "hala_control",
+      "scheduler_lane": "hala.control.classic.foundation",
+      "public": true
+    },
+    {
+      "route_id": "control.classic.project_space_entry",
+      "display_name": "Project Space Entry",
+      "target": "project_space",
+      "package_kinds": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "project_space_family": "hala_control",
+      "scheduler_lane": "hala.control.classic.foundation",
+      "public": true
+    }
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_frequency_discrete_batch_lane",
+    "avx512_state_update_mpc_batch_lane",
+    "cuda_identification_scan_lane"
+  ],
+  "foundation_backflow_targets": [
+    "document_02/unified_runtime_and_error_model/classic_control_error_model",
+    "document_02/unified_runtime_and_error_model/classic_control_diagnostic_labels",
+    "document_02/unified_memory_allocator_and_object_pool/classic_control_object_cache_reuse",
+    "document_02/array_tensor_and_sparse_container/classic_control_frequency_grid_and_state_matrix_transport",
+    "document_02/numeric_and_special_function_core/classic_control_frequency_margin_numeric_kernels"
+  ],
+  "asset_paths": [
+    "rsrc/hala-control/assets/classic_control_foundation_freeze.json",
+    "rsrc/hala-control/assets/classic_control_default_acceptance.json",
+    "rsrc/hala-control/assets/classic_control_teaching_template.json",
+    "rsrc/hala-control/assets/classic_control_frequency_research_template.json",
+    "rsrc/hala-control/assets/classic_control_performance_profile.json",
+    "rsrc/hala-control/assets/classic_control_diagnostic_contract.json",
+    "rsrc/hala-control/workspace-entry/classic_control_workspace_entry.json",
+    "rsrc/hala-control/assets/classic_control_teaching_case_package.json",
+    "rsrc/hala-control/assets/classic_control_frequency_research_case_package.json",
+    "rsrc/hala-control/assets/classic_control_result_object_case_package.json",
+    "rsrc/hala-control/assets/classic_control_tuning_cache_case_package.json"
+  ]
+}

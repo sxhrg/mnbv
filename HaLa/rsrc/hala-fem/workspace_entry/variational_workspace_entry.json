@@ -1,0 +1,3120 @@
+{
+  "acceptance_report": {
+    "asset_path": "multiphysics_regression_sample_pack/acceptance_report",
+    "diagnostics": [
+      {
+        "code": "HALA_FEM_ACCEPTANCE_REPORT_FROZEN",
+        "context": {
+          "case_ids": [
+            "acceptance_case.fem_variational_teaching_example",
+            "acceptance_case.fem_variational_research_patch_test"
+          ],
+          "task_ids": [
+            "task.fem.weak_form.teaching.001",
+            "task.fem.mesh_research.001"
+          ]
+        },
+        "message": "foundation-freeze acceptance report aggregates public teaching and research FEM cases",
+        "severity": "info"
+      }
+    ],
+    "evaluations": [
+      {
+        "case": {
+          "cache_asset_path": "assembly_and_solver_cache_pack/assembly_solve_cache_pack/teaching_example",
+          "case_id": "acceptance_case.fem_variational_teaching_example",
+          "public": true,
+          "reference_profile": "comsol_multiphysics_workflow_reference",
+          "required_objects": [
+            "weak_form_object",
+            "variational_formulation_archive",
+            "constraint_record",
+            "interpretation_report"
+          ],
+          "result_asset_path": "pde_fem_result_object_pack/result_object_pack/teaching_example",
+          "sample_id": "fem_variational_teaching_example",
+          "scenario": "scalar diffusion teaching example",
+          "schema_version": 1,
+          "stage": "foundation_freeze",
+          "thresholds": {
+            "condition_estimate": 10000000000.0,
+            "formal_object_coverage_ratio": 1.0,
+            "peak_storage_bytes_per_dof": 32768.0,
+            "reference_error_ratio": 1e-10,
+            "solver_residual_ratio": 1e-09,
+            "workflow_coverage_ratio": 1.0
+          },
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_lanes": [
+            "pde_modeling_and_weak_boundary_confirmation",
+            "geometry_mesh_and_material_asset_loading",
+            "discretization_strategy_and_solver_configuration"
+          ]
+        },
+        "diagnostics": [],
+        "metrics": {
+          "condition_estimate": 15.292525833950934,
+          "formal_object_coverage_ratio": 1.0,
+          "peak_storage_bytes_per_dof": 292.8,
+          "reference_error_ratio": 2.214887977831648e-16,
+          "solver_residual_ratio": 3.199209588347123e-16,
+          "workflow_coverage_ratio": 1.0
+        },
+        "missing_objects": [],
+        "passed": true,
+        "sample_pack": {
+          "asset_path": "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+          "cache_pack": {
+            "assembly_route": "python_dense_reference",
+            "asset_path": "assembly_and_solver_cache_pack/assembly_solve_cache_pack/teaching_example",
+            "condition_estimate": 15.292525833950934,
+            "diagnostics": [],
+            "estimated_peak_storage_bytes": 7320,
+            "free_dof": 15,
+            "hardware_lane": "python_dense_reference",
+            "matrix_shape": [
+              25,
+              25
+            ],
+            "nnz_estimate": 105,
+            "pack_id": "assembly_solve_cache_pack.scalar_diffusion_teaching",
+            "reference_error_ratio": 2.214887977831648e-16,
+            "rhs_shape": [
+              25
+            ],
+            "sample_id": "fem_variational_teaching_example",
+            "schema_version": 1,
+            "solver_name": "numpy.linalg.solve",
+            "solver_residual_ratio": 3.199209588347123e-16,
+            "total_dof": 25,
+            "version_tag": "hala.fem.variational.v1"
+          },
+          "diagnostics": [],
+          "pack_id": "variational_sample_pack.teaching_example",
+          "public": true,
+          "reference_profile": "comsol_multiphysics_workflow_reference",
+          "result_object_pack": {
+            "asset_path": "pde_fem_result_object_pack/result_object_pack/teaching_example",
+            "constraint_records": [
+              {
+                "asset_path": "pde_fem_result_object_pack/constraint_record",
+                "boundary_scope": "x=0",
+                "commitment": "public_mainline",
+                "component": 0,
+                "constraint_kind": "dirichlet",
+                "diagnostic_tags": [
+                  "shared_runtime_error_model",
+                  "boundary_confirmation"
+                ],
+                "diagnostics": [],
+                "enforcement": "strong_elimination",
+                "record_id": "constraint_record.scalar_diffusion.left_dirichlet",
+                "reference_values": [
+                  0.0
+                ],
+                "schema_version": 1,
+                "target_field": "u",
+                "value_expression": "u=0",
+                "version_tag": "hala.fem.variational.v1",
+                "weak_form_id": "weak_form_object.scalar_diffusion_teaching",
+                "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+              },
+              {
+                "asset_path": "pde_fem_result_object_pack/constraint_record",
+                "boundary_scope": "x=1",
+                "commitment": "public_mainline",
+                "component": 0,
+                "constraint_kind": "dirichlet",
+                "diagnostic_tags": [
+                  "shared_runtime_error_model",
+                  "boundary_confirmation"
+                ],
+                "diagnostics": [],
+                "enforcement": "strong_elimination",
+                "record_id": "constraint_record.scalar_diffusion.right_dirichlet",
+                "reference_values": [
+                  1.0
+                ],
+                "schema_version": 1,
+                "target_field": "u",
+                "value_expression": "u=1",
+                "version_tag": "hala.fem.variational.v1",
+                "weak_form_id": "weak_form_object.scalar_diffusion_teaching",
+                "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+              },
+              {
+                "asset_path": "pde_fem_result_object_pack/constraint_record",
+                "boundary_scope": "y=0_and_y=1",
+                "commitment": "public_mainline",
+                "component": 0,
+                "constraint_kind": "default_natural",
+                "diagnostic_tags": [
+                  "shared_runtime_error_model",
+                  "weak_boundary_confirmation"
+                ],
+                "diagnostics": [],
+                "enforcement": "weak_flux_default",
+                "record_id": "constraint_record.scalar_diffusion.default_natural",
+                "reference_values": [
+                  0.0
+                ],
+                "schema_version": 1,
+                "target_field": "u",
+                "value_expression": "q_n=0",
+                "version_tag": "hala.fem.variational.v1",
+                "weak_form_id": "weak_form_object.scalar_diffusion_teaching",
+                "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+              }
+            ],
+            "diagnostics": [],
+            "formulation_archive": {
+              "archive_id": "variational_formulation_archive.scalar_diffusion_teaching",
+              "assembly_route": "python_dense_reference",
+              "asset_path": "assembly_and_solver_cache_pack/variational_formulation_archive",
+              "diagnostics": [],
+              "discretization_ref": "discretization.tri3.galerkin.scalar",
+              "formulation_kind": "continuous_galerkin_scalar_diffusion",
+              "hardware_evaluation_lanes": [
+                "python_dense_reference",
+                "avx2_element_integration_batch",
+                "avx512_assembly_sparse_batch",
+                "cuda_element_integration_postprocess"
+              ],
+              "integration_targets": [
+                "desktop_shell.workspace",
+                "task_scheduler",
+                "project_space"
+              ],
+              "material_asset_ref": "material.isotropic.conductivity.unit",
+              "mesh_asset_ref": "mesh.unit_square.tri3.4x4",
+              "pde_model_ref": "pde.scalar_diffusion.unit_square_linear_profile",
+              "reference_profiles": [
+                "comsol_multiphysics_workflow_reference",
+                "ansys_mechanical_capability_threshold",
+                "fenicsx_result_interpretation_threshold"
+              ],
+              "schema_version": 1,
+              "solver_config_ref": "solver.numpy.direct_dense",
+              "version_tag": "hala.fem.variational.v1",
+              "weak_form_id": "weak_form_object.scalar_diffusion_teaching"
+            },
+            "interpretation_report": {
+              "accepted": true,
+              "archive_id": "variational_formulation_archive.scalar_diffusion_teaching",
+              "asset_path": "pde_fem_result_object_pack/interpretation_report",
+              "diagnostics": [],
+              "functional_completeness_score": 1.0,
+              "metrics": {
+                "condition_estimate": 15.292525833950934,
+                "formal_object_coverage_ratio": 1.0,
+                "peak_storage_bytes_per_dof": 292.8,
+                "reference_error_ratio": 2.214887977831648e-16,
+                "solver_residual_ratio": 3.199209588347123e-16,
+                "workflow_coverage_ratio": 1.0
+              },
+              "numerical_stability_score": 1.0,
+              "performance_headroom_score": 1.0,
+              "report_id": "interpretation_report.scalar_diffusion_teaching",
+              "sample_id": "fem_variational_teaching_example",
+              "schema_version": 1,
+              "summary_tags": [
+                "teaching_example",
+                "scalar_diffusion",
+                "weak_form_frozen_object"
+              ],
+              "thresholds": {
+                "condition_estimate": 10000000000.0,
+                "formal_object_coverage_ratio": 1.0,
+                "peak_storage_bytes_per_dof": 32768.0,
+                "public_acceptance_case_pass_ratio": 1.0,
+                "public_task_sheet_ratio": 1.0,
+                "reference_error_ratio": 1e-10,
+                "solver_residual_ratio": 1e-09,
+                "workflow_coverage_ratio": 1.0
+              },
+              "version_tag": "hala.fem.variational.v1",
+              "weak_form_id": "weak_form_object.scalar_diffusion_teaching"
+            },
+            "pack_id": "result_object_pack.scalar_diffusion_teaching",
+            "primary_result_name": "temperature",
+            "result_preview": [
+              [
+                0.0
+              ],
+              [
+                0.24999999999999992
+              ],
+              [
+                0.49999999999999983
+              ],
+              [
+                0.7499999999999998
+              ]
+            ],
+            "result_shape": [
+              25
+            ],
+            "sample_id": "fem_variational_teaching_example",
+            "schema_version": 1,
+            "version_tag": "hala.fem.variational.v1",
+            "weak_form_object": {
+              "asset_path": "pde_fem_result_object_pack/weak_form_object",
+              "boundary_channels": [
+                "dirichlet",
+                "default_natural"
+              ],
+              "coefficient_fields": [
+                "conductivity",
+                "source"
+              ],
+              "commitment": "public_mainline",
+              "diagnostic_tags": [
+                "shared_runtime_error_model",
+                "diagnostic_tag_reuse",
+                "tensor_sparse_container_reuse"
+              ],
+              "diagnostics": [],
+              "display_name": "Scalar Diffusion Teaching Weak Form",
+              "domain_dim": 2,
+              "object_id": "weak_form_object.scalar_diffusion_teaching",
+              "pde_family": "scalar_diffusion",
+              "schema_version": 1,
+              "term_sequence": [
+                {
+                  "coefficient_refs": [
+                    "conductivity"
+                  ],
+                  "diagnostic_tags": [
+                    "shared_runtime_error_model",
+                    "weak_boundary_confirmation"
+                  ],
+                  "field_refs": [
+                    "u",
+                    "v"
+                  ],
+                  "linearity": "linear",
+                  "operator": "grad_dot_grad",
+                  "region_tag": "domain",
+                  "side": "lhs",
+                  "term_id": "diffusion_bilinear"
+                },
+                {
+                  "coefficient_refs": [
+                    "source"
+                  ],
+                  "diagnostic_tags": [
+                    "shared_runtime_error_model"
+                  ],
+                  "field_refs": [
+                    "v"
+                  ],
+                  "linearity": "linear",
+                  "operator": "field_load",
+                  "region_tag": "domain",
+                  "side": "rhs",
+                  "term_id": "source_linear"
+                }
+              ],
+              "test_fields": [
+                "v"
+              ],
+              "unknown_fields": [
+                "u"
+              ],
+              "version_tag": "hala.fem.variational.v1",
+              "workflow_ids": [
+                "pde_modeling_and_weak_boundary_confirmation",
+                "geometry_mesh_and_material_asset_loading",
+                "discretization_strategy_and_solver_configuration"
+              ]
+            },
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ]
+          },
+          "sample_id": "fem_variational_teaching_example",
+          "scenario": "weak_form_and_variational_framework_teaching_example",
+          "schema_version": 1,
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+        }
+      },
+      {
+        "case": {
+          "cache_asset_path": "assembly_and_solver_cache_pack/assembly_solve_cache_pack/research_reproduction",
+          "case_id": "acceptance_case.fem_variational_research_patch_test",
+          "public": true,
+          "reference_profile": "fenicsx_result_interpretation_threshold",
+          "required_objects": [
+            "weak_form_object",
+            "variational_formulation_archive",
+            "constraint_record",
+            "interpretation_report"
+          ],
+          "result_asset_path": "pde_fem_result_object_pack/result_object_pack/research_reproduction",
+          "sample_id": "fem_variational_research_patch_test",
+          "scenario": "linear elasticity patch-test research reproduction",
+          "schema_version": 1,
+          "stage": "foundation_freeze",
+          "thresholds": {
+            "condition_estimate": 10000000000.0,
+            "formal_object_coverage_ratio": 1.0,
+            "peak_storage_bytes_per_dof": 32768.0,
+            "reference_error_ratio": 1e-10,
+            "solver_residual_ratio": 1e-09,
+            "workflow_coverage_ratio": 1.0
+          },
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_lanes": [
+            "pde_modeling_and_weak_boundary_confirmation",
+            "geometry_mesh_and_material_asset_loading",
+            "discretization_strategy_and_solver_configuration"
+          ]
+        },
+        "diagnostics": [],
+        "metrics": {
+          "condition_estimate": 3.8909927946789438,
+          "formal_object_coverage_ratio": 1.0,
+          "peak_storage_bytes_per_dof": 267.2,
+          "reference_error_ratio": 6.363442363847994e-17,
+          "solver_residual_ratio": 4.1287047790892745e-16,
+          "workflow_coverage_ratio": 1.0
+        },
+        "missing_objects": [],
+        "passed": true,
+        "sample_pack": {
+          "asset_path": "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction",
+          "cache_pack": {
+            "assembly_route": "python_dense_reference",
+            "asset_path": "assembly_and_solver_cache_pack/assembly_solve_cache_pack/research_reproduction",
+            "condition_estimate": 3.8909927946789438,
+            "diagnostics": [],
+            "estimated_peak_storage_bytes": 8016,
+            "free_dof": 6,
+            "hardware_lane": "python_dense_reference",
+            "matrix_shape": [
+              30,
+              30
+            ],
+            "nnz_estimate": 264,
+            "pack_id": "assembly_solve_cache_pack.linear_elasticity_patch_test",
+            "reference_error_ratio": 6.363442363847994e-17,
+            "rhs_shape": [
+              30
+            ],
+            "sample_id": "fem_variational_research_patch_test",
+            "schema_version": 1,
+            "solver_name": "numpy.linalg.solve",
+            "solver_residual_ratio": 4.1287047790892745e-16,
+            "total_dof": 30,
+            "version_tag": "hala.fem.variational.v1"
+          },
+          "diagnostics": [],
+          "pack_id": "variational_sample_pack.research_reproduction",
+          "public": true,
+          "reference_profile": "fenicsx_result_interpretation_threshold",
+          "result_object_pack": {
+            "asset_path": "pde_fem_result_object_pack/result_object_pack/research_reproduction",
+            "constraint_records": [
+              {
+                "asset_path": "pde_fem_result_object_pack/constraint_record",
+                "boundary_scope": "all_boundary_nodes",
+                "commitment": "public_mainline",
+                "component": 0,
+                "constraint_kind": "dirichlet",
+                "diagnostic_tags": [
+                  "shared_runtime_error_model",
+                  "boundary_confirmation"
+                ],
+                "diagnostics": [],
+                "enforcement": "strong_elimination",
+                "record_id": "constraint_record.linear_elasticity.boundary_u",
+                "reference_values": [
+                  0.0001
+                ],
+                "schema_version": 1,
+                "target_field": "u",
+                "value_expression": "u_x=0.0001*x",
+                "version_tag": "hala.fem.variational.v1",
+                "weak_form_id": "weak_form_object.linear_elasticity_patch_test",
+                "workflow_id": "discretization_strategy_and_solver_configuration"
+              },
+              {
+                "asset_path": "pde_fem_result_object_pack/constraint_record",
+                "boundary_scope": "all_boundary_nodes",
+                "commitment": "public_mainline",
+                "component": 1,
+                "constraint_kind": "dirichlet",
+                "diagnostic_tags": [
+                  "shared_runtime_error_model",
+                  "boundary_confirmation"
+                ],
+                "diagnostics": [],
+                "enforcement": "strong_elimination",
+                "record_id": "constraint_record.linear_elasticity.boundary_v",
+                "reference_values": [
+                  -2e-05
+                ],
+                "schema_version": 1,
+                "target_field": "u",
+                "value_expression": "u_y=-2e-05*y",
+                "version_tag": "hala.fem.variational.v1",
+                "weak_form_id": "weak_form_object.linear_elasticity_patch_test",
+                "workflow_id": "discretization_strategy_and_solver_configuration"
+              }
+            ],
+            "diagnostics": [],
+            "formulation_archive": {
+              "archive_id": "variational_formulation_archive.linear_elasticity_patch_test",
+              "assembly_route": "python_dense_reference",
+              "asset_path": "assembly_and_solver_cache_pack/variational_formulation_archive",
+              "diagnostics": [],
+              "discretization_ref": "discretization.tri3.galerkin.vector",
+              "formulation_kind": "continuous_galerkin_linear_elasticity",
+              "hardware_evaluation_lanes": [
+                "python_dense_reference",
+                "avx2_element_integration_batch",
+                "avx512_assembly_sparse_batch",
+                "cuda_element_integration_postprocess"
+              ],
+              "integration_targets": [
+                "desktop_shell.workspace",
+                "task_scheduler",
+                "project_space"
+              ],
+              "material_asset_ref": "material.isotropic.plane_stress.steel_like",
+              "mesh_asset_ref": "mesh.rectangle.2x1.tri3.4x2",
+              "pde_model_ref": "pde.linear_elasticity.affine_patch_test",
+              "reference_profiles": [
+                "comsol_multiphysics_workflow_reference",
+                "ansys_mechanical_capability_threshold",
+                "fenicsx_result_interpretation_threshold"
+              ],
+              "schema_version": 1,
+              "solver_config_ref": "solver.numpy.direct_dense",
+              "version_tag": "hala.fem.variational.v1",
+              "weak_form_id": "weak_form_object.linear_elasticity_patch_test"
+            },
+            "interpretation_report": {
+              "accepted": true,
+              "archive_id": "variational_formulation_archive.linear_elasticity_patch_test",
+              "asset_path": "pde_fem_result_object_pack/interpretation_report",
+              "diagnostics": [],
+              "functional_completeness_score": 1.0,
+              "metrics": {
+                "condition_estimate": 3.8909927946789438,
+                "formal_object_coverage_ratio": 1.0,
+                "peak_storage_bytes_per_dof": 267.2,
+                "reference_error_ratio": 6.363442363847994e-17,
+                "solver_residual_ratio": 4.1287047790892745e-16,
+                "workflow_coverage_ratio": 1.0
+              },
+              "numerical_stability_score": 1.0,
+              "performance_headroom_score": 1.0,
+              "report_id": "interpretation_report.linear_elasticity_patch_test",
+              "sample_id": "fem_variational_research_patch_test",
+              "schema_version": 1,
+              "summary_tags": [
+                "research_reproduction",
+                "mesh_and_element_management",
+                "linear_elasticity_patch_test"
+              ],
+              "thresholds": {
+                "condition_estimate": 10000000000.0,
+                "formal_object_coverage_ratio": 1.0,
+                "peak_storage_bytes_per_dof": 32768.0,
+                "public_acceptance_case_pass_ratio": 1.0,
+                "public_task_sheet_ratio": 1.0,
+                "reference_error_ratio": 1e-10,
+                "solver_residual_ratio": 1e-09,
+                "workflow_coverage_ratio": 1.0
+              },
+              "version_tag": "hala.fem.variational.v1",
+              "weak_form_id": "weak_form_object.linear_elasticity_patch_test"
+            },
+            "pack_id": "result_object_pack.linear_elasticity_patch_test",
+            "primary_result_name": "displacement",
+            "result_preview": [
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                5e-05,
+                -0.0
+              ],
+              [
+                0.0001,
+                -0.0
+              ],
+              [
+                0.00015000000000000001,
+                -0.0
+              ]
+            ],
+            "result_shape": [
+              15,
+              2
+            ],
+            "sample_id": "fem_variational_research_patch_test",
+            "schema_version": 1,
+            "version_tag": "hala.fem.variational.v1",
+            "weak_form_object": {
+              "asset_path": "pde_fem_result_object_pack/weak_form_object",
+              "boundary_channels": [
+                "dirichlet",
+                "neumann",
+                "default_natural"
+              ],
+              "coefficient_fields": [
+                "D",
+                "body_force"
+              ],
+              "commitment": "public_mainline",
+              "diagnostic_tags": [
+                "shared_runtime_error_model",
+                "diagnostic_tag_reuse",
+                "tensor_sparse_container_reuse"
+              ],
+              "diagnostics": [],
+              "display_name": "Linear Elasticity Patch Test Weak Form",
+              "domain_dim": 2,
+              "object_id": "weak_form_object.linear_elasticity_patch_test",
+              "pde_family": "linear_elasticity_plane_stress",
+              "schema_version": 1,
+              "term_sequence": [
+                {
+                  "coefficient_refs": [
+                    "D"
+                  ],
+                  "diagnostic_tags": [
+                    "shared_runtime_error_model",
+                    "weak_boundary_confirmation"
+                  ],
+                  "field_refs": [
+                    "u",
+                    "v"
+                  ],
+                  "linearity": "linear",
+                  "operator": "strain_stress_inner",
+                  "region_tag": "domain",
+                  "side": "lhs",
+                  "term_id": "elasticity_bilinear"
+                },
+                {
+                  "coefficient_refs": [
+                    "body_force"
+                  ],
+                  "diagnostic_tags": [
+                    "shared_runtime_error_model"
+                  ],
+                  "field_refs": [
+                    "v"
+                  ],
+                  "linearity": "linear",
+                  "operator": "vector_load",
+                  "region_tag": "domain",
+                  "side": "rhs",
+                  "term_id": "body_force_linear"
+                }
+              ],
+              "test_fields": [
+                "v"
+              ],
+              "unknown_fields": [
+                "u"
+              ],
+              "version_tag": "hala.fem.variational.v1",
+              "workflow_ids": [
+                "pde_modeling_and_weak_boundary_confirmation",
+                "geometry_mesh_and_material_asset_loading",
+                "discretization_strategy_and_solver_configuration"
+              ]
+            },
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ]
+          },
+          "sample_id": "fem_variational_research_patch_test",
+          "scenario": "mesh_and_element_management_research_reproduction",
+          "schema_version": 1,
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_id": "discretization_strategy_and_solver_configuration"
+        }
+      }
+    ],
+    "gate_evaluations": [
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "gate_id": "formal_object_coverage",
+        "metric_id": "formal_object_coverage_ratio",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "gate_id": "workflow_coverage",
+        "metric_id": "workflow_coverage_ratio",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "gate_id": "public_task_sheet_coverage",
+        "metric_id": "public_task_sheet_ratio",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "gate_id": "public_acceptance_case_pass",
+        "metric_id": "public_acceptance_case_pass_ratio",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "gate_id": "solver_residual",
+        "metric_id": "solver_residual_ratio",
+        "observed": 4.1287047790892745e-16,
+        "passed": true,
+        "threshold": 1e-09
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "gate_id": "reference_error",
+        "metric_id": "reference_error_ratio",
+        "observed": 2.214887977831648e-16,
+        "passed": true,
+        "threshold": 1e-10
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "gate_id": "condition_estimate",
+        "metric_id": "condition_estimate",
+        "observed": 15.292525833950934,
+        "passed": true,
+        "threshold": 10000000000.0
+      },
+      {
+        "comparator": "<=",
+        "dimension": "performance_ceiling",
+        "gate_id": "peak_storage_bytes_per_dof",
+        "metric_id": "peak_storage_bytes_per_dof",
+        "observed": 292.8,
+        "passed": true,
+        "threshold": 32768.0
+      }
+    ],
+    "metrics": {
+      "condition_estimate": 15.292525833950934,
+      "formal_object_coverage_ratio": 1.0,
+      "peak_storage_bytes_per_dof": 292.8,
+      "public_acceptance_case_pass_ratio": 1.0,
+      "public_task_sheet_ratio": 1.0,
+      "reference_error_ratio": 2.214887977831648e-16,
+      "solver_residual_ratio": 4.1287047790892745e-16,
+      "workflow_coverage_ratio": 1.0
+    },
+    "passed": true,
+    "report_id": "acceptance_report.weak_form_variational_framework",
+    "schema_version": 1,
+    "version_tag": "hala.fem.variational.v1"
+  },
+  "asset_path": "desktop_shell.workspace/variational_workspace_entry",
+  "diagnostics": [
+    {
+      "code": "HALA_FEM_CTYPES_ACTIVE",
+      "context": {
+        "backend": "c_ctypes"
+      },
+      "message": "fem surface is dispatching through the ctypes native bridge",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_SHARED_DIAGNOSTIC_TAGS",
+      "context": {
+        "runtime_alignment": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ]
+      },
+      "message": "fem variational foundation reuses the shared runtime diagnostic model",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_EXTERNAL_BRIDGE_VALIDATION_ONLY",
+      "context": {
+        "ansys_mechanical_scope": "capability_threshold_only",
+        "comsol_bridge_scope": "acceptance_and_migration_reference_only",
+        "fenics_bridge_exit_condition": "all_public_workflows_run_through_hala_fem_foundation_objects_and_native_or_python_reference_paths",
+        "fenics_bridge_replacement_plan": "replace_with_self_developed_weak_form_entry_before_first_usable_stage",
+        "fenics_bridge_scope": "internal_validation_only",
+        "fenicsx_scope": "template_and_result_interpretation_reference_only"
+      },
+      "message": "external FEM bridges remain validation-only until the self-developed foundation objects own the public workflow",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_SHARED_REUSE_POINTS_FROZEN",
+      "context": {
+        "foundation_assets": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reuse_ids": [
+          "shared_runtime_error_model",
+          "shared_runtime_diagnostic_tags",
+          "shared_memory_object_pool",
+          "shared_tensor_sparse_container",
+          "shared_numeric_special_function_core"
+        ]
+      },
+      "message": "foundation freeze formalizes shared runtime, memory, container, and numeric reuse points for the FEM variational surface",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_FOUNDATION_FROZEN",
+      "context": {
+        "acceptance_cases": [
+          "acceptance_case.fem_variational_teaching_example",
+          "acceptance_case.fem_variational_research_patch_test"
+        ],
+        "capability_contracts": [
+          "formal_weak_form_object",
+          "formal_variational_formulation_archive",
+          "formal_constraint_record",
+          "formal_interpretation_report",
+          "formal_variational_task_sheet",
+          "formal_asset_pack_contracts",
+          "foundation_acceptance_report",
+          "foundation_stage_deliverables",
+          "formal_variational_workspace_entry",
+          "workflow_pde_modeling_and_weak_boundary_confirmation",
+          "workflow_geometry_mesh_and_material_asset_loading",
+          "workflow_discretization_strategy_and_solver_configuration",
+          "public_teaching_example_template",
+          "public_research_reproduction_template",
+          "stable_json_asset_import_export",
+          "comsol_workflow_migration_reference",
+          "ansys_mechanical_capability_threshold",
+          "fenicsx_result_interpretation_threshold",
+          "avx2_element_integration_batch_evaluation",
+          "avx512_assembly_and_sparse_solver_evaluation",
+          "cuda_element_integration_and_postprocess_evaluation",
+          "external_bridge_exit_plan"
+        ],
+        "formal_asset_packs": [
+          "pde_fem_result_object_pack",
+          "assembly_and_solver_cache_pack",
+          "multiphysics_regression_sample_pack"
+        ],
+        "formal_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "foundation_documents": [
+          "diagnostic_contract.weak_form_variational_framework",
+          "performance_baseline.weak_form_variational_framework",
+          "public_workflow_guide.weak_form_variational_framework",
+          "reference_workflow_guide.weak_form_variational_framework",
+          "hardware_promotion_plan.weak_form_variational_framework",
+          "external_bridge_exit_plan.weak_form_variational_framework"
+        ],
+        "shared_foundation_reuse_points": [
+          "shared_runtime_error_model",
+          "shared_runtime_diagnostic_tags",
+          "shared_memory_object_pool",
+          "shared_tensor_sparse_container",
+          "shared_numeric_special_function_core"
+        ],
+        "stage_deliverables": [
+          "foundation_function_contracts",
+          "foundation_performance_baseline",
+          "foundation_diagnostic_contracts",
+          "foundation_reference_documentation",
+          "foundation_task_sheet_bundle",
+          "foundation_template_assets",
+          "foundation_public_samples",
+          "foundation_acceptance_bundle",
+          "foundation_bridge_exit_checklist",
+          "foundation_workspace_entry"
+        ],
+        "task_sheet": [
+          "task.fem.weak_form.teaching.001",
+          "task.fem.mesh_research.001"
+        ]
+      },
+      "message": "weak-form and variational foundation packet freezes formal objects, asset packs, task sheets, acceptance cases, deliverables, and public samples",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_ACCEPTANCE_REPORT_FROZEN",
+      "context": {
+        "case_ids": [
+          "acceptance_case.fem_variational_teaching_example",
+          "acceptance_case.fem_variational_research_patch_test"
+        ],
+        "task_ids": [
+          "task.fem.weak_form.teaching.001",
+          "task.fem.mesh_research.001"
+        ]
+      },
+      "message": "foundation-freeze acceptance report aggregates public teaching and research FEM cases",
+      "severity": "info"
+    }
+  ],
+  "entry_id": "workspace_entry.weak_form_variational_framework",
+  "foundation_packet": {
+    "acceptance_cases": [
+      {
+        "cache_asset_path": "assembly_and_solver_cache_pack/assembly_solve_cache_pack/teaching_example",
+        "case_id": "acceptance_case.fem_variational_teaching_example",
+        "public": true,
+        "reference_profile": "comsol_multiphysics_workflow_reference",
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "result_asset_path": "pde_fem_result_object_pack/result_object_pack/teaching_example",
+        "sample_id": "fem_variational_teaching_example",
+        "scenario": "scalar diffusion teaching example",
+        "schema_version": 1,
+        "stage": "foundation_freeze",
+        "thresholds": {
+          "condition_estimate": 10000000000.0,
+          "formal_object_coverage_ratio": 1.0,
+          "peak_storage_bytes_per_dof": 32768.0,
+          "reference_error_ratio": 1e-10,
+          "solver_residual_ratio": 1e-09,
+          "workflow_coverage_ratio": 1.0
+        },
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "cache_asset_path": "assembly_and_solver_cache_pack/assembly_solve_cache_pack/research_reproduction",
+        "case_id": "acceptance_case.fem_variational_research_patch_test",
+        "public": true,
+        "reference_profile": "fenicsx_result_interpretation_threshold",
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "result_asset_path": "pde_fem_result_object_pack/result_object_pack/research_reproduction",
+        "sample_id": "fem_variational_research_patch_test",
+        "scenario": "linear elasticity patch-test research reproduction",
+        "schema_version": 1,
+        "stage": "foundation_freeze",
+        "thresholds": {
+          "condition_estimate": 10000000000.0,
+          "formal_object_coverage_ratio": 1.0,
+          "peak_storage_bytes_per_dof": 32768.0,
+          "reference_error_ratio": 1e-10,
+          "solver_residual_ratio": 1e-09,
+          "workflow_coverage_ratio": 1.0
+        },
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      }
+    ],
+    "acceptance_gates": [
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/weak_form_object",
+          "assembly_and_solver_cache_pack/variational_formulation_archive",
+          "pde_fem_result_object_pack/constraint_record",
+          "pde_fem_result_object_pack/interpretation_report"
+        ],
+        "gate_id": "formal_object_coverage",
+        "metric_id": "formal_object_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ],
+        "gate_id": "workflow_coverage",
+        "metric_id": "workflow_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl"
+        ],
+        "gate_id": "public_task_sheet_coverage",
+        "metric_id": "public_task_sheet_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "gate_id": "public_acceptance_case_pass",
+        "metric_id": "public_acceptance_case_pass_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack"
+        ],
+        "gate_id": "solver_residual",
+        "metric_id": "solver_residual_ratio",
+        "threshold": 1e-09,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report"
+        ],
+        "gate_id": "reference_error",
+        "metric_id": "reference_error_ratio",
+        "threshold": 1e-10,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report"
+        ],
+        "gate_id": "condition_estimate",
+        "metric_id": "condition_estimate",
+        "threshold": 10000000000.0,
+        "unit": "condition_number"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "performance_ceiling",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack"
+        ],
+        "gate_id": "peak_storage_bytes_per_dof",
+        "metric_id": "peak_storage_bytes_per_dof",
+        "threshold": 32768.0,
+        "unit": "bytes_per_dof"
+      }
+    ],
+    "capability_contracts": [
+      {
+        "capability_id": "formal_weak_form_object",
+        "commitment": "public_mainline",
+        "display_name": "Formal Weak Form Object",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/weak_form_object"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline contract freezing weak-form objects as the formal PDE and weak-boundary entry surface",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_variational_formulation_archive",
+        "commitment": "public_mainline",
+        "display_name": "Formal Variational Formulation Archive",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/variational_formulation_archive"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "variational_formulation_archive"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline contract freezing the archive handoff between PDE modeling, mesh and material loading, and solver configuration",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_constraint_record",
+        "commitment": "public_mainline",
+        "display_name": "Formal Constraint Record",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/constraint_record"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "constraint_record"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline contract freezing weak and strong boundary records with shared runtime diagnostics",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_interpretation_report",
+        "commitment": "public_mainline",
+        "display_name": "Formal Interpretation Report",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline contract freezing result explanation, gate metrics, and researcher-facing interpretation wording",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_variational_task_sheet",
+        "commitment": "public_mainline",
+        "display_name": "Formal Variational Task Sheet",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline task-sheet entry points freeze the formal teaching and research workflows for algorithm engineers and application researchers",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_asset_pack_contracts",
+        "commitment": "public_mainline",
+        "display_name": "Formal Asset Pack Contracts",
+        "evidence_assets": [
+          "pde_fem_result_object_pack",
+          "assembly_and_solver_cache_pack",
+          "multiphysics_regression_sample_pack"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline asset-pack contracts freeze result, cache, and regression sample bundle boundaries for reuse across the FEM workflow",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "foundation_acceptance_report",
+        "commitment": "public_mainline",
+        "display_name": "Foundation Acceptance Report",
+        "evidence_assets": [
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline acceptance reporting freezes quantified functional, numerical, and performance gates for long-term regression",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "foundation_stage_deliverables",
+        "commitment": "public_mainline",
+        "display_name": "Foundation Stage Deliverables",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_diagnostic_contract.json",
+          "rsrc/hala-fem/assets/variational_performance_baseline.json",
+          "rsrc/hala-fem/assets/variational_public_workflow_guide.json",
+          "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "multiphysics_regression_sample_pack/acceptance_report",
+          "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline stage deliverables freeze the functional, diagnostic, documentation, bridge-exit, template, sample, and workspace outputs required in the foundation phase",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_variational_workspace_entry",
+        "commitment": "public_mainline",
+        "display_name": "Formal Variational Workspace Entry",
+        "evidence_assets": [
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline workspace entry freezes the desktop shell, task scheduler, and project-space handoff for FEM foundation assets",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "workflow_pde_modeling_and_weak_boundary_confirmation",
+        "commitment": "public_mainline",
+        "display_name": "Workflow: PDE Modeling And Weak Boundary Confirmation",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/weak_form_object",
+          "pde_fem_result_object_pack/constraint_record",
+          "assembly_and_solver_cache_pack/variational_formulation_archive"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline PDE modeling freezes the weak-form object, boundary confirmation record, and archive outputs as a formal workflow lane",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation"
+        ]
+      },
+      {
+        "capability_id": "workflow_geometry_mesh_and_material_asset_loading",
+        "commitment": "public_mainline",
+        "display_name": "Workflow: Geometry Mesh And Material Asset Loading",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/variational_formulation_archive",
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline geometry, mesh, and material loading freezes the archive path that bridges asset loading into assembly and solve preparation",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "geometry_mesh_and_material_asset_loading"
+        ]
+      },
+      {
+        "capability_id": "workflow_discretization_strategy_and_solver_configuration",
+        "commitment": "public_mainline",
+        "display_name": "Workflow: Discretization Strategy And Solver Configuration",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report",
+          "pde_fem_result_object_pack/result_object_pack",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline discretization and solver configuration freezes result, cache, interpretation, and workspace outputs as a formal workflow lane",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "public_teaching_example_template",
+        "commitment": "public_mainline",
+        "display_name": "Public Teaching Example Template",
+        "evidence_assets": [
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline teaching examples freeze a user-facing weak-form workflow template that application researchers can run without low-level implementation knowledge",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "public_research_reproduction_template",
+        "commitment": "public_mainline",
+        "display_name": "Public Research Reproduction Template",
+        "evidence_assets": [
+          "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline research reproduction freezes a patch-test workflow template for algorithm engineers validating mesh and element behavior",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "stable_json_asset_import_export",
+        "commitment": "public_mainline",
+        "display_name": "Stable JSON Asset Import Export",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_foundation_freeze.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "rsrc/hala-fem/workspace_entry/variational_workspace_entry.json",
+          "rsrc/hala-fem/assets/variational_diagnostic_contract.json",
+          "rsrc/hala-fem/assets/variational_performance_baseline.json",
+          "rsrc/hala-fem/assets/variational_public_workflow_guide.json"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline JSON contracts freeze manifest, task-sheet, and workspace serialization as the official import-export path instead of temporary scripts",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "comsol_workflow_migration_reference",
+        "commitment": "internal_validation",
+        "display_name": "COMSOL Workflow Migration Reference",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "comsol_workflow_migration_reference",
+        "public_entry": false,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "internal validation-only workflow reference used to compare organization and migration wording until HaLa-owned assets fully replace external guidance",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "ansys_mechanical_capability_threshold",
+        "commitment": "internal_validation",
+        "display_name": "Ansys Mechanical Capability Threshold",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "ansys_mechanical_capability_threshold",
+        "public_entry": false,
+        "required_objects": [
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "internal validation-only threshold used to benchmark capability expectations without becoming the default implementation or acceptance authority",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "fenicsx_result_interpretation_threshold",
+        "commitment": "internal_validation",
+        "display_name": "FEniCSx Result Interpretation Threshold",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report",
+          "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "fenicsx_result_interpretation_threshold",
+        "public_entry": false,
+        "required_objects": [
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "internal validation-only reference used to calibrate interpretation wording and template expectations until HaLa-owned explanations stand on their own",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "avx2_element_integration_batch_evaluation",
+        "commitment": "internal_validation",
+        "display_name": "AVX2 Element Integration Batch Evaluation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "avx2_element_integration_batch_evaluation",
+        "public_entry": false,
+        "required_objects": [
+          "variational_formulation_archive",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "internal validation-only hardware lane used to decide whether AVX2 batching delivers enough user-visible value to become a mainline promise",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "avx512_assembly_and_sparse_solver_evaluation",
+        "commitment": "internal_validation",
+        "display_name": "AVX-512 Assembly And Sparse Solver Evaluation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "avx512_assembly_and_sparse_solver_evaluation",
+        "public_entry": false,
+        "required_objects": [
+          "variational_formulation_archive",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "internal validation-only hardware lane used to decide whether AVX-512 assembly and sparse solve paths justify a mainline commitment",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "cuda_element_integration_and_postprocess_evaluation",
+        "commitment": "internal_validation",
+        "display_name": "CUDA Element Integration And Postprocess Evaluation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "pde_fem_result_object_pack/result_object_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "cuda_element_integration_and_postprocess_evaluation",
+        "public_entry": false,
+        "required_objects": [
+          "variational_formulation_archive",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "internal validation-only GPU lane used to decide whether CUDA integration and postprocess acceleration materially changes turnaround time for public workflows",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "external_bridge_exit_plan",
+        "commitment": "internal_validation",
+        "display_name": "External Bridge Exit Plan",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "external_bridge_exit_plan",
+        "public_entry": false,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "internal validation-only bridge checklist used to retire temporary external runtime or format bridges before first usable promotion",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      }
+    ],
+    "capability_promotion_rules": [
+      {
+        "capability_id": "comsol_workflow_migration_reference",
+        "condition": "public task sheets, teaching templates, and regression samples are loaded and executed from HaLa-owned weak_form_object, variational_formulation_archive, constraint_record, and interpretation_report assets without COMSOL-side project artifacts",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "target_outcome": "retire_and_replace",
+        "target_stage": "first_usable_capability"
+      },
+      {
+        "capability_id": "ansys_mechanical_capability_threshold",
+        "condition": "comparison thresholds remain reference-only while functional, numerical, and performance acceptance decisions are derived exclusively from HaLa-owned cache packs and regression sample packs",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "keep_internal_validation",
+        "target_stage": "cross_module_coordination"
+      },
+      {
+        "capability_id": "fenicsx_result_interpretation_threshold",
+        "condition": "teaching and research interpretation_report assets explain result correctness, stability, and workflow reuse without FEniCSx-side wording or runtime lookups",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report",
+          "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction"
+        ],
+        "target_outcome": "retire_and_replace",
+        "target_stage": "cross_module_coordination"
+      },
+      {
+        "capability_id": "avx2_element_integration_batch_evaluation",
+        "condition": "the AVX2 lane demonstrates a user-visible throughput improvement on public regression samples without regressing solver_residual_ratio, reference_error_ratio, or diagnostic reuse",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "promote_public_mainline",
+        "target_stage": "performance_closure"
+      },
+      {
+        "capability_id": "avx512_assembly_and_sparse_solver_evaluation",
+        "condition": "the AVX-512 lane improves end-to-end assembly and sparse solve latency on public workflows while preserving shared runtime diagnostics and peak_storage_bytes_per_dof gates",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "promote_public_mainline",
+        "target_stage": "performance_closure"
+      },
+      {
+        "capability_id": "cuda_element_integration_and_postprocess_evaluation",
+        "condition": "the CUDA lane improves public element-integration or postprocess workloads enough to change user-facing turnaround time and its outputs remain numerically aligned with the Python reference lane",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "pde_fem_result_object_pack/result_object_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "promote_public_mainline",
+        "target_stage": "performance_closure"
+      },
+      {
+        "capability_id": "external_bridge_exit_plan",
+        "condition": "every public workflow enters through HaLa-owned result packs, cache packs, task sheets, and workspace entry assets without ad hoc bridge scripts or external runtime dispatch",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "target_outcome": "retire_and_replace",
+        "target_stage": "first_usable_capability"
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FEM_CTYPES_ACTIVE",
+        "context": {
+          "backend": "c_ctypes"
+        },
+        "message": "fem surface is dispatching through the ctypes native bridge",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_FEM_SHARED_DIAGNOSTIC_TAGS",
+        "context": {
+          "runtime_alignment": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "memory.object_pool",
+            "array.tensor_sparse_container",
+            "numeric.special_function_core"
+          ]
+        },
+        "message": "fem variational foundation reuses the shared runtime diagnostic model",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_FEM_EXTERNAL_BRIDGE_VALIDATION_ONLY",
+        "context": {
+          "ansys_mechanical_scope": "capability_threshold_only",
+          "comsol_bridge_scope": "acceptance_and_migration_reference_only",
+          "fenics_bridge_exit_condition": "all_public_workflows_run_through_hala_fem_foundation_objects_and_native_or_python_reference_paths",
+          "fenics_bridge_replacement_plan": "replace_with_self_developed_weak_form_entry_before_first_usable_stage",
+          "fenics_bridge_scope": "internal_validation_only",
+          "fenicsx_scope": "template_and_result_interpretation_reference_only"
+        },
+        "message": "external FEM bridges remain validation-only until the self-developed foundation objects own the public workflow",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_FEM_SHARED_REUSE_POINTS_FROZEN",
+        "context": {
+          "foundation_assets": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "memory.object_pool",
+            "array.tensor_sparse_container",
+            "numeric.special_function_core"
+          ],
+          "reuse_ids": [
+            "shared_runtime_error_model",
+            "shared_runtime_diagnostic_tags",
+            "shared_memory_object_pool",
+            "shared_tensor_sparse_container",
+            "shared_numeric_special_function_core"
+          ]
+        },
+        "message": "foundation freeze formalizes shared runtime, memory, container, and numeric reuse points for the FEM variational surface",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_FEM_FOUNDATION_FROZEN",
+        "context": {
+          "acceptance_cases": [
+            "acceptance_case.fem_variational_teaching_example",
+            "acceptance_case.fem_variational_research_patch_test"
+          ],
+          "capability_contracts": [
+            "formal_weak_form_object",
+            "formal_variational_formulation_archive",
+            "formal_constraint_record",
+            "formal_interpretation_report",
+            "formal_variational_task_sheet",
+            "formal_asset_pack_contracts",
+            "foundation_acceptance_report",
+            "foundation_stage_deliverables",
+            "formal_variational_workspace_entry",
+            "workflow_pde_modeling_and_weak_boundary_confirmation",
+            "workflow_geometry_mesh_and_material_asset_loading",
+            "workflow_discretization_strategy_and_solver_configuration",
+            "public_teaching_example_template",
+            "public_research_reproduction_template",
+            "stable_json_asset_import_export",
+            "comsol_workflow_migration_reference",
+            "ansys_mechanical_capability_threshold",
+            "fenicsx_result_interpretation_threshold",
+            "avx2_element_integration_batch_evaluation",
+            "avx512_assembly_and_sparse_solver_evaluation",
+            "cuda_element_integration_and_postprocess_evaluation",
+            "external_bridge_exit_plan"
+          ],
+          "formal_asset_packs": [
+            "pde_fem_result_object_pack",
+            "assembly_and_solver_cache_pack",
+            "multiphysics_regression_sample_pack"
+          ],
+          "formal_objects": [
+            "weak_form_object",
+            "variational_formulation_archive",
+            "constraint_record",
+            "interpretation_report"
+          ],
+          "foundation_documents": [
+            "diagnostic_contract.weak_form_variational_framework",
+            "performance_baseline.weak_form_variational_framework",
+            "public_workflow_guide.weak_form_variational_framework",
+            "reference_workflow_guide.weak_form_variational_framework",
+            "hardware_promotion_plan.weak_form_variational_framework",
+            "external_bridge_exit_plan.weak_form_variational_framework"
+          ],
+          "shared_foundation_reuse_points": [
+            "shared_runtime_error_model",
+            "shared_runtime_diagnostic_tags",
+            "shared_memory_object_pool",
+            "shared_tensor_sparse_container",
+            "shared_numeric_special_function_core"
+          ],
+          "stage_deliverables": [
+            "foundation_function_contracts",
+            "foundation_performance_baseline",
+            "foundation_diagnostic_contracts",
+            "foundation_reference_documentation",
+            "foundation_task_sheet_bundle",
+            "foundation_template_assets",
+            "foundation_public_samples",
+            "foundation_acceptance_bundle",
+            "foundation_bridge_exit_checklist",
+            "foundation_workspace_entry"
+          ],
+          "task_sheet": [
+            "task.fem.weak_form.teaching.001",
+            "task.fem.mesh_research.001"
+          ]
+        },
+        "message": "weak-form and variational foundation packet freezes formal objects, asset packs, task sheets, acceptance cases, deliverables, and public samples",
+        "severity": "info"
+      }
+    ],
+    "external_bridge_policy": {
+      "ansys_mechanical_scope": "capability_threshold_only",
+      "comsol_bridge_scope": "acceptance_and_migration_reference_only",
+      "fenics_bridge_exit_condition": "all_public_workflows_run_through_hala_fem_foundation_objects_and_native_or_python_reference_paths",
+      "fenics_bridge_replacement_plan": "replace_with_self_developed_weak_form_entry_before_first_usable_stage",
+      "fenics_bridge_scope": "internal_validation_only",
+      "fenicsx_scope": "template_and_result_interpretation_reference_only"
+    },
+    "external_bridges": [
+      {
+        "bridge_id": "comsol_workflow_reference_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "weak_form_object, variational_formulation_archive, constraint_record, and interpretation_report fully cover the public workflows without COMSOL-side assets",
+        "replacement_plan": "preserve only the workflow thresholds while moving formal object packaging, constraint records, and workspace entry assets to self-developed HaLa FEM paths before first_usable_capability",
+        "scope": "workflow organization, migration wording, and teaching sample acceptance reference only",
+        "upstream": "COMSOL Multiphysics"
+      },
+      {
+        "bridge_id": "ansys_mechanical_capability_threshold_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "numerical stability and performance gates are evaluated exclusively from assembly_and_solver_cache_pack and multiphysics_regression_sample_pack",
+        "replacement_plan": "retain threshold values but promote HaLa-owned regression packs and solver cache packs as the only accepted evidence during cross_module_coordination",
+        "scope": "capability thresholds, result explanation wording, and hardware-promotion comparison only",
+        "upstream": "Ansys Mechanical"
+      },
+      {
+        "bridge_id": "fenicsx_result_interpretation_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "public templates and interpretation reports explain teaching and research workflows without external FEniCSx references",
+        "replacement_plan": "replace FEniCSx-oriented template wording with self-hosted weak-form teaching and research reproduction packs before performance_closure",
+        "scope": "template assets and result interpretation standards only",
+        "upstream": "FEniCSx"
+      },
+      {
+        "bridge_id": "fenics_runtime_validation_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "all public workflows run through hala_fem foundation objects and native or Python reference paths without FEniCS runtime dispatch",
+        "replacement_plan": "retire the runtime bridge once the self-developed weak-form entry, assembly route, and workspace-ready regression packs are used in all public workflows",
+        "scope": "internal validation of weak form assembly and baseline solution checks only",
+        "upstream": "FEniCS_dolfin"
+      }
+    ],
+    "formal_asset_packs": [
+      {
+        "asset_root": "pde_fem_result_object_pack",
+        "commitment": "public_mainline",
+        "contained_assets": [
+          "weak_form_object",
+          "constraint_record",
+          "interpretation_report",
+          "result_object_pack"
+        ],
+        "pack_id": "pde_fem_result_object_pack",
+        "reuse_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "asset_root": "assembly_and_solver_cache_pack",
+        "commitment": "public_mainline",
+        "contained_assets": [
+          "variational_formulation_archive",
+          "assembly_solve_cache_pack"
+        ],
+        "pack_id": "assembly_and_solver_cache_pack",
+        "reuse_workflows": [
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "asset_root": "multiphysics_regression_sample_pack",
+        "commitment": "public_mainline",
+        "contained_assets": [
+          "variational_sample_pack/teaching_example",
+          "variational_sample_pack/research_reproduction",
+          "acceptance_report"
+        ],
+        "pack_id": "multiphysics_regression_sample_pack",
+        "reuse_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      }
+    ],
+    "formal_objects": [
+      {
+        "asset_path": "pde_fem_result_object_pack/weak_form_object",
+        "commitment": "public_mainline",
+        "display_name": "Weak Form Object",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "weak_form_object",
+        "required_by_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1"
+      },
+      {
+        "asset_path": "assembly_and_solver_cache_pack/variational_formulation_archive",
+        "commitment": "public_mainline",
+        "display_name": "Variational Formulation Archive",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "variational_formulation_archive",
+        "required_by_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1"
+      },
+      {
+        "asset_path": "pde_fem_result_object_pack/constraint_record",
+        "commitment": "public_mainline",
+        "display_name": "Constraint Record",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "constraint_record",
+        "required_by_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "discretization_strategy_and_solver_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1"
+      },
+      {
+        "asset_path": "pde_fem_result_object_pack/interpretation_report",
+        "commitment": "public_mainline",
+        "display_name": "Interpretation Report",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "interpretation_report",
+        "required_by_workflows": [
+          "discretization_strategy_and_solver_configuration",
+          "teaching_example_delivery",
+          "mesh_and_element_management_research_reproduction"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1"
+      }
+    ],
+    "hardware_evaluation_lanes": [
+      "python_dense_reference",
+      "avx2_element_integration_batch",
+      "avx512_assembly_sparse_batch",
+      "cuda_element_integration_postprocess"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "internal_validation_capabilities": [
+      "comsol_workflow_migration_reference",
+      "ansys_mechanical_capability_threshold",
+      "fenicsx_result_interpretation_threshold",
+      "avx2_element_integration_batch_evaluation",
+      "avx512_assembly_and_sparse_solver_evaluation",
+      "cuda_element_integration_and_postprocess_evaluation",
+      "external_bridge_exit_plan"
+    ],
+    "packet": "P1-FEM-VARIATIONAL-001",
+    "public_capabilities": [
+      "formal_weak_form_object",
+      "formal_variational_formulation_archive",
+      "formal_constraint_record",
+      "formal_interpretation_report",
+      "formal_variational_task_sheet",
+      "formal_asset_pack_contracts",
+      "foundation_acceptance_report",
+      "foundation_stage_deliverables",
+      "formal_variational_workspace_entry",
+      "workflow_pde_modeling_and_weak_boundary_confirmation",
+      "workflow_geometry_mesh_and_material_asset_loading",
+      "workflow_discretization_strategy_and_solver_configuration",
+      "public_teaching_example_template",
+      "public_research_reproduction_template",
+      "stable_json_asset_import_export"
+    ],
+    "reference_profiles": [
+      "comsol_multiphysics_workflow_reference",
+      "ansys_mechanical_capability_threshold",
+      "fenicsx_result_interpretation_threshold"
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "shared_foundation_reuse_points": [
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "shared_runtime_error_model",
+          "formal_object_contract"
+        ],
+        "foundation_asset": "runtime.error_model",
+        "foundation_owner": "unified_runtime_and_error_model",
+        "purpose": "reuse the shared runtime error envelope for weak-form parsing, assembly validation, and result-package publication",
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_runtime_error_model",
+        "reuse_kind": "error_model",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "shared_runtime_error_model",
+          "shared_diagnostic_tags"
+        ],
+        "foundation_asset": "runtime.diagnostic_tags",
+        "foundation_owner": "unified_runtime_and_error_model",
+        "purpose": "reuse the shared diagnostic taxonomy for weak boundary confirmation, solver stability, and interpretation report wording",
+        "required_objects": [
+          "weak_form_object",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_runtime_diagnostic_tags",
+        "reuse_kind": "diagnostic_tags",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "shared_object_pool",
+          "assembly_cache_reuse"
+        ],
+        "foundation_asset": "memory.object_pool",
+        "foundation_owner": "unified_memory_allocator_and_object_pool",
+        "purpose": "reuse the shared object-pool policy for transient assembly buffers and solver-cache lifetimes instead of a private FEM cache model",
+        "required_objects": [
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_memory_object_pool",
+        "reuse_kind": "allocation",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "tensor_sparse_container",
+          "formal_asset_pack"
+        ],
+        "foundation_asset": "array.tensor_sparse_container",
+        "foundation_owner": "array_tensor_and_sparse_container",
+        "purpose": "reuse the shared tensor and sparse-container contract for coefficient fields, local matrices, and result/cache payload transport",
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_tensor_sparse_container",
+        "reuse_kind": "tensor_sparse_container",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "numeric_special_function_core",
+          "reference_check"
+        ],
+        "foundation_asset": "numeric.special_function_core",
+        "foundation_owner": "numeric_and_special_function_core",
+        "purpose": "reuse the shared numeric kernel path for quadrature evaluation, basis-related coefficients, and postprocess reference checks",
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "interpretation_report"
+        ],
+        "reuse_id": "shared_numeric_special_function_core",
+        "reuse_kind": "numeric_kernel",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      }
+    ],
+    "stage": "foundation_freeze",
+    "stage_deliverables": [
+      {
+        "asset_path": "pde_fem_result_object_pack",
+        "audience": [
+          "finite_element_algorithm_engineer",
+          "finite_element_application_researcher"
+        ],
+        "category": "function",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_function_contracts",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "rsrc/hala-fem/assets/variational_performance_baseline.json",
+        "audience": [
+          "finite_element_algorithm_engineer"
+        ],
+        "category": "performance",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_performance_baseline",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "rsrc/hala-fem/assets/variational_diagnostic_contract.json",
+        "audience": [
+          "finite_element_algorithm_engineer",
+          "finite_element_application_researcher"
+        ],
+        "category": "diagnostics",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_diagnostic_contracts",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "rsrc/hala-fem/assets/variational_public_workflow_guide.json",
+        "audience": [
+          "finite_element_algorithm_engineer",
+          "finite_element_application_researcher"
+        ],
+        "category": "documentation",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_reference_documentation",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+        "audience": [
+          "finite_element_algorithm_engineer",
+          "finite_element_application_researcher"
+        ],
+        "category": "workflow_tasks",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_task_sheet_bundle",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+        "audience": [
+          "finite_element_algorithm_engineer",
+          "finite_element_application_researcher"
+        ],
+        "category": "templates",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_template_assets",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction",
+        "audience": [
+          "finite_element_algorithm_engineer",
+          "finite_element_application_researcher"
+        ],
+        "category": "public_samples",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_public_samples",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "multiphysics_regression_sample_pack/acceptance_report",
+        "audience": [
+          "finite_element_algorithm_engineer",
+          "finite_element_application_researcher"
+        ],
+        "category": "acceptance",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_acceptance_bundle",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+        "audience": [
+          "finite_element_algorithm_engineer"
+        ],
+        "category": "bridge_exit",
+        "commitment": "internal_validation",
+        "deliverable_id": "foundation_bridge_exit_checklist",
+        "stage": "foundation_freeze"
+      },
+      {
+        "asset_path": "desktop_shell.workspace/variational_workspace_entry",
+        "audience": [
+          "finite_element_algorithm_engineer",
+          "finite_element_application_researcher"
+        ],
+        "category": "workspace_entry",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_workspace_entry",
+        "stage": "foundation_freeze"
+      }
+    ],
+    "surface_packet": {
+      "available_backends": {
+        "c_ctypes": true,
+        "c_pybind": true,
+        "rust": false,
+        "zig": false
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_FEM_CTYPES_ACTIVE",
+          "context": {
+            "backend": "c_ctypes"
+          },
+          "message": "fem surface is dispatching through the ctypes native bridge",
+          "severity": "info"
+        }
+      ],
+      "fallback_backend": "python",
+      "native_library_loaded": true,
+      "operations": [
+        "capability_contract",
+        "weak_form_object",
+        "variational_formulation_archive",
+        "constraint_record",
+        "interpretation_report",
+        "task_sheet",
+        "result_object_pack",
+        "assembly_solve_cache_pack",
+        "regression_sample_pack",
+        "acceptance_report",
+        "workspace_entry"
+      ],
+      "selected_backend": "c_ctypes",
+      "surface": "fem"
+    },
+    "task_sheet": [
+      {
+        "acceptance_case_ids": [
+          "acceptance_case.fem_variational_teaching_example"
+        ],
+        "asset_path": "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+        "asset_paths": [
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+          "pde_fem_result_object_pack/result_object_pack/teaching_example",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack/teaching_example",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "commitment": "public_mainline",
+        "diagnostics": [
+          {
+            "code": "HALA_FEM_TASK_TEACHING_PUBLIC",
+            "context": {
+              "task_id": "task.fem.weak_form.teaching.001"
+            },
+            "message": "teaching task is frozen as a public workflow entry for the application researcher role",
+            "severity": "info"
+          }
+        ],
+        "primary_role": "finite_element_application_researcher",
+        "reference_profile": "comsol_multiphysics_workflow_reference",
+        "required_outputs": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report",
+          "result_object_pack",
+          "assembly_solve_cache_pack",
+          "workspace_entry"
+        ],
+        "scenario": "weak_form_and_variational_framework_teaching_example",
+        "schema_version": 1,
+        "task_id": "task.fem.weak_form.teaching.001",
+        "title": "Weak Form Teaching Example",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "acceptance_case_ids": [
+          "acceptance_case.fem_variational_research_patch_test"
+        ],
+        "asset_path": "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+        "asset_paths": [
+          "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction",
+          "pde_fem_result_object_pack/result_object_pack/research_reproduction",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack/research_reproduction",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "commitment": "public_mainline",
+        "diagnostics": [
+          {
+            "code": "HALA_FEM_TASK_RESEARCH_PUBLIC",
+            "context": {
+              "task_id": "task.fem.mesh_research.001"
+            },
+            "message": "research reproduction task is frozen as a public workflow entry for the algorithm engineer role",
+            "severity": "info"
+          }
+        ],
+        "primary_role": "finite_element_algorithm_engineer",
+        "reference_profile": "fenicsx_result_interpretation_threshold",
+        "required_outputs": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report",
+          "result_object_pack",
+          "assembly_solve_cache_pack",
+          "workspace_entry"
+        ],
+        "scenario": "mesh_and_element_management_research_reproduction",
+        "schema_version": 1,
+        "task_id": "task.fem.mesh_research.001",
+        "title": "Mesh And Element Research Reproduction",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      }
+    ],
+    "template_assets": [
+      {
+        "asset_path": "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+        "commitment": "public_mainline",
+        "reference_profile": "comsol_multiphysics_workflow_reference",
+        "scenario": "weak_form_and_variational_framework_teaching_example",
+        "template_id": "variational_teaching_example",
+        "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+      },
+      {
+        "asset_path": "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction",
+        "commitment": "public_mainline",
+        "reference_profile": "fenicsx_result_interpretation_threshold",
+        "scenario": "mesh_and_element_management_research_reproduction",
+        "template_id": "mesh_element_research_reproduction",
+        "workflow_id": "discretization_strategy_and_solver_configuration"
+      },
+      {
+        "asset_path": "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+        "commitment": "internal_validation",
+        "reference_profile": "ansys_mechanical_capability_threshold",
+        "scenario": "avx2_avx512_cuda_hardware_promotion_evaluation",
+        "template_id": "hardware_promotion_evaluation",
+        "workflow_id": "discretization_strategy_and_solver_configuration"
+      },
+      {
+        "asset_path": "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+        "commitment": "internal_validation",
+        "reference_profile": "comsol_multiphysics_workflow_reference",
+        "scenario": "temporary_bridge_replacement_and_exit_checklist",
+        "template_id": "external_bridge_exit_plan",
+        "workflow_id": "geometry_mesh_and_material_asset_loading"
+      }
+    ],
+    "version_semantics": "hala.fem.variational.foundation.v1",
+    "workflows": [
+      {
+        "commitment": "public_mainline",
+        "display_name": "PDE Modeling And Weak Boundary Confirmation",
+        "outputs": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "required_objects": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Geometry Mesh And Material Asset Loading",
+        "outputs": [
+          "variational_formulation_archive"
+        ],
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive"
+        ],
+        "workflow_id": "geometry_mesh_and_material_asset_loading"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Discretization Strategy And Solver Configuration",
+        "outputs": [
+          "interpretation_report",
+          "result_object_pack",
+          "assembly_solve_cache_pack",
+          "workspace_entry"
+        ],
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "workflow_id": "discretization_strategy_and_solver_configuration"
+      }
+    ]
+  },
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "regression_samples": [
+    {
+      "asset_path": "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+      "cache_pack": {
+        "assembly_route": "python_dense_reference",
+        "asset_path": "assembly_and_solver_cache_pack/assembly_solve_cache_pack/teaching_example",
+        "condition_estimate": 15.292525833950934,
+        "diagnostics": [],
+        "estimated_peak_storage_bytes": 7320,
+        "free_dof": 15,
+        "hardware_lane": "python_dense_reference",
+        "matrix_shape": [
+          25,
+          25
+        ],
+        "nnz_estimate": 105,
+        "pack_id": "assembly_solve_cache_pack.scalar_diffusion_teaching",
+        "reference_error_ratio": 2.214887977831648e-16,
+        "rhs_shape": [
+          25
+        ],
+        "sample_id": "fem_variational_teaching_example",
+        "schema_version": 1,
+        "solver_name": "numpy.linalg.solve",
+        "solver_residual_ratio": 3.199209588347123e-16,
+        "total_dof": 25,
+        "version_tag": "hala.fem.variational.v1"
+      },
+      "diagnostics": [],
+      "pack_id": "variational_sample_pack.teaching_example",
+      "public": true,
+      "reference_profile": "comsol_multiphysics_workflow_reference",
+      "result_object_pack": {
+        "asset_path": "pde_fem_result_object_pack/result_object_pack/teaching_example",
+        "constraint_records": [
+          {
+            "asset_path": "pde_fem_result_object_pack/constraint_record",
+            "boundary_scope": "x=0",
+            "commitment": "public_mainline",
+            "component": 0,
+            "constraint_kind": "dirichlet",
+            "diagnostic_tags": [
+              "shared_runtime_error_model",
+              "boundary_confirmation"
+            ],
+            "diagnostics": [],
+            "enforcement": "strong_elimination",
+            "record_id": "constraint_record.scalar_diffusion.left_dirichlet",
+            "reference_values": [
+              0.0
+            ],
+            "schema_version": 1,
+            "target_field": "u",
+            "value_expression": "u=0",
+            "version_tag": "hala.fem.variational.v1",
+            "weak_form_id": "weak_form_object.scalar_diffusion_teaching",
+            "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+          },
+          {
+            "asset_path": "pde_fem_result_object_pack/constraint_record",
+            "boundary_scope": "x=1",
+            "commitment": "public_mainline",
+            "component": 0,
+            "constraint_kind": "dirichlet",
+            "diagnostic_tags": [
+              "shared_runtime_error_model",
+              "boundary_confirmation"
+            ],
+            "diagnostics": [],
+            "enforcement": "strong_elimination",
+            "record_id": "constraint_record.scalar_diffusion.right_dirichlet",
+            "reference_values": [
+              1.0
+            ],
+            "schema_version": 1,
+            "target_field": "u",
+            "value_expression": "u=1",
+            "version_tag": "hala.fem.variational.v1",
+            "weak_form_id": "weak_form_object.scalar_diffusion_teaching",
+            "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+          },
+          {
+            "asset_path": "pde_fem_result_object_pack/constraint_record",
+            "boundary_scope": "y=0_and_y=1",
+            "commitment": "public_mainline",
+            "component": 0,
+            "constraint_kind": "default_natural",
+            "diagnostic_tags": [
+              "shared_runtime_error_model",
+              "weak_boundary_confirmation"
+            ],
+            "diagnostics": [],
+            "enforcement": "weak_flux_default",
+            "record_id": "constraint_record.scalar_diffusion.default_natural",
+            "reference_values": [
+              0.0
+            ],
+            "schema_version": 1,
+            "target_field": "u",
+            "value_expression": "q_n=0",
+            "version_tag": "hala.fem.variational.v1",
+            "weak_form_id": "weak_form_object.scalar_diffusion_teaching",
+            "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+          }
+        ],
+        "diagnostics": [],
+        "formulation_archive": {
+          "archive_id": "variational_formulation_archive.scalar_diffusion_teaching",
+          "assembly_route": "python_dense_reference",
+          "asset_path": "assembly_and_solver_cache_pack/variational_formulation_archive",
+          "diagnostics": [],
+          "discretization_ref": "discretization.tri3.galerkin.scalar",
+          "formulation_kind": "continuous_galerkin_scalar_diffusion",
+          "hardware_evaluation_lanes": [
+            "python_dense_reference",
+            "avx2_element_integration_batch",
+            "avx512_assembly_sparse_batch",
+            "cuda_element_integration_postprocess"
+          ],
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "material_asset_ref": "material.isotropic.conductivity.unit",
+          "mesh_asset_ref": "mesh.unit_square.tri3.4x4",
+          "pde_model_ref": "pde.scalar_diffusion.unit_square_linear_profile",
+          "reference_profiles": [
+            "comsol_multiphysics_workflow_reference",
+            "ansys_mechanical_capability_threshold",
+            "fenicsx_result_interpretation_threshold"
+          ],
+          "schema_version": 1,
+          "solver_config_ref": "solver.numpy.direct_dense",
+          "version_tag": "hala.fem.variational.v1",
+          "weak_form_id": "weak_form_object.scalar_diffusion_teaching"
+        },
+        "interpretation_report": {
+          "accepted": true,
+          "archive_id": "variational_formulation_archive.scalar_diffusion_teaching",
+          "asset_path": "pde_fem_result_object_pack/interpretation_report",
+          "diagnostics": [],
+          "functional_completeness_score": 1.0,
+          "metrics": {
+            "condition_estimate": 15.292525833950934,
+            "formal_object_coverage_ratio": 1.0,
+            "peak_storage_bytes_per_dof": 292.8,
+            "reference_error_ratio": 2.214887977831648e-16,
+            "solver_residual_ratio": 3.199209588347123e-16,
+            "workflow_coverage_ratio": 1.0
+          },
+          "numerical_stability_score": 1.0,
+          "performance_headroom_score": 1.0,
+          "report_id": "interpretation_report.scalar_diffusion_teaching",
+          "sample_id": "fem_variational_teaching_example",
+          "schema_version": 1,
+          "summary_tags": [
+            "teaching_example",
+            "scalar_diffusion",
+            "weak_form_frozen_object"
+          ],
+          "thresholds": {
+            "condition_estimate": 10000000000.0,
+            "formal_object_coverage_ratio": 1.0,
+            "peak_storage_bytes_per_dof": 32768.0,
+            "public_acceptance_case_pass_ratio": 1.0,
+            "public_task_sheet_ratio": 1.0,
+            "reference_error_ratio": 1e-10,
+            "solver_residual_ratio": 1e-09,
+            "workflow_coverage_ratio": 1.0
+          },
+          "version_tag": "hala.fem.variational.v1",
+          "weak_form_id": "weak_form_object.scalar_diffusion_teaching"
+        },
+        "pack_id": "result_object_pack.scalar_diffusion_teaching",
+        "primary_result_name": "temperature",
+        "result_preview": [
+          [
+            0.0
+          ],
+          [
+            0.24999999999999992
+          ],
+          [
+            0.49999999999999983
+          ],
+          [
+            0.7499999999999998
+          ]
+        ],
+        "result_shape": [
+          25
+        ],
+        "sample_id": "fem_variational_teaching_example",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "weak_form_object": {
+          "asset_path": "pde_fem_result_object_pack/weak_form_object",
+          "boundary_channels": [
+            "dirichlet",
+            "default_natural"
+          ],
+          "coefficient_fields": [
+            "conductivity",
+            "source"
+          ],
+          "commitment": "public_mainline",
+          "diagnostic_tags": [
+            "shared_runtime_error_model",
+            "diagnostic_tag_reuse",
+            "tensor_sparse_container_reuse"
+          ],
+          "diagnostics": [],
+          "display_name": "Scalar Diffusion Teaching Weak Form",
+          "domain_dim": 2,
+          "object_id": "weak_form_object.scalar_diffusion_teaching",
+          "pde_family": "scalar_diffusion",
+          "schema_version": 1,
+          "term_sequence": [
+            {
+              "coefficient_refs": [
+                "conductivity"
+              ],
+              "diagnostic_tags": [
+                "shared_runtime_error_model",
+                "weak_boundary_confirmation"
+              ],
+              "field_refs": [
+                "u",
+                "v"
+              ],
+              "linearity": "linear",
+              "operator": "grad_dot_grad",
+              "region_tag": "domain",
+              "side": "lhs",
+              "term_id": "diffusion_bilinear"
+            },
+            {
+              "coefficient_refs": [
+                "source"
+              ],
+              "diagnostic_tags": [
+                "shared_runtime_error_model"
+              ],
+              "field_refs": [
+                "v"
+              ],
+              "linearity": "linear",
+              "operator": "field_load",
+              "region_tag": "domain",
+              "side": "rhs",
+              "term_id": "source_linear"
+            }
+          ],
+          "test_fields": [
+            "v"
+          ],
+          "unknown_fields": [
+            "u"
+          ],
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_ids": [
+            "pde_modeling_and_weak_boundary_confirmation",
+            "geometry_mesh_and_material_asset_loading",
+            "discretization_strategy_and_solver_configuration"
+          ]
+        },
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "fem_variational_teaching_example",
+      "scenario": "weak_form_and_variational_framework_teaching_example",
+      "schema_version": 1,
+      "version_tag": "hala.fem.variational.v1",
+      "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+    },
+    {
+      "asset_path": "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction",
+      "cache_pack": {
+        "assembly_route": "python_dense_reference",
+        "asset_path": "assembly_and_solver_cache_pack/assembly_solve_cache_pack/research_reproduction",
+        "condition_estimate": 3.8909927946789438,
+        "diagnostics": [],
+        "estimated_peak_storage_bytes": 8016,
+        "free_dof": 6,
+        "hardware_lane": "python_dense_reference",
+        "matrix_shape": [
+          30,
+          30
+        ],
+        "nnz_estimate": 264,
+        "pack_id": "assembly_solve_cache_pack.linear_elasticity_patch_test",
+        "reference_error_ratio": 6.363442363847994e-17,
+        "rhs_shape": [
+          30
+        ],
+        "sample_id": "fem_variational_research_patch_test",
+        "schema_version": 1,
+        "solver_name": "numpy.linalg.solve",
+        "solver_residual_ratio": 4.1287047790892745e-16,
+        "total_dof": 30,
+        "version_tag": "hala.fem.variational.v1"
+      },
+      "diagnostics": [],
+      "pack_id": "variational_sample_pack.research_reproduction",
+      "public": true,
+      "reference_profile": "fenicsx_result_interpretation_threshold",
+      "result_object_pack": {
+        "asset_path": "pde_fem_result_object_pack/result_object_pack/research_reproduction",
+        "constraint_records": [
+          {
+            "asset_path": "pde_fem_result_object_pack/constraint_record",
+            "boundary_scope": "all_boundary_nodes",
+            "commitment": "public_mainline",
+            "component": 0,
+            "constraint_kind": "dirichlet",
+            "diagnostic_tags": [
+              "shared_runtime_error_model",
+              "boundary_confirmation"
+            ],
+            "diagnostics": [],
+            "enforcement": "strong_elimination",
+            "record_id": "constraint_record.linear_elasticity.boundary_u",
+            "reference_values": [
+              0.0001
+            ],
+            "schema_version": 1,
+            "target_field": "u",
+            "value_expression": "u_x=0.0001*x",
+            "version_tag": "hala.fem.variational.v1",
+            "weak_form_id": "weak_form_object.linear_elasticity_patch_test",
+            "workflow_id": "discretization_strategy_and_solver_configuration"
+          },
+          {
+            "asset_path": "pde_fem_result_object_pack/constraint_record",
+            "boundary_scope": "all_boundary_nodes",
+            "commitment": "public_mainline",
+            "component": 1,
+            "constraint_kind": "dirichlet",
+            "diagnostic_tags": [
+              "shared_runtime_error_model",
+              "boundary_confirmation"
+            ],
+            "diagnostics": [],
+            "enforcement": "strong_elimination",
+            "record_id": "constraint_record.linear_elasticity.boundary_v",
+            "reference_values": [
+              -2e-05
+            ],
+            "schema_version": 1,
+            "target_field": "u",
+            "value_expression": "u_y=-2e-05*y",
+            "version_tag": "hala.fem.variational.v1",
+            "weak_form_id": "weak_form_object.linear_elasticity_patch_test",
+            "workflow_id": "discretization_strategy_and_solver_configuration"
+          }
+        ],
+        "diagnostics": [],
+        "formulation_archive": {
+          "archive_id": "variational_formulation_archive.linear_elasticity_patch_test",
+          "assembly_route": "python_dense_reference",
+          "asset_path": "assembly_and_solver_cache_pack/variational_formulation_archive",
+          "diagnostics": [],
+          "discretization_ref": "discretization.tri3.galerkin.vector",
+          "formulation_kind": "continuous_galerkin_linear_elasticity",
+          "hardware_evaluation_lanes": [
+            "python_dense_reference",
+            "avx2_element_integration_batch",
+            "avx512_assembly_sparse_batch",
+            "cuda_element_integration_postprocess"
+          ],
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "material_asset_ref": "material.isotropic.plane_stress.steel_like",
+          "mesh_asset_ref": "mesh.rectangle.2x1.tri3.4x2",
+          "pde_model_ref": "pde.linear_elasticity.affine_patch_test",
+          "reference_profiles": [
+            "comsol_multiphysics_workflow_reference",
+            "ansys_mechanical_capability_threshold",
+            "fenicsx_result_interpretation_threshold"
+          ],
+          "schema_version": 1,
+          "solver_config_ref": "solver.numpy.direct_dense",
+          "version_tag": "hala.fem.variational.v1",
+          "weak_form_id": "weak_form_object.linear_elasticity_patch_test"
+        },
+        "interpretation_report": {
+          "accepted": true,
+          "archive_id": "variational_formulation_archive.linear_elasticity_patch_test",
+          "asset_path": "pde_fem_result_object_pack/interpretation_report",
+          "diagnostics": [],
+          "functional_completeness_score": 1.0,
+          "metrics": {
+            "condition_estimate": 3.8909927946789438,
+            "formal_object_coverage_ratio": 1.0,
+            "peak_storage_bytes_per_dof": 267.2,
+            "reference_error_ratio": 6.363442363847994e-17,
+            "solver_residual_ratio": 4.1287047790892745e-16,
+            "workflow_coverage_ratio": 1.0
+          },
+          "numerical_stability_score": 1.0,
+          "performance_headroom_score": 1.0,
+          "report_id": "interpretation_report.linear_elasticity_patch_test",
+          "sample_id": "fem_variational_research_patch_test",
+          "schema_version": 1,
+          "summary_tags": [
+            "research_reproduction",
+            "mesh_and_element_management",
+            "linear_elasticity_patch_test"
+          ],
+          "thresholds": {
+            "condition_estimate": 10000000000.0,
+            "formal_object_coverage_ratio": 1.0,
+            "peak_storage_bytes_per_dof": 32768.0,
+            "public_acceptance_case_pass_ratio": 1.0,
+            "public_task_sheet_ratio": 1.0,
+            "reference_error_ratio": 1e-10,
+            "solver_residual_ratio": 1e-09,
+            "workflow_coverage_ratio": 1.0
+          },
+          "version_tag": "hala.fem.variational.v1",
+          "weak_form_id": "weak_form_object.linear_elasticity_patch_test"
+        },
+        "pack_id": "result_object_pack.linear_elasticity_patch_test",
+        "primary_result_name": "displacement",
+        "result_preview": [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            5e-05,
+            -0.0
+          ],
+          [
+            0.0001,
+            -0.0
+          ],
+          [
+            0.00015000000000000001,
+            -0.0
+          ]
+        ],
+        "result_shape": [
+          15,
+          2
+        ],
+        "sample_id": "fem_variational_research_patch_test",
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1",
+        "weak_form_object": {
+          "asset_path": "pde_fem_result_object_pack/weak_form_object",
+          "boundary_channels": [
+            "dirichlet",
+            "neumann",
+            "default_natural"
+          ],
+          "coefficient_fields": [
+            "D",
+            "body_force"
+          ],
+          "commitment": "public_mainline",
+          "diagnostic_tags": [
+            "shared_runtime_error_model",
+            "diagnostic_tag_reuse",
+            "tensor_sparse_container_reuse"
+          ],
+          "diagnostics": [],
+          "display_name": "Linear Elasticity Patch Test Weak Form",
+          "domain_dim": 2,
+          "object_id": "weak_form_object.linear_elasticity_patch_test",
+          "pde_family": "linear_elasticity_plane_stress",
+          "schema_version": 1,
+          "term_sequence": [
+            {
+              "coefficient_refs": [
+                "D"
+              ],
+              "diagnostic_tags": [
+                "shared_runtime_error_model",
+                "weak_boundary_confirmation"
+              ],
+              "field_refs": [
+                "u",
+                "v"
+              ],
+              "linearity": "linear",
+              "operator": "strain_stress_inner",
+              "region_tag": "domain",
+              "side": "lhs",
+              "term_id": "elasticity_bilinear"
+            },
+            {
+              "coefficient_refs": [
+                "body_force"
+              ],
+              "diagnostic_tags": [
+                "shared_runtime_error_model"
+              ],
+              "field_refs": [
+                "v"
+              ],
+              "linearity": "linear",
+              "operator": "vector_load",
+              "region_tag": "domain",
+              "side": "rhs",
+              "term_id": "body_force_linear"
+            }
+          ],
+          "test_fields": [
+            "v"
+          ],
+          "unknown_fields": [
+            "u"
+          ],
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_ids": [
+            "pde_modeling_and_weak_boundary_confirmation",
+            "geometry_mesh_and_material_asset_loading",
+            "discretization_strategy_and_solver_configuration"
+          ]
+        },
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "fem_variational_research_patch_test",
+      "scenario": "mesh_and_element_management_research_reproduction",
+      "schema_version": 1,
+      "version_tag": "hala.fem.variational.v1",
+      "workflow_id": "discretization_strategy_and_solver_configuration"
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.fem.variational.v1"
+}

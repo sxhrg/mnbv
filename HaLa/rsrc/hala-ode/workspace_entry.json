@@ -1,0 +1,2474 @@
+{
+  "acceptance_report_asset": "acceptance_report.json",
+  "acceptance_sample_assets": [
+    "teaching_samples/ivp_teaching_sample.json",
+    "research_samples/bvp_shooting_method_reproduction.json",
+    "regression_samples/industrial_operating_condition_regression_pack.json"
+  ],
+  "acceptance_samples": [
+    {
+      "asset_path": "teaching_samples/ivp_teaching_sample",
+      "diagnostics": [
+        {
+          "code": "HALA_ODE_SAMPLE_READY",
+          "context": {
+            "sample_id": "ivp_teaching_sample"
+          },
+          "message": "ode ivp teaching sample assets are ready for frozen-stage validation",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_ODE_DIAGNOSTIC_TAGS_FROZEN",
+          "context": {
+            "diagnostic_tags": [
+              "runtime.error_model",
+              "runtime.diagnostic_tags",
+              "ode.system_definition_object",
+              "ode.initial_value_specification",
+              "ode.step_trace_record",
+              "ode.result_archive"
+            ]
+          },
+          "message": "teaching sample uses the shared runtime diagnostic tags and error model",
+          "severity": "info"
+        }
+      ],
+      "expected_diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "ode.system_definition_object",
+        "ode.initial_value_specification",
+        "ode.step_trace_record",
+        "ode.result_archive"
+      ],
+      "initial_values": {
+        "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+        "consistent": true,
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "source_tag": "teaching_sample",
+        "state_labels": [
+          "y"
+        ],
+        "system_id": "teaching.ivp.exponential_decay",
+        "t0": 0.0,
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp",
+        "y0": [
+          1.0
+        ]
+      },
+      "pack_id": "ode_ivp_teaching_sample_pack",
+      "project_entry": "hala.project.ode_ivp",
+      "public": true,
+      "reference_profile": "matlab_ode_suite_workflow_reference",
+      "required_gate_ids": [
+        "functional_object_coverage",
+        "workflow_coverage",
+        "teaching_and_reproduction_error"
+      ],
+      "result_archive": {
+        "asset_path": "dynamics_result_object_pack/result_archive",
+        "diagnostics": [
+          {
+            "code": "HALA_ODE_SAMPLE_READY",
+            "context": {
+              "sample_id": "ivp_teaching_sample"
+            },
+            "message": "ode ivp teaching sample assets are ready for frozen-stage validation",
+            "severity": "info"
+          },
+          {
+            "code": "HALA_ODE_DIAGNOSTIC_TAGS_FROZEN",
+            "context": {
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "ode.system_definition_object",
+                "ode.initial_value_specification",
+                "ode.step_trace_record",
+                "ode.result_archive"
+              ]
+            },
+            "message": "teaching sample uses the shared runtime diagnostic tags and error model",
+            "severity": "info"
+          }
+        ],
+        "initial_values": {
+          "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+          "consistent": true,
+          "project_entry": "hala.project.ode_ivp",
+          "scheduler_entry": "hala.scheduler.ode_ivp",
+          "schema_version": 1,
+          "source_tag": "teaching_sample",
+          "state_labels": [
+            "y"
+          ],
+          "system_id": "teaching.ivp.exponential_decay",
+          "t0": 0.0,
+          "version_tag": "hala.ode.foundation.v1",
+          "workspace_entry": "hala.workspace.ode_ivp",
+          "y0": [
+            1.0
+          ]
+        },
+        "message": "teaching sample freezes the official ivp object flow from system definition through result archive without ad hoc scripts",
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "status": "success",
+        "step_trace": {
+          "accepted_steps": 6,
+          "asset_path": "time_advance_event_cache_pack/step_trace_record",
+          "error_control_profile": {
+            "adaptive": true,
+            "atol": 1e-09,
+            "dense_output": true,
+            "error_norm_kind": "weighted_rms",
+            "initial_step": 0.1,
+            "max_step": 0.5,
+            "max_steps": 512,
+            "method_family": "explicit_runge_kutta",
+            "min_step": 0.0,
+            "rtol": 1e-06,
+            "solver_name": "dopri5",
+            "step_controller": "pid",
+            "tolerance_mode": "scalar"
+          },
+          "event_hits": 0,
+          "project_entry": "hala.project.ode_ivp",
+          "rejected_steps": 0,
+          "scheduler_entry": "hala.scheduler.ode_ivp",
+          "schema_version": 1,
+          "solver_name": "dopri5",
+          "state_preview": [
+            [
+              1.0
+            ],
+            [
+              0.6065306597
+            ],
+            [
+              0.3678794412
+            ],
+            [
+              0.2231301601
+            ],
+            [
+              0.1353352832
+            ],
+            [
+              0.0820849986
+            ],
+            [
+              0.0497870684
+            ]
+          ],
+          "system_id": "teaching.ivp.exponential_decay",
+          "time_grid": [
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0
+          ],
+          "version_tag": "hala.ode.foundation.v1",
+          "workspace_entry": "hala.workspace.ode_ivp"
+        },
+        "system_definition": {
+          "asset_path": "dynamics_result_object_pack/system_definition_object",
+          "event_rule_contracts": [
+            {
+              "direction": "falling",
+              "enabled": true,
+              "rule_name": "threshold_crossing",
+              "source_tag": "teaching_sample",
+              "terminal": false
+            }
+          ],
+          "event_rule_names": [
+            "threshold_crossing"
+          ],
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "n_vars": 1,
+          "parameter_bindings": [
+            {
+              "parameter_name": "decay_rate",
+              "parameter_value": 1.0,
+              "role": "model_parameter",
+              "source_tag": "teaching_sample"
+            }
+          ],
+          "parameter_names": [
+            "decay_rate"
+          ],
+          "project_entry": "hala.project.ode_ivp",
+          "scheduler_entry": "hala.scheduler.ode_ivp",
+          "schema_version": 1,
+          "system_id": "teaching.ivp.exponential_decay",
+          "system_type": "explicit_ode",
+          "version_tag": "hala.ode.foundation.v1",
+          "workspace_entry": "hala.workspace.ode_ivp"
+        },
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "ivp_teaching_sample",
+      "scenario": "ODE IVP teaching example",
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "step_trace": {
+        "accepted_steps": 6,
+        "asset_path": "time_advance_event_cache_pack/step_trace_record",
+        "error_control_profile": {
+          "adaptive": true,
+          "atol": 1e-09,
+          "dense_output": true,
+          "error_norm_kind": "weighted_rms",
+          "initial_step": 0.1,
+          "max_step": 0.5,
+          "max_steps": 512,
+          "method_family": "explicit_runge_kutta",
+          "min_step": 0.0,
+          "rtol": 1e-06,
+          "solver_name": "dopri5",
+          "step_controller": "pid",
+          "tolerance_mode": "scalar"
+        },
+        "event_hits": 0,
+        "project_entry": "hala.project.ode_ivp",
+        "rejected_steps": 0,
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "solver_name": "dopri5",
+        "state_preview": [
+          [
+            1.0
+          ],
+          [
+            0.6065306597
+          ],
+          [
+            0.3678794412
+          ],
+          [
+            0.2231301601
+          ],
+          [
+            0.1353352832
+          ],
+          [
+            0.0820849986
+          ],
+          [
+            0.0497870684
+          ]
+        ],
+        "system_id": "teaching.ivp.exponential_decay",
+        "time_grid": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp"
+      },
+      "system_definition": {
+        "asset_path": "dynamics_result_object_pack/system_definition_object",
+        "event_rule_contracts": [
+          {
+            "direction": "falling",
+            "enabled": true,
+            "rule_name": "threshold_crossing",
+            "source_tag": "teaching_sample",
+            "terminal": false
+          }
+        ],
+        "event_rule_names": [
+          "threshold_crossing"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "n_vars": 1,
+        "parameter_bindings": [
+          {
+            "parameter_name": "decay_rate",
+            "parameter_value": 1.0,
+            "role": "model_parameter",
+            "source_tag": "teaching_sample"
+          }
+        ],
+        "parameter_names": [
+          "decay_rate"
+        ],
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "system_id": "teaching.ivp.exponential_decay",
+        "system_type": "explicit_ode",
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp"
+      },
+      "version_tag": "hala.ode.foundation.v1",
+      "workflow_id": "teaching_example_delivery",
+      "workspace_entry": "hala.workspace.ode_ivp"
+    },
+    {
+      "asset_path": "research_samples/bvp_shooting_method_reproduction",
+      "diagnostics": [
+        {
+          "code": "HALA_ODE_SAMPLE_READY",
+          "context": {
+            "sample_id": "bvp_shooting_method_reproduction"
+          },
+          "message": "bvp shooting-method reproduction assets are ready for frozen-stage validation",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_ODE_REFERENCE_SCOPE",
+          "context": {
+            "reference_profile": "sundials_result_interpretation_threshold"
+          },
+          "message": "research reproduction uses sundials only as an interpretation threshold reference",
+          "severity": "info"
+        }
+      ],
+      "expected_diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "ode.system_definition_object",
+        "ode.initial_value_specification",
+        "ode.step_trace_record",
+        "ode.result_archive"
+      ],
+      "initial_values": {
+        "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+        "consistent": true,
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "source_tag": "research_reproduction",
+        "state_labels": [
+          "y",
+          "dy_dt"
+        ],
+        "system_id": "research.bvp.shooting_harmonic",
+        "t0": 0.0,
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp",
+        "y0": [
+          0.0,
+          1.0
+        ]
+      },
+      "pack_id": "ode_shooting_method_research_pack",
+      "project_entry": "hala.project.ode_ivp",
+      "public": true,
+      "reference_profile": "sundials_result_interpretation_threshold",
+      "required_gate_ids": [
+        "functional_object_coverage",
+        "workflow_coverage",
+        "teaching_and_reproduction_error"
+      ],
+      "result_archive": {
+        "asset_path": "dynamics_result_object_pack/result_archive",
+        "diagnostics": [
+          {
+            "code": "HALA_ODE_SAMPLE_READY",
+            "context": {
+              "sample_id": "bvp_shooting_method_reproduction"
+            },
+            "message": "bvp shooting-method reproduction assets are ready for frozen-stage validation",
+            "severity": "info"
+          },
+          {
+            "code": "HALA_ODE_REFERENCE_SCOPE",
+            "context": {
+              "reference_profile": "sundials_result_interpretation_threshold"
+            },
+            "message": "research reproduction uses sundials only as an interpretation threshold reference",
+            "severity": "info"
+          }
+        ],
+        "initial_values": {
+          "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+          "consistent": true,
+          "project_entry": "hala.project.ode_ivp",
+          "scheduler_entry": "hala.scheduler.ode_ivp",
+          "schema_version": 1,
+          "source_tag": "research_reproduction",
+          "state_labels": [
+            "y",
+            "dy_dt"
+          ],
+          "system_id": "research.bvp.shooting_harmonic",
+          "t0": 0.0,
+          "version_tag": "hala.ode.foundation.v1",
+          "workspace_entry": "hala.workspace.ode_ivp",
+          "y0": [
+            0.0,
+            1.0
+          ]
+        },
+        "message": "shooting-method reproduction keeps the ivp trace and result packaging in the self-hosted hala object path",
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "status": "success",
+        "step_trace": {
+          "accepted_steps": 4,
+          "asset_path": "time_advance_event_cache_pack/step_trace_record",
+          "error_control_profile": {
+            "adaptive": true,
+            "atol": 1e-09,
+            "dense_output": true,
+            "error_norm_kind": "weighted_rms",
+            "initial_step": 0.05,
+            "max_step": 0.5,
+            "max_steps": 256,
+            "method_family": "implicit_runge_kutta",
+            "min_step": 0.0,
+            "rtol": 1e-07,
+            "solver_name": "radau",
+            "step_controller": "newton_embedded",
+            "tolerance_mode": "scalar"
+          },
+          "event_hits": 0,
+          "project_entry": "hala.project.ode_ivp",
+          "rejected_steps": 1,
+          "scheduler_entry": "hala.scheduler.ode_ivp",
+          "schema_version": 1,
+          "solver_name": "radau",
+          "state_preview": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.3826834324,
+              0.9238795325
+            ],
+            [
+              0.7071067812,
+              0.7071067812
+            ],
+            [
+              0.9238795325,
+              0.3826834324
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "system_id": "research.bvp.shooting_harmonic",
+          "time_grid": [
+            0.0,
+            0.3926990817,
+            0.7853981634,
+            1.1780972451,
+            1.5707963268
+          ],
+          "version_tag": "hala.ode.foundation.v1",
+          "workspace_entry": "hala.workspace.ode_ivp"
+        },
+        "system_definition": {
+          "asset_path": "dynamics_result_object_pack/system_definition_object",
+          "event_rule_contracts": [
+            {
+              "direction": "any",
+              "enabled": true,
+              "rule_name": "target_mismatch_checkpoint",
+              "source_tag": "research_reproduction",
+              "terminal": false
+            }
+          ],
+          "event_rule_names": [
+            "target_mismatch_checkpoint"
+          ],
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "n_vars": 2,
+          "parameter_bindings": [
+            {
+              "parameter_name": "initial_slope",
+              "parameter_value": 1.0,
+              "role": "model_parameter",
+              "source_tag": "research_reproduction"
+            },
+            {
+              "parameter_name": "angular_frequency",
+              "parameter_value": 1.0,
+              "role": "model_parameter",
+              "source_tag": "research_reproduction"
+            },
+            {
+              "parameter_name": "target_boundary",
+              "parameter_value": 1.0,
+              "role": "model_parameter",
+              "source_tag": "research_reproduction"
+            }
+          ],
+          "parameter_names": [
+            "initial_slope",
+            "angular_frequency",
+            "target_boundary"
+          ],
+          "project_entry": "hala.project.ode_ivp",
+          "scheduler_entry": "hala.scheduler.ode_ivp",
+          "schema_version": 1,
+          "system_id": "research.bvp.shooting_harmonic",
+          "system_type": "shooting_ivp_proxy",
+          "version_tag": "hala.ode.foundation.v1",
+          "workspace_entry": "hala.workspace.ode_ivp"
+        },
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "bvp_shooting_method_reproduction",
+      "scenario": "BVP and shooting method research reproduction",
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "step_trace": {
+        "accepted_steps": 4,
+        "asset_path": "time_advance_event_cache_pack/step_trace_record",
+        "error_control_profile": {
+          "adaptive": true,
+          "atol": 1e-09,
+          "dense_output": true,
+          "error_norm_kind": "weighted_rms",
+          "initial_step": 0.05,
+          "max_step": 0.5,
+          "max_steps": 256,
+          "method_family": "implicit_runge_kutta",
+          "min_step": 0.0,
+          "rtol": 1e-07,
+          "solver_name": "radau",
+          "step_controller": "newton_embedded",
+          "tolerance_mode": "scalar"
+        },
+        "event_hits": 0,
+        "project_entry": "hala.project.ode_ivp",
+        "rejected_steps": 1,
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "solver_name": "radau",
+        "state_preview": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.3826834324,
+            0.9238795325
+          ],
+          [
+            0.7071067812,
+            0.7071067812
+          ],
+          [
+            0.9238795325,
+            0.3826834324
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "system_id": "research.bvp.shooting_harmonic",
+        "time_grid": [
+          0.0,
+          0.3926990817,
+          0.7853981634,
+          1.1780972451,
+          1.5707963268
+        ],
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp"
+      },
+      "system_definition": {
+        "asset_path": "dynamics_result_object_pack/system_definition_object",
+        "event_rule_contracts": [
+          {
+            "direction": "any",
+            "enabled": true,
+            "rule_name": "target_mismatch_checkpoint",
+            "source_tag": "research_reproduction",
+            "terminal": false
+          }
+        ],
+        "event_rule_names": [
+          "target_mismatch_checkpoint"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "n_vars": 2,
+        "parameter_bindings": [
+          {
+            "parameter_name": "initial_slope",
+            "parameter_value": 1.0,
+            "role": "model_parameter",
+            "source_tag": "research_reproduction"
+          },
+          {
+            "parameter_name": "angular_frequency",
+            "parameter_value": 1.0,
+            "role": "model_parameter",
+            "source_tag": "research_reproduction"
+          },
+          {
+            "parameter_name": "target_boundary",
+            "parameter_value": 1.0,
+            "role": "model_parameter",
+            "source_tag": "research_reproduction"
+          }
+        ],
+        "parameter_names": [
+          "initial_slope",
+          "angular_frequency",
+          "target_boundary"
+        ],
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "system_id": "research.bvp.shooting_harmonic",
+        "system_type": "shooting_ivp_proxy",
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp"
+      },
+      "version_tag": "hala.ode.foundation.v1",
+      "workflow_id": "shooting_method_reproduction",
+      "workspace_entry": "hala.workspace.ode_ivp"
+    },
+    {
+      "asset_path": "regression_samples/industrial_operating_condition_regression_pack",
+      "diagnostics": [
+        {
+          "code": "HALA_ODE_SAMPLE_READY",
+          "context": {
+            "sample_id": "industrial_operating_condition_regression_pack"
+          },
+          "message": "industrial operating-condition regression pack is ready for frozen-stage validation",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_ODE_EVENT_RULES_FROZEN",
+          "context": {
+            "event_rule_names": [
+              "temperature_trip",
+              "settling_window"
+            ]
+          },
+          "message": "industrial regression pack freezes event-rule loading and terminal event interpretation",
+          "severity": "info"
+        }
+      ],
+      "expected_diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "ode.system_definition_object",
+        "ode.initial_value_specification",
+        "ode.step_trace_record",
+        "ode.result_archive"
+      ],
+      "initial_values": {
+        "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+        "consistent": true,
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "source_tag": "industrial_regression_pack",
+        "state_labels": [
+          "reactant_fraction",
+          "reactor_temperature",
+          "cooling_duty"
+        ],
+        "system_id": "industrial.evented.cstr_operating_window",
+        "t0": 0.0,
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp",
+        "y0": [
+          0.92,
+          318.0,
+          0.35
+        ]
+      },
+      "pack_id": "industrial_operating_condition_regression_pack",
+      "project_entry": "hala.project.ode_ivp",
+      "public": true,
+      "reference_profile": "simulink_solver_capability_threshold",
+      "required_gate_ids": [
+        "functional_object_coverage",
+        "workflow_coverage",
+        "frozen_baseline_throughput"
+      ],
+      "result_archive": {
+        "asset_path": "dynamics_result_object_pack/result_archive",
+        "diagnostics": [
+          {
+            "code": "HALA_ODE_SAMPLE_READY",
+            "context": {
+              "sample_id": "industrial_operating_condition_regression_pack"
+            },
+            "message": "industrial operating-condition regression pack is ready for frozen-stage validation",
+            "severity": "info"
+          },
+          {
+            "code": "HALA_ODE_EVENT_RULES_FROZEN",
+            "context": {
+              "event_rule_names": [
+                "temperature_trip",
+                "settling_window"
+              ]
+            },
+            "message": "industrial regression pack freezes event-rule loading and terminal event interpretation",
+            "severity": "info"
+          }
+        ],
+        "initial_values": {
+          "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+          "consistent": true,
+          "project_entry": "hala.project.ode_ivp",
+          "scheduler_entry": "hala.scheduler.ode_ivp",
+          "schema_version": 1,
+          "source_tag": "industrial_regression_pack",
+          "state_labels": [
+            "reactant_fraction",
+            "reactor_temperature",
+            "cooling_duty"
+          ],
+          "system_id": "industrial.evented.cstr_operating_window",
+          "t0": 0.0,
+          "version_tag": "hala.ode.foundation.v1",
+          "workspace_entry": "hala.workspace.ode_ivp",
+          "y0": [
+            0.92,
+            318.0,
+            0.35
+          ]
+        },
+        "message": "industrial regression pack captures the terminal protection event in the formal step trace and result archive path",
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "status": "event_terminal",
+        "step_trace": {
+          "accepted_steps": 5,
+          "asset_path": "time_advance_event_cache_pack/step_trace_record",
+          "error_control_profile": {
+            "adaptive": true,
+            "atol": 1e-08,
+            "dense_output": false,
+            "error_norm_kind": "weighted_rms",
+            "initial_step": 0.02,
+            "max_step": 0.5,
+            "max_steps": 1024,
+            "method_family": "multistep_implicit",
+            "min_step": 0.0,
+            "rtol": 1e-06,
+            "solver_name": "bdf",
+            "step_controller": "gustafsson",
+            "tolerance_mode": "scalar"
+          },
+          "event_hits": 1,
+          "project_entry": "hala.project.ode_ivp",
+          "rejected_steps": 1,
+          "scheduler_entry": "hala.scheduler.ode_ivp",
+          "schema_version": 1,
+          "solver_name": "bdf",
+          "state_preview": [
+            [
+              0.92,
+              318.0,
+              0.35
+            ],
+            [
+              0.88,
+              321.4,
+              0.39
+            ],
+            [
+              0.83,
+              326.1,
+              0.44
+            ],
+            [
+              0.77,
+              332.8,
+              0.52
+            ],
+            [
+              0.71,
+              340.6,
+              0.67
+            ],
+            [
+              0.69,
+              344.0,
+              0.81
+            ]
+          ],
+          "system_id": "industrial.evented.cstr_operating_window",
+          "time_grid": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            2.0,
+            2.7
+          ],
+          "version_tag": "hala.ode.foundation.v1",
+          "workspace_entry": "hala.workspace.ode_ivp"
+        },
+        "system_definition": {
+          "asset_path": "dynamics_result_object_pack/system_definition_object",
+          "event_rule_contracts": [
+            {
+              "direction": "rising",
+              "enabled": true,
+              "rule_name": "temperature_trip",
+              "source_tag": "industrial_regression_pack",
+              "terminal": true
+            },
+            {
+              "direction": "any",
+              "enabled": true,
+              "rule_name": "settling_window",
+              "source_tag": "industrial_regression_pack",
+              "terminal": false
+            }
+          ],
+          "event_rule_names": [
+            "temperature_trip",
+            "settling_window"
+          ],
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "n_vars": 3,
+          "parameter_bindings": [
+            {
+              "parameter_name": "feed_rate",
+              "parameter_value": 1.0,
+              "role": "model_parameter",
+              "source_tag": "industrial_regression_pack"
+            },
+            {
+              "parameter_name": "cooling_gain",
+              "parameter_value": 0.85,
+              "role": "model_parameter",
+              "source_tag": "industrial_regression_pack"
+            },
+            {
+              "parameter_name": "trip_temperature",
+              "parameter_value": 344.0,
+              "role": "model_parameter",
+              "source_tag": "industrial_regression_pack"
+            }
+          ],
+          "parameter_names": [
+            "feed_rate",
+            "cooling_gain",
+            "trip_temperature"
+          ],
+          "project_entry": "hala.project.ode_ivp",
+          "scheduler_entry": "hala.scheduler.ode_ivp",
+          "schema_version": 1,
+          "system_id": "industrial.evented.cstr_operating_window",
+          "system_type": "stiff_evented_ode",
+          "version_tag": "hala.ode.foundation.v1",
+          "workspace_entry": "hala.workspace.ode_ivp"
+        },
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "industrial_operating_condition_regression_pack",
+      "scenario": "Industrial operating-condition regression pack",
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "step_trace": {
+        "accepted_steps": 5,
+        "asset_path": "time_advance_event_cache_pack/step_trace_record",
+        "error_control_profile": {
+          "adaptive": true,
+          "atol": 1e-08,
+          "dense_output": false,
+          "error_norm_kind": "weighted_rms",
+          "initial_step": 0.02,
+          "max_step": 0.5,
+          "max_steps": 1024,
+          "method_family": "multistep_implicit",
+          "min_step": 0.0,
+          "rtol": 1e-06,
+          "solver_name": "bdf",
+          "step_controller": "gustafsson",
+          "tolerance_mode": "scalar"
+        },
+        "event_hits": 1,
+        "project_entry": "hala.project.ode_ivp",
+        "rejected_steps": 1,
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "solver_name": "bdf",
+        "state_preview": [
+          [
+            0.92,
+            318.0,
+            0.35
+          ],
+          [
+            0.88,
+            321.4,
+            0.39
+          ],
+          [
+            0.83,
+            326.1,
+            0.44
+          ],
+          [
+            0.77,
+            332.8,
+            0.52
+          ],
+          [
+            0.71,
+            340.6,
+            0.67
+          ],
+          [
+            0.69,
+            344.0,
+            0.81
+          ]
+        ],
+        "system_id": "industrial.evented.cstr_operating_window",
+        "time_grid": [
+          0.0,
+          0.2,
+          0.5,
+          1.0,
+          2.0,
+          2.7
+        ],
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp"
+      },
+      "system_definition": {
+        "asset_path": "dynamics_result_object_pack/system_definition_object",
+        "event_rule_contracts": [
+          {
+            "direction": "rising",
+            "enabled": true,
+            "rule_name": "temperature_trip",
+            "source_tag": "industrial_regression_pack",
+            "terminal": true
+          },
+          {
+            "direction": "any",
+            "enabled": true,
+            "rule_name": "settling_window",
+            "source_tag": "industrial_regression_pack",
+            "terminal": false
+          }
+        ],
+        "event_rule_names": [
+          "temperature_trip",
+          "settling_window"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "n_vars": 3,
+        "parameter_bindings": [
+          {
+            "parameter_name": "feed_rate",
+            "parameter_value": 1.0,
+            "role": "model_parameter",
+            "source_tag": "industrial_regression_pack"
+          },
+          {
+            "parameter_name": "cooling_gain",
+            "parameter_value": 0.85,
+            "role": "model_parameter",
+            "source_tag": "industrial_regression_pack"
+          },
+          {
+            "parameter_name": "trip_temperature",
+            "parameter_value": 344.0,
+            "role": "model_parameter",
+            "source_tag": "industrial_regression_pack"
+          }
+        ],
+        "parameter_names": [
+          "feed_rate",
+          "cooling_gain",
+          "trip_temperature"
+        ],
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "schema_version": 1,
+        "system_id": "industrial.evented.cstr_operating_window",
+        "system_type": "stiff_evented_ode",
+        "version_tag": "hala.ode.foundation.v1",
+        "workspace_entry": "hala.workspace.ode_ivp"
+      },
+      "version_tag": "hala.ode.foundation.v1",
+      "workflow_id": "event_rule_loading",
+      "workspace_entry": "hala.workspace.ode_ivp"
+    }
+  ],
+  "asset_path": "desktop_shell.workspace/ode_ivp_workspace_entry",
+  "capability_contract_count": 22,
+  "diagnostics": [
+    {
+      "code": "HALA_ODE_CTYPES_ACTIVE",
+      "context": {
+        "backend": "c_ctypes"
+      },
+      "message": "ode surface is dispatching through the ctypes native bridge",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_FOUNDATION_FROZEN",
+      "context": {
+        "runtime_alignment": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ]
+      },
+      "message": "ode ivp foundation contracts are aligned with runtime, memory, and array baselines",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_EXTERNAL_BRIDGE_SCOPED",
+      "context": {
+        "reference_profiles": [
+          "matlab_ode_suite_workflow_reference",
+          "simulink_solver_capability_threshold",
+          "sundials_result_interpretation_threshold"
+        ]
+      },
+      "message": "matlab ode suite, simulink, and sundials are restricted to migration, threshold, and interpretation references during foundation frozen",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_CAPABILITY_CONTRACTS_FROZEN",
+      "context": {
+        "capability_contracts": 22,
+        "internal_validation_capabilities": 8,
+        "public_capabilities": 14
+      },
+      "message": "public and internal-validation capabilities are frozen with explicit promotion stages",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_WORKFLOW_RELATIONS_FROZEN",
+      "context": {
+        "workflow_bindings": 5
+      },
+      "message": "system modeling, event loading, and solver-selection workflows are bound to formal ODE IVP objects",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_OBJECT_SEMANTICS_FROZEN",
+      "context": {
+        "error_control_profiles": 3,
+        "event_rule_contracts": 4,
+        "parameter_bindings": 7
+      },
+      "message": "formal ODE objects now freeze parameter bindings, event-rule contracts, and error-control profiles inside the public sample assets",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_SHARED_BACKFLOW_FROZEN",
+      "context": {
+        "backflow_contract_asset": "documentation/foundation_backflow_contract.json",
+        "backflow_targets": 4,
+        "shared_reuse_points": 4
+      },
+      "message": "shared reuse points and document-02 backflow targets are frozen for reusable ODE objects, diagnostics, templates, and baseline profiles",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_SAMPLE_READY",
+      "context": {
+        "sample_id": "ivp_teaching_sample"
+      },
+      "message": "ode ivp teaching sample assets are ready for frozen-stage validation",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_DIAGNOSTIC_TAGS_FROZEN",
+      "context": {
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "ode.system_definition_object",
+          "ode.initial_value_specification",
+          "ode.step_trace_record",
+          "ode.result_archive"
+        ]
+      },
+      "message": "teaching sample uses the shared runtime diagnostic tags and error model",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_SAMPLE_READY",
+      "context": {
+        "sample_id": "bvp_shooting_method_reproduction"
+      },
+      "message": "bvp shooting-method reproduction assets are ready for frozen-stage validation",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_REFERENCE_SCOPE",
+      "context": {
+        "reference_profile": "sundials_result_interpretation_threshold"
+      },
+      "message": "research reproduction uses sundials only as an interpretation threshold reference",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_SAMPLE_READY",
+      "context": {
+        "sample_id": "industrial_operating_condition_regression_pack"
+      },
+      "message": "industrial operating-condition regression pack is ready for frozen-stage validation",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_EVENT_RULES_FROZEN",
+      "context": {
+        "event_rule_names": [
+          "temperature_trip",
+          "settling_window"
+        ]
+      },
+      "message": "industrial regression pack freezes event-rule loading and terminal event interpretation",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_BASELINE_FROZEN",
+      "context": {
+        "baseline_metric_count": 3
+      },
+      "message": "foundation-frozen cpu baseline is ready for long-horizon regression and promotion comparisons",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_ACCEPTANCE_FUNCTIONAL_OBJECTS",
+      "context": {
+        "covered_objects": [
+          "initial_value_specification",
+          "result_archive",
+          "step_trace_record",
+          "system_definition_object"
+        ],
+        "error_control_profile_count": 3,
+        "event_rule_contract_count": 4,
+        "parameter_binding_count": 7,
+        "required_objects": [
+          "system_definition_object",
+          "initial_value_specification",
+          "step_trace_record",
+          "result_archive"
+        ]
+      },
+      "message": "formal frozen objects cover the full ODE IVP foundation object set",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_ACCEPTANCE_WORKFLOWS",
+      "context": {
+        "solver_error_control_workflows": [
+          "teaching_example_delivery",
+          "shooting_method_reproduction",
+          "event_rule_loading"
+        ],
+        "workflow_ids": [
+          "event_rule_loading",
+          "shooting_method_reproduction",
+          "solver_selection_and_error_control",
+          "system_modeling_and_initial_value_confirmation",
+          "teaching_example_delivery"
+        ]
+      },
+      "message": "system modeling, event loading, and solver selection workflows are all frozen",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_ACCEPTANCE_BACKFLOW",
+      "context": {
+        "backflow_contract_asset": "documentation/foundation_backflow_contract.json",
+        "backflow_targets": [
+          "document_02.shared_dynamics_object_contracts",
+          "document_02.shared_runtime_diagnostic_contracts",
+          "document_02.shared_workflow_templates",
+          "document_02.shared_benchmark_profiles"
+        ],
+        "ready_reuse_point_ids": [
+          "shared_ode_system_definition_contract",
+          "shared_ode_runtime_diagnostic_contract",
+          "shared_ode_workflow_template_pack",
+          "shared_ode_foundation_baseline_profile"
+        ],
+        "reuse_point_ids": [
+          "shared_ode_system_definition_contract",
+          "shared_ode_runtime_diagnostic_contract",
+          "shared_ode_workflow_template_pack",
+          "shared_ode_foundation_baseline_profile"
+        ]
+      },
+      "message": "shared reuse points and document-02 backflow targets are closed for formal ODE objects, diagnostics, templates, and baselines",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_ACCEPTANCE_NUMERICS",
+      "context": {
+        "shooting_error": 3.844646823125686e-11,
+        "teaching_error": 4.842981571329119e-11
+      },
+      "message": "teaching and shooting-method samples satisfy the frozen numerical-stability threshold",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_ACCEPTANCE_PERFORMANCE",
+      "context": {
+        "baseline_metric_ids": [
+          "parameter_scan_cases_per_second",
+          "state_steps_per_second",
+          "stiff_step_updates_per_second"
+        ]
+      },
+      "message": "foundation-frozen cpu baseline metrics are present and ready for long-horizon regression",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_SHARED_BACKFLOW_RULE_FROZEN",
+      "context": {
+        "backflow_target_count": 4,
+        "coverage_ratio": 1.0,
+        "reuse_point_count": 4
+      },
+      "message": "reusable ODE objects, diagnostics, templates, and benchmark baselines now have explicit document-02 writeback targets",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_SHARED_BACKFLOW_WORKSPACE_READY",
+      "context": {
+        "backflow_contract_asset": "documentation/foundation_backflow_contract.json",
+        "backflow_targets": 4,
+        "shared_reuse_points": 4
+      },
+      "message": "ode ivp workspace entry carries the shared-reuse writeback contract alongside the frozen object and sample assets",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_WORKSPACE_ENTRY_FROZEN",
+      "context": {
+        "acceptance_report_asset": "acceptance_report.json",
+        "acceptance_sample_count": 3,
+        "foundation_frozen_cpu_baseline_asset": "performance_profiles/foundation_frozen_cpu_baseline.json",
+        "project_entry": "hala.project.ode_ivp",
+        "scheduler_entry": "hala.scheduler.ode_ivp",
+        "workspace_entry": "hala.workspace.ode_ivp"
+      },
+      "message": "ode ivp workspace entry freezes desktop, scheduler, and project-space integration",
+      "severity": "info"
+    }
+  ],
+  "entry_id": "workspace_entry.ode_ivp",
+  "foundation_backflow_contract_asset": "documentation/foundation_backflow_contract.json",
+  "foundation_frozen_cpu_baseline": {
+    "asset_path": "performance_profiles/foundation_frozen_cpu_baseline",
+    "baseline_metrics": [
+      {
+        "device": "cpu.scalar",
+        "metric_id": "state_steps_per_second",
+        "solver_name": "dopri5",
+        "unit": "steps_per_second",
+        "value": 1050000.0,
+        "workflow_id": "solver_selection_and_error_control"
+      },
+      {
+        "device": "cpu.scalar",
+        "metric_id": "stiff_step_updates_per_second",
+        "solver_name": "bdf",
+        "unit": "steps_per_second",
+        "value": 420000.0,
+        "workflow_id": "event_rule_loading"
+      },
+      {
+        "device": "cpu.scalar",
+        "metric_id": "parameter_scan_cases_per_second",
+        "solver_name": "multi_run_baseline",
+        "unit": "cases_per_second",
+        "value": 180.0,
+        "workflow_id": "solver_selection_and_error_control"
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_ODE_BASELINE_FROZEN",
+        "context": {
+          "baseline_metric_count": 3
+        },
+        "message": "foundation-frozen cpu baseline is ready for long-horizon regression and promotion comparisons",
+        "severity": "info"
+      }
+    ],
+    "packet": "P1-ODE-CPU-BASELINE-001",
+    "reference_profile": "simulink_solver_capability_threshold",
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "stage": "foundation_frozen"
+  },
+  "foundation_frozen_cpu_baseline_asset": "performance_profiles/foundation_frozen_cpu_baseline.json",
+  "foundation_packet": {
+    "acceptance_gates": [
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "dynamics_result_object_pack/system_definition_object",
+          "time_advance_event_cache_pack/initial_value_specification",
+          "time_advance_event_cache_pack/step_trace_record",
+          "dynamics_result_object_pack/result_archive"
+        ],
+        "gate_id": "functional_object_coverage",
+        "metric_id": "formal_object_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "system_modeling_and_initial_value_confirmation",
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ],
+        "gate_id": "workflow_coverage",
+        "metric_id": "required_workflow_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "documentation/foundation_backflow_contract",
+          "foundation_packet.json"
+        ],
+        "gate_id": "shared_foundation_backflow_closure",
+        "metric_id": "shared_reuse_backflow_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "teaching_samples/ivp_teaching_sample",
+          "research_samples/bvp_shooting_method_reproduction"
+        ],
+        "gate_id": "teaching_and_reproduction_error",
+        "metric_id": "max_relative_error",
+        "threshold": 1e-06,
+        "unit": "relative_error"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "performance_ceiling",
+        "evidence_assets": [
+          "regression_samples/industrial_operating_condition_regression_pack",
+          "performance_profiles/foundation_frozen_cpu_baseline"
+        ],
+        "gate_id": "frozen_baseline_throughput",
+        "metric_id": "normalized_throughput_to_frozen_baseline",
+        "threshold": 1.0,
+        "unit": "baseline_ratio"
+      }
+    ],
+    "backflow_contract_asset": "documentation/foundation_backflow_contract.json",
+    "capability_contracts": [
+      {
+        "capability_id": "formal_system_definition_object",
+        "commitment": "public_mainline",
+        "promotion_rule": "system_definition_object_schema_frozen_with_parameter_and_event_rule_contracts_and_runtime_aligned",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "system_modeling_and_initial_value_confirmation",
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "formal_initial_value_specification",
+        "commitment": "public_mainline",
+        "promotion_rule": "initial_value_contract_uses_shared_error_model_and_formal_source_tags",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "system_modeling_and_initial_value_confirmation",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "formal_step_trace_record",
+        "commitment": "public_mainline",
+        "promotion_rule": "step_trace_record_is_event_cache_ready_error_control_stable_and_workspace_stable",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "formal_result_archive",
+        "commitment": "public_mainline",
+        "promotion_rule": "result_archive_enters_workspace_scheduler_and_project_space_without_bridge_scripts",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "solver_selection_and_error_control",
+          "teaching_example_delivery",
+          "shooting_method_reproduction"
+        ]
+      },
+      {
+        "capability_id": "formal_dynamics_result_object_pack",
+        "commitment": "public_mainline",
+        "promotion_rule": "formal_objects_are_packaged_under_dynamics_result_object_pack",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "system_modeling_and_initial_value_confirmation",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "formal_time_advance_event_cache_pack",
+        "commitment": "public_mainline",
+        "promotion_rule": "initial_values_step_traces_and_event_audit_reports_are_packaged_under_time_advance_event_cache_pack",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "formal_acceptance_sample_pack",
+        "commitment": "public_mainline",
+        "promotion_rule": "teaching_research_and_regression_samples_pass_quantified_acceptance_gates",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "formal_industrial_operating_condition_regression_pack",
+        "commitment": "public_mainline",
+        "promotion_rule": "industrial_regression_pack_is_part_of_long_horizon_foundation_regression",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "formal_ode_ivp_workspace_entry",
+        "commitment": "public_mainline",
+        "promotion_rule": "workspace_scheduler_project_entry_is_registered_with_formal_assets",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "system_modeling_and_initial_value_confirmation",
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "workflow_system_modeling_and_initial_value_confirmation",
+        "commitment": "public_mainline",
+        "promotion_rule": "system_definition_object_and_initial_value_specification_are_frozen",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "system_modeling_and_initial_value_confirmation"
+        ]
+      },
+      {
+        "capability_id": "workflow_event_rule_loading",
+        "commitment": "public_mainline",
+        "promotion_rule": "event_rule_loading_uses_formal_step_trace_record_and_shared_diagnostic_tags",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "event_rule_loading"
+        ]
+      },
+      {
+        "capability_id": "workflow_solver_selection_and_error_control",
+        "commitment": "public_mainline",
+        "promotion_rule": "solver_selection_error_control_and_result_archive_share_the_same_acceptance_gates",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "workflow_teaching_example_delivery",
+        "commitment": "public_mainline",
+        "promotion_rule": "teaching_example_delivery_reuses_the_frozen_result_archive_without_private_exports",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "teaching_example_delivery"
+        ]
+      },
+      {
+        "capability_id": "workflow_shooting_method_reproduction",
+        "commitment": "public_mainline",
+        "promotion_rule": "shooting_method_reproduction_reads_the_same_result_archive_contract_as_mainline_delivery",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "shooting_method_reproduction"
+        ]
+      },
+      {
+        "capability_id": "matlab_ode_suite_migration_reference",
+        "commitment": "internal_validation",
+        "promotion_rule": "matlab_reference_is_removed_from_public_workflows",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "simulink_solver_capability_baseline",
+        "commitment": "internal_validation",
+        "promotion_rule": "self_hosted_solver_capability_floor_matches_reference_thresholds",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "sundials_result_interpretation_baseline",
+        "commitment": "internal_validation",
+        "promotion_rule": "result_archive_interpretation_is_stable_without_external_replay",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "foundation_frozen_cpu_baseline_profile",
+        "commitment": "internal_validation",
+        "promotion_rule": "cpu_baseline_is_linked_to_long_horizon_regression_and_workspace_reviews",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "avx2_batch_stepping_evaluation",
+        "commitment": "internal_validation",
+        "promotion_rule": "avx2_lane_beats_frozen_baseline_in_user_visible_batched_ivp_runs",
+        "promotion_stage": "performance_closure",
+        "workflows": [
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "avx512_jacobian_error_control_evaluation",
+        "commitment": "internal_validation",
+        "promotion_rule": "avx512_lane_beats_frozen_baseline_for_stiff_jacobian_workloads",
+        "promotion_stage": "performance_closure",
+        "workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "cuda_parameter_sweep_evaluation",
+        "commitment": "internal_validation",
+        "promotion_rule": "cuda_lane_improves_parameter_scan_workflows_without_breaking_formal_object_paths",
+        "promotion_stage": "performance_closure",
+        "workflows": [
+          "solver_selection_and_error_control"
+        ]
+      },
+      {
+        "capability_id": "external_bridge_exit_plan",
+        "commitment": "internal_validation",
+        "promotion_rule": "all_public_assets_load_without_ad_hoc_external_bridges",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ]
+      }
+    ],
+    "diagnostic_tags": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "ode.system_definition_object",
+      "ode.initial_value_specification",
+      "ode.step_trace_record",
+      "ode.result_archive"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_ODE_CTYPES_ACTIVE",
+        "context": {
+          "backend": "c_ctypes"
+        },
+        "message": "ode surface is dispatching through the ctypes native bridge",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ODE_FOUNDATION_FROZEN",
+        "context": {
+          "runtime_alignment": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "memory.object_pool",
+            "array.tensor_sparse_container",
+            "numeric.special_function_core"
+          ]
+        },
+        "message": "ode ivp foundation contracts are aligned with runtime, memory, and array baselines",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ODE_EXTERNAL_BRIDGE_SCOPED",
+        "context": {
+          "reference_profiles": [
+            "matlab_ode_suite_workflow_reference",
+            "simulink_solver_capability_threshold",
+            "sundials_result_interpretation_threshold"
+          ]
+        },
+        "message": "matlab ode suite, simulink, and sundials are restricted to migration, threshold, and interpretation references during foundation frozen",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ODE_CAPABILITY_CONTRACTS_FROZEN",
+        "context": {
+          "capability_contracts": 22,
+          "internal_validation_capabilities": 8,
+          "public_capabilities": 14
+        },
+        "message": "public and internal-validation capabilities are frozen with explicit promotion stages",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ODE_WORKFLOW_RELATIONS_FROZEN",
+        "context": {
+          "workflow_bindings": 5
+        },
+        "message": "system modeling, event loading, and solver-selection workflows are bound to formal ODE IVP objects",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ODE_OBJECT_SEMANTICS_FROZEN",
+        "context": {
+          "error_control_profiles": 3,
+          "event_rule_contracts": 4,
+          "parameter_bindings": 7
+        },
+        "message": "formal ODE objects now freeze parameter bindings, event-rule contracts, and error-control profiles inside the public sample assets",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ODE_SHARED_BACKFLOW_FROZEN",
+        "context": {
+          "backflow_contract_asset": "documentation/foundation_backflow_contract.json",
+          "backflow_targets": 4,
+          "shared_reuse_points": 4
+        },
+        "message": "shared reuse points and document-02 backflow targets are frozen for reusable ODE objects, diagnostics, templates, and baseline profiles",
+        "severity": "info"
+      }
+    ],
+    "external_bridges": [
+      {
+        "bridge_id": "matlab_workflow_reference_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "all public workflows pass frozen acceptance gates using hala-owned assets and runtime diagnostics without MATLAB replay",
+        "replacement_plan": "replace reference-only comparisons with self-hosted regression assets under dynamics_result_object_pack and regression_samples/industrial_operating_condition_regression_pack before first_usable_capability",
+        "scope": "workflow comparison, migration wording, and acceptance-sample alignment only",
+        "upstream": "MATLAB ODE Suite"
+      },
+      {
+        "bridge_id": "sundials_result_interpretation_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "result_archive and diagnostic tags explain stiff and evented runs without external solver replay",
+        "replacement_plan": "retain numeric thresholds but migrate result packaging, event archives, and workspace integration to hala_ode during cross_module_coordination",
+        "scope": "stiff-solver interpretation thresholds and diagnostic wording calibration",
+        "upstream": "SUNDIALS"
+      },
+      {
+        "bridge_id": "temporary_reference_format_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "formal object packs load all required teaching, regression, and research assets without ad-hoc bridge scripts",
+        "replacement_plan": "promote imported baselines into dynamics_result_object_pack and time_advance_event_cache_pack before first_usable_capability",
+        "scope": "one-way ingestion of legacy teaching and regression baselines during foundation_frozen",
+        "upstream": "reference_csv_json_import"
+      }
+    ],
+    "formal_asset_packs": [
+      {
+        "asset_path": "dynamics_result_object_pack",
+        "commitment": "public_mainline",
+        "contained_assets": [
+          "dynamics_result_object_pack/system_definition_object",
+          "dynamics_result_object_pack/result_archive"
+        ],
+        "display_name": "Dynamics Result Object Pack",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "pack_id": "dynamics_result_object_pack",
+        "reuse_workflows": [
+          "system_modeling_and_initial_value_confirmation",
+          "solver_selection_and_error_control"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ode.foundation.v1"
+      },
+      {
+        "asset_path": "time_advance_event_cache_pack",
+        "commitment": "public_mainline",
+        "contained_assets": [
+          "time_advance_event_cache_pack/initial_value_specification",
+          "time_advance_event_cache_pack/step_trace_record",
+          "time_advance_event_cache_pack/event_audit_report"
+        ],
+        "display_name": "Time Advance And Event Cache Pack",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "pack_id": "time_advance_event_cache_pack",
+        "reuse_workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ode.foundation.v1"
+      },
+      {
+        "asset_path": "regression_samples/industrial_operating_condition_regression_pack",
+        "commitment": "public_mainline",
+        "contained_assets": [
+          "regression_samples/industrial_operating_condition_regression_pack",
+          "performance_profiles/foundation_frozen_cpu_baseline"
+        ],
+        "display_name": "Industrial Operating Condition And Regression Sample Pack",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "pack_id": "industrial_operating_condition_regression_pack",
+        "reuse_workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ode.foundation.v1"
+      }
+    ],
+    "formal_objects": [
+      {
+        "asset_path": "dynamics_result_object_pack/system_definition_object",
+        "commitment": "public_mainline",
+        "display_name": "System Definition Object",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "system_definition_object",
+        "required_by_workflows": [
+          "system_modeling_and_initial_value_confirmation",
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ode.foundation.v1"
+      },
+      {
+        "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+        "commitment": "public_mainline",
+        "display_name": "Initial Value Specification",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "initial_value_specification",
+        "required_by_workflows": [
+          "system_modeling_and_initial_value_confirmation",
+          "solver_selection_and_error_control"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ode.foundation.v1"
+      },
+      {
+        "asset_path": "time_advance_event_cache_pack/step_trace_record",
+        "commitment": "public_mainline",
+        "display_name": "Step Trace Record",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "step_trace_record",
+        "required_by_workflows": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ode.foundation.v1"
+      },
+      {
+        "asset_path": "dynamics_result_object_pack/result_archive",
+        "commitment": "public_mainline",
+        "display_name": "Result Archive",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "result_archive",
+        "required_by_workflows": [
+          "solver_selection_and_error_control",
+          "teaching_example_delivery",
+          "shooting_method_reproduction"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ode.foundation.v1"
+      }
+    ],
+    "foundation_backflow_targets": [
+      "document_02.shared_dynamics_object_contracts",
+      "document_02.shared_runtime_diagnostic_contracts",
+      "document_02.shared_workflow_templates",
+      "document_02.shared_benchmark_profiles"
+    ],
+    "frozen_objects": [
+      "system_definition_object",
+      "initial_value_specification",
+      "step_trace_record",
+      "result_archive"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "internal_validation_capabilities": [
+      "matlab_ode_suite_migration_reference",
+      "simulink_solver_capability_baseline",
+      "sundials_result_interpretation_baseline",
+      "foundation_frozen_cpu_baseline_profile",
+      "avx2_batch_stepping_evaluation",
+      "avx512_jacobian_error_control_evaluation",
+      "cuda_parameter_sweep_evaluation",
+      "external_bridge_exit_plan"
+    ],
+    "internal_validation_only_capabilities": [
+      "matlab_ode_suite_migration_reference",
+      "simulink_solver_capability_baseline",
+      "sundials_result_interpretation_baseline",
+      "foundation_frozen_cpu_baseline_profile",
+      "avx2_batch_stepping_evaluation",
+      "avx512_jacobian_error_control_evaluation",
+      "cuda_parameter_sweep_evaluation",
+      "external_bridge_exit_plan"
+    ],
+    "packet": "P1-ODE-FOUNDATION-001",
+    "public_capabilities": [
+      "formal_system_definition_object",
+      "formal_initial_value_specification",
+      "formal_step_trace_record",
+      "formal_result_archive",
+      "formal_dynamics_result_object_pack",
+      "formal_time_advance_event_cache_pack",
+      "formal_acceptance_sample_pack",
+      "formal_industrial_operating_condition_regression_pack",
+      "formal_ode_ivp_workspace_entry",
+      "workflow_system_modeling_and_initial_value_confirmation",
+      "workflow_event_rule_loading",
+      "workflow_solver_selection_and_error_control",
+      "workflow_teaching_example_delivery",
+      "workflow_shooting_method_reproduction"
+    ],
+    "reference_profiles": [
+      "matlab_ode_suite_workflow_reference",
+      "simulink_solver_capability_threshold",
+      "sundials_result_interpretation_threshold"
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "shared_foundation_alignment": {
+      "allocator_and_object_pool": "memory.object_pool",
+      "array_tensor_sparse_container": "array.tensor_sparse_container",
+      "diagnostic_tags": "runtime.diagnostic_tags",
+      "numeric_special_core": "numeric.special_function_core",
+      "runtime_error_model": "runtime.error_model"
+    },
+    "shared_foundation_reuse_points": [
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "ode.system_definition_object"
+        ],
+        "foundation_asset": "dynamics_result_object_pack/system_definition_object",
+        "foundation_owner": "document_02.shared_object_register",
+        "purpose": "Write back the frozen system-definition carrier so system modeling, event-rule loading, and solver-selection workflows reuse one official ODE IVP object contract.",
+        "required_objects": [
+          "system_definition_object"
+        ],
+        "reuse_id": "shared_ode_system_definition_contract",
+        "reuse_kind": "formal_object",
+        "workflow_lanes": [
+          "system_modeling_and_initial_value_confirmation",
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ],
+        "writeback_target": "document_02.shared_dynamics_object_contracts"
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "ode.system_definition_object",
+          "ode.initial_value_specification",
+          "ode.step_trace_record",
+          "ode.result_archive"
+        ],
+        "foundation_asset": "runtime.diagnostic_tags",
+        "foundation_owner": "runtime.error_model",
+        "purpose": "Write back the shared runtime diagnostic tags and error-model bindings so result interpretation, invalid-input handling, and workspace freeze signaling never fork into a private ODE exception model.",
+        "required_objects": [
+          "system_definition_object",
+          "initial_value_specification",
+          "step_trace_record",
+          "result_archive"
+        ],
+        "reuse_id": "shared_ode_runtime_diagnostic_contract",
+        "reuse_kind": "diagnostic_contract",
+        "workflow_lanes": [
+          "system_modeling_and_initial_value_confirmation",
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ],
+        "writeback_target": "document_02.shared_runtime_diagnostic_contracts"
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "runtime.diagnostic_tags",
+          "ode.initial_value_specification",
+          "ode.step_trace_record",
+          "ode.result_archive"
+        ],
+        "foundation_asset": "teaching_samples/ivp_teaching_sample",
+        "foundation_owner": "document_02.shared_template_register",
+        "purpose": "Write back the frozen teaching, shooting-method, and industrial-event template family so repeated ODE IVP workflows start from one official asset path instead of ad hoc scripts.",
+        "required_objects": [
+          "initial_value_specification",
+          "step_trace_record",
+          "result_archive"
+        ],
+        "reuse_id": "shared_ode_workflow_template_pack",
+        "reuse_kind": "workflow_template",
+        "workflow_lanes": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ],
+        "writeback_target": "document_02.shared_workflow_templates"
+      },
+      {
+        "commitment": "public_mainline",
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "ode.step_trace_record",
+          "ode.result_archive"
+        ],
+        "foundation_asset": "performance_profiles/foundation_frozen_cpu_baseline",
+        "foundation_owner": "document_02.shared_benchmark_register",
+        "purpose": "Write back the frozen throughput floor and hardware-promotion evidence so event-heavy and solver-selection workloads reuse one benchmark baseline before any AVX2, AVX-512, or CUDA lane is promoted.",
+        "required_objects": [
+          "step_trace_record",
+          "result_archive"
+        ],
+        "reuse_id": "shared_ode_foundation_baseline_profile",
+        "reuse_kind": "benchmark_profile",
+        "workflow_lanes": [
+          "event_rule_loading",
+          "solver_selection_and_error_control"
+        ],
+        "writeback_target": "document_02.shared_benchmark_profiles"
+      }
+    ],
+    "stage": "foundation_frozen",
+    "stage_deliverables": [
+      {
+        "asset_path": "dynamics_result_object_pack",
+        "audience": [
+          "dynamics_algorithm_engineer",
+          "dynamics_application_researcher"
+        ],
+        "category": "function",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_function_contracts",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "performance_profiles/foundation_frozen_cpu_baseline",
+        "audience": [
+          "dynamics_algorithm_engineer"
+        ],
+        "category": "performance",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_performance_baseline",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "runtime.error_model",
+        "audience": [
+          "dynamics_algorithm_engineer",
+          "dynamics_application_researcher"
+        ],
+        "category": "diagnostics",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_diagnostic_contracts",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "acceptance_report.json",
+        "audience": [
+          "dynamics_algorithm_engineer",
+          "dynamics_application_researcher"
+        ],
+        "category": "diagnostics",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_acceptance_report",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "matlab_ode_suite_workflow_reference",
+        "audience": [
+          "dynamics_algorithm_engineer"
+        ],
+        "category": "documentation",
+        "commitment": "internal_validation",
+        "deliverable_id": "foundation_reference_documentation",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "foundation_packet.json",
+        "audience": [
+          "dynamics_algorithm_engineer",
+          "dynamics_application_researcher"
+        ],
+        "category": "documentation",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_packet_manifest",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "documentation/foundation_backflow_contract.json",
+        "audience": [
+          "dynamics_algorithm_engineer",
+          "dynamics_application_researcher"
+        ],
+        "category": "documentation",
+        "commitment": "public_mainline",
+        "deliverable_id": "shared_foundation_backflow_contract",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "workspace_entry.json",
+        "audience": [
+          "dynamics_algorithm_engineer",
+          "dynamics_application_researcher"
+        ],
+        "category": "integration",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_workspace_integration_entry",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "teaching_samples/ivp_teaching_sample",
+        "audience": [
+          "dynamics_algorithm_engineer",
+          "dynamics_application_researcher"
+        ],
+        "category": "templates",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_template_assets",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "research_samples/bvp_shooting_method_reproduction",
+        "audience": [
+          "dynamics_algorithm_engineer",
+          "dynamics_application_researcher"
+        ],
+        "category": "public_samples",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_public_samples",
+        "stage": "foundation_frozen"
+      }
+    ],
+    "surface_packet": {
+      "available_backends": {
+        "c_ctypes": true,
+        "c_pybind": true,
+        "rust": false,
+        "zig": false
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_ODE_CTYPES_ACTIVE",
+          "context": {
+            "backend": "c_ctypes"
+          },
+          "message": "ode surface is dispatching through the ctypes native bridge",
+          "severity": "info"
+        }
+      ],
+      "fallback_backend": "python",
+      "native_library_loaded": true,
+      "operations": [
+        "system_definition",
+        "initial_value_specification",
+        "event_rule_loading",
+        "solver_selection",
+        "error_control_configuration",
+        "step_trace_recording",
+        "result_archive",
+        "teaching_example_delivery",
+        "shooting_method_reproduction",
+        "acceptance_sample_pack",
+        "workspace_entry"
+      ],
+      "selected_backend": "c_ctypes",
+      "surface": "ode"
+    },
+    "template_assets": [
+      {
+        "asset_path": "teaching_samples/ivp_teaching_sample",
+        "commitment": "public_mainline",
+        "reference_profile": "matlab_ode_suite_workflow_reference",
+        "scenario": "ODE IVP teaching example",
+        "template_id": "ivp_teaching_sample",
+        "workflow_id": "teaching_example_delivery"
+      },
+      {
+        "asset_path": "research_samples/bvp_shooting_method_reproduction",
+        "commitment": "public_mainline",
+        "reference_profile": "sundials_result_interpretation_threshold",
+        "scenario": "BVP and shooting method reproduction",
+        "template_id": "shooting_method_reproduction",
+        "workflow_id": "shooting_method_reproduction"
+      },
+      {
+        "asset_path": "regression_samples/industrial_operating_condition_regression_pack",
+        "commitment": "public_mainline",
+        "reference_profile": "simulink_solver_capability_threshold",
+        "scenario": "Industrial operating condition regression pack",
+        "template_id": "industrial_regression_case_pack",
+        "workflow_id": "event_rule_loading"
+      },
+      {
+        "asset_path": "performance_profiles/hardware_promotion_evaluation",
+        "commitment": "internal_validation",
+        "reference_profile": "simulink_solver_capability_threshold",
+        "scenario": "AVX2 AVX512 CUDA promotion evaluation",
+        "template_id": "hardware_promotion_evaluation",
+        "workflow_id": "solver_selection_and_error_control"
+      }
+    ],
+    "version_semantics": "hala.ode.foundation.v1",
+    "workflow_service_bindings": [
+      {
+        "commitment": "public_mainline",
+        "entrypoints": [
+          "system_definition_object",
+          "initial_value_specification"
+        ],
+        "relation_notes": [
+          "formal_system_definition_object_is_the_primary_modeling_entry",
+          "initial_value_specification_carries_formal_source_and_consistency_semantics",
+          "parameter_bindings_freeze_the_formal_parameter_scope_for_mainline_workflows"
+        ],
+        "workflow_id": "system_modeling_and_initial_value_confirmation"
+      },
+      {
+        "commitment": "public_mainline",
+        "entrypoints": [
+          "system_definition_object",
+          "initial_value_specification",
+          "step_trace_record"
+        ],
+        "relation_notes": [
+          "event_rules_use_shared_runtime_diagnostic_tags",
+          "terminal_and_nonterminal_events_flow_through_time_advance_event_cache_pack",
+          "event_rule_contracts_freeze_direction_terminal_and_enablement_semantics"
+        ],
+        "workflow_id": "event_rule_loading"
+      },
+      {
+        "commitment": "public_mainline",
+        "entrypoints": [
+          "system_definition_object",
+          "initial_value_specification",
+          "step_trace_record",
+          "result_archive"
+        ],
+        "relation_notes": [
+          "matlab_ode_suite_only_informs_workflow_wording_and_migration_checks",
+          "result_archive_interpretation_uses_runtime_error_model_and_reference_thresholds",
+          "error_control_profile_freezes_tolerance_step_bound_and_controller_semantics"
+        ],
+        "workflow_id": "solver_selection_and_error_control"
+      },
+      {
+        "commitment": "public_mainline",
+        "entrypoints": [
+          "result_archive"
+        ],
+        "relation_notes": [
+          "teaching_example_delivery_reads_the_same_result_archive_shape_emitted_by_mainline_solves",
+          "workspace_records_emit_dynamics_result_object_pack_and_time_advance_event_cache_pack_without_private_repacking",
+          "matlab_reference_wording_stays_attached_to_the_public_teaching_delivery_path"
+        ],
+        "workflow_id": "teaching_example_delivery"
+      },
+      {
+        "commitment": "public_mainline",
+        "entrypoints": [
+          "result_archive"
+        ],
+        "relation_notes": [
+          "shooting_method_reproduction_reuses_the_result_archive_contract_for_public_bvp_delivery",
+          "workspace_records_emit_the_same_pack_boundary_for_research_reproduction_assets",
+          "sundials_result_interpretation_threshold_stays_bound_to_the_reproduction_delivery_lane"
+        ],
+        "workflow_id": "shooting_method_reproduction"
+      }
+    ],
+    "workflows": [
+      {
+        "commitment": "public_mainline",
+        "display_name": "System Modeling And Initial Value Confirmation",
+        "outputs": [
+          "system_definition_object",
+          "initial_value_specification"
+        ],
+        "required_objects": [
+          "system_definition_object",
+          "initial_value_specification"
+        ],
+        "workflow_id": "system_modeling_and_initial_value_confirmation"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Event Rule Loading",
+        "outputs": [
+          "step_trace_record"
+        ],
+        "required_objects": [
+          "system_definition_object",
+          "initial_value_specification",
+          "step_trace_record"
+        ],
+        "workflow_id": "event_rule_loading"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Solver Selection And Error Control",
+        "outputs": [
+          "result_archive"
+        ],
+        "required_objects": [
+          "system_definition_object",
+          "initial_value_specification",
+          "step_trace_record",
+          "result_archive"
+        ],
+        "workflow_id": "solver_selection_and_error_control"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Teaching Example Delivery",
+        "outputs": [
+          "result_archive"
+        ],
+        "required_objects": [
+          "result_archive"
+        ],
+        "workflow_id": "teaching_example_delivery"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Shooting Method Reproduction",
+        "outputs": [
+          "result_archive"
+        ],
+        "required_objects": [
+          "result_archive"
+        ],
+        "workflow_id": "shooting_method_reproduction"
+      }
+    ]
+  },
+  "foundation_packet_asset": "foundation_packet.json",
+  "frozen_objects": [
+    "system_definition_object",
+    "initial_value_specification",
+    "step_trace_record",
+    "result_archive"
+  ],
+  "hardware_promotion_evaluation": {
+    "asset_path": "performance_profiles/hardware_promotion_evaluation",
+    "exit_rule": "promotion remains internal validation until throughput gains survive long-horizon regression, event-heavy workloads, and end-user workflow review",
+    "packet": "P1-ODE-HARDWARE-EVAL-001",
+    "promotion_candidates": [
+      {
+        "baseline_metric_id": "state_steps_per_second",
+        "baseline_value": 1050000.0,
+        "candidate_value": 1420000.0,
+        "lane": "avx2_batch_stepping",
+        "promotion_condition": "candidate_value >= 1.25 * baseline_value",
+        "user_visible_gain_required": true,
+        "user_workflow": "solver_selection_and_error_control"
+      },
+      {
+        "baseline_metric_id": "stiff_step_updates_per_second",
+        "baseline_value": 420000.0,
+        "candidate_value": 570000.0,
+        "lane": "avx512_jacobian_error_control",
+        "promotion_condition": "candidate_value >= 1.25 * baseline_value",
+        "user_visible_gain_required": true,
+        "user_workflow": "event_rule_loading"
+      },
+      {
+        "baseline_metric_id": "parameter_scan_cases_per_second",
+        "baseline_value": 180.0,
+        "candidate_value": 840.0,
+        "lane": "cuda_parameter_sweep",
+        "promotion_condition": "candidate_value >= 3.00 * baseline_value",
+        "user_visible_gain_required": true,
+        "user_workflow": "solver_selection_and_error_control"
+      }
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "stage": "foundation_frozen"
+  },
+  "hardware_promotion_evaluation_asset": "performance_profiles/hardware_promotion_evaluation.json",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "internal_validation_only_capabilities": [
+    "matlab_ode_suite_migration_reference",
+    "simulink_solver_capability_baseline",
+    "sundials_result_interpretation_baseline",
+    "foundation_frozen_cpu_baseline_profile",
+    "avx2_batch_stepping_evaluation",
+    "avx512_jacobian_error_control_evaluation",
+    "cuda_parameter_sweep_evaluation",
+    "external_bridge_exit_plan"
+  ],
+  "packet": "P1-ODE-WORKSPACE-001",
+  "project_entry": "hala.project.ode_ivp",
+  "public_capabilities": [
+    "formal_system_definition_object",
+    "formal_initial_value_specification",
+    "formal_step_trace_record",
+    "formal_result_archive",
+    "formal_dynamics_result_object_pack",
+    "formal_time_advance_event_cache_pack",
+    "formal_acceptance_sample_pack",
+    "formal_industrial_operating_condition_regression_pack",
+    "formal_ode_ivp_workspace_entry",
+    "workflow_system_modeling_and_initial_value_confirmation",
+    "workflow_event_rule_loading",
+    "workflow_solver_selection_and_error_control",
+    "workflow_teaching_example_delivery",
+    "workflow_shooting_method_reproduction"
+  ],
+  "scheduler_entry": "hala.scheduler.ode_ivp",
+  "schema_version": 1,
+  "version_tag": "hala.ode.foundation.v1",
+  "workspace_entry": "hala.workspace.ode_ivp"
+}

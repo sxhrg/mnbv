@@ -1,0 +1,124 @@
+{
+  "asset_path": "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+  "category": "hardware_promotion_plan",
+  "commitment": "internal_validation",
+  "diagnostics": [
+    {
+      "code": "HALA_FEM_FOUNDATION_DOCUMENT_FROZEN",
+      "context": {
+        "asset_path": "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+        "category": "hardware_promotion_plan",
+        "document_id": "hardware_promotion_plan.weak_form_variational_framework"
+      },
+      "message": "foundation-freeze document asset has been formalized for stable reuse",
+      "severity": "info"
+    }
+  ],
+  "display_name": "Weak Form Hardware Promotion Plan",
+  "document_id": "hardware_promotion_plan.weak_form_variational_framework",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [
+    "ansys_mechanical_capability_threshold"
+  ],
+  "related_capabilities": [
+    "avx2_element_integration_batch_evaluation",
+    "avx512_assembly_and_sparse_solver_evaluation",
+    "cuda_element_integration_and_postprocess_evaluation"
+  ],
+  "required_assets": [
+    "rsrc/hala-fem/assets/variational_performance_baseline.json",
+    "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+    "multiphysics_regression_sample_pack/acceptance_report"
+  ],
+  "schema_version": 1,
+  "sections": {
+    "baseline_lane": "python_dense_reference",
+    "candidate_lanes": [
+      {
+        "capability_id": "avx2_element_integration_batch_evaluation",
+        "hardware_lane": "avx2_element_integration_batch",
+        "must_preserve_metrics": [
+          "solver_residual_ratio",
+          "reference_error_ratio",
+          "peak_storage_bytes_per_dof"
+        ],
+        "target_stage": "performance_closure"
+      },
+      {
+        "capability_id": "avx512_assembly_and_sparse_solver_evaluation",
+        "hardware_lane": "avx512_assembly_sparse_batch",
+        "must_preserve_metrics": [
+          "solver_residual_ratio",
+          "reference_error_ratio",
+          "peak_storage_bytes_per_dof"
+        ],
+        "target_stage": "performance_closure"
+      },
+      {
+        "capability_id": "cuda_element_integration_and_postprocess_evaluation",
+        "hardware_lane": "cuda_element_integration_postprocess",
+        "must_preserve_metrics": [
+          "solver_residual_ratio",
+          "reference_error_ratio"
+        ],
+        "target_stage": "performance_closure"
+      }
+    ],
+    "evaluation_samples": [
+      "fem_variational_teaching_example",
+      "fem_variational_research_patch_test"
+    ],
+    "promotion_policy": {
+      "shared_runtime_gate": "hardware work may not introduce a private error model, private cache policy, or private tensor/sparse operator outlet",
+      "user_experience_gate": "promote a hardware lane only when the observed gain changes user-facing turnaround time"
+    },
+    "promotion_rules": [
+      {
+        "capability_id": "avx2_element_integration_batch_evaluation",
+        "condition": "the AVX2 lane demonstrates a user-visible throughput improvement on public regression samples without regressing solver_residual_ratio, reference_error_ratio, or diagnostic reuse",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "promote_public_mainline",
+        "target_stage": "performance_closure"
+      },
+      {
+        "capability_id": "avx512_assembly_and_sparse_solver_evaluation",
+        "condition": "the AVX-512 lane improves end-to-end assembly and sparse solve latency on public workflows while preserving shared runtime diagnostics and peak_storage_bytes_per_dof gates",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "promote_public_mainline",
+        "target_stage": "performance_closure"
+      },
+      {
+        "capability_id": "cuda_element_integration_and_postprocess_evaluation",
+        "condition": "the CUDA lane improves public element-integration or postprocess workloads enough to change user-facing turnaround time and its outputs remain numerically aligned with the Python reference lane",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "pde_fem_result_object_pack/result_object_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "promote_public_mainline",
+        "target_stage": "performance_closure"
+      }
+    ]
+  },
+  "stage": "foundation_freeze",
+  "summary": "Freezes the evidence path, no-regression metrics, and stage gate that AVX2, AVX-512, and CUDA acceleration work must pass before becoming a public commitment.",
+  "version_tag": "hala.fem.variational.v1",
+  "workflow_lanes": [
+    "discretization_strategy_and_solver_configuration"
+  ]
+}

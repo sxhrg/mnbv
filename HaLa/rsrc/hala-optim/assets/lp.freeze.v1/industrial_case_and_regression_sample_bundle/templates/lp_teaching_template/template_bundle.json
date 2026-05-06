@@ -1,0 +1,80 @@
+{
+  "acceptance_dimensions": [
+    "functional_completeness",
+    "numerical_stability",
+    "performance_ceiling"
+  ],
+  "asset_path": "industrial_case_and_regression_sample_bundle/templates/lp_teaching_template",
+  "audience": [
+    "optimization_solver_algorithm_engineer",
+    "optimization_solver_application_researcher"
+  ],
+  "commitment": "public_mainline",
+  "default_solver_profile": {
+    "commitment": "public_mainline",
+    "diagnostics": [],
+    "hardware_track": [
+      "scalar_frozen_path",
+      "avx2_small_lp_qp_batch_candidate",
+      "avx512_dense_constraint_gradient_candidate",
+      "cuda_subproblem_parallel_candidate"
+    ],
+    "reason": "foundation-frozen public path uses a self-developed simplex core",
+    "reference_profile": "matlab_optimization_toolbox_workflow_reference",
+    "requested": "dual-simplex",
+    "resolved": "dual-simplex",
+    "stopping_profile": "simplex_tolerances"
+  },
+  "default_stop_criteria": {
+    "dual_tol": 1e-08,
+    "max_iter": 2000,
+    "objective_tol": 1e-10,
+    "primal_tol": 1e-08,
+    "time_limit_sec": 0.0
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_LP_TEMPLATE_PUBLIC",
+      "context": {
+        "template_id": "lp_teaching_template"
+      },
+      "message": "LP teaching template is a public mainline asset for object modeling and boundary confirmation",
+      "severity": "info"
+    }
+  ],
+  "frozen_object_bindings": [
+    "lp_model_object",
+    "constraint_matrix_archive",
+    "basis_record",
+    "optimality_report"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "model_blueprint": {
+    "deliverables": [
+      "lp_model_object",
+      "constraint_matrix_archive",
+      "result_object_bundle",
+      "solve_log_cache_bundle"
+    ],
+    "editable_sections": [
+      "objective",
+      "constraint_matrix_archive",
+      "constraint_bounds",
+      "variable_bounds"
+    ],
+    "problem_class": "linear_programming",
+    "seed_sample": "lp_teaching_sample"
+  },
+  "packet": "P1-LP-SAMPLE-001",
+  "reference_profile": "matlab_optimization_toolbox_workflow_reference",
+  "scenario": "linear programming teaching sample",
+  "schema_version": "lp.freeze.v1",
+  "stage": "foundation_frozen",
+  "template_id": "lp_teaching_template",
+  "version_tag": "hala.optim.lp.freeze.v1",
+  "workflow_id": "optimization_object_modeling_and_constraint_boundary_confirmation"
+}

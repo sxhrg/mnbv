@@ -1,0 +1,30 @@
+{
+  "object_type": "hala.bio_sequence_binary_bridge_fixtures",
+  "version": "1.0.0-foundation-freeze",
+  "fixtures": [
+    {
+      "fixture_id": "fixture.raw_bam_header_bridge_internal",
+      "format": "bam",
+      "encoding": "hex",
+      "payload_hex": "42414D014700000040484409564E3A312E3609534F3A636F6F7264696E6174650A40535109534E3A63687231094C4E3A313030300A4052470949443A72675F686730303209534D3A48473030320A0001000000050000006368723100E8030000"
+    },
+    {
+      "fixture_id": "fixture.raw_cram_header_bridge_internal",
+      "format": "cram",
+      "encoding": "hex",
+      "payload_hex": "4352414D0300ABABABABABABABABABABABABABABABABABABABAB"
+    },
+    {
+      "fixture_id": "fixture.raw_bcf_bridge_internal",
+      "format": "bcf",
+      "encoding": "hex",
+      "payload_hex": "424346020252000000232366696C65666F726D61743D56434676342E330A2323736F757263653D48614C6142696F556E69740A234348524F4D09504F530949440952454609414C54095155414C0946494C54455209494E464F0A000000000000000000"
+    },
+    {
+      "fixture_id": "fixture.raw_gzip_index_bridge_internal",
+      "format": "gzip_index",
+      "encoding": "hex",
+      "payload_hex": "01000000000000007B00000000000000C801000000000000"
+    }
+  ]
+}

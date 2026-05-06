@@ -1,0 +1,34 @@
+{
+  "profile_id": "signal_serialization_baseline",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.signal.representation.v1",
+  "schema_version": 1,
+  "scenario": "deterministic signal metadata serialization baseline",
+  "workflow_id": "algorithm_selection_and_chain_configuration",
+  "case_ids": [
+    "signal_teaching_sine_8k",
+    "signal_research_multitone_fft",
+    "signal_nonuniform_sensor_jitter",
+    "signal_audio_comm_bpsk_burst"
+  ],
+  "average_serialized_metadata_bytes": 27194.75,
+  "max_serialized_metadata_bytes": 31301.0,
+  "byte_budget": 32768.0,
+  "serialized_metadata_baseline_ratio": 1.0468675122200568,
+  "hardware_evaluation_lanes": [
+    "avx2_fir_iir_batch_evaluation",
+    "avx512_fft_array_batch_evaluation",
+    "cuda_spectrum_radar_batch_evaluation"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_SIGNAL_SERIALIZATION_BASELINE_READY",
+      "severity": "info",
+      "message": "signal metadata serialization baseline is frozen as a deterministic byte-budget profile",
+      "context": {
+        "max_serialized_metadata_bytes": 31301.0,
+        "byte_budget": 32768.0
+      }
+    }
+  ]
+}

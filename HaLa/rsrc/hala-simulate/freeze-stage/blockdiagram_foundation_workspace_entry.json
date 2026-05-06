@@ -1,0 +1,1913 @@
+{
+  "entry_id": "workspace_entry.simulate.blockdiagram.foundation",
+  "foundation_packet": {
+    "packet": "P1-SIMULATE-BLOCKDIAGRAM-FOUNDATION-001",
+    "version_semantics": "hala.simulate.blockdiagram.foundation.v1",
+    "stage": "foundation_freeze",
+    "frozen_objects": [
+      "block_diagram_object",
+      "connection_topology_table",
+      "layout_record",
+      "semantic_card"
+    ],
+    "surface_packet": {
+      "surface": "simulate_blockdiagram",
+      "selected_backend": "c_ctypes",
+      "fallback_backend": "python",
+      "native_library_loaded": true,
+      "available_backends": {
+        "c_ctypes": true,
+        "c_pybind": true,
+        "rust": false,
+        "zig": false
+      },
+      "operations": [
+        "hala_blockdiagram_foundation_packet",
+        "hala_blockdiagram_acceptance_suite",
+        "hala_blockdiagram_run_acceptance_case",
+        "hala_blockdiagram_native_self_check",
+        "hala_blockdiagram_teaching_sample_package",
+        "hala_blockdiagram_research_sample_package",
+        "hala_blockdiagram_load_foundation_freeze",
+        "hala_blockdiagram_load_foundation_packet",
+        "hala_blockdiagram_load_foundation_boundary",
+        "hala_blockdiagram_load_foundation_workspace_entry",
+        "hala_blockdiagram_load_acceptance_evaluation",
+        "hala_blockdiagram_load_package",
+        "hala_blockdiagram_load_block_diagram",
+        "hala_blockdiagram_load_formal_object",
+        "hala_blockdiagram_load_block_diagram_object",
+        "hala_blockdiagram_load_connection_topology_table",
+        "hala_blockdiagram_load_layout_record",
+        "hala_blockdiagram_load_semantic_card"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_SIMULATE_BLOCKDIAGRAM_CTYPES_ACTIVE",
+          "severity": "info",
+          "message": "simulate_blockdiagram surface is dispatching through the ctypes native bridge",
+          "context": {
+            "backend": "c_ctypes"
+          }
+        }
+      ]
+    },
+    "public_capabilities": [
+      "formal_block_diagram_object",
+      "formal_connection_topology_table",
+      "formal_layout_record",
+      "formal_semantic_card",
+      "formal_parameter_units_and_boundary_roles",
+      "builtin_block_package_loading",
+      "workflow_model_object_modeling_and_system_boundary_confirmation",
+      "workflow_asset_loading_and_component_configuration",
+      "workflow_solver_strategy_and_experiment_configuration",
+      "blockdiagram_foundation_packet",
+      "blockdiagram_acceptance_suite"
+    ],
+    "internal_validation_capabilities": [
+      "Simulink_workflow_reference",
+      "OpenModelica_capability_threshold_reference",
+      "Modelica_result_interpretation_reference",
+      "format_bridge_exit_plan",
+      "avx2_realtime_component_evaluation",
+      "avx512_batch_simulation_evaluation",
+      "cuda_parameter_scan_evaluation"
+    ],
+    "formal_objects": [
+      {
+        "object_id": "block_diagram_object",
+        "display_name": "Block Diagram Object",
+        "asset_path": "model_and_simulation_result_object_package/block_diagram_object",
+        "commitment": "public_mainline",
+        "required_by_workflows": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "integration_targets": [
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ]
+      },
+      {
+        "object_id": "connection_topology_table",
+        "display_name": "Connection Topology Table",
+        "asset_path": "component_and_solver_cache_package/connection_topology_table",
+        "commitment": "public_mainline",
+        "required_by_workflows": [
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "integration_targets": [
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ]
+      },
+      {
+        "object_id": "layout_record",
+        "display_name": "Layout Record",
+        "asset_path": "model_and_simulation_result_object_package/layout_record",
+        "commitment": "public_mainline",
+        "required_by_workflows": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration"
+        ],
+        "integration_targets": [
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ]
+      },
+      {
+        "object_id": "semantic_card",
+        "display_name": "Semantic Card",
+        "asset_path": "model_and_simulation_result_object_package/semantic_card",
+        "commitment": "public_mainline",
+        "required_by_workflows": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "integration_targets": [
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ]
+      }
+    ],
+    "capability_contracts": [
+      {
+        "capability": "formal_block_diagram_object",
+        "state": "public_mainline",
+        "object_type": "block_diagram_object",
+        "dependency": "runtime.error_model + memory.object_pool + parameter_schema",
+        "note": "freezes object naming, version semantics, parameters, and whole-machine entries"
+      },
+      {
+        "capability": "formal_connection_topology_table",
+        "state": "public_mainline",
+        "object_type": "connection_topology_table",
+        "dependency": "array.tensor_sparse_container + memory.object_pool",
+        "note": "freezes topology payload, fan-in/fan-out counts, and sparse cache representation"
+      },
+      {
+        "capability": "formal_layout_record",
+        "state": "public_mainline",
+        "object_type": "layout_record",
+        "dependency": "model_and_simulation_result_object_package",
+        "note": "freezes canvas layout so desktop workspace and teaching assets share the same carrier"
+      },
+      {
+        "capability": "formal_semantic_card",
+        "state": "public_mainline",
+        "object_type": "semantic_card",
+        "dependency": "runtime.diagnostic_tags + promotion_rules + bridge_plans",
+        "note": "freezes workflow bindings, promise boundaries, and result interpretation notes"
+      },
+      {
+        "capability": "formal_parameter_units_and_boundary_roles",
+        "state": "public_mainline",
+        "object_type": "block_diagram_object",
+        "dependency": "parameter_schema + semantic_card",
+        "note": "freezes parameter units, boundary roles, and workflow-visible semantics"
+      },
+      {
+        "capability": "builtin_block_package_loading",
+        "state": "public_mainline",
+        "object_type": "block_diagram_asset_package",
+        "dependency": "teaching_sample + research_sample",
+        "note": "loads formal object packages without temporary scripts"
+      },
+      {
+        "capability": "workflow_model_object_modeling_and_system_boundary_confirmation",
+        "state": "public_mainline",
+        "object_type": "workflow_contract",
+        "dependency": "block_diagram_object + layout_record + semantic_card",
+        "note": "formalizes the modeling and boundary-confirmation lane"
+      },
+      {
+        "capability": "workflow_asset_loading_and_component_configuration",
+        "state": "public_mainline",
+        "object_type": "workflow_contract",
+        "dependency": "block_diagram_object + connection_topology_table + layout_record + semantic_card",
+        "note": "formalizes asset loading and component configuration as a reusable workflow lane"
+      },
+      {
+        "capability": "workflow_solver_strategy_and_experiment_configuration",
+        "state": "public_mainline",
+        "object_type": "workflow_contract",
+        "dependency": "connection_topology_table + semantic_card + acceptance_suite",
+        "note": "formalizes solver strategy and experiment configuration as a first-class workflow lane"
+      },
+      {
+        "capability": "blockdiagram_foundation_packet",
+        "state": "public_mainline",
+        "object_type": "foundation_packet",
+        "dependency": "stage_deliverables + route_contracts + module_relationships",
+        "note": "publishes the freeze-stage packet back into formal engineering assets"
+      },
+      {
+        "capability": "blockdiagram_acceptance_suite",
+        "state": "public_mainline",
+        "object_type": "acceptance_suite",
+        "dependency": "teaching_sample + research_sample + acceptance_gates",
+        "note": "keeps long-run function, stability, and performance evidence reproducible"
+      },
+      {
+        "capability": "Simulink_workflow_reference",
+        "state": "internal_validation",
+        "object_type": "reference_profile",
+        "dependency": "workflow_contracts",
+        "note": "used only as a workflow reference baseline and never as the default implementation body"
+      },
+      {
+        "capability": "OpenModelica_capability_threshold_reference",
+        "state": "internal_validation",
+        "object_type": "reference_profile",
+        "dependency": "acceptance_suite + template_assets",
+        "note": "used to define capability threshold and template expectations"
+      },
+      {
+        "capability": "Modelica_result_interpretation_reference",
+        "state": "internal_validation",
+        "object_type": "reference_profile",
+        "dependency": "semantic_card",
+        "note": "used only to explain result interpretation standards"
+      },
+      {
+        "capability": "format_bridge_exit_plan",
+        "state": "internal_validation",
+        "object_type": "bridge_policy",
+        "dependency": "temporary_fmi_import_bridge",
+        "note": "documents the only allowed temporary external format bridge and its exit plan"
+      },
+      {
+        "capability": "avx2_realtime_component_evaluation",
+        "state": "internal_validation",
+        "object_type": "hardware_evaluation_lane",
+        "dependency": "performance_ceiling",
+        "note": "stays off the mainline until it improves real-time user experience"
+      },
+      {
+        "capability": "avx512_batch_simulation_evaluation",
+        "state": "internal_validation",
+        "object_type": "hardware_evaluation_lane",
+        "dependency": "performance_ceiling",
+        "note": "stays off the mainline until it improves batch-state update throughput with user-visible benefit"
+      },
+      {
+        "capability": "cuda_parameter_scan_evaluation",
+        "state": "internal_validation",
+        "object_type": "hardware_evaluation_lane",
+        "dependency": "performance_ceiling",
+        "note": "stays off the mainline until large-scale parameter scans and post-processing show clear ROI"
+      }
+    ],
+    "capability_stage_matrix": [
+      {
+        "capability": "formal_block_diagram_object",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "block_diagram_object",
+        "dependency": "runtime.error_model + memory.object_pool + parameter_schema",
+        "note": "freezes object naming, version semantics, parameters, and whole-machine entries",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "formal_connection_topology_table",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "connection_topology_table",
+        "dependency": "array.tensor_sparse_container + memory.object_pool",
+        "note": "freezes topology payload, fan-in/fan-out counts, and sparse cache representation",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "formal_layout_record",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "layout_record",
+        "dependency": "model_and_simulation_result_object_package",
+        "note": "freezes canvas layout so desktop workspace and teaching assets share the same carrier",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "formal_semantic_card",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "semantic_card",
+        "dependency": "runtime.diagnostic_tags + promotion_rules + bridge_plans",
+        "note": "freezes workflow bindings, promise boundaries, and result interpretation notes",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "formal_parameter_units_and_boundary_roles",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "block_diagram_object",
+        "dependency": "parameter_schema + semantic_card",
+        "note": "freezes parameter units, boundary roles, and workflow-visible semantics",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "builtin_block_package_loading",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "block_diagram_asset_package",
+        "dependency": "teaching_sample + research_sample",
+        "note": "loads formal object packages without temporary scripts",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "workflow_model_object_modeling_and_system_boundary_confirmation",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "workflow_contract",
+        "dependency": "block_diagram_object + layout_record + semantic_card",
+        "note": "formalizes the modeling and boundary-confirmation lane",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "workflow_asset_loading_and_component_configuration",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "workflow_contract",
+        "dependency": "block_diagram_object + connection_topology_table + layout_record + semantic_card",
+        "note": "formalizes asset loading and component configuration as a reusable workflow lane",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "workflow_solver_strategy_and_experiment_configuration",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "workflow_contract",
+        "dependency": "connection_topology_table + semantic_card + acceptance_suite",
+        "note": "formalizes solver strategy and experiment configuration as a first-class workflow lane",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "blockdiagram_foundation_packet",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "foundation_packet",
+        "dependency": "stage_deliverables + route_contracts + module_relationships",
+        "note": "publishes the freeze-stage packet back into formal engineering assets",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "blockdiagram_acceptance_suite",
+        "commitment": "public_mainline",
+        "current_stage": "foundation_freeze",
+        "current_state": "public_mainline",
+        "public_entry": true,
+        "object_type": "acceptance_suite",
+        "dependency": "teaching_sample + research_sample + acceptance_gates",
+        "note": "keeps long-run function, stability, and performance evidence reproducible",
+        "target_stage": "foundation_freeze",
+        "target_state": "public_mainline",
+        "promotion_condition": "frozen in the foundation-freeze public contract"
+      },
+      {
+        "capability": "Simulink_workflow_reference",
+        "commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "current_state": "internal_validation",
+        "public_entry": false,
+        "object_type": "reference_profile",
+        "dependency": "workflow_contracts",
+        "note": "used only as a workflow reference baseline and never as the default implementation body",
+        "target_stage": "foundation_freeze",
+        "target_state": "internal_validation",
+        "promotion_condition": "kept internal until later-stage promotion criteria are defined"
+      },
+      {
+        "capability": "OpenModelica_capability_threshold_reference",
+        "commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "current_state": "internal_validation",
+        "public_entry": false,
+        "object_type": "reference_profile",
+        "dependency": "acceptance_suite + template_assets",
+        "note": "used to define capability threshold and template expectations",
+        "target_stage": "foundation_freeze",
+        "target_state": "internal_validation",
+        "promotion_condition": "kept internal until later-stage promotion criteria are defined"
+      },
+      {
+        "capability": "Modelica_result_interpretation_reference",
+        "commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "current_state": "internal_validation",
+        "public_entry": false,
+        "object_type": "reference_profile",
+        "dependency": "semantic_card",
+        "note": "used only to explain result interpretation standards",
+        "target_stage": "foundation_freeze",
+        "target_state": "internal_validation",
+        "promotion_condition": "kept internal until later-stage promotion criteria are defined"
+      },
+      {
+        "capability": "format_bridge_exit_plan",
+        "commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "current_state": "internal_validation",
+        "public_entry": false,
+        "object_type": "bridge_policy",
+        "dependency": "temporary_fmi_import_bridge",
+        "note": "documents the only allowed temporary external format bridge and its exit plan",
+        "target_stage": "first_usable_capability",
+        "target_state": "retired_after_native_replacement",
+        "promotion_condition": "native asset loading replaces the temporary FMI import bridge and no public workflow depends on it"
+      },
+      {
+        "capability": "avx2_realtime_component_evaluation",
+        "commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "current_state": "internal_validation",
+        "public_entry": false,
+        "object_type": "hardware_evaluation_lane",
+        "dependency": "performance_ceiling",
+        "note": "stays off the mainline until it improves real-time user experience",
+        "target_stage": "performance_closure",
+        "target_state": "public_mainline",
+        "promotion_condition": "AVX2 only promotes when real-time block execution shows user-visible latency improvement while acceptance stays green"
+      },
+      {
+        "capability": "avx512_batch_simulation_evaluation",
+        "commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "current_state": "internal_validation",
+        "public_entry": false,
+        "object_type": "hardware_evaluation_lane",
+        "dependency": "performance_ceiling",
+        "note": "stays off the mainline until it improves batch-state update throughput with user-visible benefit",
+        "target_stage": "performance_closure",
+        "target_state": "public_mainline",
+        "promotion_condition": "AVX-512 only promotes when batch-state update and large-run throughput improve user experience without breaking stability"
+      },
+      {
+        "capability": "cuda_parameter_scan_evaluation",
+        "commitment": "internal_validation",
+        "current_stage": "foundation_freeze",
+        "current_state": "internal_validation",
+        "public_entry": false,
+        "object_type": "hardware_evaluation_lane",
+        "dependency": "performance_ceiling",
+        "note": "stays off the mainline until large-scale parameter scans and post-processing show clear ROI",
+        "target_stage": "performance_closure",
+        "target_state": "public_mainline",
+        "promotion_condition": "CUDA only promotes when parameter scan and post-processing acceleration justify the whole-machine integration cost"
+      }
+    ],
+    "workflows": [
+      {
+        "workflow_id": "model_object_modeling_and_system_boundary_confirmation",
+        "display_name": "Model Object Modeling And System Boundary Confirmation",
+        "required_objects": [
+          "block_diagram_object",
+          "layout_record",
+          "semantic_card"
+        ],
+        "outputs": [
+          "block_diagram_object",
+          "layout_record",
+          "semantic_card"
+        ],
+        "commitment": "public_mainline"
+      },
+      {
+        "workflow_id": "asset_loading_and_component_configuration",
+        "display_name": "Asset Loading And Component Configuration",
+        "required_objects": [
+          "block_diagram_object",
+          "connection_topology_table",
+          "layout_record",
+          "semantic_card"
+        ],
+        "outputs": [
+          "block_diagram_object",
+          "connection_topology_table",
+          "layout_record"
+        ],
+        "commitment": "public_mainline"
+      },
+      {
+        "workflow_id": "solver_strategy_and_experiment_configuration",
+        "display_name": "Solver Strategy And Experiment Configuration",
+        "required_objects": [
+          "block_diagram_object",
+          "connection_topology_table",
+          "semantic_card"
+        ],
+        "outputs": [
+          "connection_topology_table",
+          "semantic_card"
+        ],
+        "commitment": "public_mainline"
+      }
+    ],
+    "acceptance_gates": [
+      {
+        "gate_id": "formal_object_coverage",
+        "dimension": "functional_completeness",
+        "metric_id": "formal_object_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_assets": [
+          "model_and_simulation_result_object_package/block_diagram_object",
+          "component_and_solver_cache_package/connection_topology_table",
+          "model_and_simulation_result_object_package/layout_record",
+          "model_and_simulation_result_object_package/semantic_card"
+        ]
+      },
+      {
+        "gate_id": "required_workflow_coverage",
+        "dimension": "functional_completeness",
+        "metric_id": "required_workflow_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_assets": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ]
+      },
+      {
+        "gate_id": "capability_contract_coverage",
+        "dimension": "functional_completeness",
+        "metric_id": "capability_contract_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_assets": [
+          "formal_block_diagram_object",
+          "formal_connection_topology_table",
+          "formal_layout_record",
+          "formal_semantic_card",
+          "blockdiagram_foundation_packet"
+        ]
+      },
+      {
+        "gate_id": "module_relationship_coverage",
+        "dimension": "functional_completeness",
+        "metric_id": "module_relationship_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_assets": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration",
+          "Simulink",
+          "unified_runtime_and_error_model"
+        ]
+      },
+      {
+        "gate_id": "stage_deliverable_coverage",
+        "dimension": "functional_completeness",
+        "metric_id": "stage_deliverable_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_assets": [
+          "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_manifest.json",
+          "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_workspace_entry.json",
+          "rsrc/hala-simulate/freeze-stage/blockdiagram_acceptance_evaluation.json",
+          "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+          "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json"
+        ]
+      },
+      {
+        "gate_id": "bridge_plan_coverage",
+        "dimension": "functional_completeness",
+        "metric_id": "bridge_plan_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_assets": [
+          "temporary_fmi_import_bridge_for_internal_validation"
+        ]
+      },
+      {
+        "gate_id": "promotion_rule_coverage",
+        "dimension": "functional_completeness",
+        "metric_id": "promotion_rule_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_assets": [
+          "format_bridge_exit_plan",
+          "avx2_realtime_component_evaluation",
+          "avx512_batch_simulation_evaluation",
+          "cuda_parameter_scan_evaluation"
+        ]
+      },
+      {
+        "gate_id": "native_source_contract_marker_coverage",
+        "dimension": "functional_completeness",
+        "metric_id": "native_source_contract_marker_coverage_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_assets": [
+          "csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+          "csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+        ]
+      },
+      {
+        "gate_id": "bounded_finite_simulation",
+        "dimension": "numerical_stability",
+        "metric_id": "finite_signal_ratio_and_nonfinite_count",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "ratio",
+        "evidence_assets": [
+          "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+          "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json"
+        ]
+      },
+      {
+        "gate_id": "frozen_baseline_simulation_throughput",
+        "dimension": "performance_ceiling",
+        "metric_id": "normalized_samples_per_second_ratio",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "baseline_ratio",
+        "evidence_assets": [
+          "teaching_samples/blockdiagram_teaching_sample",
+          "research_samples/multidomain_component_repro"
+        ]
+      }
+    ],
+    "bridge_plans": [
+      {
+        "bridge_id": "temporary_fmi_import_bridge",
+        "scope": "temporary_fmi_import_bridge_for_internal_validation",
+        "allowed_stage": "foundation_freeze",
+        "replacement_plan": "replace bridge with native asset loading before first_usable_capability",
+        "exit_condition": "no public workflow depends on external bridge after foundation_freeze",
+        "validation_reference": "OpenModelica_capability_threshold_reference"
+      }
+    ],
+    "module_relationships": {
+      "model_object_modeling_and_system_boundary_confirmation": {
+        "role": "primary_workflow",
+        "boundary": "publishes block_diagram_object + layout_record + semantic_card into the result package",
+        "evidence_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json"
+      },
+      "asset_loading_and_component_configuration": {
+        "role": "primary_workflow",
+        "boundary": "consumes block diagram objects and emits topology and cache-ready package content",
+        "evidence_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json"
+      },
+      "solver_strategy_and_experiment_configuration": {
+        "role": "primary_workflow",
+        "boundary": "consumes topology plus semantic card and emits solver-facing experiment configuration",
+        "evidence_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json"
+      },
+      "Simulink": {
+        "role": "reference_only",
+        "boundary": "workflow organization reference only; self-developed implementation remains the mainline",
+        "evidence_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_manifest.json"
+      },
+      "OpenModelica_Modelica_ecosystem": {
+        "role": "reference_only",
+        "boundary": "defines capability threshold, template assets, and result interpretation instead of acting as the default runtime",
+        "evidence_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json"
+      },
+      "unified_runtime_and_error_model": {
+        "role": "shared_foundation",
+        "boundary": "blockdiagram reuses HALA runtime error model and diagnostic tags and may not define a private exception semantic",
+        "evidence_asset": "csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h"
+      },
+      "unified_memory_allocation_and_object_pool": {
+        "role": "shared_foundation",
+        "boundary": "blockdiagram objects and caches prefer pool-backed allocation and may not keep a private cache model",
+        "evidence_asset": "csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+      },
+      "array_tensor_and_sparse_container": {
+        "role": "shared_foundation",
+        "boundary": "parameters use dense descriptors and topology uses sparse descriptors instead of private operator exits",
+        "evidence_asset": "csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+      },
+      "numeric_special_function_core": {
+        "role": "shared_foundation",
+        "boundary": "numeric special kernels remain shared and blockdiagram keeps no second special-function core",
+        "evidence_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_manifest.json"
+      },
+      "unified_desktop_shell_workspace": {
+        "role": "whole_machine_entry",
+        "boundary": "layout and semantic card enter the desktop shell through the frozen workspace route",
+        "evidence_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_workspace_entry.json"
+      },
+      "unified_task_scheduler": {
+        "role": "whole_machine_entry",
+        "boundary": "topology and semantic card enter the scheduler through the frozen route contract",
+        "evidence_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_workspace_entry.json"
+      },
+      "unified_project_engineering_space": {
+        "role": "whole_machine_entry",
+        "boundary": "all four frozen objects land in the project engineering space through the project route contract",
+        "evidence_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_workspace_entry.json"
+      }
+    },
+    "template_assets": [
+      {
+        "template_id": "blockdiagram_teaching_sample",
+        "scenario": "Block-diagram teaching sample",
+        "workflow_id": "model_object_modeling_and_system_boundary_confirmation",
+        "asset_path": "teaching_samples/blockdiagram_teaching_sample",
+        "commitment": "public_mainline",
+        "reference_profile": "Simulink_workflow_reference",
+        "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json"
+      },
+      {
+        "template_id": "blockdiagram_research_sample",
+        "scenario": "Multi-domain component library research reproduction",
+        "workflow_id": "solver_strategy_and_experiment_configuration",
+        "asset_path": "research_samples/multidomain_component_repro",
+        "commitment": "public_mainline",
+        "reference_profile": "OpenModelica_capability_threshold_reference",
+        "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json"
+      },
+      {
+        "template_id": "blockdiagram_hardware_promotion_evaluation",
+        "scenario": "AVX2 AVX-512 CUDA promotion evaluation",
+        "workflow_id": "solver_strategy_and_experiment_configuration",
+        "asset_path": "performance_profiles/blockdiagram_hardware_promotion_evaluation",
+        "commitment": "internal_validation",
+        "reference_profile": "OpenModelica_capability_threshold_reference",
+        "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_hardware_promotion_evaluation.json"
+      }
+    ],
+    "stage_deliverables": [
+      {
+        "deliverable_id": "blockdiagram_foundation_freeze_contract",
+        "category": "function",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_freeze.json",
+        "stage": "foundation_freeze",
+        "summary": "Source contract that freezes four formal objects, shared-foundation alignment, and acceptance rules.",
+        "public": true
+      },
+      {
+        "deliverable_id": "blockdiagram_foundation_packet",
+        "category": "diagnostic",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_packet.json",
+        "stage": "foundation_freeze",
+        "summary": "Machine-readable packet for capabilities, relationships, promotion rules, and diagnostics.",
+        "public": true
+      },
+      {
+        "deliverable_id": "blockdiagram_foundation_manifest",
+        "category": "documentation",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_manifest.json",
+        "stage": "foundation_freeze",
+        "summary": "Manifest that collects packet, routes, deliverables, and bridge policy for engineering reuse.",
+        "public": true
+      },
+      {
+        "deliverable_id": "blockdiagram_foundation_workspace_entry",
+        "category": "workspace_entry",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_workspace_entry.json",
+        "stage": "foundation_freeze",
+        "summary": "Workspace-facing entry object for unified desktop, scheduler, and project routes.",
+        "public": true
+      },
+      {
+        "deliverable_id": "blockdiagram_acceptance_evaluation",
+        "category": "performance",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_acceptance_evaluation.json",
+        "stage": "foundation_freeze",
+        "summary": "Acceptance evidence covering function completeness, numerical stability, and performance ceiling.",
+        "public": true
+      },
+      {
+        "deliverable_id": "blockdiagram_teaching_template",
+        "category": "template",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+        "stage": "foundation_freeze",
+        "summary": "Formal teaching sample template for block-diagram workflow onboarding and regression.",
+        "public": true
+      },
+      {
+        "deliverable_id": "blockdiagram_research_template",
+        "category": "template",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json",
+        "stage": "foundation_freeze",
+        "summary": "Formal research reproduction template for multi-domain component studies and regression.",
+        "public": true
+      },
+      {
+        "deliverable_id": "blockdiagram_hardware_internal_validation_template",
+        "category": "template",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_hardware_promotion_evaluation.json",
+        "stage": "foundation_freeze",
+        "summary": "Internal hardware-promotion evaluation package for AVX2, AVX-512, and CUDA ROI review before any mainline promise.",
+        "public": false
+      },
+      {
+        "deliverable_id": "blockdiagram_teaching_public_sample",
+        "category": "public_sample",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+        "stage": "foundation_freeze",
+        "summary": "Public teaching sample package carried as a formal engineering asset.",
+        "public": true
+      },
+      {
+        "deliverable_id": "blockdiagram_research_public_sample",
+        "category": "public_sample",
+        "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json",
+        "stage": "foundation_freeze",
+        "summary": "Public research sample package carried as a formal engineering asset.",
+        "public": true
+      }
+    ],
+    "acceptance_cases": [
+      {
+        "case_id": "blockdiagram_teaching_sample_case",
+        "stage": "foundation_freeze",
+        "scenario": "Block-diagram teaching sample",
+        "template_id": "blockdiagram_teaching_sample",
+        "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+        "t_span": [
+          0.0,
+          5.0
+        ],
+        "dt": 0.01,
+        "method": "euler",
+        "expected_functional_completeness_min": 0.95,
+        "expected_numerical_stability_min": 1.0,
+        "expected_performance_ceiling_min": 1.0,
+        "min_samples_per_second": 1500.0,
+        "max_compile_seconds": 0.5,
+        "max_simulation_seconds": 1.0,
+        "max_nonfinite_signals": 0,
+        "workflow_lanes": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "public": true
+      },
+      {
+        "case_id": "blockdiagram_research_sample_case",
+        "stage": "foundation_freeze",
+        "scenario": "Multi-domain component library research reproduction",
+        "template_id": "blockdiagram_research_sample",
+        "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json",
+        "t_span": [
+          0.0,
+          5.0
+        ],
+        "dt": 0.01,
+        "method": "euler",
+        "expected_functional_completeness_min": 0.95,
+        "expected_numerical_stability_min": 1.0,
+        "expected_performance_ceiling_min": 1.0,
+        "min_samples_per_second": 1500.0,
+        "max_compile_seconds": 0.75,
+        "max_simulation_seconds": 1.25,
+        "max_nonfinite_signals": 0,
+        "workflow_lanes": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "public": true
+      }
+    ],
+    "public_sample_packages": [
+      {
+        "sample_id": "blockdiagram_teaching_sample",
+        "template_id": "blockdiagram_teaching_sample",
+        "scenario": "Block-diagram teaching sample",
+        "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+        "commitment": "public_mainline",
+        "result_package": "model_and_simulation_result_object_package",
+        "cache_package": "component_and_solver_cache_package",
+        "regression_package": "industry_model_and_regression_sample_package",
+        "entry_targets": [
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ],
+        "workflow_ids": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "diagnostics": []
+      },
+      {
+        "sample_id": "blockdiagram_research_sample",
+        "template_id": "blockdiagram_research_sample",
+        "scenario": "Multi-domain component library research reproduction",
+        "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json",
+        "commitment": "public_mainline",
+        "result_package": "model_and_simulation_result_object_package",
+        "cache_package": "component_and_solver_cache_package",
+        "regression_package": "industry_model_and_regression_sample_package",
+        "entry_targets": [
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ],
+        "workflow_ids": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "diagnostics": []
+      }
+    ],
+    "promotion_rules": [
+      {
+        "capability_id": "format_bridge_exit_plan",
+        "current_state": "internal_validation",
+        "target_state": "retired_after_native_replacement",
+        "target_stage": "first_usable_capability",
+        "condition": "native asset loading replaces the temporary FMI import bridge and no public workflow depends on it"
+      },
+      {
+        "capability_id": "avx2_realtime_component_evaluation",
+        "current_state": "internal_validation",
+        "target_state": "public_mainline",
+        "target_stage": "performance_closure",
+        "condition": "AVX2 only promotes when real-time block execution shows user-visible latency improvement while acceptance stays green"
+      },
+      {
+        "capability_id": "avx512_batch_simulation_evaluation",
+        "current_state": "internal_validation",
+        "target_state": "public_mainline",
+        "target_stage": "performance_closure",
+        "condition": "AVX-512 only promotes when batch-state update and large-run throughput improve user experience without breaking stability"
+      },
+      {
+        "capability_id": "cuda_parameter_scan_evaluation",
+        "current_state": "internal_validation",
+        "target_state": "public_mainline",
+        "target_stage": "performance_closure",
+        "condition": "CUDA only promotes when parameter scan and post-processing acceleration justify the whole-machine integration cost"
+      }
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "integration_targets": [
+      "model_and_simulation_result_object_package",
+      "component_and_solver_cache_package",
+      "industry_model_and_regression_sample_package",
+      "unified_desktop_shell_workspace",
+      "unified_task_scheduler",
+      "unified_project_engineering_space"
+    ],
+    "workspace_entry_id": "workspace_entry.simulate.blockdiagram.foundation",
+    "route_contracts": [
+      {
+        "route_id": "route.blockdiagram.desktop_shell",
+        "target": "unified_desktop_shell_workspace",
+        "required_objects": [
+          "block_diagram_object",
+          "layout_record",
+          "semantic_card"
+        ],
+        "workflow_ids": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration"
+        ],
+        "package_kinds": [
+          "model_and_simulation_result_object_package"
+        ],
+        "workspace_entry": "hala.workspace.blockdiagram",
+        "scheduler_entry": "hala.scheduler.blockdiagram",
+        "project_entry": "hala.project.blockdiagram",
+        "public": true
+      },
+      {
+        "route_id": "route.blockdiagram.task_scheduler",
+        "target": "unified_task_scheduler",
+        "required_objects": [
+          "block_diagram_object",
+          "connection_topology_table",
+          "semantic_card"
+        ],
+        "workflow_ids": [
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "package_kinds": [
+          "model_and_simulation_result_object_package",
+          "component_and_solver_cache_package"
+        ],
+        "workspace_entry": "hala.workspace.blockdiagram",
+        "scheduler_entry": "hala.scheduler.blockdiagram",
+        "project_entry": "hala.project.blockdiagram",
+        "public": true
+      },
+      {
+        "route_id": "route.blockdiagram.project_space",
+        "target": "unified_project_engineering_space",
+        "required_objects": [
+          "block_diagram_object",
+          "connection_topology_table",
+          "layout_record",
+          "semantic_card"
+        ],
+        "workflow_ids": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "package_kinds": [
+          "model_and_simulation_result_object_package",
+          "component_and_solver_cache_package",
+          "industry_model_and_regression_sample_package"
+        ],
+        "workspace_entry": "hala.workspace.blockdiagram",
+        "scheduler_entry": "hala.scheduler.blockdiagram",
+        "project_entry": "hala.project.blockdiagram",
+        "public": true
+      }
+    ],
+    "reference_profiles": [
+      "Simulink_workflow_reference",
+      "OpenModelica_capability_threshold_reference",
+      "Modelica_result_interpretation_reference"
+    ],
+    "shared_foundation_alignment": {
+      "runtime_error_model": "hala_runtime.h error and warning semantic",
+      "allocator_and_object_pool": "hala_memory.h pool-backed object and cache allocation",
+      "array_tensor_sparse_container": "hala_container.h dense and sparse descriptor language for parameter and topology payloads",
+      "numeric_special_core": "shared numeric kernels remain the only special-function and scalar fallback boundary",
+      "parameter_schema": "block parameters, parameter units, and boundary roles freeze inside the formal block diagram object"
+    },
+    "acceptance_thresholds": {
+      "functional_completeness": {
+        "required_frozen_objects": [
+          "block_diagram_object",
+          "connection_topology_table",
+          "layout_record",
+          "semantic_card"
+        ],
+        "required_workflows": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration"
+        ],
+        "required_integration_targets": [
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ],
+        "required_capability_contracts": [
+          "formal_block_diagram_object",
+          "formal_connection_topology_table",
+          "formal_layout_record",
+          "formal_semantic_card",
+          "formal_parameter_units_and_boundary_roles",
+          "builtin_block_package_loading",
+          "workflow_model_object_modeling_and_system_boundary_confirmation",
+          "workflow_asset_loading_and_component_configuration",
+          "workflow_solver_strategy_and_experiment_configuration",
+          "blockdiagram_foundation_packet",
+          "blockdiagram_acceptance_suite",
+          "Simulink_workflow_reference",
+          "OpenModelica_capability_threshold_reference",
+          "Modelica_result_interpretation_reference",
+          "format_bridge_exit_plan",
+          "avx2_realtime_component_evaluation",
+          "avx512_batch_simulation_evaluation",
+          "cuda_parameter_scan_evaluation"
+        ],
+        "required_module_relationships": [
+          "model_object_modeling_and_system_boundary_confirmation",
+          "asset_loading_and_component_configuration",
+          "solver_strategy_and_experiment_configuration",
+          "Simulink",
+          "OpenModelica_Modelica_ecosystem",
+          "unified_runtime_and_error_model",
+          "unified_memory_allocation_and_object_pool",
+          "array_tensor_and_sparse_container",
+          "numeric_special_function_core",
+          "unified_desktop_shell_workspace",
+          "unified_task_scheduler",
+          "unified_project_engineering_space"
+        ],
+        "required_deliverable_categories": [
+          "function",
+          "performance",
+          "diagnostic",
+          "documentation",
+          "template",
+          "public_sample",
+          "workspace_entry"
+        ],
+        "required_bridge_plans": [
+          "temporary_fmi_import_bridge"
+        ],
+        "required_promotion_capabilities": [
+          "format_bridge_exit_plan",
+          "avx2_realtime_component_evaluation",
+          "avx512_batch_simulation_evaluation",
+          "cuda_parameter_scan_evaluation"
+        ]
+      },
+      "numerical_stability": {
+        "default_t_span": [
+          0.0,
+          5.0
+        ],
+        "default_dt": 0.01,
+        "max_nonfinite_signals": 0
+      },
+      "performance_ceiling": {
+        "result_package_required": true,
+        "cache_package_required": true,
+        "hardware_evaluation_lanes": [
+          "avx2_realtime_component_evaluation",
+          "avx512_batch_simulation_evaluation",
+          "cuda_parameter_scan_evaluation"
+        ]
+      }
+    },
+    "asset_paths": [
+      "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_freeze.json",
+      "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_packet.json",
+      "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_boundary.json",
+      "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_manifest.json",
+      "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_workspace_entry.json",
+      "rsrc/hala-simulate/freeze-stage/blockdiagram_acceptance_evaluation.json",
+      "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+      "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json",
+      "rsrc/hala-simulate/freeze-stage/blockdiagram_hardware_promotion_evaluation.json"
+    ],
+    "hardware_evaluation_lanes": [
+      "avx2_realtime_component_evaluation",
+      "avx512_batch_simulation_evaluation",
+      "cuda_parameter_scan_evaluation"
+    ],
+    "external_bridge_policy": {
+      "simulink": "workflow_reference_only",
+      "openmodelica": "capability_threshold_and_template_reference_only",
+      "modelica_result_interpretation": "reference_only",
+      "fmi_import": "temporary_bridge_with_exit_plan"
+    },
+    "native_self_check": {
+      "library_loaded": false,
+      "symbol_available": false,
+      "status_code": -1,
+      "passed": false,
+      "required_stage": "first_usable_capability",
+      "freeze_blocking": false,
+      "source_contract_frozen": true,
+      "source_contract_paths": [
+        "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+        "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+      ],
+      "source_contract_marker_coverage": 1.0,
+      "source_contract_markers": {
+        "parameter_schema_version": true,
+        "promotion_steps": true,
+        "solver_profiles": true,
+        "boundary_inputs": true,
+        "boundary_outputs": true,
+        "min_samples_per_second": true,
+        "max_compile_seconds": true,
+        "max_simulation_seconds": true,
+        "max_nonfinite_signals": true,
+        "hala_simulate_blockdiag_semantic_card_add_promotion_step": true,
+        "hala_simulate_blockdiag_semantic_card_add_solver_profile": true,
+        "hala_simulate_blockdiag_semantic_card_add_boundary_input": true,
+        "hala_simulate_blockdiag_semantic_card_add_boundary_output": true,
+        "hala_simulate_blockdiag_acceptance_configure": true,
+        "aligned with shared numeric special-function core": true,
+        "aligned with frozen parameter schema and boundary role semantics": true
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_BLOCKDIAGRAM_NATIVE_SOURCE_CONTRACT_MARKERS_READY",
+          "severity": "info",
+          "message": "block-diagram native source contract carries every required freeze-stage marker",
+          "context": {
+            "required_marker_count": 16,
+            "source_contract_paths": [
+              "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+              "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+            ]
+          }
+        },
+        {
+          "code": "HALA_BLOCKDIAGRAM_NATIVE_SELF_CHECK_DEFERRED",
+          "severity": "info",
+          "message": "block-diagram native self-check probing is deferred until the required promotion stage; set HALA_SIMULATE_BLOCKDIAGRAM_EAGER_NATIVE_PROBE=1 to force bridge discovery",
+          "context": {
+            "symbol": "hala_simulate_blockdiag_run_self_check",
+            "required_stage": "first_usable_capability",
+            "freeze_blocking": false,
+            "source_contract_frozen": true,
+            "source_contract_paths": [
+              "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+              "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+            ]
+          }
+        }
+      ]
+    },
+    "acceptance_evaluation": {
+      "metrics": {
+        "formal_object_coverage_ratio": 1.0,
+        "required_workflow_coverage_ratio": 1.0,
+        "capability_contract_coverage_ratio": 1.0,
+        "module_relationship_coverage_ratio": 1.0,
+        "stage_deliverable_coverage_ratio": 1.0,
+        "bridge_plan_coverage_ratio": 1.0,
+        "promotion_rule_coverage_ratio": 1.0,
+        "workflow_acceptance_case_coverage_ratio": 1.0,
+        "frozen_sample_reproducibility_ratio": 1.0,
+        "whole_machine_route_coverage_ratio": 1.0,
+        "finite_signal_ratio_and_nonfinite_count": 1.0,
+        "normalized_samples_per_second_ratio": 1.0,
+        "acceptance_pass_ratio": 1.0,
+        "native_self_check_available_ratio": 0.0,
+        "native_self_check_pass_ratio": 0.0,
+        "native_self_check_freeze_readiness_ratio": 1.0,
+        "native_self_check_source_contract_ratio": 1.0,
+        "native_source_contract_marker_coverage_ratio": 1.0
+      },
+      "case_reports": [
+        {
+          "version": "HALA_BLOCK_DIAGRAM_ACCEPTANCE_V1",
+          "diagram_name": "BlockDiagramTeachingSample",
+          "functional_completeness": 1.0,
+          "numerical_stability": 1.0,
+          "performance_ceiling": 1.0,
+          "compile_seconds": 3.779999997277628e-05,
+          "simulation_seconds": 0.0052083000000493485,
+          "samples_per_second": 288577.8468954859,
+          "nonfinite_signal_count": 0,
+          "accepted": true,
+          "passed": true,
+          "failure_count": 0,
+          "messages": [],
+          "thresholds": {
+            "functional_completeness_min": 0.95,
+            "numerical_stability_min": 1.0,
+            "performance_ceiling_min": 1.0,
+            "min_samples_per_second": 1500.0,
+            "max_compile_seconds": 0.5,
+            "max_simulation_seconds": 1.0,
+            "max_nonfinite_signals": 0
+          },
+          "diagnostics": []
+        },
+        {
+          "version": "HALA_BLOCK_DIAGRAM_ACCEPTANCE_V1",
+          "diagram_name": "MultiDomainResearchReproSample",
+          "functional_completeness": 0.96,
+          "numerical_stability": 1.0,
+          "performance_ceiling": 1.0,
+          "compile_seconds": 6.660000008196221e-05,
+          "simulation_seconds": 0.28114259999983915,
+          "samples_per_second": 12474.096775095652,
+          "nonfinite_signal_count": 0,
+          "accepted": true,
+          "passed": true,
+          "failure_count": 0,
+          "messages": [],
+          "thresholds": {
+            "functional_completeness_min": 0.95,
+            "numerical_stability_min": 1.0,
+            "performance_ceiling_min": 1.0,
+            "min_samples_per_second": 1500.0,
+            "max_compile_seconds": 0.75,
+            "max_simulation_seconds": 1.25,
+            "max_nonfinite_signals": 0
+          },
+          "diagnostics": []
+        }
+      ],
+      "passed": true,
+      "failing_gate_ids": [],
+      "diagnostics": [
+        {
+          "code": "HALA_BLOCKDIAGRAM_NATIVE_SOURCE_CONTRACT_MARKERS_READY",
+          "severity": "info",
+          "message": "block-diagram native source contract carries every required freeze-stage marker",
+          "context": {
+            "required_marker_count": 16,
+            "source_contract_paths": [
+              "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+              "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+            ]
+          }
+        },
+        {
+          "code": "HALA_BLOCKDIAGRAM_NATIVE_SELF_CHECK_DEFERRED",
+          "severity": "info",
+          "message": "block-diagram native self-check probing is deferred until the required promotion stage; set HALA_SIMULATE_BLOCKDIAGRAM_EAGER_NATIVE_PROBE=1 to force bridge discovery",
+          "context": {
+            "symbol": "hala_simulate_blockdiag_run_self_check",
+            "required_stage": "first_usable_capability",
+            "freeze_blocking": false,
+            "source_contract_frozen": true,
+            "source_contract_paths": [
+              "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+              "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+            ]
+          }
+        },
+        {
+          "code": "HALA_BLOCKDIAGRAM_ACCEPTANCE_EVALUATED",
+          "severity": "info",
+          "message": "block-diagram foundation acceptance evaluation is ready",
+          "context": {
+            "case_count": 2,
+            "failing_gate_ids": [],
+            "native_self_check_passed": false,
+            "native_self_check_symbol_available": false,
+            "native_self_check_freeze_blocking": false,
+            "native_self_check_required_stage": "first_usable_capability",
+            "public_only": true
+          }
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_SIMULATE_BLOCKDIAGRAM_CTYPES_ACTIVE",
+        "severity": "info",
+        "message": "simulate_blockdiagram surface is dispatching through the ctypes native bridge",
+        "context": {
+          "backend": "c_ctypes"
+        }
+      },
+      {
+        "code": "HALA_BLOCKDIAGRAM_NATIVE_DEFERRED",
+        "severity": "info",
+        "message": "block-diagram native symbol integration is deferred beyond foundation freeze; current freeze relies on formal source contracts and Python acceptance evidence",
+        "context": {
+          "required_stage": "first_usable_capability",
+          "source_contract_frozen": true,
+          "source_contract_paths": [
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+          ]
+        }
+      },
+      {
+        "code": "HALA_BLOCKDIAGRAM_NATIVE_SOURCE_CONTRACT_MARKERS_READY",
+        "severity": "info",
+        "message": "block-diagram native source contract carries every required freeze-stage marker",
+        "context": {
+          "required_marker_count": 16,
+          "source_contract_paths": [
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+          ]
+        }
+      },
+      {
+        "code": "HALA_BLOCKDIAGRAM_NATIVE_SELF_CHECK_DEFERRED",
+        "severity": "info",
+        "message": "block-diagram native self-check probing is deferred until the required promotion stage; set HALA_SIMULATE_BLOCKDIAGRAM_EAGER_NATIVE_PROBE=1 to force bridge discovery",
+        "context": {
+          "symbol": "hala_simulate_blockdiag_run_self_check",
+          "required_stage": "first_usable_capability",
+          "freeze_blocking": false,
+          "source_contract_frozen": true,
+          "source_contract_paths": [
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+          ]
+        }
+      },
+      {
+        "code": "HALA_BLOCKDIAGRAM_ACCEPTANCE_EVALUATED",
+        "severity": "info",
+        "message": "block-diagram foundation acceptance evaluation is ready",
+        "context": {
+          "case_count": 2,
+          "failing_gate_ids": [],
+          "native_self_check_passed": false,
+          "native_self_check_symbol_available": false,
+          "native_self_check_freeze_blocking": false,
+          "native_self_check_required_stage": "first_usable_capability",
+          "public_only": true
+        }
+      }
+    ]
+  },
+  "route_contracts": [
+    {
+      "route_id": "route.blockdiagram.desktop_shell",
+      "target": "unified_desktop_shell_workspace",
+      "required_objects": [
+        "block_diagram_object",
+        "layout_record",
+        "semantic_card"
+      ],
+      "workflow_ids": [
+        "model_object_modeling_and_system_boundary_confirmation",
+        "asset_loading_and_component_configuration"
+      ],
+      "package_kinds": [
+        "model_and_simulation_result_object_package"
+      ],
+      "workspace_entry": "hala.workspace.blockdiagram",
+      "scheduler_entry": "hala.scheduler.blockdiagram",
+      "project_entry": "hala.project.blockdiagram",
+      "public": true
+    },
+    {
+      "route_id": "route.blockdiagram.task_scheduler",
+      "target": "unified_task_scheduler",
+      "required_objects": [
+        "block_diagram_object",
+        "connection_topology_table",
+        "semantic_card"
+      ],
+      "workflow_ids": [
+        "asset_loading_and_component_configuration",
+        "solver_strategy_and_experiment_configuration"
+      ],
+      "package_kinds": [
+        "model_and_simulation_result_object_package",
+        "component_and_solver_cache_package"
+      ],
+      "workspace_entry": "hala.workspace.blockdiagram",
+      "scheduler_entry": "hala.scheduler.blockdiagram",
+      "project_entry": "hala.project.blockdiagram",
+      "public": true
+    },
+    {
+      "route_id": "route.blockdiagram.project_space",
+      "target": "unified_project_engineering_space",
+      "required_objects": [
+        "block_diagram_object",
+        "connection_topology_table",
+        "layout_record",
+        "semantic_card"
+      ],
+      "workflow_ids": [
+        "model_object_modeling_and_system_boundary_confirmation",
+        "asset_loading_and_component_configuration",
+        "solver_strategy_and_experiment_configuration"
+      ],
+      "package_kinds": [
+        "model_and_simulation_result_object_package",
+        "component_and_solver_cache_package",
+        "industry_model_and_regression_sample_package"
+      ],
+      "workspace_entry": "hala.workspace.blockdiagram",
+      "scheduler_entry": "hala.scheduler.blockdiagram",
+      "project_entry": "hala.project.blockdiagram",
+      "public": true
+    }
+  ],
+  "public_sample_packages": [
+    {
+      "sample_id": "blockdiagram_teaching_sample",
+      "template_id": "blockdiagram_teaching_sample",
+      "scenario": "Block-diagram teaching sample",
+      "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+      "commitment": "public_mainline",
+      "result_package": "model_and_simulation_result_object_package",
+      "cache_package": "component_and_solver_cache_package",
+      "regression_package": "industry_model_and_regression_sample_package",
+      "entry_targets": [
+        "unified_desktop_shell_workspace",
+        "unified_task_scheduler",
+        "unified_project_engineering_space"
+      ],
+      "workflow_ids": [
+        "model_object_modeling_and_system_boundary_confirmation",
+        "asset_loading_and_component_configuration",
+        "solver_strategy_and_experiment_configuration"
+      ],
+      "diagnostics": []
+    },
+    {
+      "sample_id": "blockdiagram_research_sample",
+      "template_id": "blockdiagram_research_sample",
+      "scenario": "Multi-domain component library research reproduction",
+      "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json",
+      "commitment": "public_mainline",
+      "result_package": "model_and_simulation_result_object_package",
+      "cache_package": "component_and_solver_cache_package",
+      "regression_package": "industry_model_and_regression_sample_package",
+      "entry_targets": [
+        "unified_desktop_shell_workspace",
+        "unified_task_scheduler",
+        "unified_project_engineering_space"
+      ],
+      "workflow_ids": [
+        "model_object_modeling_and_system_boundary_confirmation",
+        "asset_loading_and_component_configuration",
+        "solver_strategy_and_experiment_configuration"
+      ],
+      "diagnostics": []
+    }
+  ],
+  "template_assets": [
+    {
+      "template_id": "blockdiagram_teaching_sample",
+      "scenario": "Block-diagram teaching sample",
+      "workflow_id": "model_object_modeling_and_system_boundary_confirmation",
+      "asset_path": "teaching_samples/blockdiagram_teaching_sample",
+      "commitment": "public_mainline",
+      "reference_profile": "Simulink_workflow_reference",
+      "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json"
+    },
+    {
+      "template_id": "blockdiagram_research_sample",
+      "scenario": "Multi-domain component library research reproduction",
+      "workflow_id": "solver_strategy_and_experiment_configuration",
+      "asset_path": "research_samples/multidomain_component_repro",
+      "commitment": "public_mainline",
+      "reference_profile": "OpenModelica_capability_threshold_reference",
+      "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json"
+    },
+    {
+      "template_id": "blockdiagram_hardware_promotion_evaluation",
+      "scenario": "AVX2 AVX-512 CUDA promotion evaluation",
+      "workflow_id": "solver_strategy_and_experiment_configuration",
+      "asset_path": "performance_profiles/blockdiagram_hardware_promotion_evaluation",
+      "commitment": "internal_validation",
+      "reference_profile": "OpenModelica_capability_threshold_reference",
+      "package_asset": "rsrc/hala-simulate/freeze-stage/blockdiagram_hardware_promotion_evaluation.json"
+    }
+  ],
+  "stage_deliverables": [
+    {
+      "deliverable_id": "blockdiagram_foundation_freeze_contract",
+      "category": "function",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_freeze.json",
+      "stage": "foundation_freeze",
+      "summary": "Source contract that freezes four formal objects, shared-foundation alignment, and acceptance rules.",
+      "public": true
+    },
+    {
+      "deliverable_id": "blockdiagram_foundation_packet",
+      "category": "diagnostic",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_packet.json",
+      "stage": "foundation_freeze",
+      "summary": "Machine-readable packet for capabilities, relationships, promotion rules, and diagnostics.",
+      "public": true
+    },
+    {
+      "deliverable_id": "blockdiagram_foundation_manifest",
+      "category": "documentation",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_manifest.json",
+      "stage": "foundation_freeze",
+      "summary": "Manifest that collects packet, routes, deliverables, and bridge policy for engineering reuse.",
+      "public": true
+    },
+    {
+      "deliverable_id": "blockdiagram_foundation_workspace_entry",
+      "category": "workspace_entry",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_workspace_entry.json",
+      "stage": "foundation_freeze",
+      "summary": "Workspace-facing entry object for unified desktop, scheduler, and project routes.",
+      "public": true
+    },
+    {
+      "deliverable_id": "blockdiagram_acceptance_evaluation",
+      "category": "performance",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_acceptance_evaluation.json",
+      "stage": "foundation_freeze",
+      "summary": "Acceptance evidence covering function completeness, numerical stability, and performance ceiling.",
+      "public": true
+    },
+    {
+      "deliverable_id": "blockdiagram_teaching_template",
+      "category": "template",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+      "stage": "foundation_freeze",
+      "summary": "Formal teaching sample template for block-diagram workflow onboarding and regression.",
+      "public": true
+    },
+    {
+      "deliverable_id": "blockdiagram_research_template",
+      "category": "template",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json",
+      "stage": "foundation_freeze",
+      "summary": "Formal research reproduction template for multi-domain component studies and regression.",
+      "public": true
+    },
+    {
+      "deliverable_id": "blockdiagram_hardware_internal_validation_template",
+      "category": "template",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_hardware_promotion_evaluation.json",
+      "stage": "foundation_freeze",
+      "summary": "Internal hardware-promotion evaluation package for AVX2, AVX-512, and CUDA ROI review before any mainline promise.",
+      "public": false
+    },
+    {
+      "deliverable_id": "blockdiagram_teaching_public_sample",
+      "category": "public_sample",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json",
+      "stage": "foundation_freeze",
+      "summary": "Public teaching sample package carried as a formal engineering asset.",
+      "public": true
+    },
+    {
+      "deliverable_id": "blockdiagram_research_public_sample",
+      "category": "public_sample",
+      "asset_path": "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json",
+      "stage": "foundation_freeze",
+      "summary": "Public research sample package carried as a formal engineering asset.",
+      "public": true
+    }
+  ],
+  "acceptance_evaluation": {
+    "metrics": {
+      "formal_object_coverage_ratio": 1.0,
+      "required_workflow_coverage_ratio": 1.0,
+      "capability_contract_coverage_ratio": 1.0,
+      "module_relationship_coverage_ratio": 1.0,
+      "stage_deliverable_coverage_ratio": 1.0,
+      "bridge_plan_coverage_ratio": 1.0,
+      "promotion_rule_coverage_ratio": 1.0,
+      "workflow_acceptance_case_coverage_ratio": 1.0,
+      "frozen_sample_reproducibility_ratio": 1.0,
+      "whole_machine_route_coverage_ratio": 1.0,
+      "finite_signal_ratio_and_nonfinite_count": 1.0,
+      "normalized_samples_per_second_ratio": 1.0,
+      "acceptance_pass_ratio": 1.0,
+      "native_self_check_available_ratio": 0.0,
+      "native_self_check_pass_ratio": 0.0,
+      "native_self_check_freeze_readiness_ratio": 1.0,
+      "native_self_check_source_contract_ratio": 1.0,
+      "native_source_contract_marker_coverage_ratio": 1.0
+    },
+    "case_reports": [
+      {
+        "version": "HALA_BLOCK_DIAGRAM_ACCEPTANCE_V1",
+        "diagram_name": "BlockDiagramTeachingSample",
+        "functional_completeness": 1.0,
+        "numerical_stability": 1.0,
+        "performance_ceiling": 1.0,
+        "compile_seconds": 3.779999997277628e-05,
+        "simulation_seconds": 0.0052083000000493485,
+        "samples_per_second": 288577.8468954859,
+        "nonfinite_signal_count": 0,
+        "accepted": true,
+        "passed": true,
+        "failure_count": 0,
+        "messages": [],
+        "thresholds": {
+          "functional_completeness_min": 0.95,
+          "numerical_stability_min": 1.0,
+          "performance_ceiling_min": 1.0,
+          "min_samples_per_second": 1500.0,
+          "max_compile_seconds": 0.5,
+          "max_simulation_seconds": 1.0,
+          "max_nonfinite_signals": 0
+        },
+        "diagnostics": []
+      },
+      {
+        "version": "HALA_BLOCK_DIAGRAM_ACCEPTANCE_V1",
+        "diagram_name": "MultiDomainResearchReproSample",
+        "functional_completeness": 0.96,
+        "numerical_stability": 1.0,
+        "performance_ceiling": 1.0,
+        "compile_seconds": 6.660000008196221e-05,
+        "simulation_seconds": 0.28114259999983915,
+        "samples_per_second": 12474.096775095652,
+        "nonfinite_signal_count": 0,
+        "accepted": true,
+        "passed": true,
+        "failure_count": 0,
+        "messages": [],
+        "thresholds": {
+          "functional_completeness_min": 0.95,
+          "numerical_stability_min": 1.0,
+          "performance_ceiling_min": 1.0,
+          "min_samples_per_second": 1500.0,
+          "max_compile_seconds": 0.75,
+          "max_simulation_seconds": 1.25,
+          "max_nonfinite_signals": 0
+        },
+        "diagnostics": []
+      }
+    ],
+    "passed": true,
+    "failing_gate_ids": [],
+    "diagnostics": [
+      {
+        "code": "HALA_BLOCKDIAGRAM_NATIVE_SOURCE_CONTRACT_MARKERS_READY",
+        "severity": "info",
+        "message": "block-diagram native source contract carries every required freeze-stage marker",
+        "context": {
+          "required_marker_count": 16,
+          "source_contract_paths": [
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+          ]
+        }
+      },
+      {
+        "code": "HALA_BLOCKDIAGRAM_NATIVE_SELF_CHECK_DEFERRED",
+        "severity": "info",
+        "message": "block-diagram native self-check probing is deferred until the required promotion stage; set HALA_SIMULATE_BLOCKDIAGRAM_EAGER_NATIVE_PROBE=1 to force bridge discovery",
+        "context": {
+          "symbol": "hala_simulate_blockdiag_run_self_check",
+          "required_stage": "first_usable_capability",
+          "freeze_blocking": false,
+          "source_contract_frozen": true,
+          "source_contract_paths": [
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+            "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+          ]
+        }
+      },
+      {
+        "code": "HALA_BLOCKDIAGRAM_ACCEPTANCE_EVALUATED",
+        "severity": "info",
+        "message": "block-diagram foundation acceptance evaluation is ready",
+        "context": {
+          "case_count": 2,
+          "failing_gate_ids": [],
+          "native_self_check_passed": false,
+          "native_self_check_symbol_available": false,
+          "native_self_check_freeze_blocking": false,
+          "native_self_check_required_stage": "first_usable_capability",
+          "public_only": true
+        }
+      }
+    ]
+  },
+  "asset_inventory": {
+    "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_freeze.json": true,
+    "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_packet.json": true,
+    "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_boundary.json": true,
+    "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_manifest.json": true,
+    "rsrc/hala-simulate/freeze-stage/blockdiagram_foundation_workspace_entry.json": true,
+    "rsrc/hala-simulate/freeze-stage/blockdiagram_acceptance_evaluation.json": true,
+    "rsrc/hala-simulate/freeze-stage/blockdiagram_teaching_sample.json": true,
+    "rsrc/hala-simulate/freeze-stage/blockdiagram_research_sample.json": true,
+    "rsrc/hala-simulate/freeze-stage/blockdiagram_hardware_promotion_evaluation.json": true
+  },
+  "integration_targets": [
+    "model_and_simulation_result_object_package",
+    "component_and_solver_cache_package",
+    "industry_model_and_regression_sample_package",
+    "unified_desktop_shell_workspace",
+    "unified_task_scheduler",
+    "unified_project_engineering_space"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_SIMULATE_BLOCKDIAGRAM_CTYPES_ACTIVE",
+      "severity": "info",
+      "message": "simulate_blockdiagram surface is dispatching through the ctypes native bridge",
+      "context": {
+        "backend": "c_ctypes"
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_NATIVE_DEFERRED",
+      "severity": "info",
+      "message": "block-diagram native symbol integration is deferred beyond foundation freeze; current freeze relies on formal source contracts and Python acceptance evidence",
+      "context": {
+        "required_stage": "first_usable_capability",
+        "source_contract_frozen": true,
+        "source_contract_paths": [
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+        ]
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_NATIVE_SOURCE_CONTRACT_MARKERS_READY",
+      "severity": "info",
+      "message": "block-diagram native source contract carries every required freeze-stage marker",
+      "context": {
+        "required_marker_count": 16,
+        "source_contract_paths": [
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+        ]
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_NATIVE_SELF_CHECK_DEFERRED",
+      "severity": "info",
+      "message": "block-diagram native self-check probing is deferred until the required promotion stage; set HALA_SIMULATE_BLOCKDIAGRAM_EAGER_NATIVE_PROBE=1 to force bridge discovery",
+      "context": {
+        "symbol": "hala_simulate_blockdiag_run_self_check",
+        "required_stage": "first_usable_capability",
+        "freeze_blocking": false,
+        "source_contract_frozen": true,
+        "source_contract_paths": [
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+        ]
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_ACCEPTANCE_EVALUATED",
+      "severity": "info",
+      "message": "block-diagram foundation acceptance evaluation is ready",
+      "context": {
+        "case_count": 2,
+        "failing_gate_ids": [],
+        "native_self_check_passed": false,
+        "native_self_check_symbol_available": false,
+        "native_self_check_freeze_blocking": false,
+        "native_self_check_required_stage": "first_usable_capability",
+        "public_only": true
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_ROUTE_READY",
+      "severity": "info",
+      "message": "block-diagram workspace route contract is ready for whole-machine integration",
+      "context": {
+        "route_id": "route.blockdiagram.desktop_shell",
+        "target": "unified_desktop_shell_workspace",
+        "passed": true
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_ROUTE_READY",
+      "severity": "info",
+      "message": "block-diagram workspace route contract is ready for whole-machine integration",
+      "context": {
+        "route_id": "route.blockdiagram.task_scheduler",
+        "target": "unified_task_scheduler",
+        "passed": true
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_ROUTE_READY",
+      "severity": "info",
+      "message": "block-diagram workspace route contract is ready for whole-machine integration",
+      "context": {
+        "route_id": "route.blockdiagram.project_space",
+        "target": "unified_project_engineering_space",
+        "passed": true
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_WORKSPACE_ENTRY_READY",
+      "severity": "info",
+      "message": "block-diagram foundation workspace entry is ready for unified desktop, scheduler, and project routes",
+      "context": {
+        "entry_id": "workspace_entry.simulate.blockdiagram.foundation",
+        "route_count": 3,
+        "public_sample_count": 2
+      }
+    }
+  ]
+}

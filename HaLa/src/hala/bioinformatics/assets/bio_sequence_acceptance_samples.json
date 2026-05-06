@@ -1,0 +1,452 @@
+{
+  "object_type": "hala.bio_sequence_acceptance_samples",
+  "version": "1.0.0-foundation-freeze",
+  "acceptance_samples": [
+    {
+      "sample_id": "genome_reference_fasta_public",
+      "title": "Genome Reference FASTA",
+      "scenario": "genome_variant_analysis",
+      "format": "fasta",
+      "molecule": "dna",
+      "workflow_role": "sequence_and_omics_data_ingress",
+      "public": true,
+      "input_text": ">chrMock sample=HG001\nACGTACGTACGTNNACGTACGT\n>chrMini sample=HG001\nTTGACCGTAACTGGCA\n",
+      "expected_object_kind": "sequence_batch",
+      "expected_asset_kind": "sequence_batch",
+      "promoted_asset_kind": "sequence_batch",
+      "expected_record_count": 2,
+      "expected_total_bases": 38,
+      "expected_ambiguous_bases": 2,
+      "expected_bridge_required": false,
+      "template_id": "template.sequence_batch.core",
+      "workflow_lanes": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "bio_correctness_public_cases",
+        "formal_asset_metadata_completion",
+        "version_trace_completion"
+      ],
+      "required_formal_outputs": [
+        "sample_metadata_directory",
+        "qc_report",
+        "sequence_index_repository"
+      ]
+    },
+    {
+      "sample_id": "genome_reads_fastq_public",
+      "title": "Genome Reads FASTQ",
+      "scenario": "genome_variant_analysis",
+      "format": "fastq",
+      "molecule": "dna",
+      "workflow_role": "quality_control_and_preprocessing",
+      "public": true,
+      "input_text": "@read0001 sample=HG001 lane=L001\nACGTACGTACGT\n+\nIIIIIIIIIIII\n@read0002 sample=HG001 lane=L001\nTTGANNACCGTA\n+\nII!!IIIIIIII\n",
+      "expected_object_kind": "sequence_batch",
+      "expected_asset_kind": "sequence_batch",
+      "promoted_asset_kind": "sequence_batch",
+      "expected_record_count": 2,
+      "expected_total_bases": 24,
+      "expected_ambiguous_bases": 2,
+      "expected_bridge_required": false,
+      "template_id": "template.sequence_batch.core",
+      "workflow_lanes": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "bio_correctness_public_cases",
+        "throughput_degradation_documented",
+        "workflow_bridge_scope_violations"
+      ],
+      "required_formal_outputs": [
+        "sample_metadata_directory",
+        "qc_report",
+        "sequence_index_repository"
+      ]
+    },
+    {
+      "sample_id": "transcriptome_reads_fastq_public",
+      "title": "Transcriptome Reads FASTQ",
+      "scenario": "transcriptome_single_cell_analysis",
+      "format": "fastq",
+      "molecule": "rna",
+      "workflow_role": "variation_and_expression_analysis",
+      "public": true,
+      "input_text": "@cellA_read1 sample=CellA umi=AAAACCCC\nAUGCUUAGGAUU\n+\nIIIIHHHHFFFF\n@cellB_read1 sample=CellB umi=GGGGTTTT\nAUGGCUUUNAAU\n+\nHHHHHFFF!!!!\n",
+      "expected_object_kind": "sequence_batch",
+      "expected_asset_kind": "sequence_batch",
+      "promoted_asset_kind": "sequence_batch",
+      "expected_record_count": 2,
+      "expected_total_bases": 24,
+      "expected_ambiguous_bases": 1,
+      "expected_bridge_required": false,
+      "template_id": "template.sequence_batch.core",
+      "workflow_lanes": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "bio_correctness_public_cases",
+        "medical_image_handoff_ready",
+        "throughput_degradation_documented"
+      ],
+      "required_formal_outputs": [
+        "sample_metadata_directory",
+        "qc_report",
+        "sequence_index_repository"
+      ]
+    },
+    {
+      "sample_id": "protein_reference_fasta_public",
+      "title": "Protein Reference FASTA",
+      "scenario": "proteome_reference_analysis",
+      "format": "fasta",
+      "molecule": "protein",
+      "workflow_role": "sequence_and_omics_data_ingress",
+      "public": true,
+      "input_text": ">pepAlpha sample=ProtA type=protein assay=proteome platform=orbitrap run=RUN-PROT-01\nMKWVTFISLLFL\n>pepBeta sample=ProtB type=protein assay=proteome platform=orbitrap run=RUN-PROT-01\nGAVLIPFYWSTNQ\n",
+      "expected_object_kind": "sequence_batch",
+      "expected_asset_kind": "sequence_batch",
+      "promoted_asset_kind": "sequence_batch",
+      "expected_record_count": 2,
+      "expected_total_bases": 25,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": false,
+      "template_id": "template.sequence_batch.core",
+      "workflow_lanes": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "gate_ids": [
+        "bio_correctness_public_cases",
+        "formal_asset_metadata_completion",
+        "throughput_degradation_documented"
+      ],
+      "required_formal_outputs": [
+        "sample_metadata_directory",
+        "qc_report",
+        "sequence_index_repository"
+      ]
+    },
+    {
+      "sample_id": "protein_metadata_directory_public",
+      "title": "Protein Sample Metadata Directory",
+      "scenario": "proteome_reference_analysis",
+      "format": "sample_metadata_directory",
+      "molecule": "protein",
+      "workflow_role": "sequence_and_omics_data_ingress",
+      "public": true,
+      "input_text": "",
+      "source_archive_record_id": "archive.sample_metadata_directory.protein_reference_fasta_public",
+      "expected_object_kind": "sample_metadata_directory",
+      "expected_asset_kind": "sample_metadata_directory",
+      "promoted_asset_kind": "sample_metadata_directory",
+      "expected_record_count": 2,
+      "expected_total_bases": 25,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": false,
+      "template_id": "template.sample_metadata_directory.core",
+      "workflow_lanes": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "gate_ids": [
+        "bio_correctness_public_cases",
+        "public_input_object_coverage",
+        "formal_route_archive_coverage"
+      ],
+      "required_formal_outputs": []
+    },
+    {
+      "sample_id": "transcriptome_qc_report_public",
+      "title": "Transcriptome QC Report",
+      "scenario": "transcriptome_single_cell_analysis",
+      "format": "qc_report",
+      "molecule": "rna",
+      "workflow_role": "quality_control_and_preprocessing",
+      "public": true,
+      "input_text": "",
+      "source_archive_record_id": "archive.qc_report.transcriptome_reads_fastq_public",
+      "expected_object_kind": "qc_report",
+      "expected_asset_kind": "qc_report",
+      "promoted_asset_kind": "qc_report",
+      "expected_record_count": 2,
+      "expected_total_bases": 24,
+      "expected_ambiguous_bases": 1,
+      "expected_bridge_required": false,
+      "template_id": "template.qc_report.core",
+      "workflow_lanes": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "bio_correctness_public_cases",
+        "public_input_object_coverage",
+        "formal_output_traceability"
+      ],
+      "required_formal_outputs": []
+    },
+    {
+      "sample_id": "sequence_index_repository_public",
+      "title": "Sequence Index Repository",
+      "scenario": "genome_variant_analysis",
+      "format": "sequence_index_repo",
+      "molecule": "dna",
+      "workflow_role": "variation_and_expression_analysis",
+      "public": true,
+      "input_text": "",
+      "source_archive_record_id": "archive.sequence_index_repository.raw_fasta_index_bridge_internal",
+      "expected_object_kind": "sequence_index_repository",
+      "expected_asset_kind": "sequence_index_repository",
+      "promoted_asset_kind": "sequence_index_repository",
+      "expected_record_count": 2,
+      "expected_total_bases": 38,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": false,
+      "template_id": "template.sequence_index_repository.core",
+      "workflow_lanes": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "bio_correctness_public_cases",
+        "public_input_object_coverage",
+        "formal_route_archive_coverage"
+      ],
+      "required_formal_outputs": []
+    },
+    {
+      "sample_id": "variant_result_package_public",
+      "title": "Variant Result Package",
+      "scenario": "genome_variant_analysis",
+      "format": "variant_result_package",
+      "molecule": "dna",
+      "workflow_role": "variation_and_expression_analysis",
+      "public": true,
+      "input_text": "",
+      "source_archive_record_id": "archive.variant_result_package.raw_vcf_bridge_internal",
+      "expected_object_kind": "variant_result_package",
+      "expected_asset_kind": "variant_result_package",
+      "promoted_asset_kind": "variant_result_package",
+      "expected_record_count": 1,
+      "expected_total_bases": 0,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": false,
+      "template_id": "template.variant_result_package.core",
+      "workflow_lanes": [
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "bio_correctness_public_cases",
+        "public_input_object_coverage",
+        "formal_output_traceability"
+      ],
+      "required_formal_outputs": []
+    },
+    {
+      "sample_id": "raw_sam_alignment_bridge_internal",
+      "title": "Raw SAM Alignment Bridge Scope",
+      "scenario": "genome_variant_analysis",
+      "format": "sam",
+      "molecule": "dna",
+      "workflow_role": "sequence_and_omics_data_ingress",
+      "public": false,
+      "input_text": "@HD\tVN:1.6\tSO:coordinate\n@SQ\tSN:chr1\tLN:1000\n@RG\tID:rg_hg001\tSM:HG001\nread0001\t0\tchr1\t7\t60\t12M\t*\t0\t0\tACGTACGTACGT\tIIIIIIIIIIII\tRG:Z:rg_hg001\nread0002\t16\tchr1\t25\t50\t12M\t*\t0\t0\tTTGANNACCGTA\tII!!IIIIIIII\tRG:Z:rg_hg001\n",
+      "expected_object_kind": "raw_alignment",
+      "expected_asset_kind": "unknown",
+      "promoted_asset_kind": "sequence_batch",
+      "expected_record_count": 2,
+      "expected_total_bases": 24,
+      "expected_ambiguous_bases": 2,
+      "expected_bridge_required": true,
+      "template_id": "template.sequence_batch.core",
+      "workflow_lanes": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "workflow_bridge_scope_violations",
+        "version_trace_completion"
+      ],
+      "required_formal_outputs": []
+    },
+    {
+      "sample_id": "raw_bam_header_bridge_internal",
+      "title": "Raw BAM Header Bridge Scope",
+      "scenario": "genome_variant_analysis",
+      "format": "bam",
+      "molecule": "dna",
+      "workflow_role": "sequence_and_omics_data_ingress",
+      "public": false,
+      "input_text": "",
+      "input_fixture_id": "fixture.raw_bam_header_bridge_internal",
+      "expected_object_kind": "raw_alignment",
+      "expected_asset_kind": "unknown",
+      "promoted_asset_kind": "sequence_batch",
+      "expected_record_count": 0,
+      "expected_total_bases": 0,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": true,
+      "template_id": "template.sequence_batch.core",
+      "workflow_lanes": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "gate_ids": [
+        "workflow_bridge_scope_violations",
+        "version_trace_completion"
+      ],
+      "required_formal_outputs": []
+    },
+    {
+      "sample_id": "raw_cram_header_bridge_internal",
+      "title": "Raw CRAM Header Bridge Scope",
+      "scenario": "genome_variant_analysis",
+      "format": "cram",
+      "molecule": "dna",
+      "workflow_role": "sequence_and_omics_data_ingress",
+      "public": false,
+      "input_text": "",
+      "input_fixture_id": "fixture.raw_cram_header_bridge_internal",
+      "expected_object_kind": "raw_alignment",
+      "expected_asset_kind": "unknown",
+      "promoted_asset_kind": "sequence_batch",
+      "expected_record_count": 0,
+      "expected_total_bases": 0,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": true,
+      "template_id": "template.sequence_batch.core",
+      "workflow_lanes": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "gate_ids": [
+        "workflow_bridge_scope_violations",
+        "version_trace_completion"
+      ],
+      "required_formal_outputs": []
+    },
+    {
+      "sample_id": "raw_vcf_bridge_internal",
+      "title": "Raw VCF Bridge Scope",
+      "scenario": "genome_variant_analysis",
+      "format": "vcf",
+      "molecule": "dna",
+      "workflow_role": "variation_and_expression_analysis",
+      "public": false,
+      "input_text": "##fileformat=VCFv4.3\n##source=HaLaBioFixture\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\nchrMock\t9\t.\tA\tG\t60\tPASS\tDP=18\n",
+      "expected_object_kind": "raw_variant",
+      "expected_asset_kind": "unknown",
+      "promoted_asset_kind": "variant_result_package",
+      "expected_record_count": 1,
+      "expected_total_bases": 0,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": true,
+      "template_id": "template.variant_result_package.core",
+      "workflow_lanes": [
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "workflow_bridge_scope_violations",
+        "version_trace_completion"
+      ],
+      "required_formal_outputs": [
+        "variant_result_package"
+      ]
+    },
+    {
+      "sample_id": "raw_bcf_bridge_internal",
+      "title": "Raw BCF Bridge Scope",
+      "scenario": "genome_variant_analysis",
+      "format": "bcf",
+      "molecule": "dna",
+      "workflow_role": "variation_and_expression_analysis",
+      "public": false,
+      "input_text": "",
+      "input_fixture_id": "fixture.raw_bcf_bridge_internal",
+      "expected_object_kind": "raw_variant",
+      "expected_asset_kind": "unknown",
+      "promoted_asset_kind": "variant_result_package",
+      "expected_record_count": 1,
+      "expected_total_bases": 0,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": true,
+      "template_id": "template.variant_result_package.core",
+      "workflow_lanes": [
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "workflow_bridge_scope_violations",
+        "version_trace_completion"
+      ],
+      "required_formal_outputs": [
+        "variant_result_package"
+      ]
+    },
+    {
+      "sample_id": "raw_fasta_index_bridge_internal",
+      "title": "Raw FASTA Index Bridge Scope",
+      "scenario": "genome_variant_analysis",
+      "format": "fasta_index",
+      "molecule": "dna",
+      "workflow_role": "quality_control_and_preprocessing",
+      "public": false,
+      "input_text": "chrMock\t22\t13\t22\t23\nchrMini\t16\t46\t16\t17\n",
+      "expected_object_kind": "raw_index",
+      "expected_asset_kind": "sequence_index_repository",
+      "promoted_asset_kind": "sequence_index_repository",
+      "expected_record_count": 2,
+      "expected_total_bases": 38,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": true,
+      "template_id": "template.sequence_index_repository.core",
+      "workflow_lanes": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "workflow_bridge_scope_violations",
+        "version_trace_completion"
+      ],
+      "required_formal_outputs": [
+        "sequence_index_repository"
+      ]
+    },
+    {
+      "sample_id": "raw_gzip_index_bridge_internal",
+      "title": "Raw GZIP Index Bridge Scope",
+      "scenario": "genome_variant_analysis",
+      "format": "gzip_index",
+      "molecule": "dna",
+      "workflow_role": "quality_control_and_preprocessing",
+      "public": false,
+      "input_text": "",
+      "input_fixture_id": "fixture.raw_gzip_index_bridge_internal",
+      "expected_object_kind": "raw_index",
+      "expected_asset_kind": "sequence_index_repository",
+      "promoted_asset_kind": "sequence_index_repository",
+      "expected_record_count": 1,
+      "expected_total_bases": 0,
+      "expected_ambiguous_bases": 0,
+      "expected_bridge_required": true,
+      "template_id": "template.sequence_index_repository.core",
+      "workflow_lanes": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "gate_ids": [
+        "workflow_bridge_scope_violations",
+        "version_trace_completion"
+      ],
+      "required_formal_outputs": [
+        "sequence_index_repository"
+      ]
+    }
+  ]
+}

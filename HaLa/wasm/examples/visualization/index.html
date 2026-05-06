@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaLa WASM - 数据可视化</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #16c79a;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        .controls {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .control-group {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            margin-right: 10px;
+            color: #16c79a;
+        }
+        input, select {
+            padding: 8px;
+            border: 2px solid #16c79a;
+            background: #0f3460;
+            color: #eee;
+            border-radius: 5px;
+        }
+        button {
+            background: #16c79a;
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #13a87e;
+        }
+        .chart-container {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        canvas {
+            max-height: 400px;
+        }
+        .stats-panel {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .stat-card {
+            background: #0f3460;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #16c79a;
+        }
+        .stat-label {
+            color: #aaa;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        .stat-value {
+            color: #16c79a;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 HaLa WASM 数据可视化</h1>
+        <p class="subtitle">实时数据处理与可视化</p>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>信号类型:</label>
+                <select id="signalType">
+                    <option value="sine">正弦波</option>
+                    <option value="cosine">余弦波</option>
+                    <option value="square">方波</option>
+                    <option value="sawtooth">锯齿波</option>
+                    <option value="noise">随机噪声</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>频率:</label>
+                <input type="number" id="frequency" value="5" min="1" max="50">
+            </div>
+            <div class="control-group">
+                <label>采样点:</label>
+                <input type="number" id="samples" value="1000" min="100" max="10000" step="100">
+            </div>
+            <button onclick="generateSignal()">生成信号</button>
+            <button onclick="addNoise()">添加噪声</button>
+            <button onclick="smoothSignal()">平滑处理</button>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="signalChart"></canvas>
+        </div>
+
+        <div class="stats-panel" id="statsPanel"></div>
+    </div>
+
+    <script src="dist/hala.js"></script>
+    <script>
+        let HaLaModule;
+        let currentSignal = [];
+        let signalChart;
+
+        // 初始化图表
+        const ctx = document.getElementById('signalChart').getContext('2d');
+        signalChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: '信号',
+                    data: [],
+                    borderColor: '#16c79a',
+                    backgroundColor: 'rgba(22, 199, 154, 0.1)',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#eee' }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#aaa' },
+                        grid: { color: '#0f3460' }
+                    },
+                    y: {
+                        ticks: { color: '#aaa' },
+                        grid: { color: '#0f3460' }
+                    }
+                }
+            }
+        });
+
+        // 加载WASM模块
+        HaLa().then(Module => {
+            HaLaModule = Module;
+            console.log('HaLa WASM loaded');
+            generateSignal();
+        });
+
+        // 生成信号
+        function generateSignal() {
+            const type = document.getElementById('signalType').value;
+            const freq = parseFloat(document.getElementById('frequency').value);
+            const n = parseInt(document.getElementById('samples').value);
+
+            const t = HaLaModule.linspace(0, 2 * Math.PI, n);
+            let signal;
+
+            switch(type) {
+                case 'sine':
+                    signal = t.map(x => Math.sin(freq * x));
+                    break;
+                case 'cosine':
+                    signal = t.map(x => Math.cos(freq * x));
+                    break;
+                case 'square':
+                    signal = t.map(x => Math.sin(freq * x) > 0 ? 1 : -1);
+                    break;
+                case 'sawtooth':
+                    signal = t.map(x => 2 * ((freq * x / (2 * Math.PI)) % 1) - 1);
+                    break;
+                case 'noise':
+                    signal = Array(n).fill(0).map(() => Math.random() * 2 - 1);
+                    break;
+            }
+
+            currentSignal = signal;
+            updateChart(signal);
+            updateStats(signal);
+        }
+
+        // 添加噪声
+        function addNoise() {
+            if (currentSignal.length === 0) return;
+
+            const noiseLevel = 0.2;
+            currentSignal = currentSignal.map(x =>
+                x + (Math.random() * 2 - 1) * noiseLevel
+            );
+
+            updateChart(currentSignal);
+            updateStats(currentSignal);
+        }
+
+        // 平滑处理（移动平均）
+        function smoothSignal() {
+            if (currentSignal.length === 0) return;
+
+            const windowSize = 5;
+            const smoothed = [];
+
+            for (let i = 0; i < currentSignal.length; i++) {
+                let sum = 0;
+                let count = 0;
+                for (let j = Math.max(0, i - windowSize); j <= Math.min(currentSignal.length - 1, i + windowSize); j++) {
+                    sum += currentSignal[j];
+                    count++;
+                }
+                smoothed.push(sum / count);
+            }
+
+            currentSignal = smoothed;
+            updateChart(currentSignal);
+            updateStats(currentSignal);
+        }
+
+        // 更新图表
+        function updateChart(data) {
+            const step = Math.max(1, Math.floor(data.length / 500));
+            const sampledData = data.filter((_, i) => i % step === 0);
+            const labels = sampledData.map((_, i) => i * step);
+
+            signalChart.data.labels = labels;
+            signalChart.data.datasets[0].data = sampledData;
+            signalChart.update();
+        }
+
+        // 更新统计信息
+        function updateStats(data) {
+            const mean = HaLaModule.mean(data);
+            const std = HaLaModule.std(data, 1);
+            const min = Math.min(...data);
+            const max = Math.max(...data);
+
+            const vec = HaLaModule.createVector(data);
+            const norm = HaLaModule.norm2(vec);
+            vec.free();
+
+            const statsPanel = document.getElementById('statsPanel');
+            statsPanel.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-label">样本数</div>
+                    <div class="stat-value">${data.length}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">均值</div>
+                    <div class="stat-value">${mean.toFixed(4)}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">标准差</div>
+                    <div class="stat-value">${std.toFixed(4)}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">最小值</div>
+                    <div class="stat-value">${min.toFixed(4)}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">最大值</div>
+                    <div class="stat-value">${max.toFixed(4)}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">L2范数</div>
+                    <div class="stat-value">${norm.toFixed(4)}</div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

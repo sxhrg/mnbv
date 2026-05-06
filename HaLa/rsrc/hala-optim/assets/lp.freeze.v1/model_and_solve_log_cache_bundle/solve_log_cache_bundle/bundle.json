@@ -1,0 +1,57 @@
+{
+  "asset_path": "model_and_solve_log_cache_bundle/solve_log_cache_bundle",
+  "entries": [
+    {
+      "duality_gap": Infinity,
+      "elapsed_sec": 0.0,
+      "iteration": 0,
+      "max_primal_violation": 0.0,
+      "objective": 0.0,
+      "stage": "model_freeze",
+      "status": "HALA_LP_MODEL_OBJECT_READY"
+    },
+    {
+      "duality_gap": Infinity,
+      "elapsed_sec": 0.0,
+      "iteration": 0,
+      "max_primal_violation": 0.0,
+      "objective": 0.0,
+      "stage": "solver_profile",
+      "status": "HALA_LP_PROFILE_DUAL_SIMPLEX"
+    },
+    {
+      "duality_gap": 0.0,
+      "elapsed_sec": 0.0,
+      "iteration": 1,
+      "max_primal_violation": 0.0,
+      "objective": -10.0,
+      "stage": "solve",
+      "status": "HALA_OPTIM_CONVERGED"
+    }
+  ],
+  "model_name": "lp_teaching_sample",
+  "packet": "P1-LP-LOG-001",
+  "schema_version": "lp.freeze.v1",
+  "solver_profile": {
+    "commitment": "public_mainline",
+    "diagnostics": [],
+    "hardware_track": [
+      "scalar_frozen_path",
+      "avx2_small_lp_qp_batch_candidate",
+      "avx512_dense_constraint_gradient_candidate",
+      "cuda_subproblem_parallel_candidate"
+    ],
+    "reason": "foundation-frozen public path uses a self-developed simplex core",
+    "reference_profile": "matlab_optimization_toolbox_workflow_reference",
+    "requested": "auto",
+    "resolved": "dual-simplex",
+    "stopping_profile": "simplex_tolerances"
+  },
+  "stage": "foundation_frozen",
+  "version_tag": "hala.optim.lp.freeze.v1",
+  "workspace_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pack_id": "diff_diagnostic_cache_pack",
+  "formal_objects": [
+    "difference_template_archive",
+    "sensitivity_result_pack",
+    "noise_amplification_diagnostic",
+    "step_size_selection_record"
+  ],
+  "carrier_routes": {
+    "difference_template_archive": "hala://data/numeric/diff/diagnostics/difference_template_archive",
+    "sensitivity_result_pack": "hala://data/numeric/diff/diagnostics/sensitivity_result_pack",
+    "noise_amplification_diagnostic": "hala://data/numeric/diff/diagnostics/noise_amplification_diagnostic",
+    "step_size_selection_record": "hala://data/numeric/diff/diagnostics/step_size_selection_record"
+  }
+}

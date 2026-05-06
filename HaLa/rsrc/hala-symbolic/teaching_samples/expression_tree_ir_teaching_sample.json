@@ -1,0 +1,93 @@
+{
+  "acceptance_gate": {
+    "functionality_floor": 0.85,
+    "gate_id": "foundation-freeze-gate",
+    "long_regression_window": 16,
+    "performance_floor": 0.7,
+    "requires_engineer_workflow": true,
+    "requires_researcher_workflow": true,
+    "stability_floor": 0.9
+  },
+  "acceptance_report": {
+    "diagnostics": [
+      {
+        "code": "HALA_SYMBOLIC_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "gate_id": "foundation-freeze-gate",
+          "sample_id": "teaching-shared-binomial"
+        },
+        "message": "symbolic foundation acceptance gate passed",
+        "severity": "info"
+      }
+    ],
+    "failing_dimensions": [],
+    "functionality_pass": true,
+    "functionality_score": 1.0,
+    "passed": true,
+    "performance_pass": true,
+    "performance_score": 1.0,
+    "stability_pass": true,
+    "stability_score": 1.0
+  },
+  "asset_path": "teaching_samples/expression_tree_ir_teaching_sample.json",
+  "frozen_objects": [
+    "expression-object",
+    "node-tag-table",
+    "shared-subexpression-index",
+    "ir-version-descriptor"
+  ],
+  "literal_semantic_probes": [
+    {
+      "actual_child_count": 0,
+      "actual_root_tag": "TUPLE",
+      "expected_child_count": 0,
+      "expected_root_tag": "TUPLE",
+      "expression_text": "()",
+      "probe_id": "empty-tuple-literal",
+      "status": "ok",
+      "validation_issue_count": 0
+    },
+    {
+      "actual_child_count": 0,
+      "actual_root_tag": "LIST",
+      "expected_child_count": 0,
+      "expected_root_tag": "LIST",
+      "expression_text": "{}",
+      "probe_id": "empty-list-literal",
+      "status": "ok",
+      "validation_issue_count": 0
+    },
+    {
+      "actual_child_count": 0,
+      "actual_root_tag": "SEQUENCE",
+      "expected_child_count": 0,
+      "expected_root_tag": "SEQUENCE",
+      "expression_text": "[]",
+      "probe_id": "empty-sequence-literal",
+      "status": "ok",
+      "validation_issue_count": 0
+    }
+  ],
+  "result_object_asset": "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+  "sample": {
+    "asset_path": "teaching_samples/expression_tree_ir_teaching_sample.json",
+    "expected_interpretation": "the shared-subexpression index should report one repeated power subtree and a stable public expression object",
+    "expression_text": "((x + 1)^2) + ((x + 1)^2)",
+    "minimum_functionality_score": 0.85,
+    "minimum_node_count": 7,
+    "minimum_performance_score": 0.7,
+    "minimum_shared_subexpression_count": 1,
+    "minimum_stability_score": 0.9,
+    "required_workflows": [
+      "expression-modeling-and-domain-boundary-confirmation"
+    ],
+    "sample_id": "teaching-shared-binomial",
+    "scenario_name": "expression-tree-and-ir-teaching-sample"
+  },
+  "workspace_entry_asset": "workspace_entry.json",
+  "workspace_targets": [
+    "hala://desktop/symbolic-workspace/expression-object",
+    "hala://scheduler/symbolic-ir",
+    "hala://project/symbolic-assets"
+  ]
+}

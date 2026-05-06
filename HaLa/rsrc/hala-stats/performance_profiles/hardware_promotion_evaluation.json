@@ -1,0 +1,21 @@
+{
+  "profile_id": "hardware_promotion_evaluation",
+  "stage": "foundation_freeze",
+  "evaluation_lanes": [
+    "avx2_descriptive_batch_evaluation",
+    "avx512_regression_test_batch_evaluation",
+    "cuda_sampling_bayesian_subtask_evaluation"
+  ],
+  "commitment": "internal_validation",
+  "promotion_rule": "promote only when the lane produces a measurable end-user workflow gain and keeps result objects stable",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "required_result_routes": [
+    "stats_result_object_package",
+    "estimation_and_test_cache_package",
+    "desktop_shell.workspace/stats_descriptive_robust_workspace_entry"
+  ]
+}

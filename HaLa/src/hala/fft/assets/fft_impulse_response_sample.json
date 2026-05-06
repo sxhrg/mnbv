@@ -1,0 +1,21 @@
+{
+  "expected_magnitude": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "reference_profile": "matlab_communications_toolbox_reference_only_lane",
+  "sample_id": "fft_impulse_response",
+  "signal": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "title": "Impulse spectrum reference",
+  "workflow_ids": [
+    "data_ingestion_and_stream_format_loading"
+  ],
+  "workflow_role": "stream_ingress_reference"
+}

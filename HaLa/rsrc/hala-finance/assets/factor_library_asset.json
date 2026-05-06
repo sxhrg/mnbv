@@ -1,0 +1,63 @@
+{
+  "asset_id": "factor_library",
+  "factor_set_id": "cn_equity_style_factor_pack",
+  "factors": [
+    {
+      "factor_id": "value_book_to_price",
+      "display_name": "Book To Price",
+      "category": "value",
+      "frequency": "daily",
+      "owner_role": "quant_researcher",
+      "methodology_asset": "factor_research/factor_library/value_book_to_price/methodology",
+      "metadata_asset": "factor_research/factor_library/value_book_to_price/metadata",
+      "exposure_report_asset": "factor_research/exposure_reports/latest"
+    },
+    {
+      "factor_id": "quality_return_on_equity",
+      "display_name": "Return On Equity",
+      "category": "quality",
+      "frequency": "daily",
+      "owner_role": "quant_researcher",
+      "methodology_asset": "factor_research/factor_library/quality_return_on_equity/methodology",
+      "metadata_asset": "factor_research/factor_library/quality_return_on_equity/metadata",
+      "exposure_report_asset": "factor_research/exposure_reports/latest"
+    },
+    {
+      "factor_id": "low_volatility_63d",
+      "display_name": "Low Volatility 63d",
+      "category": "low_volatility",
+      "frequency": "daily",
+      "owner_role": "quant_researcher",
+      "methodology_asset": "factor_research/factor_library/low_volatility_63d/methodology",
+      "metadata_asset": "factor_research/factor_library/low_volatility_63d/metadata",
+      "exposure_report_asset": "factor_research/exposure_reports/latest"
+    },
+    {
+      "factor_id": "liquidity_turnover_21d",
+      "display_name": "Turnover 21d",
+      "category": "liquidity",
+      "frequency": "daily",
+      "owner_role": "quant_researcher",
+      "methodology_asset": "factor_research/factor_library/liquidity_turnover_21d/methodology",
+      "metadata_asset": "factor_research/factor_library/liquidity_turnover_21d/metadata",
+      "exposure_report_asset": "factor_research/exposure_reports/latest"
+    }
+  ],
+  "supported_workflows": [
+    "sequence_cleaning_and_feature_construction",
+    "pricing_and_calibration_experiments"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_FACTOR_LIBRARY_OBJECT_FROZEN",
+      "severity": "info",
+      "message": "factor library and exposure report are formal object types",
+      "context": {
+        "factor_count": 4
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1",
+  "asset_path": "factor_research/factor_library"
+}

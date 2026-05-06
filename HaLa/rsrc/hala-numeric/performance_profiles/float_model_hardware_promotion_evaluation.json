@@ -1,0 +1,38 @@
+{
+  "profile_id": "float_model_hardware_promotion_evaluation",
+  "stage": "foundation_freeze",
+  "performance_ceiling_thresholds": {
+    "round_mode_switch_snapshot_ns_budget": 2000,
+    "reference_compare_batch_size": 1024,
+    "formal_object_batch_validation_size": 256
+  },
+  "hardware_paths": [
+    {
+      "path_id": "avx2_scalar_error_analysis_batch",
+      "display_name": "AVX2 scalar and error-analysis batch path",
+      "scope": "reference comparison and scalar error-analysis batching",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "commitment_level": "internal_validation",
+      "user_value_rule": "promote only when batched diagnostics reduce wall-clock time in formal workflows"
+    },
+    {
+      "path_id": "avx512_special_function_interval_batch",
+      "display_name": "AVX-512 special-function and interval batch path",
+      "scope": "special-function boundary cases and interval batch processing",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "commitment_level": "internal_validation",
+      "user_value_rule": "promote only when public samples gain measurable stability or throughput"
+    },
+    {
+      "path_id": "cpu_multiprecision_mixed_precision_scheduler",
+      "display_name": "CPU multiprecision and mixed-precision scheduler path",
+      "scope": "high-precision CPU expansion and mixed-precision scheduling",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "commitment_level": "internal_validation",
+      "user_value_rule": "promote only when the mixed-precision workflow improves reproducibility or operator latency"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "entry_id": "workspace_entry.numeric_rootfind_foundation",
+  "integration_targets": [
+    "diagnostic_center",
+    "help_template_system",
+    "offline_delivery"
+  ],
+  "formal_object_entry_routes": {
+    "diagnostic_center": {
+      "root_candidate_set": "hala://diagnostics/numeric/rootfind/root_candidate_set",
+      "bracket_record": "hala://diagnostics/numeric/rootfind/bracket_record",
+      "convergence_history_card": "hala://diagnostics/numeric/rootfind/convergence_history_card",
+      "multiplicity_discrimination_report": "hala://diagnostics/numeric/rootfind/multiplicity_discrimination_report"
+    },
+    "help_template_system": {
+      "root_candidate_set": "hala://help/numeric/rootfind/root_candidate_set",
+      "bracket_record": "hala://help/numeric/rootfind/bracket_record",
+      "convergence_history_card": "hala://help/numeric/rootfind/convergence_history_card",
+      "multiplicity_discrimination_report": "hala://help/numeric/rootfind/multiplicity_discrimination_report"
+    },
+    "offline_delivery": {
+      "root_candidate_set": "hala://delivery/numeric/rootfind/root_candidate_set",
+      "bracket_record": "hala://delivery/numeric/rootfind/bracket_record",
+      "convergence_history_card": "hala://delivery/numeric/rootfind/convergence_history_card",
+      "multiplicity_discrimination_report": "hala://delivery/numeric/rootfind/multiplicity_discrimination_report"
+    }
+  },
+  "template_assets": [
+    "rootfind_teaching_template",
+    "rootfind_benchmark_template"
+  ],
+  "public_sample_ids": [
+    "rootfind_teaching_sample",
+    "rootfind_regression_sample"
+  ]
+}

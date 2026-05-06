@@ -1,0 +1,14 @@
+{
+  "pack_id": "error_propagation_diagnostic_cache_pack",
+  "packet": "P1-ERROR-PROPAGATION-FOUNDATION-001",
+  "formal_objects": [
+    {
+      "object_id": "distortion_evidence_pack",
+      "route": "误差与诊断缓存包/error_propagation/distortion_evidence_pack"
+    },
+    {
+      "object_id": "error_propagation_tracker",
+      "route": "误差与诊断缓存包/error_propagation/error_propagation_tracker"
+    }
+  ]
+}

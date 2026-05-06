@@ -1,0 +1,12 @@
+[package]
+name = "hala-linalg"
+version = "0.1.0"
+edition = "2021"
+description = "Matrix decompositions, eigenvalue, SVD, tensor, sparse, iterative solvers"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+ndarray = { workspace = true }
+num-complex = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }

@@ -1,0 +1,68 @@
+{
+  "name": "input_unit_normalization_sample",
+  "scenario": "input-unit normalization replay",
+  "workflow_binding": "input_unit_normalization",
+  "asset_route": "高精度与可信计算样例包/input_unit_normalization_sample",
+  "summary": "documents the public normalization workflow with frozen precision, rounding, and exception evidence",
+  "snapshot": {
+    "current_mode": "toward_zero",
+    "previous_mode": "nearest_even",
+    "timestamp_ns": 0,
+    "switch_count": 1,
+    "thread_local": true
+  },
+  "reference_archive": {
+    "computed": 0.00125,
+    "reference": 0.00125,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "ulp_error": 0,
+    "tolerance_abs": 0.0,
+    "tolerance_rel": 0.0,
+    "tolerance_ulp": 0,
+    "within_abs_tol": true,
+    "within_rel_tol": true,
+    "within_ulp_tol": true,
+    "both_nan": false,
+    "both_inf": false,
+    "passed": true,
+    "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FLOAT_MODEL_INPUT_UNIT_NORMALIZATION_SAMPLE",
+      "severity": "info",
+      "message": "public sample freezes input-unit normalization with shared precision, rounding, and exception evidence",
+      "context": {
+        "normalized_pairs": [
+          "1250.0 mm -> 1.25 m",
+          "2500.0 us -> 0.0025 s"
+        ],
+        "required_objects": [
+          "precision_family_declaration",
+          "rounding_mode_snapshot",
+          "exception_flag_record"
+        ],
+        "diagnostic_routes": [
+          "误差与诊断缓存包/rounding_mode_snapshot",
+          "误差与诊断缓存包/exception_flag_record"
+        ],
+        "result_routes": [
+          "数值内核结果对象包/precision_family_declaration",
+          "数值内核结果对象包/rounding_mode_snapshot"
+        ],
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      }
+    }
+  ],
+  "commitment_level": "public_mainline",
+  "workspace_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "case_id": "descriptive_teaching_case_v1",
+  "sample_id": "descriptive_teaching_case_v1",
+  "title": "Descriptive Statistics Teaching Sample",
+  "workflow_stage": "foundation_freeze",
+  "workflow_role": "teaching",
+  "scenario": "Compact classroom sample with one visibly extreme observation for summary and outlier workflow validation.",
+  "outlier_method": "iqr",
+  "public": true,
+  "expected_tags": [
+    "teaching_sample",
+    "outlier_visible",
+    "summary_object"
+  ],
+  "workflow_lanes": [
+    "statistical_object_modeling_and_experiment_boundary_confirmation",
+    "data_ingestion_and_cleaning_normalization"
+  ],
+  "thresholds": {
+    "numerical_stability_maximum_drift": 1e-06
+  },
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "public_samples/descriptive_teaching_case_v1.json",
+  "values": [
+    9.0,
+    10.0,
+    10.0,
+    11.0,
+    11.0,
+    12.0,
+    12.0,
+    13.0,
+    13.0,
+    14.0,
+    16.0,
+    38.0
+  ]
+}

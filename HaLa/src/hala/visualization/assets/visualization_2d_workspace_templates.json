@@ -1,0 +1,252 @@
+{
+  "object_type": "hala.visualization_2d_workspace_templates",
+  "version_tag": "hala.visualization.2d.foundation.v1",
+  "workspace_entry_id": "workspace_entry.visualization_2d_foundation",
+  "foundation_assets": {
+    "capability_commitments": "visualization_2d_capability_commitments",
+    "relationship_contracts": "visualization_2d_relationship_contracts",
+    "backflow_contract": "visualization_2d_backflow_contract",
+    "diagnostic_contracts": "visualization_2d_diagnostic_contracts",
+    "performance_baseline": "visualization_2d_performance_baseline",
+    "acceptance_samples": "visualization_2d_acceptance_samples"
+  },
+  "formal_object_templates": [
+    {
+      "template_id": "template.chart_object.core",
+      "object_id": "chart_object",
+      "asset_kind": "visualization_result_object_pack/chart_object",
+      "schema_version": 1,
+      "required_fields": [
+        "chart_id",
+        "display_name",
+        "chart_kind",
+        "series_bindings",
+        "x_axis_id",
+        "y_axis_id",
+        "integration_targets",
+        "shared_runtime_alignment",
+        "diagnostic_tags",
+        "diagnostics"
+      ],
+      "runtime_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "template_id": "template.axis_config_table.core",
+      "object_id": "axis_config_table",
+      "asset_kind": "render_scene_cache_pack/axis_config_table",
+      "schema_version": 1,
+      "required_fields": [
+        "axis_table_id",
+        "x_label",
+        "y_label",
+        "x_scale",
+        "y_scale",
+        "tick_count",
+        "aspect_mode",
+        "diagnostics"
+      ],
+      "runtime_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool"
+      ]
+    },
+    {
+      "template_id": "template.series_style_archive.core",
+      "object_id": "series_style_archive",
+      "asset_kind": "render_scene_cache_pack/series_style_archive",
+      "schema_version": 1,
+      "required_fields": [
+        "archive_id",
+        "palette_id",
+        "entries",
+        "diagnostics"
+      ],
+      "entry_fields": [
+        "series_id",
+        "label",
+        "color_hex",
+        "line_style",
+        "marker",
+        "line_width",
+        "marker_size",
+        "alpha",
+        "z_index"
+      ]
+    },
+    {
+      "template_id": "template.result_description_card.core",
+      "object_id": "result_description_card",
+      "asset_kind": "visualization_result_object_pack/result_description_card",
+      "schema_version": 1,
+      "required_fields": [
+        "result_id",
+        "title",
+        "summary",
+        "interpretation",
+        "scenario",
+        "evidence_assets",
+        "runtime_alignment",
+        "diagnostics"
+      ],
+      "explanation_reference_profiles": [
+        "mathematica_notebook_visual_explanation_threshold",
+        "vtk_visual_result_interpretation_threshold"
+      ]
+    }
+  ],
+  "package_templates": [
+    {
+      "template_id": "template.result_object_package.entry",
+      "asset_kind": "visualization_result_object_pack/plot_result_package",
+      "required_objects": [
+        "chart_object",
+        "axis_config_table",
+        "series_style_archive",
+        "result_description_card"
+      ],
+      "workspace_record_kind": "visualization_2d_result_object_package"
+    },
+    {
+      "template_id": "template.scene_cache_package.entry",
+      "asset_kind": "render_scene_cache_pack/plot_scene_cache",
+      "required_fields": [
+        "cache_id",
+        "chart_id",
+        "render_strategy_id",
+        "allocator_group",
+        "object_pool_name",
+        "workspace_budget_bytes",
+        "integration_targets",
+        "diagnostics"
+      ],
+      "workspace_record_kind": "visualization_2d_scene_cache_package",
+      "runtime_alignment": [
+        "memory.object_pool",
+        "array.tensor_sparse_container"
+      ]
+    },
+    {
+      "template_id": "template.workflow_bundle.entry",
+      "asset_kind": "visualization_result_object_pack/workflow_bundle",
+      "required_fields": [
+        "workflow_id",
+        "display_name",
+        "sample_id",
+        "scenario",
+        "reference_profile",
+        "result_object_package",
+        "scene_cache_package",
+        "acceptance_report",
+        "integration_targets",
+        "diagnostics"
+      ],
+      "workspace_record_kind": "visualization_2d_workflow_bundle"
+    },
+    {
+      "template_id": "template.regression_sample_pack.entry",
+      "asset_kind": "visual_regression_gallery/regression_sample_pack",
+      "required_fields": [
+        "pack_id",
+        "sample_id",
+        "scenario",
+        "workflow_id",
+        "reference_profile",
+        "workflow_bundles",
+        "result_object_package",
+        "scene_cache_package",
+        "acceptance_report",
+        "diagnostics"
+      ],
+      "workspace_record_kind": "visualization_2d_regression_sample_pack"
+    }
+  ],
+  "whole_machine_entries": [
+    {
+      "entry_id": "desktop_shell.workspace",
+      "accepted_record_kinds": [
+        "visualization_2d_result_object_package",
+        "visualization_2d_workflow_bundle",
+        "visualization_2d_regression_sample_pack"
+      ],
+      "default_preview_asset": "visual_regression_gallery/plot_preview.svg",
+      "required_assets": [
+        "visualization_result_object_pack",
+        "visual_regression_gallery"
+      ],
+      "required_contract_assets": [
+        "visualization_2d_capability_commitments",
+        "visualization_2d_relationship_contracts",
+        "visualization_2d_backflow_contract"
+      ]
+    },
+    {
+      "entry_id": "task_scheduler",
+      "accepted_record_kinds": [
+        "visualization_2d_workflow_bundle",
+        "visualization_2d_scene_cache_package"
+      ],
+      "required_assets": [
+        "render_scene_cache_pack/plot_scene_cache"
+      ],
+      "required_diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "required_contract_assets": [
+        "visualization_2d_diagnostic_contracts",
+        "visualization_2d_performance_baseline"
+      ]
+    },
+    {
+      "entry_id": "project_space",
+      "accepted_record_kinds": [
+        "visualization_2d_result_object_package",
+        "visualization_2d_acceptance_report",
+        "visualization_2d_regression_sample_pack"
+      ],
+      "required_assets": [
+        "visualization_result_object_pack",
+        "render_scene_cache_pack",
+        "visual_regression_gallery"
+      ],
+      "required_contract_assets": [
+        "visualization_2d_capability_commitments",
+        "visualization_2d_relationship_contracts",
+        "visualization_2d_backflow_contract",
+        "visualization_2d_diagnostic_contracts",
+        "visualization_2d_performance_baseline"
+      ]
+    }
+  ],
+  "preview_surface": {
+    "surface_id": "native_svg_preview_surface",
+    "asset_path": "visual_regression_gallery/plot_preview.svg",
+    "bridge_exit_conditions": [
+      "formal_asset_archive_writer_covers_chart_axis_style_description_package",
+      "native_svg_preview_covers_public_samples_and_regression_gallery",
+      "workspace_preview_surface_replaces_optional_matplotlib_bridge"
+    ],
+    "required_contract_assets": [
+      "visualization_2d_diagnostic_contracts",
+      "visualization_2d_performance_baseline"
+    ]
+  }
+}

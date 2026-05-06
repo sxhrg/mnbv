@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "performance_pass": true,
+  "memory_pass": true,
+  "diagnostics_pass": true,
+  "gate_results": [
+    {
+      "gate_id": "dd_native_surface_gate",
+      "dimension": "performance_ceiling",
+      "passed": true,
+      "measured": {
+        "dd_core_ready": true,
+        "dd_advanced_ready": true,
+        "pi_abs_error": 0.0
+      },
+      "threshold": {
+        "dd_core_ready": true,
+        "dd_advanced_ready": true,
+        "max_pi_abs_error": 1e-15
+      },
+      "summary": "foundation_freeze requires the native double-double surface and advanced transcendental exports to remain available on the default path"
+    },
+    {
+      "gate_id": "session_trace_envelope_gate",
+      "dimension": "memory_envelope",
+      "passed": true,
+      "measured": {
+        "trace_count": 6,
+        "operation_count": 6,
+        "final_precision": "f64"
+      },
+      "threshold": {
+        "max_trace_entries": 6,
+        "operation_trace_ratio": "1:1",
+        "final_precision": "f64"
+      },
+      "summary": "session summaries and trace archives must stay bounded, replay-ready, and capable of returning to the base precision tier"
+    },
+    {
+      "gate_id": "trusted_archive_diagnostics_gate",
+      "dimension": "error_diagnostics",
+      "passed": true,
+      "measured": {
+        "trusted_verified": true,
+        "trusted_digits": 31,
+        "trace_reasons": [
+          "loss_of_digits",
+          "ill_conditioned",
+          "catastrophic",
+          "stabilized",
+          "restored",
+          "at_floor"
+        ]
+      },
+      "threshold": {
+        "verified": true,
+        "min_reliable_digits": 31,
+        "required_trace_reasons": [
+          "loss_of_digits",
+          "ill_conditioned",
+          "catastrophic",
+          "stabilized",
+          "restored",
+          "at_floor"
+        ]
+      },
+      "summary": "trusted results, promotion reasons, and replay metadata must stay auditable as formal diagnostic carriers"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_MULTIPRECISION_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "multiprecision foundation packet freezes session, trace, strategy-card, and trusted-archive carriers for Topic 03",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3,
+        "integration_targets": 3
+      }
+    }
+  ]
+}

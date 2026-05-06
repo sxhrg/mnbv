@@ -1,0 +1,25 @@
+{
+  "package_id": "project_package.multiprecision_foundation",
+  "formal_objects": [
+    "multiprecision_session_summary",
+    "precision_switch_trace_archive",
+    "promotion_strategy_card_record",
+    "trusted_result_archive"
+  ],
+  "workflow_bindings": [
+    "algorithm_error_budgeting",
+    "numeric_execution_batch_dispatch",
+    "result_interpretation_error_review"
+  ],
+  "integration_targets": [
+    "project_space",
+    "data_catalog",
+    "report_system"
+  ],
+  "scheduler_route": "hala://project/numeric/multiprecision/batch-dispatch",
+  "data_catalog_route": "hala://data/numeric/multiprecision/project-package",
+  "public_sample_ids": [
+    "enterprise_batch_precision_promotion",
+    "interactive_precision_review"
+  ]
+}

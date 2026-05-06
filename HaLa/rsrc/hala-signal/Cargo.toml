@@ -1,0 +1,11 @@
+[package]
+name = "hala-signal"
+version = "0.1.0"
+edition = "2021"
+description = "Wavelets, EMD, adaptive filtering, spectral analysis"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+ndarray = { workspace = true }
+num-complex = { workspace = true }
+thiserror = { workspace = true }

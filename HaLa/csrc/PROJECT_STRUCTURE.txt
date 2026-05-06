@@ -1,0 +1,31 @@
+HaLa/csrc/
+├── pde/                                    # PDE模块
+│   ├── hala_pde.h                         # PDE头文件 (150行)
+│   └── hala_pde.c                         # PDE实现 (250行)
+│
+├── fem/                                    # FEM模块
+│   ├── hala_fem.h                         # FEM主头文件 (350行)
+│   ├── hala_fem_mesh.c                    # 网格生成 (250行)
+│   ├── hala_fem_space.c                   # 有限元空间 (300行)
+│   ├── hala_fem_assembly.c                # 矩阵组装 (250行)
+│   ├── hala_fem_postprocess.c             # 后处理 (200行)
+│   ├── CMakeLists.txt                     # 构建配置 (150行)
+│   ├── README.md                          # 完整文档 (600行)
+│   ├── QUICKSTART.md                      # 快速入门 (400行)
+│   ├── IMPLEMENTATION_SUMMARY.md          # 实现总结 (400行)
+│   └── examples/                          # 示例程序
+│       ├── example_poisson_1d.c           # 1D Poisson (150行)
+│       ├── example_heat_2d.c              # 2D热传导 (200行)
+│       └── example_elasticity_3d.c        # 3D弹性 (250行)
+│
+├── linalg/                                 # 线性代数模块（已存在）
+├── sparse/                                 # 稀疏矩阵模块（已存在）
+├── numeric/                                # 数值计算模块（已存在）
+└── include/                                # 公共头文件（已存在）
+
+总计：
+- 14个新文件
+- ~3,450行代码
+- 2个核心模块（PDE + FEM）
+- 3个示例程序
+- 4个文档文件

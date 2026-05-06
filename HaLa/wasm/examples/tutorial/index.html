@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaLa WASM - 交互式教程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .lesson {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .lesson h2 {
+            color: #3498db;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .lesson-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+        .description {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .code-editor {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+        }
+        textarea.code-editor {
+            width: 100%;
+            min-height: 120px;
+            resize: vertical;
+            border: none;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        button.secondary {
+            background: #95a5a6;
+        }
+        button.secondary:hover {
+            background: #7f8c8d;
+        }
+        .output {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+            display: none;
+        }
+        .output.show {
+            display: block;
+        }
+        .output pre {
+            margin: 0;
+            color: #2c3e50;
+            white-space: pre-wrap;
+        }
+        .error {
+            background: #e74c3c;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .success {
+            background: #2ecc71;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 HaLa WASM 交互式教程</h1>
+        <p class="subtitle">通过实践学习WebAssembly科学计算</p>
+
+        <!-- 课程1: 向量基础 -->
+        <div class="lesson">
+            <h2><span class="lesson-number">1</span>向量基础操作</h2>
+            <p class="description">
+                学习如何创建向量并执行基本操作。向量是科学计算的基础数据结构。
+            </p>
+            <textarea class="code-editor" id="code1">// 创建两个向量
+const x = HaLaModule.createVector([1, 2, 3, 4, 5]);
+const y = HaLaModule.createVector([5, 4, 3, 2, 1]);
+
+// 计算求和
+const sum = HaLaModule.sum(x);
+console.log('向量 x 的和:', sum);
+
+// 计算L2范数
+const norm = HaLaModule.norm2(x);
+console.log('向量 x 的L2范数:', norm);
+
+// 计算点积
+const dot = HaLaModule.dot(x, y);
+console.log('点积 x·y:', dot);
+
+// 释放内存
+x.free();
+y.free();</textarea>
+            <div class="button-group">
+                <button onclick="runCode(1)">运行代码</button>
+                <button class="secondary" onclick="resetCode(1)">重置</button>
+            </div>
+            <div class="output" id="output1"></div>
+        </div>
+
+        <!-- 课程2: 统计分析 -->
+        <div class="lesson">
+            <h2><span class="lesson-number">2</span>统计分析</h2>
+            <p class="description">
+                学习如何对数据集进行统计分析，包括均值、方差和标准差。
+            </p>
+            <textarea class="code-editor" id="code2">// 创建数据集
+const data = [12.5, 15.3, 18.7, 14.2, 16.8, 13.9, 17.4, 15.6];
+
+// 计算均值
+const mean = HaLaModule.mean(data);
+console.log('均值:', mean.toFixed(2));
+
+// 计算方差（样本方差，ddof=1）
+const variance = HaLaModule.variance(data, 1);
+console.log('方差:', variance.toFixed(2));
+
+// 计算标准差
+const std = HaLaModule.std(data, 1);
+console.log('标准差:', std.toFixed(2));
+
+// 计算变异系数
+const cv = (std / mean) * 100;
+console.log('变异系数:', cv.toFixed(2) + '%');</textarea>
+            <div class="button-group">
+                <button onclick="runCode(2)">运行代码</button>
+                <button class="secondary" onclick="resetCode(2)">重置</button>
+            </div>
+            <div class="output" id="output2"></div>
+        </div>
+
+        <!-- 课程3: 数据生成 -->
+        <div class="lesson">
+            <h2><span class="lesson-number">3</span>数据生成工具</h2>
+            <p class="description">
+                学习使用内置工具函数生成各种数据序列。
+            </p>
+            <textarea class="code-editor" id="code3">// 生成等间距序列
+const linspace = HaLaModule.linspace(0, 10, 11);
+console.log('linspace(0, 10, 11):', linspace);
+
+// 生成零向量
+const zeros = HaLaModule.zeros(5);
+console.log('zeros(5):', zeros);
+
+// 生成全1向量
+const ones = HaLaModule.ones(5);
+console.log('ones(5):', ones);
+
+// 生成范围序列
+const range = HaLaModule.range(0, 10, 2);
+console.log('range(0, 10, 2):', range);</textarea>
+            <div class="button-group">
+                <button onclick="runCode(3)">运行代码</button>
+                <button class="secondary" onclick="resetCode(3)">重置</button>
+            </div>
+            <div class="output" id="output3"></div>
+        </div>
+
+        <!-- 课程4: 性能对比 -->
+        <div class="lesson">
+            <h2><span class="lesson-number">4</span>WASM vs JavaScript 性能对比</h2>
+            <p class="description">
+                比较WASM和纯JavaScript实现的性能差异。
+            </p>
+            <textarea class="code-editor" id="code4">// 生成大数据集
+const size = 1000000;
+const data = Array(size).fill(0).map(() => Math.random());
+
+// WASM实现
+const t0 = performance.now();
+const vec = HaLaModule.createVector(data);
+const wasmSum = HaLaModule.sum(vec);
+const wasmNorm = HaLaModule.norm2(vec);
+vec.free();
+const t1 = performance.now();
+
+// JavaScript实现
+const t2 = performance.now();
+const jsSum = data.reduce((a, b) => a + b, 0);
+const jsNorm = Math.sqrt(data.reduce((a, b) => a + b * b, 0));
+const t3 = performance.now();
+
+// 输出结果
+console.log('数据大小:', size);
+console.log('WASM 时间:', (t1 - t0).toFixed(2), 'ms');
+console.log('JavaScript 时间:', (t3 - t2).toFixed(2), 'ms');
+console.log('加速比:', ((t3 - t2) / (t1 - t0)).toFixed(2) + 'x');</textarea>
+            <div class="button-group">
+                <button onclick="runCode(4)">运行代码</button>
+                <button class="secondary" onclick="resetCode(4)">重置</button>
+            </div>
+            <div class="output" id="output4"></div>
+        </div>
+
+        <!-- 课程5: 实际应用 -->
+        <div class="lesson">
+            <h2><span class="lesson-number">5</span>实际应用：信号处理</h2>
+            <p class="description">
+                使用HaLa WASM处理实际信号数据。
+            </p>
+            <textarea class="code-editor" id="code5">// 生成带噪声的正弦信号
+const n = 100;
+const t = HaLaModule.linspace(0, 2 * Math.PI, n);
+const signal = t.map(x => Math.sin(5 * x) + (Math.random() - 0.5) * 0.3);
+
+// 计算信号统计特性
+const mean = HaLaModule.mean(signal);
+const std = HaLaModule.std(signal, 1);
+
+console.log('信号统计:');
+console.log('  均值:', mean.toFixed(4));
+console.log('  标准差:', std.toFixed(4));
+
+// 简单移动平均滤波
+const windowSize = 5;
+const filtered = [];
+for (let i = 0; i < signal.length; i++) {
+    const start = Math.max(0, i - windowSize);
+    const end = Math.min(signal.length, i + windowSize + 1);
+    const window = signal.slice(start, end);
+    filtered.push(HaLaModule.mean(window));
+}
+
+const filteredStd = HaLaModule.std(filtered, 1);
+console.log('滤波后标准差:', filteredStd.toFixed(4));
+console.log('噪声降低:', ((1 - filteredStd / std) * 100).toFixed(1) + '%');</textarea>
+            <div class="button-group">
+                <button onclick="runCode(5)">运行代码</button>
+                <button class="secondary" onclick="resetCode(5)">重置</button>
+            </div>
+            <div class="output" id="output5"></div>
+        </div>
+    </div>
+
+    <script src="dist/hala.js"></script>
+    <script>
+        let HaLaModule;
+        const originalCode = {};
+
+        // 保存原始代码
+        for (let i = 1; i <= 5; i++) {
+            originalCode[i] = document.getElementById('code' + i).value;
+        }
+
+        // 加载WASM模块
+        HaLa().then(Module => {
+            HaLaModule = Module;
+            console.log('HaLa WASM 教程已准备就绪');
+        });
+
+        // 运行代码
+        function runCode(lessonNum) {
+            const code = document.getElementById('code' + lessonNum).value;
+            const output = document.getElementById('output' + lessonNum);
+
+            // 清空输出
+            output.innerHTML = '';
+            output.classList.add('show');
+
+            // 捕获console.log
+            const logs = [];
+            const originalLog = console.log;
+            console.log = function(...args) {
+                logs.push(args.map(arg =>
+                    typeof arg === 'object' ? JSON.stringify(arg) : String(arg)
+                ).join(' '));
+                originalLog.apply(console, args);
+            };
+
+            try {
+                // 执行代码
+                eval(code);
+
+                // 显示输出
+                if (logs.length > 0) {
+                    output.innerHTML = '<pre>' + logs.join('\n') + '</pre>';
+                } else {
+                    output.innerHTML = '<div class="success">代码执行成功（无输出）</div>';
+                }
+            } catch (err) {
+                output.innerHTML = '<div class="error">错误: ' + err.message + '</div>';
+            } finally {
+                // 恢复console.log
+                console.log = originalLog;
+            }
+        }
+
+        // 重置代码
+        function resetCode(lessonNum) {
+            document.getElementById('code' + lessonNum).value = originalCode[lessonNum];
+            const output = document.getElementById('output' + lessonNum);
+            output.classList.remove('show');
+        }
+    </script>
+</body>
+</html>

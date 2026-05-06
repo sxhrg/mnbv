@@ -1,0 +1,116 @@
+{
+  "sample_pack_id": "signal_teaching_sine_8k",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.signal.representation.v1",
+  "schema_version": 1,
+  "scenario": "discrete signal representation teaching sample",
+  "reference_profile": "matlab_signal_processing_workflow_reference",
+  "public": true,
+  "passed": true,
+  "expected_tags": [
+    "time_domain",
+    "uniform_sampling",
+    "teaching_sample"
+  ],
+  "workflow_ids": [
+    "signal_object_modeling_and_sampling_boundary_confirmation",
+    "algorithm_selection_and_chain_configuration"
+  ],
+  "workflow_contracts": [
+    {
+      "workflow_id": "signal_object_modeling_and_sampling_boundary_confirmation",
+      "display_name": "Signal Object Modeling And Sampling Boundary Confirmation",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "result_object_pack_route": "signal_link_result_object_pack/discrete_signal_object",
+      "spectrum_cache_pack_route": null
+    },
+    {
+      "workflow_id": "algorithm_selection_and_chain_configuration",
+      "display_name": "Algorithm Selection And Chain Configuration",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "result_object_pack_route": "signal_link_result_object_pack/discrete_signal_object",
+      "spectrum_cache_pack_route": "spectrum_timefreq_cache_pack/discrete_signal_object"
+    }
+  ],
+  "formal_object_routes": {
+    "signal_object": "signal_link_result_object_pack/discrete_signal_object",
+    "sampling_spec_table": "signal_link_result_object_pack/sampling_spec_table",
+    "time_axis_archive": "signal_link_result_object_pack/time_axis_archive",
+    "unit_explanation_card": "signal_link_result_object_pack/unit_explanation_card"
+  },
+  "stage_manifest_asset": "rsrc/hala-signal/foundation_stage_manifest.json",
+  "signal_summary": {
+    "domain": "time",
+    "sample_rate": 8000.0,
+    "sample_count": 8,
+    "sample_preview": [
+      0.0,
+      0.7071067811865476,
+      1.0,
+      0.7071067811865476,
+      0.0,
+      -0.7071067811865476,
+      -1.0,
+      -0.7071067811865476
+    ],
+    "channel_layout": "mono",
+    "amplitude_unit": "normalized",
+    "frequency_bin_count": 5
+  },
+  "result_object_pack_route": "signal_link_result_object_pack/discrete_signal_object",
+  "spectrum_cache_pack_route": "spectrum_timefreq_cache_pack/discrete_signal_object",
+  "acceptance_metrics": {
+    "roundtrip_relative_error": 0.0,
+    "time_axis_duration_error_seconds": 0.0,
+    "unit_scale_error": 0.0,
+    "serialized_metadata_bytes": 29454.0
+  },
+  "required_gate_ids": [
+    "functional_object_coverage",
+    "workflow_closure",
+    "metadata_roundtrip_stability"
+  ],
+  "threshold_evaluations": [
+    {
+      "metric_id": "roundtrip_relative_error",
+      "threshold": 1e-12,
+      "measured_value": 0.0,
+      "passed": true,
+      "comparator": "<=",
+      "gate_id": "",
+      "unit": ""
+    }
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "supported_role_ids": [
+    "signal_algorithm_engineer",
+    "signal_application_researcher"
+  ],
+  "delivery_ids": [
+    "functional_delivery_bundle",
+    "template_delivery_bundle",
+    "public_sample_delivery_bundle"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_SIGNAL_SAMPLE_READY",
+      "severity": "info",
+      "message": "discrete signal teaching sample is frozen for object semantics, spectrum cache preview and workflow rehearsal",
+      "context": {
+        "case_id": "signal_teaching_sine_8k"
+      }
+    }
+  ]
+}

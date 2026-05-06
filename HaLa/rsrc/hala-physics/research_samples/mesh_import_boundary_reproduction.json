@@ -1,0 +1,288 @@
+{
+  "asset_path": "industrial_case_and_public_regression_package/finite_volume_sample_pack/research_mesh_import_boundary_reproduction",
+  "diagnostics": [
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "mesh_asset_and_material_loading"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "mesh_asset_and_material_loading"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    }
+  ],
+  "field_cache_pack": {
+    "asset_path": "solver_and_field_cache_package/field_cache_pack/research_mesh_import_boundary_reproduction",
+    "baseline_face_updates": 5,
+    "diagnostics": [
+      {
+        "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+        "context": {
+          "workflow_lane": "mesh_asset_and_material_loading"
+        },
+        "message": "formal finite-volume objects cover the required workflow lane",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+        "context": {
+          "throughput_ratio": 1.0
+        },
+        "message": "finite-volume face updates satisfy the frozen baseline ratio",
+        "severity": "info"
+      }
+    ],
+    "discretization_record": {
+      "asset_path": "solver_and_field_cache_package/discretization_record/research_mesh_import_boundary_reproduction",
+      "balance_error": 1.5193696989190248e-16,
+      "cfl": 0.009375,
+      "control_volume_id": "research_mesh_import_boundary_reproduction",
+      "convection_scheme": "upwind",
+      "diagnostics": [],
+      "diffusion_scheme": "two_point_flux",
+      "dt": 0.05,
+      "equation_name": "scalar_transport_1d",
+      "old_field": [
+        310.0,
+        325.0,
+        350.0,
+        360.0
+      ],
+      "pressure_velocity_coupling": "segregated_reference",
+      "residual_l1": 0.8328257908027439,
+      "schema_version": 1,
+      "source_term": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_integration": "explicit_euler",
+      "turbulence_model": "laminar_reference",
+      "updated_field": [
+        307.0649671052632,
+        324.91866028708137,
+        349.74444444444447,
+        359.940625
+      ],
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+    },
+    "equation_name": "scalar_transport_1d",
+    "face_update_count": 5,
+    "flux_table": {
+      "asset_path": "solver_and_field_cache_package/flux_table/research_mesh_import_boundary_reproduction",
+      "control_volume_id": "research_mesh_import_boundary_reproduction",
+      "convective_flux": [
+        0.0,
+        46.5,
+        48.75,
+        52.5,
+        54.0
+      ],
+      "diagnostics": [],
+      "diffusive_flux": [
+        -1.25,
+        -0.7894736842105263,
+        -1.25,
+        -0.4,
+        -0.0
+      ],
+      "face_diffusivity": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "face_velocity": [
+        0.0,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      "reconstruction_scheme": "upwind_two_point_flux",
+      "schema_version": 1,
+      "total_flux": [
+        -1.25,
+        45.71052631578947,
+        47.5,
+        52.1,
+        54.0
+      ],
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+    },
+    "hardware_lane": "c_reference",
+    "pack_id": "field_cache_pack.research_mesh_import_boundary_reproduction",
+    "sample_id": "research_mesh_import_boundary_reproduction",
+    "schema_version": 1,
+    "throughput_ratio": 1.0,
+    "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+  },
+  "pack_id": "finite_volume_sample_pack.research_mesh_import_boundary_reprodu",
+  "public": true,
+  "reference_profile": "openfoam_capability_threshold",
+  "result_object_pack": {
+    "asset_path": "fluid_thermal_result_object_package/result_object_pack/research_mesh_import_boundary_reproduction",
+    "control_volume_object": {
+      "asset_path": "fluid_thermal_result_object_package/control_volume_object/research_mesh_import_boundary_reproduction",
+      "cell_centers": [
+        0.4,
+        1.35,
+        2.35,
+        3.6
+      ],
+      "cell_volumes": [
+        0.8,
+        1.1,
+        0.9,
+        1.6
+      ],
+      "cell_widths": [
+        0.8,
+        1.1,
+        0.9,
+        1.6
+      ],
+      "control_volume_id": "research_mesh_import_boundary_reproduction",
+      "diagnostics": [],
+      "face_areas": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "integration_targets": [
+        "fluid_thermal_result_object_package",
+        "solver_and_field_cache_package",
+        "industrial_case_and_public_regression_package",
+        "unified_desktop_shell_workspace",
+        "unified_task_scheduler",
+        "unified_project_engineering_space"
+      ],
+      "left_boundary": {
+        "kind": "dirichlet",
+        "value": 300.0
+      },
+      "material_asset_id": "scalar_transport_1d",
+      "mesh_asset_id": "research_mesh_import_boundary_reproduction",
+      "right_boundary": {
+        "kind": "outflow",
+        "value": 0.0
+      },
+      "schema_version": 1,
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+        "context": {
+          "workflow_lane": "mesh_asset_and_material_loading"
+        },
+        "message": "formal finite-volume objects cover the required workflow lane",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+        "context": {
+          "throughput_ratio": 1.0
+        },
+        "message": "finite-volume face updates satisfy the frozen baseline ratio",
+        "severity": "info"
+      }
+    ],
+    "interpretation_report": {
+      "asset_path": "fluid_thermal_result_object_package/interpretation_report/research_mesh_import_boundary_reproduction",
+      "control_volume_id": "research_mesh_import_boundary_reproduction",
+      "diagnostics": [
+        {
+          "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+          "context": {
+            "workflow_lane": "mesh_asset_and_material_loading"
+          },
+          "message": "formal finite-volume objects cover the required workflow lane",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+          "context": {
+            "throughput_ratio": 1.0
+          },
+          "message": "finite-volume face updates satisfy the frozen baseline ratio",
+          "severity": "info"
+        }
+      ],
+      "gates": {
+        "functional_completeness": true,
+        "numerical_stability": true,
+        "performance_ceiling": true
+      },
+      "schema_version": 1,
+      "summary_metrics": {
+        "balance_error": 1.5193696989190248e-16,
+        "cfl": 0.009375,
+        "max_field": 359.940625,
+        "min_field": 307.0649671052632,
+        "overshoot": 0.0,
+        "residual_l1": 0.8328257908027439,
+        "throughput_ratio": 1.0,
+        "undershoot": 0.0
+      },
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+      "workflow_lane": "mesh_asset_and_material_loading"
+    },
+    "pack_id": "result_object_pack.research_mesh_import_boundary_reproduction",
+    "primary_result_name": "scalar_field",
+    "result_cell_count": 4,
+    "result_preview": [
+      307.0649671052632,
+      324.91866028708137,
+      349.74444444444447,
+      359.940625
+    ],
+    "sample_id": "research_mesh_import_boundary_reproduction",
+    "schema_version": 1,
+    "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+    "workflow_lanes": [
+      "mesh_asset_and_material_loading",
+      "solver_strategy_and_turbulence_configuration"
+    ],
+    "workspace_targets": [
+      "fluid_thermal_result_object_package",
+      "solver_and_field_cache_package",
+      "industrial_case_and_public_regression_package",
+      "unified_desktop_shell_workspace",
+      "unified_task_scheduler",
+      "unified_project_engineering_space"
+    ]
+  },
+  "sample_id": "research_mesh_import_boundary_reproduction",
+  "scenario": "Mesh import and boundary reproduction for research reuse",
+  "schema_version": 1,
+  "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+  "workflow_id": "mesh_asset_and_material_loading"
+}

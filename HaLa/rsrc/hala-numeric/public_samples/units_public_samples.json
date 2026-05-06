@@ -1,0 +1,32 @@
+{
+  "sample_bundle": "units_public_samples",
+  "stage": "foundation_freeze",
+  "samples": [
+    {
+      "sample_id": "float_model_units_teaching_sample",
+      "user_role": "性能工程师",
+      "workflow": "input_unit_normalization",
+      "summary": "teach users how float-model precision choices stay aligned with canonical units, exact-unit policies, and audited conversion records",
+      "frozen_objects": [
+        "unit_system_registry",
+        "dimension_constraint_card",
+        "auto_conversion_record",
+        "violation_diagnostic_evidence"
+      ],
+      "asset_bundle": "help_template.units_foundation"
+    },
+    {
+      "sample_id": "error_propagation_units_repro_sample",
+      "user_role": "质量与验收负责人",
+      "workflow": "baseline_regression_evolution",
+      "summary": "replay an error-propagation experiment with explicit unit constraints, conversion evidence, and violation diagnostics preserved in the result carrier",
+      "frozen_objects": [
+        "unit_system_registry",
+        "dimension_constraint_card",
+        "auto_conversion_record",
+        "violation_diagnostic_evidence"
+      ],
+      "asset_bundle": "distribution_manifest.units_foundation"
+    }
+  ]
+}

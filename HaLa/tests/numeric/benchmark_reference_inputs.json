@@ -1,0 +1,133 @@
+{
+  "packet": "P1-NUMERIC-001",
+  "owner_lane": "03",
+  "owner_member_id": "01KKY5MQ8W67SQ6B2N3RFA0DC2",
+  "artifacts": {
+    "native_smoke_binaries": [
+      "build_numeric_agent/test_reduction.exe",
+      "build_numeric_agent/test_blas1.exe",
+      "build_numeric_agent/test_dispatch.exe"
+    ],
+    "source_inputs": [
+      "tests/numeric/test_reduction.cpp",
+      "tests/numeric/test_blas1.cpp",
+      "tests/numeric/test_dispatch.cpp"
+    ]
+  },
+  "datasets": {
+    "fixed_reduction": {
+      "x": [1.0, -2.0, 3.5, 4.5],
+      "y": [2.0, 1.0, -1.0, 0.5],
+      "expected": {
+        "sum": 7.0,
+        "asum": 11.0,
+        "nrm2": 6.123724356957945,
+        "dot": -1.25
+      }
+    },
+    "compensated": {
+      "x": [1.0e16, 1.0, -1.0e16, 3.0],
+      "y": [1.0, 1.0, 1.0, 1.0],
+      "expected": {
+        "sum": 4.0,
+        "dot": 4.0
+      }
+    },
+    "blas1_fixed": {
+      "copy": {
+        "x": [1.0, -2.0, 3.0, -4.0],
+        "expected_y": [1.0, -2.0, 3.0, -4.0]
+      },
+      "scal": {
+        "alpha": -2.0,
+        "x": [1.0, -2.0, 3.5],
+        "expected_x": [-2.0, 4.0, -7.0]
+      },
+      "axpy": {
+        "alpha": -0.5,
+        "x": [1.0, 2.0, 3.0],
+        "y": [4.0, 5.0, 6.0],
+        "expected_y": [3.5, 4.0, 4.5]
+      }
+    },
+    "exceptional_values": {
+      "sum_nan": {
+        "x": [1.0, "NaN", 2.0],
+        "expected": "NaN"
+      },
+      "sum_pos_inf": {
+        "x": [1.0, "Inf", 2.0],
+        "expected": "Inf"
+      },
+      "sum_mixed_inf": {
+        "x": ["Inf", "-Inf"],
+        "expected": "NaN"
+      },
+      "asum_inf": {
+        "x": [-3.0, "-Inf"],
+        "expected": "Inf"
+      },
+      "dot_nan": {
+        "x": [0.0, 1.0],
+        "y": ["Inf", 1.0],
+        "expected": "NaN"
+      },
+      "nrm2_inf": {
+        "x": [2.0, "-Inf"],
+        "expected": "Inf"
+      },
+      "nrm2_nan": {
+        "x": [2.0, "NaN"],
+        "expected": "NaN"
+      },
+      "scal_zero_inf": {
+        "alpha": 0.0,
+        "x": ["Inf", -2.0],
+        "expected_x": ["NaN", 0.0]
+      },
+      "axpy_inf": {
+        "alpha": "Inf",
+        "x": [0.0, 1.0],
+        "y": [1.0, 1.0],
+        "expected_y": ["NaN", "Inf"]
+      }
+    },
+    "overlap_policy": {
+      "policy": "exact_alias_allowed_partial_overlap_rejected",
+      "exact_alias": {
+        "alpha": 2.0,
+        "x_and_y": [1.0, 2.0, 3.0],
+        "expected_y": [3.0, 6.0, 9.0]
+      },
+      "partial_overlap_negative": {
+        "alpha": 1.0,
+        "buffer": [1.0, 2.0, 3.0, 4.0],
+        "x_slice": [0, 3],
+        "y_slice": [1, 4],
+        "expected_status": "HALA_ERR_INVALID_ARG",
+        "legacy_forward_write_snapshot": [1.0, 3.0, 6.0, 10.0],
+        "historical_reference_snapshot": [1.0, 3.0, 5.0, 7.0]
+      }
+    }
+  },
+  "random_inputs": {
+    "reduction_random": {
+      "generator": "mt19937_64",
+      "seed": 123456789,
+      "count": 257,
+      "distribution": "uniform[-1e6,1e6]"
+    },
+    "blas1_random": {
+      "generator": "mt19937_64",
+      "seed": 424242,
+      "count": 129,
+      "distribution": "uniform[-1e4,1e4]"
+    }
+  },
+  "benchmark_size_tiers": [16, 64, 256, 4096, 1000000],
+  "notes": [
+    "These inputs are directly reusable by lane m10 without scraping chat history.",
+    "Public C ABI regression for AUTO vs FORCE_SCALAR is encoded in tests/numeric/test_dispatch.cpp.",
+    "Overlap policy is encoded in tests/numeric/test_blas1.cpp and enforced in csrc/numeric/blas1.cpp."
+  ]
+}

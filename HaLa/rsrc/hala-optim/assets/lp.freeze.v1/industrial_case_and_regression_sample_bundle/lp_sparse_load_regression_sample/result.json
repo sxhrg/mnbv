@@ -1,0 +1,244 @@
+{
+  "acceptance_dimensions": [
+    "functional_completeness",
+    "numerical_stability",
+    "performance_ceiling"
+  ],
+  "asset_path": "optimization_result_object_pack/result_object_bundle",
+  "basis_record": {
+    "asset_path": "optimization_result_object_pack/basis_record",
+    "basic_columns": [
+      1
+    ],
+    "constraint_status": [
+      "fixed",
+      "free"
+    ],
+    "raw_basic_columns": [
+      3,
+      1
+    ],
+    "valid": true,
+    "variable_status": [
+      "at_lower",
+      "basic",
+      "at_lower"
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_LP_ARCHIVE_SPARSE",
+      "context": {
+        "nnz": 5,
+        "storage_kind": "sparse_csr"
+      },
+      "message": "constraint matrix archive is frozen on the sparse-container path and can be routed through the native LP core or densified fallback",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_PROFILE_AUTO_FALLBACK",
+      "context": {
+        "native_bridge_reason": "native bridge observation is intentionally disabled during foundation-frozen asset assembly",
+        "requested": "auto",
+        "storage_kind": "sparse_csr"
+      },
+      "message": "sparse LP auto-routing stays on the frozen public simplex path during foundation-frozen asset assembly",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_STORAGE_SPARSE_ARCHIVE",
+      "context": {
+        "storage_kind": "sparse_csr"
+      },
+      "message": "LP constraint archive is carried through the frozen sparse-container path",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_PYTHON_MAINLINE",
+      "context": {
+        "backend": "python_simplex",
+        "storage_kind": "sparse_csr"
+      },
+      "message": "LP foundation-frozen public workflow is executing through the self-developed Python simplex implementation while the native core stays in shadow-validation mode",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_NATIVE_SHADOW_UNAVAILABLE",
+      "context": {
+        "backend": "native_c",
+        "reason": "native bridge observation is intentionally disabled during foundation-frozen asset assembly"
+      },
+      "message": "native LP shadow validation is intentionally disabled during foundation-frozen asset assembly",
+      "severity": "info"
+    }
+  ],
+  "message": "optimization terminated successfully",
+  "model": {
+    "asset_path": "optimization_result_object_pack/lp_model_object",
+    "constraint_archive": {
+      "asset_path": "model_and_solve_log_cache_bundle/constraint_matrix_archive",
+      "col_idx": [
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "column_names": [
+        "x0",
+        "x1",
+        "x2"
+      ],
+      "density": 0.8333333333333334,
+      "n_cols": 3,
+      "n_rows": 2,
+      "nnz": 5,
+      "nonzero_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0
+      ],
+      "packet": "P1-LP-MODEL-001",
+      "row_names": [
+        "mass_balance",
+        "coverage"
+      ],
+      "row_ptr": [
+        0,
+        3,
+        5
+      ],
+      "schema_version": "lp.freeze.v1",
+      "storage_kind": "sparse_csr",
+      "values": [],
+      "version_tag": "hala.optim.lp.freeze.v1"
+    },
+    "constraint_lower": [
+      4.0,
+      2.0
+    ],
+    "constraint_types": [
+      "eq",
+      "ge"
+    ],
+    "constraint_upper": [
+      4.0,
+      Infinity
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_LP_ARCHIVE_SPARSE",
+        "context": {
+          "nnz": 5,
+          "storage_kind": "sparse_csr"
+        },
+        "message": "constraint matrix archive is frozen on the sparse-container path and can be routed through the native LP core or densified fallback",
+        "severity": "info"
+      }
+    ],
+    "lower_bounds": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "model_name": "lp_sparse_load_regression_sample",
+    "objective": [
+      2.0,
+      1.0,
+      3.0
+    ],
+    "objective_offset": 0.0,
+    "objective_sense": "min",
+    "packet": "P1-LP-MODEL-001",
+    "schema_version": "lp.freeze.v1",
+    "stage": "foundation_frozen",
+    "upper_bounds": [
+      Infinity,
+      Infinity,
+      Infinity
+    ],
+    "variable_names": [
+      "x0",
+      "x1",
+      "x2"
+    ],
+    "version_tag": "hala.optim.lp.freeze.v1"
+  },
+  "objective_value": 4.0,
+  "optimality_report": {
+    "asset_path": "optimization_result_object_pack/optimality_report",
+    "basis_condition": 0.0,
+    "dual_objective": 4.0,
+    "duality_gap": 0.0,
+    "iterations": 1,
+    "max_dual_violation": 0.0,
+    "max_primal_violation": 0.0,
+    "n_primal_violations": 0,
+    "primal_objective": 4.0,
+    "relative_gap": 0.0,
+    "solve_time_sec": 0.0,
+    "sum_primal_violations": 0.0
+  },
+  "packet": "P1-LP-RESULT-001",
+  "row_activity": [
+    4.0,
+    8.0
+  ],
+  "schema_version": "lp.freeze.v1",
+  "solution": [
+    0.0,
+    4.0,
+    0.0
+  ],
+  "solver_profile": {
+    "commitment": "public_mainline",
+    "diagnostics": [
+      {
+        "code": "HALA_LP_PROFILE_AUTO_FALLBACK",
+        "context": {
+          "native_bridge_reason": "native bridge observation is intentionally disabled during foundation-frozen asset assembly",
+          "requested": "auto",
+          "storage_kind": "sparse_csr"
+        },
+        "message": "sparse LP auto-routing stays on the frozen public simplex path during foundation-frozen asset assembly",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_LP_STORAGE_SPARSE_ARCHIVE",
+        "context": {
+          "storage_kind": "sparse_csr"
+        },
+        "message": "LP constraint archive is carried through the frozen sparse-container path",
+        "severity": "info"
+      }
+    ],
+    "hardware_track": [
+      "scalar_frozen_path",
+      "avx2_small_lp_qp_batch_candidate",
+      "avx512_dense_constraint_gradient_candidate",
+      "cuda_subproblem_parallel_candidate"
+    ],
+    "reason": "foundation-frozen public path uses a self-developed simplex core",
+    "reference_profile": "matlab_optimization_toolbox_workflow_reference",
+    "requested": "auto",
+    "resolved": "dual-simplex",
+    "stopping_profile": "simplex_tolerances"
+  },
+  "stage": "foundation_frozen",
+  "status": "HALA_OPTIM_CONVERGED",
+  "stop_criteria": {
+    "dual_tol": 1e-08,
+    "max_iter": 2000,
+    "objective_tol": 1e-10,
+    "primal_tol": 1e-08,
+    "time_limit_sec": 0.0
+  },
+  "version_tag": "hala.optim.lp.freeze.v1",
+  "workspace_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ]
+}

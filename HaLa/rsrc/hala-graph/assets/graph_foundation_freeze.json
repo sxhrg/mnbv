@@ -1,0 +1,1311 @@
+{
+  "packet": "P1-GRAPH-FOUNDATION-001",
+  "stage": "base_freeze",
+  "version_semantics": "graph.foundation.v1",
+  "frozen_objects": [
+    "graph_object_warehouse",
+    "dynamic_replay_set",
+    "path_analysis_task_sheet",
+    "max_flow_min_cut_benchmark_hook",
+    "community_discovery_report",
+    "csr_csc_compression",
+    "graphml_gexf_interop"
+  ],
+  "public_capabilities": [
+    "graph_object_warehouse",
+    "warehouse_compare_and_archive",
+    "dynamic_replay_set",
+    "path_analysis_task_sheet",
+    "max_flow_min_cut_benchmark_hook",
+    "community_discovery_report",
+    "csr_csc_compression",
+    "graphml_gexf_interop"
+  ],
+  "internal_validation_only_capabilities": [
+    "neo4j_gds_acceptance_reference",
+    "graphblas_template_reference",
+    "avx2_traversal_lane_eval",
+    "avx512_sparse_batch_lane_eval",
+    "gpu_rank_lane_eval"
+  ],
+  "capability_contracts": [
+    {
+      "capability": "graph_object_warehouse",
+      "state": "frozen_semantics",
+      "object_type": "warehouse",
+      "dependency": "hala_runtime,hala_container",
+      "note": "formal project asset with fingerprint, compare path, and workspace routing"
+    },
+    {
+      "capability": "dynamic_replay_set",
+      "state": "frozen_semantics",
+      "object_type": "replay_set",
+      "dependency": "graph_object_warehouse",
+      "note": "event log is reusable and replays into a frozen warehouse with lineage continuity"
+    },
+    {
+      "capability": "path_analysis_task_sheet",
+      "state": "frozen_semantics",
+      "object_type": "path_task",
+      "dependency": "graph_object_warehouse",
+      "note": "metadata, diagnostics, lineage, and stable execution counters are frozen in stage one"
+    },
+    {
+      "capability": "community_discovery_report",
+      "state": "frozen_semantics",
+      "object_type": "community_report",
+      "dependency": "graph_object_warehouse",
+      "note": "formal report object with modularity, bridge, and SCC diagnostics"
+    },
+    {
+      "capability": "csr_csc_compression",
+      "state": "frozen_semantics",
+      "object_type": "csr_csc",
+      "dependency": "hala_container",
+      "note": "owned CSR and CSC descriptors are frozen but promotion waits for first usable capability stage"
+    },
+    {
+      "capability": "graphml_gexf_interop",
+      "state": "frozen_semantics",
+      "object_type": "export",
+      "dependency": "graph_object_warehouse",
+      "note": "GraphML and GEXF export path is frozen with explicit edge weight semantics"
+    },
+    {
+      "capability": "max_flow_min_cut_benchmark_hook",
+      "state": "frozen_semantics",
+      "object_type": "workflow_hook",
+      "dependency": "path_analysis_task_sheet,dynamic_replay_set",
+      "note": "formal benchmark hook reuses the replay/path chain and publishes stable max-flow/min-cut counters, partitions, and diagnostics"
+    }
+  ],
+  "capability_commitments": [
+    {
+      "capability_id": "graph_object_warehouse_commitment",
+      "display_name": "Graph Object Warehouse Commitment",
+      "covered_capabilities": [
+        "graph_object_warehouse",
+        "warehouse_compare_and_archive"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "base_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+        "rsrc/hala-graph/assets/transport_graph_warehouse.json",
+        "rsrc/hala-graph/assets/graph_public_samples.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Formal graph warehouses are committed as directly viewable, reusable, comparable, and archivable project assets."
+    },
+    {
+      "capability_id": "dynamic_replay_set_commitment",
+      "display_name": "Dynamic Replay Set Commitment",
+      "covered_capabilities": [
+        "dynamic_replay_set",
+        "replayed_warehouse_materialization"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "base_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+        "rsrc/hala-graph/assets/transport_replay_template.json",
+        "rsrc/hala-graph/assets/transport_replayed_graph_warehouse.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Dynamic replay stays a reusable workflow asset that materializes replayed warehouses for downstream tasks."
+    },
+    {
+      "capability_id": "path_analysis_task_commitment",
+      "display_name": "Path Analysis Task Commitment",
+      "covered_capabilities": [
+        "path_analysis_task_sheet",
+        "single_source_shortest_path",
+        "multi_source_shortest_path"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "base_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/transport_path_task.json",
+        "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+        "rsrc/hala-graph/assets/graph_acceptance_manifest.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Shortest-path and multi-source shortest-path commitments are frozen with stable counters, lineage, and diagnostics."
+    },
+    {
+      "capability_id": "community_report_commitment",
+      "display_name": "Community Report Commitment",
+      "covered_capabilities": [
+        "community_discovery_report",
+        "strongly_connected_component_analysis",
+        "bridge_edge_analysis"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "base_freeze",
+      "mainline_decision_stage": "cross_module_coordination",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "community_and_structure_diagnostics",
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/community_report.json",
+        "rsrc/hala-graph/assets/community_report_template.json",
+        "rsrc/hala-graph/assets/community_network_warehouse.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Community reports commit bridge and SCC style diagnostics as formal outputs that stay tied to product workflows."
+    },
+    {
+      "capability_id": "storage_and_interop_commitment",
+      "display_name": "Storage And Interop Commitment",
+      "covered_capabilities": [
+        "csr_csc_compression",
+        "graphml_gexf_interop"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "base_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/graph_table_contracts.json",
+        "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+        "rsrc/hala-graph/assets/transport_graph_warehouse.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "CSR and CSC compression plus GraphML and GEXF interop are frozen as first-party storage commitments."
+    },
+    {
+      "capability_id": "max_flow_min_cut_benchmark_commitment",
+      "display_name": "Max Flow Min Cut Benchmark Commitment",
+      "covered_capabilities": [
+        "max_flow_min_cut_benchmark_hook"
+      ],
+      "commitment": "public_freeze",
+      "current_stage": "base_freeze",
+      "mainline_decision_stage": "first_usable_capability",
+      "disposition": "public_commitment",
+      "served_workflows": [
+        "path_and_flow_problem_solving"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/graph_acceptance_manifest.json",
+        "rsrc/hala-graph/assets/transport_flow_benchmark.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Max-flow and min-cut benchmarks are committed as formal transport workflow assets that reuse the replay/path chain counters and publish stable cut diagnostics."
+    },
+    {
+      "capability_id": "external_reference_commitment",
+      "display_name": "External Reference Commitment",
+      "covered_capabilities": [
+        "neo4j_gds_acceptance_reference",
+        "graphblas_template_reference"
+      ],
+      "commitment": "internal_validation",
+      "current_stage": "base_freeze",
+      "mainline_decision_stage": "cross_module_coordination",
+      "disposition": "internal_validation_only",
+      "served_workflows": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/graph_foundation_freeze.json",
+        "rsrc/hala-graph/assets/graph_template_bundle.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Neo4j GDS and GraphBLAS stay comparison references only and cannot replace first-party object or workflow ownership."
+    },
+    {
+      "capability_id": "hardware_evaluation_commitment",
+      "display_name": "Hardware Evaluation Commitment",
+      "covered_capabilities": [
+        "avx2_traversal_lane_eval",
+        "avx512_sparse_batch_lane_eval",
+        "gpu_rank_lane_eval"
+      ],
+      "commitment": "internal_validation",
+      "current_stage": "base_freeze",
+      "mainline_decision_stage": "performance_convergence",
+      "disposition": "internal_validation_only",
+      "served_workflows": [
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/graph_hardware_plans.json",
+        "rsrc/hala-graph/assets/graph_acceptance_manifest.json"
+      ],
+      "integration_targets": [
+        "task_scheduler"
+      ],
+      "summary": "Hardware acceleration lanes stay internal until they improve user-visible performance without changing frozen object semantics."
+    }
+  ],
+  "workflows_served": [
+    {
+      "id": "graph_import_structure_cleaning",
+      "status": "public",
+      "entrypoints": [
+        "graph_object_warehouse",
+        "graphml_gexf_interop"
+      ]
+    },
+    {
+      "id": "dynamic_graph_modeling_and_replay",
+      "status": "public",
+      "entrypoints": [
+        "dynamic_replay_set",
+        "graph_object_warehouse"
+      ]
+    },
+    {
+      "id": "path_and_flow_problem_solving",
+      "status": "public",
+      "entrypoints": [
+        "path_analysis_task_sheet",
+        "max_flow_min_cut_benchmark_hook",
+        "graph_object_warehouse"
+      ]
+    },
+    {
+      "id": "community_and_structure_diagnostics",
+      "status": "public",
+      "entrypoints": [
+        "community_discovery_report",
+        "graph_object_warehouse"
+      ]
+    }
+  ],
+  "module_relationships": {
+    "graph_import_structure_cleaning": {
+      "role": "upstream_workflow",
+      "contract": "warehouses must accept cleaned GraphML, GEXF, node tables, and edge tables as formal inputs",
+      "note": "strongly connected and bridge diagnostics stay aligned with import and cleaning semantics"
+    },
+    "dynamic_graph_modeling_and_replay": {
+      "role": "peer_workflow",
+      "contract": "replay sets must materialize replayed warehouses that can immediately feed path tasks",
+      "note": "dynamic replay is a reusable asset, not a one-off demo"
+    },
+    "neo4j_gds": {
+      "role": "acceptance_reference",
+      "contract": "workflow organization and naming can be compared against frozen assets without importing runtime dependencies",
+      "note": "external project is a migration and acceptance reference only"
+    },
+    "runtime_error_model": {
+      "role": "shared_foundation",
+      "contract": "diagnostics must stay inside hala.core.foundation.DiagnosticRecord semantics",
+      "note": "no second error model is introduced in the graph topic"
+    }
+  },
+  "shared_foundation_alignment": {
+    "runtime_error_model": "hala.core.foundation.DiagnosticRecord",
+    "allocator_and_object_pool": "graph warehouse and replay assets stay compatible with shared runtime allocation semantics",
+    "array_tensor_sparse_container": "CSR and CSC descriptors are serialized as shared sparse container layouts",
+    "numeric_special_core": "advanced numerical estimation must be upstreamed before graph-private branches appear",
+    "task_scheduler": "path, replay, and community tasks publish stable workflow lanes for the unified scheduler"
+  },
+  "acceptance_thresholds": {
+    "correctness_and_diagnostics": {
+      "correctness_floor": 0.999,
+      "diagnostic_trace_completeness": 1.0,
+      "version_trace_required": 1.0,
+      "table_contract_ready": 1.0
+    },
+    "scale_and_storage": {
+      "min_nodes": 1000000.0,
+      "min_edges": 5000000.0,
+      "min_compression_ratio": 2.5,
+      "max_bytes_per_edge": 40.0
+    },
+    "formal_interop": {
+      "metadata_field_completion": 1.0,
+      "required_public_formats": [
+        "graphml",
+        "gexf",
+        "csr_binary",
+        "csc_binary",
+        "node_table",
+        "edge_table"
+      ]
+    }
+  },
+  "formal_objects": [
+    {
+      "object_id": "graph-warehouse-knowledge-v1",
+      "display_name": "Knowledge Graph Warehouse",
+      "artifact_kind": "graph_object_warehouse",
+      "asset_path": "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+      "scenario": "knowledge_entity_relations",
+      "required_by_workflows": [
+        "graph_import_structure_cleaning"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "public": true
+    },
+    {
+      "object_id": "graph-warehouse-transport-base-v1",
+      "display_name": "Transport Graph Warehouse Base",
+      "artifact_kind": "graph_object_warehouse",
+      "asset_path": "rsrc/hala-graph/assets/transport_graph_warehouse.json",
+      "scenario": "transport_network",
+      "required_by_workflows": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "public": true
+    },
+    {
+      "object_id": "dynamic-replay-transport-v1",
+      "display_name": "Transport Dynamic Replay Set",
+      "artifact_kind": "dynamic_replay_set",
+      "asset_path": "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+      "scenario": "transport_network",
+      "required_by_workflows": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "public": true
+    },
+    {
+      "object_id": "graph-warehouse-transport-replayed-v1",
+      "display_name": "Transport Graph Warehouse Replayed",
+      "artifact_kind": "graph_object_warehouse",
+      "asset_path": "rsrc/hala-graph/assets/transport_replayed_graph_warehouse.json",
+      "scenario": "transport_network",
+      "required_by_workflows": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "public": true
+    },
+    {
+      "object_id": "path-task-transport-replayed-v1",
+      "display_name": "Transport Path Analysis Task",
+      "artifact_kind": "path_analysis_task_sheet",
+      "asset_path": "rsrc/hala-graph/assets/transport_path_task.json",
+      "scenario": "transport_network",
+      "required_by_workflows": [
+        "path_and_flow_problem_solving"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "public": true
+    },
+    {
+      "object_id": "flow-benchmark-transport-replayed-v1",
+      "display_name": "Transport Max Flow Min Cut Benchmark",
+      "artifact_kind": "flow_benchmark_hook",
+      "asset_path": "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+      "scenario": "transport_network",
+      "required_by_workflows": [
+        "path_and_flow_problem_solving"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "public": true
+    },
+    {
+      "object_id": "graph-warehouse-community-v1",
+      "display_name": "Community Network Warehouse",
+      "artifact_kind": "graph_object_warehouse",
+      "asset_path": "rsrc/hala-graph/assets/community_network_warehouse.json",
+      "scenario": "community_network_mining",
+      "required_by_workflows": [
+        "community_and_structure_diagnostics"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "public": true
+    },
+    {
+      "object_id": "community-report-network-v1",
+      "display_name": "Community Discovery Report",
+      "artifact_kind": "community_discovery_report",
+      "asset_path": "rsrc/hala-graph/assets/community_report.json",
+      "scenario": "community_network_mining",
+      "required_by_workflows": [
+        "community_and_structure_diagnostics"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "public": true
+    }
+  ],
+  "template_assets": [
+    {
+      "template_id": "knowledge_graph_import_template",
+      "display_name": "Knowledge Graph Import Template",
+      "scenario": "knowledge_entity_relations",
+      "workflow_lane": "graph_import_structure_cleaning",
+      "asset_path": "rsrc/hala-graph/assets/knowledge_graph_template.json",
+      "primary_object_id": "graph-warehouse-knowledge-v1",
+      "required_objects": [
+        "graph-warehouse-knowledge-v1"
+      ],
+      "public": true
+    },
+    {
+      "template_id": "transport_replay_path_template",
+      "display_name": "Transport Replay Path Template",
+      "scenario": "transport_network",
+      "workflow_lane": "path_and_flow_problem_solving",
+      "asset_path": "rsrc/hala-graph/assets/transport_replay_template.json",
+      "primary_object_id": "path-task-transport-replayed-v1",
+      "required_objects": [
+        "graph-warehouse-transport-base-v1",
+        "dynamic-replay-transport-v1",
+        "graph-warehouse-transport-replayed-v1",
+        "path-task-transport-replayed-v1"
+      ],
+      "public": true
+    },
+    {
+      "template_id": "community_report_template",
+      "display_name": "Community Discovery Template",
+      "scenario": "community_network_mining",
+      "workflow_lane": "community_and_structure_diagnostics",
+      "asset_path": "rsrc/hala-graph/assets/community_report_template.json",
+      "primary_object_id": "community-report-network-v1",
+      "required_objects": [
+        "graph-warehouse-community-v1",
+        "community-report-network-v1"
+      ],
+      "public": true
+    }
+  ],
+  "stage_deliverables": [
+    {
+      "deliverable_id": "graph_foundation_packet_manifest",
+      "category": "documentation",
+      "asset_path": "rsrc/hala-graph/assets/graph_foundation_freeze.json",
+      "stage": "base_freeze",
+      "summary": "freezes object semantics, cross-module relationships, bridge rules, and integration targets",
+      "public": true
+    },
+    {
+      "deliverable_id": "graph_template_bundle",
+      "category": "template",
+      "asset_path": "rsrc/hala-graph/assets/graph_template_bundle.json",
+      "stage": "base_freeze",
+      "summary": "reusable workflow templates for knowledge graphs, transport replay, and community diagnostics",
+      "public": true
+    },
+    {
+      "deliverable_id": "graph_public_sample_bundle",
+      "category": "public_sample",
+      "asset_path": "rsrc/hala-graph/assets/graph_public_samples.json",
+      "stage": "base_freeze",
+      "summary": "public asset set for direct viewing, reuse, comparison, and archival",
+      "public": true
+    },
+    {
+      "deliverable_id": "graph_acceptance_manifest",
+      "category": "performance",
+      "asset_path": "rsrc/hala-graph/assets/graph_acceptance_manifest.json",
+      "stage": "base_freeze",
+      "summary": "quantitative thresholds for correctness, scale, storage efficiency, and diagnostics",
+      "public": true
+    },
+    {
+      "deliverable_id": "graph_table_contract_bundle",
+      "category": "format",
+      "asset_path": "rsrc/hala-graph/assets/graph_table_contracts.json",
+      "stage": "base_freeze",
+      "summary": "formal Parquet node and edge table contracts publish versioned field metadata for shared visualization, reporting, and database consumers",
+      "public": true
+    },
+    {
+      "deliverable_id": "graph_hardware_plan_bundle",
+      "category": "hardware",
+      "asset_path": "rsrc/hala-graph/assets/graph_hardware_plans.json",
+      "stage": "base_freeze",
+      "summary": "hardware lanes define acceleration gates and stable fallback contracts for AVX2, AVX-512, and GPU paths",
+      "public": true
+    },
+    {
+      "deliverable_id": "graph_transport_path_chain",
+      "category": "functional",
+      "asset_path": "rsrc/hala-graph/assets/transport_path_task.json",
+      "stage": "base_freeze",
+      "summary": "path task sample with full metadata, diagnostics, execution chain, and lineage",
+      "public": true
+    },
+    {
+      "deliverable_id": "graph_community_report_sample",
+      "category": "diagnostic",
+      "asset_path": "rsrc/hala-graph/assets/community_report.json",
+      "stage": "base_freeze",
+      "summary": "community discovery report sample recognized as a formal object type",
+      "public": true
+    }
+  ],
+  "stage_checklist": [
+    {
+      "checklist_id": "freeze.object_semantics",
+      "area": "object_semantics",
+      "objective": "Freeze graph object warehouse, dynamic replay set, path task sheet, and community report semantics before capability expansion.",
+      "deliverables": [
+        "formal_objects",
+        "asset_index",
+        "graph_object_warehouse",
+        "dynamic_replay_set",
+        "path_analysis_task_sheet",
+        "community_discovery_report"
+      ],
+      "completion_signal": "Formal object ids, metadata, diagnostics, version traces, and asset catalog entries match across the packet, workspace routes, and public assets.",
+      "status": "frozen",
+      "owner_workflows": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/graph_foundation_freeze.json",
+        "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+        "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+        "rsrc/hala-graph/assets/transport_path_task.json",
+        "rsrc/hala-graph/assets/community_report.json"
+      ]
+    },
+    {
+      "checklist_id": "freeze.shared_foundation_reuse",
+      "area": "shared_foundation",
+      "objective": "Freeze runtime, allocator, sparse container, scheduler, and numeric upstream reuse points inside the graph foundation packet.",
+      "deliverables": [
+        "shared_foundation_alignment",
+        "capability_commitments",
+        "module_relationships",
+        "graph_table_contract_bundle"
+      ],
+      "completion_signal": "Diagnostics, CSR and CSC layouts, workflow lanes, and object caches point to shared foundations instead of graph-private forks.",
+      "status": "frozen",
+      "owner_workflows": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/graph_foundation_freeze.json",
+        "rsrc/hala-graph/assets/graph_table_contracts.json"
+      ]
+    },
+    {
+      "checklist_id": "freeze.acceptance_samples_and_public_assets",
+      "area": "acceptance_samples",
+      "objective": "Freeze correctness, scale, compression, diagnostics, templates, and public sample coverage on real knowledge, transport, and community scenarios.",
+      "deliverables": [
+        "graph_acceptance_manifest",
+        "graph_public_sample_bundle",
+        "graph_template_bundle",
+        "graph_table_contract_bundle",
+        "graph_hardware_plan_bundle"
+      ],
+      "completion_signal": "Knowledge graph, transport replay path and flow chain, and community report samples reproduce thresholds, templates, and public package metadata without temporary scripts.",
+      "status": "frozen",
+      "owner_workflows": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/graph_acceptance_manifest.json",
+        "rsrc/hala-graph/assets/graph_public_samples.json",
+        "rsrc/hala-graph/assets/graph_template_bundle.json",
+        "rsrc/hala-graph/assets/graph_table_contracts.json",
+        "rsrc/hala-graph/assets/graph_hardware_plans.json"
+      ]
+    },
+    {
+      "checklist_id": "freeze.integration_and_return_paths",
+      "area": "integration_interfaces",
+      "objective": "Freeze whole-machine routes, promotion boundaries, external bridge exits, and formal asset return paths before first usable capability work starts.",
+      "deliverables": [
+        "route_contracts",
+        "promotion_rules",
+        "bridge_plans",
+        "formal_asset_return_paths"
+      ],
+      "completion_signal": "Desktop shell, scheduler, and project space routes resolve against frozen objects, and outputs return to warehouses, replay assets, task sheets, or reports with lineage and diagnostics.",
+      "status": "frozen",
+      "owner_workflows": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/graph_foundation_freeze.json",
+        "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+        "rsrc/hala-graph/assets/transport_path_task.json",
+        "rsrc/hala-graph/assets/community_report.json"
+      ]
+    }
+  ],
+  "public_sample_packages": [
+    {
+      "sample_id": "knowledge_graph_public_sample",
+      "display_name": "Knowledge Graph Public Sample",
+      "scenario": "knowledge_entity_relations",
+      "workflow_lanes": [
+        "graph_import_structure_cleaning"
+      ],
+      "asset_path": "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+      "object_ids": [
+        "graph-warehouse-knowledge-v1"
+      ],
+      "package_kinds": [
+        "graph_object_warehouse"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_PUBLIC_SAMPLE_READY",
+          "severity": "info",
+          "message": "knowledge graph warehouse sample is ready for direct workspace inspection",
+          "context": {
+            "sample_id": "knowledge_graph_public_sample"
+          }
+        }
+      ],
+      "public": true
+    },
+    {
+      "sample_id": "transport_replay_chain_public_sample",
+      "display_name": "Transport Replay Path And Flow Public Sample",
+      "scenario": "transport_network",
+      "workflow_lanes": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "asset_path": "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+      "object_ids": [
+        "graph-warehouse-transport-base-v1",
+        "dynamic-replay-transport-v1",
+        "graph-warehouse-transport-replayed-v1",
+        "path-task-transport-replayed-v1",
+        "flow-benchmark-transport-replayed-v1"
+      ],
+      "package_kinds": [
+        "graph_object_warehouse",
+        "dynamic_replay_set",
+        "path_analysis_task_sheet",
+        "flow_benchmark_hook"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_PUBLIC_SAMPLE_READY",
+          "severity": "info",
+          "message": "transport replay path and flow chain sample is ready for formal workflow reuse",
+          "context": {
+            "sample_id": "transport_replay_chain_public_sample"
+          }
+        }
+      ],
+      "public": true
+    },
+    {
+      "sample_id": "community_report_public_sample",
+      "display_name": "Community Report Public Sample",
+      "scenario": "community_network_mining",
+      "workflow_lanes": [
+        "community_and_structure_diagnostics"
+      ],
+      "asset_path": "rsrc/hala-graph/assets/community_report.json",
+      "object_ids": [
+        "graph-warehouse-community-v1",
+        "community-report-network-v1"
+      ],
+      "package_kinds": [
+        "graph_object_warehouse",
+        "community_discovery_report"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_PUBLIC_SAMPLE_READY",
+          "severity": "info",
+          "message": "community report sample is ready for formal workspace routing",
+          "context": {
+            "sample_id": "community_report_public_sample"
+          }
+        }
+      ],
+      "public": true
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "case_id": "knowledge_graph_warehouse_freeze_sample",
+      "stage": "base_freeze",
+      "scenario": "knowledge_entity_relations",
+      "required_objects": [
+        "graph-warehouse-knowledge-v1"
+      ],
+      "workflow_lanes": [
+        "graph_import_structure_cleaning"
+      ],
+    "thresholds": {
+      "correctness_floor": 0.999,
+      "metadata_field_completion": 1.0,
+      "diagnostic_trace_completeness": 1.0,
+      "version_trace_required": 1.0,
+      "table_contract_ready": 1.0
+    },
+      "asset_path": "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+      "public": true
+    },
+    {
+      "case_id": "transport_replay_path_chain",
+      "stage": "base_freeze",
+      "scenario": "transport_network",
+      "required_objects": [
+        "graph-warehouse-transport-base-v1",
+        "dynamic-replay-transport-v1",
+        "graph-warehouse-transport-replayed-v1",
+        "path-task-transport-replayed-v1",
+        "flow-benchmark-transport-replayed-v1"
+      ],
+      "workflow_lanes": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+    "thresholds": {
+      "correctness_floor": 0.999,
+      "min_compression_ratio": 2.5,
+      "diagnostic_trace_completeness": 1.0,
+      "version_trace_required": 1.0,
+      "flow_benchmark_ready": 1.0,
+      "table_contract_ready": 1.0
+    },
+      "asset_path": "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+      "public": true
+    },
+    {
+      "case_id": "community_report_bridge_baseline",
+      "stage": "base_freeze",
+      "scenario": "community_network_mining",
+      "required_objects": [
+        "graph-warehouse-community-v1",
+        "community-report-network-v1"
+      ],
+      "workflow_lanes": [
+        "community_and_structure_diagnostics"
+      ],
+    "thresholds": {
+      "correctness_floor": 0.999,
+      "bridge_count_min": 3.0,
+      "diagnostic_trace_completeness": 1.0,
+      "version_trace_required": 1.0,
+      "table_contract_ready": 1.0
+    },
+      "asset_path": "rsrc/hala-graph/assets/community_report.json",
+      "public": true
+    }
+  ],
+  "bridge_plans": [
+    {
+      "bridge_id": "neo4j_gds_workflow_reference",
+      "scope": "workflow organization and operator naming comparison only",
+      "allowed_stage": "base_freeze",
+      "replacement_plan": "retain first-party object semantics and compare execution chains against frozen internal assets",
+      "exit_condition": "mainline assets cover import, replay, path, and community workflows without external bridge dependencies",
+      "validation_reference": "transport_replay_path_chain"
+    },
+    {
+      "bridge_id": "graphblas_template_reference",
+      "scope": "sparse object model and user hint reference only",
+      "allowed_stage": "base_freeze",
+      "replacement_plan": "promote shared sparse container semantics and keep CSR and CSC emission first-party",
+      "exit_condition": "CSR and CSC descriptors satisfy storage and interoperability gates using in-repo packet assets",
+      "validation_reference": "knowledge_graph_warehouse_freeze_sample"
+    },
+    {
+      "bridge_id": "networkx_format_compat_reference",
+      "scope": "formal GraphML and GEXF compatibility envelope and sample parity only",
+      "allowed_stage": "base_freeze",
+      "replacement_plan": "lock format metadata in warehouse assets and keep export serialization first-party",
+      "exit_condition": "public warehouses round-trip through GraphML and GEXF without temporary scripts",
+      "validation_reference": "knowledge_graph_warehouse_freeze_sample"
+    }
+  ],
+  "promotion_rules": [
+    {
+      "capability_id": "csr_csc_compression",
+      "current_state": "frozen_semantics",
+      "target_state": "mainline_ready",
+      "target_stage": "first_usable_capability",
+      "condition": "public warehouses satisfy GraphML and GEXF interop checks and projected compression ratio stays above 2.5 at the 1M-node and 5M-edge gate"
+    },
+    {
+      "capability_id": "path_analysis_task_sheet",
+      "current_state": "frozen_semantics",
+      "target_state": "mainline_ready",
+      "target_stage": "first_usable_capability",
+      "condition": "shortest-path task sheet keeps stable diagnostics, lineage, and benchmark counters across the replayed transport chain"
+    },
+    {
+      "capability_id": "community_discovery_report",
+      "current_state": "frozen_semantics",
+      "target_state": "mainline_ready",
+      "target_stage": "cross_module_coordination",
+      "condition": "bridge and SCC diagnostics remain aligned with import cleaning and dynamic graph workflows after cross-module integration"
+    }
+  ],
+  "user_role_profiles": [
+    {
+      "role_id": "graph_algorithm_engineer",
+      "display_name": "Graph Algorithm Engineer",
+      "working_mode": "Uses warehouses, replay assets, task sheets, flow benchmarks, and diagnostics to benchmark, compare, and diagnose graph execution chains.",
+      "served_workflows": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "required_capabilities": [
+        "graph_object_warehouse",
+        "dynamic_replay_set",
+        "path_analysis_task_sheet",
+        "community_discovery_report",
+        "csr_csc_compression",
+        "max_flow_min_cut_benchmark_hook"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+        "rsrc/hala-graph/assets/transport_path_task.json",
+        "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+        "rsrc/hala-graph/assets/community_report.json",
+        "rsrc/hala-graph/assets/graph_acceptance_manifest.json"
+      ],
+      "summary": "Algorithm engineers get stable objects, benchmark counters, and acceptance evidence for formal graph development."
+    },
+    {
+      "role_id": "complex_network_researcher",
+      "display_name": "Complex Network Researcher",
+      "working_mode": "Uses templates and public samples to import, replay, inspect paths, and study communities without handling low-level storage internals.",
+      "served_workflows": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "required_capabilities": [
+        "graph_object_warehouse",
+        "dynamic_replay_set",
+        "path_analysis_task_sheet",
+        "community_discovery_report",
+        "graphml_gexf_interop"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-graph/assets/knowledge_graph_template.json",
+        "rsrc/hala-graph/assets/transport_replay_template.json",
+        "rsrc/hala-graph/assets/community_report_template.json",
+        "rsrc/hala-graph/assets/graph_public_samples.json"
+      ],
+      "summary": "Complex network researchers can complete formal tasks through reusable templates and workspace-facing assets."
+    }
+  ],
+  "asset_index": [
+    {
+      "object_id": "graph-warehouse-knowledge-v1",
+      "artifact_kind": "graph_object_warehouse",
+      "asset_path": "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+      "scenario": "knowledge_entity_relations",
+      "public": true
+    },
+    {
+      "object_id": "graph-warehouse-transport-base-v1",
+      "artifact_kind": "graph_object_warehouse",
+      "asset_path": "rsrc/hala-graph/assets/transport_graph_warehouse.json",
+      "scenario": "transport_network",
+      "public": true
+    },
+    {
+      "object_id": "dynamic-replay-transport-v1",
+      "artifact_kind": "dynamic_replay_set",
+      "asset_path": "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+      "scenario": "transport_network",
+      "public": true
+    },
+    {
+      "object_id": "graph-warehouse-transport-replayed-v1",
+      "artifact_kind": "graph_object_warehouse",
+      "asset_path": "rsrc/hala-graph/assets/transport_replayed_graph_warehouse.json",
+      "scenario": "transport_network",
+      "public": true
+    },
+    {
+      "object_id": "path-task-transport-replayed-v1",
+      "artifact_kind": "path_analysis_task_sheet",
+      "asset_path": "rsrc/hala-graph/assets/transport_path_task.json",
+      "scenario": "transport_network",
+      "public": true
+    },
+    {
+      "object_id": "flow-benchmark-transport-replayed-v1",
+      "artifact_kind": "flow_benchmark_hook",
+      "asset_path": "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+      "scenario": "transport_network",
+      "public": true
+    },
+    {
+      "object_id": "graph-warehouse-community-v1",
+      "artifact_kind": "graph_object_warehouse",
+      "asset_path": "rsrc/hala-graph/assets/community_network_warehouse.json",
+      "scenario": "community_network_mining",
+      "public": true
+    },
+    {
+      "object_id": "community-report-network-v1",
+      "artifact_kind": "community_discovery_report",
+      "asset_path": "rsrc/hala-graph/assets/community_report.json",
+      "scenario": "community_network_mining",
+      "public": true
+    }
+  ],
+  "asset_paths": [
+    "rsrc/hala-graph/assets/graph_foundation_freeze.json",
+    "rsrc/hala-graph/assets/graph_template_bundle.json",
+    "rsrc/hala-graph/assets/graph_public_samples.json",
+    "rsrc/hala-graph/assets/graph_acceptance_manifest.json",
+    "rsrc/hala-graph/assets/graph_table_contracts.json",
+    "rsrc/hala-graph/assets/graph_hardware_plans.json",
+    "rsrc/hala-graph/assets/knowledge_graph_template.json",
+    "rsrc/hala-graph/assets/transport_replay_template.json",
+    "rsrc/hala-graph/assets/community_report_template.json",
+    "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+    "rsrc/hala-graph/assets/transport_graph_warehouse.json",
+    "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+    "rsrc/hala-graph/assets/transport_replayed_graph_warehouse.json",
+    "rsrc/hala-graph/assets/transport_path_task.json",
+    "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+    "rsrc/hala-graph/assets/community_network_warehouse.json",
+    "rsrc/hala-graph/assets/community_report.json"
+  ],
+  "template_bundle_asset_path": "rsrc/hala-graph/assets/graph_template_bundle.json",
+  "public_sample_bundle_asset_path": "rsrc/hala-graph/assets/graph_public_samples.json",
+  "acceptance_manifest_asset_path": "rsrc/hala-graph/assets/graph_acceptance_manifest.json",
+  "table_contract_asset_path": "rsrc/hala-graph/assets/graph_table_contracts.json",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "workspace_entry_id": "workspace_entry.graph.foundation",
+  "hardware_plan_asset_path": "rsrc/hala-graph/assets/graph_hardware_plans.json",
+  "route_contracts": [
+    {
+      "route_id": "graph_desktop_workspace_route",
+      "display_name": "Graph Desktop Workspace Route",
+      "target": "desktop_shell.workspace",
+      "package_kinds": [
+        "graph_foundation_packet",
+        "graph_object_warehouse",
+        "dynamic_replay_set",
+        "path_analysis_task_sheet",
+        "flow_benchmark_hook",
+        "community_discovery_report"
+      ],
+      "required_objects": [
+        "graph-warehouse-knowledge-v1",
+        "graph-warehouse-transport-base-v1",
+        "dynamic-replay-transport-v1",
+        "graph-warehouse-transport-replayed-v1",
+        "path-task-transport-replayed-v1",
+        "flow-benchmark-transport-replayed-v1",
+        "graph-warehouse-community-v1",
+        "community-report-network-v1"
+      ],
+      "workflow_lanes": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "scheduler_lane": "graph.foundation.desktop",
+      "project_space_family": "graph",
+      "public": true
+    },
+    {
+      "route_id": "graph_task_scheduler_route",
+      "display_name": "Graph Task Scheduler Route",
+      "target": "task_scheduler",
+      "package_kinds": [
+        "graph_object_warehouse",
+        "dynamic_replay_set",
+        "path_analysis_task_sheet",
+        "flow_benchmark_hook",
+        "community_discovery_report"
+      ],
+      "required_objects": [
+        "dynamic-replay-transport-v1",
+        "path-task-transport-replayed-v1",
+        "flow-benchmark-transport-replayed-v1",
+        "community-report-network-v1"
+      ],
+      "workflow_lanes": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "scheduler_lane": "graph.foundation.scheduler",
+      "project_space_family": "graph",
+      "public": true
+    },
+    {
+      "route_id": "graph_project_space_route",
+      "display_name": "Graph Project Space Route",
+      "target": "project_space",
+      "package_kinds": [
+        "graph_object_warehouse",
+        "dynamic_replay_set",
+        "path_analysis_task_sheet",
+        "flow_benchmark_hook",
+        "community_discovery_report"
+      ],
+      "required_objects": [
+        "graph-warehouse-knowledge-v1",
+        "graph-warehouse-transport-base-v1",
+        "dynamic-replay-transport-v1",
+        "graph-warehouse-transport-replayed-v1",
+        "path-task-transport-replayed-v1",
+        "flow-benchmark-transport-replayed-v1",
+        "graph-warehouse-community-v1",
+        "community-report-network-v1"
+      ],
+      "workflow_lanes": [
+        "graph_import_structure_cleaning",
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving",
+        "community_and_structure_diagnostics"
+      ],
+      "scheduler_lane": "graph.foundation.project",
+      "project_space_family": "graph",
+      "public": true
+    }
+  ],
+  "formal_asset_return_paths": [
+    {
+      "return_id": "knowledge_warehouse_archive_return",
+      "source_object_id": "graph-warehouse-knowledge-v1",
+      "target_object_id": "graph-warehouse-knowledge-v1",
+      "target_asset_path": "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+      "artifact_kind": "graph_object_warehouse",
+      "workflow_lane": "graph_import_structure_cleaning",
+      "require_lineage": true,
+      "require_diagnostics": true,
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Cleaned and imported knowledge-graph results return to the warehouse catalog with stable metadata, fingerprint, compare path, and Parquet table-contract coverage."
+    },
+    {
+      "return_id": "transport_replay_archive_return",
+      "source_object_id": "graph-warehouse-transport-base-v1",
+      "target_object_id": "dynamic-replay-transport-v1",
+      "target_asset_path": "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+      "artifact_kind": "dynamic_replay_set",
+      "workflow_lane": "dynamic_graph_modeling_and_replay",
+      "require_lineage": true,
+      "require_diagnostics": true,
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Dynamic graph updates return as a reusable replay asset with base-object linkage, result metadata, and event-level diagnostics."
+    },
+    {
+      "return_id": "transport_replayed_warehouse_return",
+      "source_object_id": "dynamic-replay-transport-v1",
+      "target_object_id": "graph-warehouse-transport-replayed-v1",
+      "target_asset_path": "rsrc/hala-graph/assets/transport_replayed_graph_warehouse.json",
+      "artifact_kind": "graph_object_warehouse",
+      "workflow_lane": "dynamic_graph_modeling_and_replay",
+      "require_lineage": true,
+      "require_diagnostics": true,
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Replay application materializes a replayed warehouse that returns to the formal object warehouse inventory for downstream path and comparison work."
+    },
+    {
+      "return_id": "transport_path_task_return",
+      "source_object_id": "graph-warehouse-transport-replayed-v1",
+      "target_object_id": "path-task-transport-replayed-v1",
+      "target_asset_path": "rsrc/hala-graph/assets/transport_path_task.json",
+      "artifact_kind": "path_analysis_task_sheet",
+      "workflow_lane": "path_and_flow_problem_solving",
+      "require_lineage": true,
+      "require_diagnostics": true,
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Shortest-path execution returns as a formal task sheet with benchmark group, execution chain, diagnostic trace, and version lineage for cross-module comparison."
+    },
+    {
+      "return_id": "transport_flow_benchmark_return",
+      "source_object_id": "graph-warehouse-transport-replayed-v1",
+      "target_object_id": "flow-benchmark-transport-replayed-v1",
+      "target_asset_path": "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+      "artifact_kind": "flow_benchmark_hook",
+      "workflow_lane": "path_and_flow_problem_solving",
+      "require_lineage": true,
+      "require_diagnostics": true,
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Max-flow and min-cut execution returns as a formal benchmark hook with stable counters, cut partitions, diagnostics, and version lineage for downstream comparison."
+    },
+    {
+      "return_id": "community_report_return",
+      "source_object_id": "graph-warehouse-community-v1",
+      "target_object_id": "community-report-network-v1",
+      "target_asset_path": "rsrc/hala-graph/assets/community_report.json",
+      "artifact_kind": "community_discovery_report",
+      "workflow_lane": "community_and_structure_diagnostics",
+      "require_lineage": true,
+      "require_diagnostics": true,
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Community diagnostics return as a formal report object tied back to the source warehouse with modularity, bridge edges, SCC hooks, and workflow metadata."
+    }
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_graph_traversal_and_aggregation",
+    "avx512_sparse_batch_processing",
+    "gpu_pagerank_and_centrality"
+  ],
+  "external_bridge_policy": {
+    "temporary_bridges_must_declare_scope": "Any external graph workflow bridge must declare scope, replacement plan, and exit condition inside the frozen packet.",
+    "replacement_plan_required": "External bridge usage must carry an in-repo exit plan before first usable capability promotion.",
+    "core_storage_and_path_chain_stays_in_house": "Graph storage, CSR and CSC compression, replay application, and path task objects remain first-party implementations."
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "graph storage and compression foundation packet publishes formal warehouses, replay, path, community, stage-checklist, return-path, commitment, role, Parquet table-contract, and hardware-plan assets",
+      "context": {
+        "packet": "P1-GRAPH-FOUNDATION-001",
+        "formal_object_count": 8,
+        "stage_checklist_count": 4,
+        "formal_asset_return_path_count": 6
+      }
+    }
+  ]
+}

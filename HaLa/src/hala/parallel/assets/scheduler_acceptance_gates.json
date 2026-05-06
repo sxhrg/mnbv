@@ -1,0 +1,36 @@
+{
+  "object_type": "hala.scheduler_acceptance_gates",
+  "version": "1.0.0-foundation-freeze",
+  "stage": "foundation_freeze",
+  "gates": [
+    {
+      "axis": "correctness",
+      "metric": "dag_replay_match_rate",
+      "threshold_type": "minimum",
+      "pass_value": 1.0,
+      "stretch_goal": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "axis": "performance_ceiling",
+      "metric": "useful_work_share",
+      "threshold_type": "minimum",
+      "pass_value": 0.88,
+      "stretch_goal": 0.95,
+      "unit": "ratio"
+    },
+    {
+      "axis": "degradation_stability",
+      "metric": "fallback_success_rate",
+      "threshold_type": "minimum",
+      "pass_value": 0.99,
+      "stretch_goal": 0.995,
+      "unit": "ratio"
+    }
+  ],
+  "covered_scenarios": [
+    "desktop_research_batch",
+    "interactive_realtime_analysis",
+    "gpu_submission_recovery"
+  ]
+}

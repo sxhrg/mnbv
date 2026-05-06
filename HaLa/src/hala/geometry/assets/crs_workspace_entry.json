@@ -1,0 +1,59 @@
+{
+  "entry_id": "workspace_entry.geometry.coordinate_reference_system",
+  "display_name": "Coordinate Reference System Foundation Workspace",
+  "focus_workflows": [
+    "coordinate_system_repository_and_survey_area_preparation",
+    "vector_raster_import_and_quality_validation",
+    "remote_sensing_preprocessing_and_thematic_interpretation"
+  ],
+  "view_modes": [
+    "view",
+    "reuse",
+    "compare",
+    "archive"
+  ],
+  "compare_ready_assets": [
+    "crs_registry::EPSG:4490",
+    "crs_registry::HALA:CGCS2000_GK_CM114E",
+    "crs_registry::EPSG:4326",
+    "crs_registry::EPSG:3857",
+    "survey_area_template::national_land_survey_topographic_mapping",
+    "survey_area_template::urban_road_network_navigation",
+    "survey_area_template::remote_sensing_interpretation_block",
+    "remote_sensing_task_sheet::rs_orthorectify_national_survey_block",
+    "remote_sensing_task_sheet::rs_urban_road_network_update",
+    "dem_layer_cache::dem_cache_national_survey",
+    "dem_layer_cache::dem_cache_urban_navigation",
+    "dem_layer_cache::dem_cache_remote_sensing"
+  ],
+  "archive_ready_assets": [
+    "crs_registry::EPSG:4490",
+    "crs_registry::HALA:CGCS2000_GK_CM114E",
+    "crs_registry::EPSG:4326",
+    "crs_registry::EPSG:3857",
+    "survey_area_template::national_land_survey_topographic_mapping",
+    "survey_area_template::urban_road_network_navigation",
+    "survey_area_template::remote_sensing_interpretation_block",
+    "remote_sensing_task_sheet::rs_orthorectify_national_survey_block",
+    "remote_sensing_task_sheet::rs_urban_road_network_update",
+    "dem_layer_cache::dem_cache_national_survey",
+    "dem_layer_cache::dem_cache_urban_navigation",
+    "dem_layer_cache::dem_cache_remote_sensing"
+  ],
+  "formal_asset_manifest": {
+    "foundation_packet": "src/hala/geometry/assets/crs_foundation_packet.json",
+    "foundation_freeze_manifest": "src/hala/geometry/assets/crs_foundation_freeze_manifest.json",
+    "workspace_entry": "src/hala/geometry/assets/crs_workspace_entry.json",
+    "registry_catalog": "src/hala/geometry/assets/crs_registry_catalog.json",
+    "registry_compare_pairs": "src/hala/geometry/assets/crs_registry_compare_pairs.json",
+    "survey_area_templates": "src/hala/geometry/assets/crs_survey_area_templates.json",
+    "remote_sensing_task_sheets": "src/hala/geometry/assets/crs_remote_sensing_task_sheets.json",
+    "dem_layer_caches": "src/hala/geometry/assets/crs_dem_layer_caches.json",
+    "execution_chains": "src/hala/geometry/assets/crs_execution_chains.json",
+    "bridge_plans": "src/hala/geometry/assets/crs_bridge_plans.json",
+    "promotion_plans": "src/hala/geometry/assets/crs_promotion_plans.json",
+    "workspace_assets": "src/hala/geometry/assets/crs_workspace_assets.json",
+    "temporal_reference_contracts": "src/hala/geometry/assets/crs_temporal_reference_contracts.json"
+  },
+  "acceptance_report_source": "src/hala/geometry/assets/crs_foundation_freeze_manifest.json"
+}

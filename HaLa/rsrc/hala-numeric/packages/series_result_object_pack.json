@@ -1,0 +1,15 @@
+{
+  "pack_id": "series_result_object_pack",
+  "formal_objects": [
+    "series_term_cache",
+    "convergence_criterion_card",
+    "acceleration_strategy_record",
+    "truncation_error_description"
+  ],
+  "carrier_routes": {
+    "series_term_cache": "hala://data/numeric/series/results/series_term_cache",
+    "convergence_criterion_card": "hala://data/numeric/series/results/convergence_criterion_card",
+    "acceleration_strategy_record": "hala://data/numeric/series/results/acceleration_strategy_record",
+    "truncation_error_description": "hala://data/numeric/series/results/truncation_error_description"
+  }
+}

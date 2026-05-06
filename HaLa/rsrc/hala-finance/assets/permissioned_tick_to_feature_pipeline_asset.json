@@ -1,0 +1,1226 @@
+{
+  "asset_id": "permissioned_tick_to_feature_pipeline",
+  "display_name": "Permissioned Tick To Feature Pipeline",
+  "asset_path": "public_samples/permissioned_tick_to_feature_pipeline",
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1",
+  "stage_deliverable": {
+    "deliverable_id": "freeze_permissioned_pipeline_sample",
+    "deliverable_kind": "public_sample",
+    "asset_path": "public_samples/permissioned_tick_to_feature_pipeline",
+    "owner_workflow": "sequence_cleaning_and_feature_construction",
+    "commitment": "public_mainline",
+    "public_sample": true,
+    "diagnostic_code": "HALA_FINANCE_MARKET_DATA_DELIVERABLE_SAMPLE_READY"
+  },
+  "acceptance_case": {
+    "case_id": "permissioned_tick_to_feature_pipeline",
+    "scenario_name": "Permission-controlled tick to feature workflow with factor output",
+    "primary_workflow": "sequence_cleaning_and_feature_construction",
+    "required_objects": [
+      "market_data_catalog",
+      "trading_calendar_service",
+      "dataset_access_grant",
+      "factor_library"
+    ],
+    "metric_focus": [
+      "throughput_and_memory_efficiency",
+      "functional_coverage"
+    ],
+    "asset_path": "public_samples/permissioned_tick_to_feature_pipeline",
+    "public_sample": true
+  },
+  "acceptance_gates": [
+    {
+      "gate_id": "throughput_and_memory_efficiency",
+      "dimension": "throughput_and_memory_efficiency",
+      "metric_id": "min_tick_to_feature_rows_per_second",
+      "comparator": ">=",
+      "threshold": 250000.0,
+      "unit": "rows_per_second",
+      "evidence_asset": "performance_profiles/throughput_memory_baseline"
+    },
+    {
+      "gate_id": "formal_object_coverage",
+      "dimension": "functional_coverage",
+      "metric_id": "required_formal_object_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_asset": "market_data_directory/catalog_asset"
+    }
+  ],
+  "workflow_session_asset_bundle": {
+    "bundle_id": "workflow_session_asset_bundle.sequence_cleaning_and_feature_construction.quant_researcher.2026-03-23",
+    "asset_path": "market_data_directory/workflow_session_asset_bundle/sequence_cleaning_and_feature_construction/quant_researcher/2026-03-23",
+    "workflow_id": "sequence_cleaning_and_feature_construction",
+    "role_id": "quant_researcher",
+    "anchor_date": "2026-03-22",
+    "effective_session_date": "2026-03-23",
+    "schedule": {
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "anchor_date": "2026-03-22",
+      "effective_session_date": "2026-03-23",
+      "previous_session_date": "2026-03-20",
+      "next_session_date": "2026-03-24",
+      "settlement_cutoff": "15:30:00",
+      "workspace_target": "desktop_shell.workspace",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library"
+      ],
+      "outputs": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+          "severity": "warning",
+          "message": "anchor date is not a trading session and was rolled forward to the next session",
+          "context": {
+            "anchor_date": "2026-03-22",
+            "effective_session_date": "2026-03-23"
+          }
+        },
+        {
+          "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+          "severity": "info",
+          "message": "workflow schedule is bound to the trading calendar service",
+          "context": {
+            "workflow_id": "sequence_cleaning_and_feature_construction",
+            "effective_session_date": "2026-03-23",
+            "workspace_target": "desktop_shell.workspace"
+          }
+        }
+      ]
+    },
+    "catalog_entries": [
+      {
+        "entry_id": "historical_equity_1d_bars_cn_a",
+        "data_kind": "historical_bars",
+        "provider": "self_owned_csv_import",
+        "permission_scope": "research_public",
+        "formats": [
+          "csv",
+          "tsv",
+          "parquet",
+          "arrow"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a",
+        "latest_version_tag": "bars.cn_a.2026q1.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/lineage"
+      },
+      {
+        "entry_id": "macro_indicator_monthly_cn_cpi",
+        "data_kind": "macro_indicator",
+        "provider": "self_owned_tsv_import",
+        "permission_scope": "research_public",
+        "formats": [
+          "csv",
+          "tsv",
+          "hdf5"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi",
+        "latest_version_tag": "macro.cn_cpi.2026m02.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/lineage"
+      },
+      {
+        "entry_id": "futures_tick_trades_cffex_if",
+        "data_kind": "tick_trades",
+        "provider": "vendor_snapshot_gateway",
+        "permission_scope": "research_restricted",
+        "formats": [
+          "csv",
+          "parquet",
+          "vendor_snapshot"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if",
+        "latest_version_tag": "ticks.cffex_if.202603.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/lineage"
+      },
+      {
+        "entry_id": "cn_equity_style_factor_pack",
+        "data_kind": "custom_factor",
+        "provider": "self_owned_factor_pipeline",
+        "permission_scope": "research_restricted",
+        "formats": [
+          "csv",
+          "parquet",
+          "arrow",
+          "hdf5"
+        ],
+        "asset_path": "factor_research/factor_library/cn_equity_style_factor_pack",
+        "latest_version_tag": "factors.cn_style.20260320.v2",
+        "diagnostic_asset": "factor_research/factor_library/cn_equity_style_factor_pack/diagnostics",
+        "lineage_asset": "factor_research/factor_library/cn_equity_style_factor_pack/lineage"
+      }
+    ],
+    "access_profile": {
+      "profile_id": "sequence_feature_quant_researcher",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "role_id": "quant_researcher",
+      "requests": [
+        {
+          "entry_id": "futures_tick_trades_cffex_if",
+          "purpose": "feature_engineering"
+        },
+        {
+          "entry_id": "cn_equity_style_factor_pack",
+          "purpose": "factor_research"
+        }
+      ],
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY"
+    },
+    "access_decisions": [
+      {
+        "requested_entry_id": "futures_tick_trades_cffex_if",
+        "role_id": "quant_researcher",
+        "purpose": "feature_engineering",
+        "session_date": "2026-03-23",
+        "authorized": true,
+        "matched_grant_id": "grant_tick_feature_quant_research",
+        "permission_scope": "research_restricted",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+            "severity": "info",
+            "message": "dataset access is authorized by the frozen grant registry",
+            "context": {
+              "grant_id": "grant_tick_feature_quant_research",
+              "workflow_id": "sequence_cleaning_and_feature_construction"
+            }
+          }
+        ]
+      },
+      {
+        "requested_entry_id": "cn_equity_style_factor_pack",
+        "role_id": "quant_researcher",
+        "purpose": "factor_research",
+        "session_date": "2026-03-23",
+        "authorized": true,
+        "matched_grant_id": "grant_factor_pack_quant_research",
+        "permission_scope": "research_restricted",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_MARKET_DATA_ACCESS_GRANTED",
+            "severity": "info",
+            "message": "dataset access is authorized by the frozen grant registry",
+            "context": {
+              "grant_id": "grant_factor_pack_quant_research",
+              "workflow_id": "sequence_cleaning_and_feature_construction"
+            }
+          }
+        ]
+      }
+    ],
+    "authorized_entry_ids": [
+      "futures_tick_trades_cffex_if",
+      "cn_equity_style_factor_pack"
+    ],
+    "denied_entry_ids": [],
+    "served_assets": [
+      "market_data_catalog",
+      "trading_calendar_service",
+      "factor_library",
+      "factor_exposure_report"
+    ],
+    "factor_library": {
+      "asset_id": "factor_library",
+      "factor_set_id": "cn_equity_style_factor_pack",
+      "factors": [
+        {
+          "factor_id": "value_book_to_price",
+          "display_name": "Book To Price",
+          "category": "value",
+          "frequency": "daily",
+          "owner_role": "quant_researcher",
+          "methodology_asset": "factor_research/factor_library/value_book_to_price/methodology",
+          "metadata_asset": "factor_research/factor_library/value_book_to_price/metadata",
+          "exposure_report_asset": "factor_research/exposure_reports/latest"
+        },
+        {
+          "factor_id": "quality_return_on_equity",
+          "display_name": "Return On Equity",
+          "category": "quality",
+          "frequency": "daily",
+          "owner_role": "quant_researcher",
+          "methodology_asset": "factor_research/factor_library/quality_return_on_equity/methodology",
+          "metadata_asset": "factor_research/factor_library/quality_return_on_equity/metadata",
+          "exposure_report_asset": "factor_research/exposure_reports/latest"
+        },
+        {
+          "factor_id": "low_volatility_63d",
+          "display_name": "Low Volatility 63d",
+          "category": "low_volatility",
+          "frequency": "daily",
+          "owner_role": "quant_researcher",
+          "methodology_asset": "factor_research/factor_library/low_volatility_63d/methodology",
+          "metadata_asset": "factor_research/factor_library/low_volatility_63d/metadata",
+          "exposure_report_asset": "factor_research/exposure_reports/latest"
+        },
+        {
+          "factor_id": "liquidity_turnover_21d",
+          "display_name": "Turnover 21d",
+          "category": "liquidity",
+          "frequency": "daily",
+          "owner_role": "quant_researcher",
+          "methodology_asset": "factor_research/factor_library/liquidity_turnover_21d/methodology",
+          "metadata_asset": "factor_research/factor_library/liquidity_turnover_21d/metadata",
+          "exposure_report_asset": "factor_research/exposure_reports/latest"
+        }
+      ],
+      "supported_workflows": [
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_FACTOR_LIBRARY_OBJECT_FROZEN",
+          "severity": "info",
+          "message": "factor library and exposure report are formal object types",
+          "context": {
+            "factor_count": 4
+          }
+        }
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1",
+      "asset_path": "factor_research/factor_library"
+    },
+    "yield_curve_version": null,
+    "factor_exposure_report": {
+      "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+      "factor_set_id": "cn_equity_style_factor_pack",
+      "universe_id": "cn_a_large_cap",
+      "asof_date": "2026-03-20",
+      "methodology_version": "hala.factor.exposure.v1",
+      "exposures": [
+        {
+          "factor_id": "value_book_to_price",
+          "net_exposure": 0.84,
+          "gross_exposure": 0.91,
+          "diagnostic_tag": "stable"
+        },
+        {
+          "factor_id": "quality_return_on_equity",
+          "net_exposure": 0.37,
+          "gross_exposure": 0.44,
+          "diagnostic_tag": "stable"
+        },
+        {
+          "factor_id": "low_volatility_63d",
+          "net_exposure": -0.29,
+          "gross_exposure": 0.35,
+          "diagnostic_tag": "stable"
+        },
+        {
+          "factor_id": "liquidity_turnover_21d",
+          "net_exposure": 0.18,
+          "gross_exposure": 0.27,
+          "diagnostic_tag": "watch"
+        }
+      ],
+      "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+      "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+          "severity": "info",
+          "message": "exposure report carries diagnostics and lineage references",
+          "context": {
+            "factor_count": 4
+          }
+        }
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1",
+      "asset_path": "factor_research/exposure_reports/latest"
+    },
+    "factor_library_exposure_bundle": {
+      "asset_id": "factor_library_exposure_bundle",
+      "display_name": "Factor Library Exposure Bundle",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "factor_library": {
+        "asset_id": "factor_library",
+        "factor_set_id": "cn_equity_style_factor_pack",
+        "factors": [
+          {
+            "factor_id": "value_book_to_price",
+            "display_name": "Book To Price",
+            "category": "value",
+            "frequency": "daily",
+            "owner_role": "quant_researcher",
+            "methodology_asset": "factor_research/factor_library/value_book_to_price/methodology",
+            "metadata_asset": "factor_research/factor_library/value_book_to_price/metadata",
+            "exposure_report_asset": "factor_research/exposure_reports/latest"
+          },
+          {
+            "factor_id": "quality_return_on_equity",
+            "display_name": "Return On Equity",
+            "category": "quality",
+            "frequency": "daily",
+            "owner_role": "quant_researcher",
+            "methodology_asset": "factor_research/factor_library/quality_return_on_equity/methodology",
+            "metadata_asset": "factor_research/factor_library/quality_return_on_equity/metadata",
+            "exposure_report_asset": "factor_research/exposure_reports/latest"
+          },
+          {
+            "factor_id": "low_volatility_63d",
+            "display_name": "Low Volatility 63d",
+            "category": "low_volatility",
+            "frequency": "daily",
+            "owner_role": "quant_researcher",
+            "methodology_asset": "factor_research/factor_library/low_volatility_63d/methodology",
+            "metadata_asset": "factor_research/factor_library/low_volatility_63d/metadata",
+            "exposure_report_asset": "factor_research/exposure_reports/latest"
+          },
+          {
+            "factor_id": "liquidity_turnover_21d",
+            "display_name": "Turnover 21d",
+            "category": "liquidity",
+            "frequency": "daily",
+            "owner_role": "quant_researcher",
+            "methodology_asset": "factor_research/factor_library/liquidity_turnover_21d/methodology",
+            "metadata_asset": "factor_research/factor_library/liquidity_turnover_21d/metadata",
+            "exposure_report_asset": "factor_research/exposure_reports/latest"
+          }
+        ],
+        "supported_workflows": [
+          "sequence_cleaning_and_feature_construction",
+          "pricing_and_calibration_experiments"
+        ],
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_FACTOR_LIBRARY_OBJECT_FROZEN",
+            "severity": "info",
+            "message": "factor library and exposure report are formal object types",
+            "context": {
+              "factor_count": 4
+            }
+          }
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.finance.market_data.foundation.v1",
+        "asset_path": "factor_research/factor_library"
+      },
+      "factor_exposure_report": {
+        "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+        "factor_set_id": "cn_equity_style_factor_pack",
+        "universe_id": "cn_a_large_cap",
+        "asof_date": "2026-03-20",
+        "methodology_version": "hala.factor.exposure.v1",
+        "exposures": [
+          {
+            "factor_id": "value_book_to_price",
+            "net_exposure": 0.84,
+            "gross_exposure": 0.91,
+            "diagnostic_tag": "stable"
+          },
+          {
+            "factor_id": "quality_return_on_equity",
+            "net_exposure": 0.37,
+            "gross_exposure": 0.44,
+            "diagnostic_tag": "stable"
+          },
+          {
+            "factor_id": "low_volatility_63d",
+            "net_exposure": -0.29,
+            "gross_exposure": 0.35,
+            "diagnostic_tag": "stable"
+          },
+          {
+            "factor_id": "liquidity_turnover_21d",
+            "net_exposure": 0.18,
+            "gross_exposure": 0.27,
+            "diagnostic_tag": "watch"
+          }
+        ],
+        "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+        "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+        "diagnostics": [
+          {
+            "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+            "severity": "info",
+            "message": "exposure report carries diagnostics and lineage references",
+            "context": {
+              "factor_count": 4
+            }
+          }
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.finance.market_data.foundation.v1",
+        "asset_path": "factor_research/exposure_reports/latest"
+      },
+      "factor_exposure_report_summary": {
+        "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+        "factor_set_id": "cn_equity_style_factor_pack",
+        "universe_id": "cn_a_large_cap",
+        "factor_count": 4,
+        "watch_factor_count": 1,
+        "largest_abs_exposure": 0.84,
+        "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+        "lineage_asset": "factor_research/exposure_reports/latest/lineage"
+      },
+      "frozen_formal_objects": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "factor_ids": [
+        "value_book_to_price",
+        "quality_return_on_equity",
+        "low_volatility_63d",
+        "liquidity_turnover_21d"
+      ],
+      "watch_factor_ids": [
+        "liquidity_turnover_21d"
+      ],
+      "template_consumers": [
+        "desktop_shell.workspace",
+        "project_space"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_FACTOR_LIBRARY_EXPOSURE_BUNDLE_READY",
+          "severity": "info",
+          "message": "factor library and exposure report are frozen as a reusable template bundle",
+          "context": {
+            "factor_count": 4,
+            "watch_factor_count": 1,
+            "workflow_id": "sequence_cleaning_and_feature_construction"
+          }
+        }
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1",
+      "asset_path": "templates/factor_library_exposure_bundle"
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_CALENDAR_ROLLED_FORWARD",
+        "severity": "warning",
+        "message": "anchor date is not a trading session and was rolled forward to the next session",
+        "context": {
+          "anchor_date": "2026-03-22",
+          "effective_session_date": "2026-03-23"
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SCHEDULE_READY",
+        "severity": "info",
+        "message": "workflow schedule is bound to the trading calendar service",
+        "context": {
+          "workflow_id": "sequence_cleaning_and_feature_construction",
+          "effective_session_date": "2026-03-23",
+          "workspace_target": "desktop_shell.workspace"
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_ACCESS_PROFILE_READY",
+        "severity": "info",
+        "message": "workflow access profile is frozen for the requested role",
+        "context": {
+          "profile_id": "sequence_feature_quant_researcher",
+          "workflow_id": "sequence_cleaning_and_feature_construction",
+          "role_id": "quant_researcher",
+          "request_count": 2
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_FACTOR_LIBRARY_RESOLVED",
+        "severity": "info",
+        "message": "workflow asset bundle resolved the factor library for the requested workflow session",
+        "context": {
+          "workflow_id": "sequence_cleaning_and_feature_construction",
+          "effective_session_date": "2026-03-23",
+          "factor_set_id": "cn_equity_style_factor_pack",
+          "factor_count": 4
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_FACTOR_REPORT_RESOLVED",
+        "severity": "info",
+        "message": "workflow asset bundle resolved the factor exposure report for the effective session",
+        "context": {
+          "workflow_id": "sequence_cleaning_and_feature_construction",
+          "effective_session_date": "2026-03-23",
+          "report_id": "factor_exposure.cn_a.large_cap.2026-03-20"
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_FACTOR_BUNDLE_RESOLVED",
+        "severity": "info",
+        "message": "workflow session asset bundle promoted factor assets into the reusable factor bundle",
+        "context": {
+          "workflow_id": "sequence_cleaning_and_feature_construction",
+          "effective_session_date": "2026-03-23",
+          "factor_count": 4,
+          "watch_factor_count": 1
+        }
+      },
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_WORKFLOW_SESSION_ASSET_BUNDLE_READY",
+        "severity": "info",
+        "message": "workflow session asset bundle resolved schedule, permissions, and concrete assets for the requested role",
+        "context": {
+          "workflow_id": "sequence_cleaning_and_feature_construction",
+          "role_id": "quant_researcher",
+          "effective_session_date": "2026-03-23",
+          "authorized_entry_count": 2,
+          "catalog_entry_count": 4
+        }
+      }
+    ]
+  },
+  "required_market_data_entries": [
+    {
+      "entry_id": "futures_tick_trades_cffex_if",
+      "data_kind": "tick_trades",
+      "provider": "vendor_snapshot_gateway",
+      "permission_scope": "research_restricted",
+      "formats": [
+        "csv",
+        "parquet",
+        "vendor_snapshot"
+      ],
+      "asset_path": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if",
+      "latest_version_tag": "ticks.cffex_if.202603.v1",
+      "diagnostic_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/diagnostics",
+      "lineage_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/lineage"
+    },
+    {
+      "entry_id": "cn_equity_style_factor_pack",
+      "data_kind": "custom_factor",
+      "provider": "self_owned_factor_pipeline",
+      "permission_scope": "research_restricted",
+      "formats": [
+        "csv",
+        "parquet",
+        "arrow",
+        "hdf5"
+      ],
+      "asset_path": "factor_research/factor_library/cn_equity_style_factor_pack",
+      "latest_version_tag": "factors.cn_style.20260320.v2",
+      "diagnostic_asset": "factor_research/factor_library/cn_equity_style_factor_pack/diagnostics",
+      "lineage_asset": "factor_research/factor_library/cn_equity_style_factor_pack/lineage"
+    }
+  ],
+  "input_rows": [
+    {
+      "row_id": "tick_feature_cn_a_20260319_093000",
+      "session_date": "2026-03-19",
+      "bucket_start": "09:30:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": null,
+      "spread_bps": 7.2,
+      "volume_ratio_5m": null,
+      "microprice_bias": -0.03
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260319_093500",
+      "session_date": "2026-03-19",
+      "bucket_start": "09:35:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.24,
+      "spread_bps": null,
+      "volume_ratio_5m": 1.08,
+      "microprice_bias": null
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260319_094000",
+      "session_date": "2026-03-19",
+      "bucket_start": "09:40:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.31,
+      "spread_bps": 6.8,
+      "volume_ratio_5m": 1.12,
+      "microprice_bias": 0.04
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260319_094500",
+      "session_date": "2026-03-19",
+      "bucket_start": "09:45:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": null,
+      "spread_bps": 6.5,
+      "volume_ratio_5m": 1.05,
+      "microprice_bias": 0.02
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260320_093000",
+      "session_date": "2026-03-20",
+      "bucket_start": "09:30:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.52,
+      "spread_bps": 6.4,
+      "volume_ratio_5m": null,
+      "microprice_bias": null
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260320_093500",
+      "session_date": "2026-03-20",
+      "bucket_start": "09:35:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.48,
+      "spread_bps": null,
+      "volume_ratio_5m": 0.94,
+      "microprice_bias": -0.01
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260320_094000",
+      "session_date": "2026-03-20",
+      "bucket_start": "09:40:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": null,
+      "spread_bps": 6.1,
+      "volume_ratio_5m": 0.97,
+      "microprice_bias": 0.03
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260320_094500",
+      "session_date": "2026-03-20",
+      "bucket_start": "09:45:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.63,
+      "spread_bps": 6.0,
+      "volume_ratio_5m": 1.03,
+      "microprice_bias": 0.01
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260323_093000",
+      "session_date": "2026-03-23",
+      "bucket_start": "09:30:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": null,
+      "spread_bps": null,
+      "volume_ratio_5m": null,
+      "microprice_bias": null
+    }
+  ],
+  "missing_value_repair": {
+    "repaired_rows": [
+      {
+        "row_id": "tick_feature_cn_a_20260319_093000",
+        "session_date": "2026-03-19",
+        "bucket_start": "09:30:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.24,
+        "spread_bps": 7.2,
+        "volume_ratio_5m": 1.08,
+        "microprice_bias": -0.03
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260319_093500",
+        "session_date": "2026-03-19",
+        "bucket_start": "09:35:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.24,
+        "spread_bps": 7.2,
+        "volume_ratio_5m": 1.08,
+        "microprice_bias": -0.03
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260319_094000",
+        "session_date": "2026-03-19",
+        "bucket_start": "09:40:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.31,
+        "spread_bps": 6.8,
+        "volume_ratio_5m": 1.12,
+        "microprice_bias": 0.04
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260319_094500",
+        "session_date": "2026-03-19",
+        "bucket_start": "09:45:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.31,
+        "spread_bps": 6.5,
+        "volume_ratio_5m": 1.05,
+        "microprice_bias": 0.02
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260320_093000",
+        "session_date": "2026-03-20",
+        "bucket_start": "09:30:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.52,
+        "spread_bps": 6.4,
+        "volume_ratio_5m": 0.94,
+        "microprice_bias": -0.01
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260320_093500",
+        "session_date": "2026-03-20",
+        "bucket_start": "09:35:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.48,
+        "spread_bps": 6.4,
+        "volume_ratio_5m": 0.94,
+        "microprice_bias": -0.01
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260320_094000",
+        "session_date": "2026-03-20",
+        "bucket_start": "09:40:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.48,
+        "spread_bps": 6.1,
+        "volume_ratio_5m": 0.97,
+        "microprice_bias": 0.03
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260320_094500",
+        "session_date": "2026-03-20",
+        "bucket_start": "09:45:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.63,
+        "spread_bps": 6.0,
+        "volume_ratio_5m": 1.03,
+        "microprice_bias": 0.01
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260323_093000",
+        "session_date": "2026-03-23",
+        "bucket_start": "09:30:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.436,
+        "spread_bps": 6.5,
+        "volume_ratio_5m": 1.0316666666666665,
+        "microprice_bias": 0.01
+      }
+    ],
+    "summary": {
+      "lane_id": "missing_value_repair_evaluation_lane",
+      "acceptance_case_id": "permissioned_tick_to_feature_pipeline",
+      "sample_asset": "public_samples/permissioned_tick_to_feature_pipeline",
+      "row_count": 9,
+      "field_count": 36,
+      "missing_before_count": 13,
+      "repaired_count": 13,
+      "unresolved_count": 0,
+      "forward_fill_count": 5,
+      "backward_fill_count": 4,
+      "baseline_fill_count": 4,
+      "repaired_ratio": 1.0,
+      "unresolved_ratio": 0.0,
+      "primary_strategy": "forward_fill_same_session",
+      "fallback_strategy": "backward_fill_same_session_then_global_mean",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_MISSING_VALUE_REPAIR_READY"
+    }
+  },
+  "outlier_clipping_input_rows": [
+    {
+      "row_id": "tick_feature_cn_a_20260319_093000",
+      "session_date": "2026-03-19",
+      "bucket_start": "09:30:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.24,
+      "spread_bps": 7.2,
+      "volume_ratio_5m": 1.08,
+      "microprice_bias": -0.03
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260319_093500",
+      "session_date": "2026-03-19",
+      "bucket_start": "09:35:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.24,
+      "spread_bps": 7.2,
+      "volume_ratio_5m": 1.08,
+      "microprice_bias": -0.03
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260319_094000",
+      "session_date": "2026-03-19",
+      "bucket_start": "09:40:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.31,
+      "spread_bps": 6.8,
+      "volume_ratio_5m": 1.12,
+      "microprice_bias": 0.04
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260319_094500",
+      "session_date": "2026-03-19",
+      "bucket_start": "09:45:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.31,
+      "spread_bps": 6.5,
+      "volume_ratio_5m": 1.05,
+      "microprice_bias": 0.02
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260320_093000",
+      "session_date": "2026-03-20",
+      "bucket_start": "09:30:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 148.0,
+      "spread_bps": 6.4,
+      "volume_ratio_5m": 0.94,
+      "microprice_bias": -0.01
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260320_093500",
+      "session_date": "2026-03-20",
+      "bucket_start": "09:35:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.48,
+      "spread_bps": 28.0,
+      "volume_ratio_5m": 0.94,
+      "microprice_bias": -0.01
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260320_094000",
+      "session_date": "2026-03-20",
+      "bucket_start": "09:40:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.48,
+      "spread_bps": 6.1,
+      "volume_ratio_5m": 3.6,
+      "microprice_bias": 0.03
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260320_094500",
+      "session_date": "2026-03-20",
+      "bucket_start": "09:45:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.63,
+      "spread_bps": 6.0,
+      "volume_ratio_5m": 1.03,
+      "microprice_bias": 0.01
+    },
+    {
+      "row_id": "tick_feature_cn_a_20260323_093000",
+      "session_date": "2026-03-23",
+      "bucket_start": "09:30:00",
+      "instrument_id": "600000.SH",
+      "permission_scope": "research_restricted",
+      "last_price": 101.436,
+      "spread_bps": 6.5,
+      "volume_ratio_5m": 1.0316666666666665,
+      "microprice_bias": -0.72
+    }
+  ],
+  "outlier_clipping": {
+    "clipped_rows": [
+      {
+        "row_id": "tick_feature_cn_a_20260319_093000",
+        "session_date": "2026-03-19",
+        "bucket_start": "09:30:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.24,
+        "spread_bps": 7.2,
+        "volume_ratio_5m": 1.08,
+        "microprice_bias": -0.03
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260319_093500",
+        "session_date": "2026-03-19",
+        "bucket_start": "09:35:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.24,
+        "spread_bps": 7.2,
+        "volume_ratio_5m": 1.08,
+        "microprice_bias": -0.03
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260319_094000",
+        "session_date": "2026-03-19",
+        "bucket_start": "09:40:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.31,
+        "spread_bps": 6.8,
+        "volume_ratio_5m": 1.12,
+        "microprice_bias": 0.04
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260319_094500",
+        "session_date": "2026-03-19",
+        "bucket_start": "09:45:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.31,
+        "spread_bps": 6.5,
+        "volume_ratio_5m": 1.05,
+        "microprice_bias": 0.02
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260320_093000",
+        "session_date": "2026-03-20",
+        "bucket_start": "09:30:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 104.436,
+        "spread_bps": 6.4,
+        "volume_ratio_5m": 0.94,
+        "microprice_bias": -0.01
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260320_093500",
+        "session_date": "2026-03-20",
+        "bucket_start": "09:35:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.48,
+        "spread_bps": 10.058240000000003,
+        "volume_ratio_5m": 0.94,
+        "microprice_bias": -0.01
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260320_094000",
+        "session_date": "2026-03-20",
+        "bucket_start": "09:40:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.48,
+        "spread_bps": 6.1,
+        "volume_ratio_5m": 1.35,
+        "microprice_bias": 0.03
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260320_094500",
+        "session_date": "2026-03-20",
+        "bucket_start": "09:45:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.63,
+        "spread_bps": 6.0,
+        "volume_ratio_5m": 1.03,
+        "microprice_bias": 0.01
+      },
+      {
+        "row_id": "tick_feature_cn_a_20260323_093000",
+        "session_date": "2026-03-23",
+        "bucket_start": "09:30:00",
+        "instrument_id": "600000.SH",
+        "permission_scope": "research_restricted",
+        "last_price": 101.436,
+        "spread_bps": 6.5,
+        "volume_ratio_5m": 1.0316666666666665,
+        "microprice_bias": -0.187912
+      }
+    ],
+    "summary": {
+      "lane_id": "outlier_clipping_evaluation_lane",
+      "acceptance_case_id": "permissioned_tick_to_feature_pipeline",
+      "sample_asset": "public_samples/permissioned_tick_to_feature_pipeline",
+      "row_count": 9,
+      "field_count": 36,
+      "clipped_count": 4,
+      "lower_clipped_count": 1,
+      "upper_clipped_count": 3,
+      "unchanged_count": 32,
+      "clipped_ratio": 0.1111111111111111,
+      "detector": "median_absolute_deviation",
+      "fallback_scale_policy": "scaled_mad_with_min_scale_floor",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_OUTLIER_CLIPPING_READY"
+    }
+  },
+  "factor_library_exposure_bundle": {
+    "asset_id": "factor_library_exposure_bundle",
+    "display_name": "Factor Library Exposure Bundle",
+    "workflow_id": "sequence_cleaning_and_feature_construction",
+    "factor_library": {
+      "asset_id": "factor_library",
+      "factor_set_id": "cn_equity_style_factor_pack",
+      "factors": [
+        {
+          "factor_id": "value_book_to_price",
+          "display_name": "Book To Price",
+          "category": "value",
+          "frequency": "daily",
+          "owner_role": "quant_researcher",
+          "methodology_asset": "factor_research/factor_library/value_book_to_price/methodology",
+          "metadata_asset": "factor_research/factor_library/value_book_to_price/metadata",
+          "exposure_report_asset": "factor_research/exposure_reports/latest"
+        },
+        {
+          "factor_id": "quality_return_on_equity",
+          "display_name": "Return On Equity",
+          "category": "quality",
+          "frequency": "daily",
+          "owner_role": "quant_researcher",
+          "methodology_asset": "factor_research/factor_library/quality_return_on_equity/methodology",
+          "metadata_asset": "factor_research/factor_library/quality_return_on_equity/metadata",
+          "exposure_report_asset": "factor_research/exposure_reports/latest"
+        },
+        {
+          "factor_id": "low_volatility_63d",
+          "display_name": "Low Volatility 63d",
+          "category": "low_volatility",
+          "frequency": "daily",
+          "owner_role": "quant_researcher",
+          "methodology_asset": "factor_research/factor_library/low_volatility_63d/methodology",
+          "metadata_asset": "factor_research/factor_library/low_volatility_63d/metadata",
+          "exposure_report_asset": "factor_research/exposure_reports/latest"
+        },
+        {
+          "factor_id": "liquidity_turnover_21d",
+          "display_name": "Turnover 21d",
+          "category": "liquidity",
+          "frequency": "daily",
+          "owner_role": "quant_researcher",
+          "methodology_asset": "factor_research/factor_library/liquidity_turnover_21d/methodology",
+          "metadata_asset": "factor_research/factor_library/liquidity_turnover_21d/metadata",
+          "exposure_report_asset": "factor_research/exposure_reports/latest"
+        }
+      ],
+      "supported_workflows": [
+        "sequence_cleaning_and_feature_construction",
+        "pricing_and_calibration_experiments"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_FACTOR_LIBRARY_OBJECT_FROZEN",
+          "severity": "info",
+          "message": "factor library and exposure report are formal object types",
+          "context": {
+            "factor_count": 4
+          }
+        }
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1",
+      "asset_path": "factor_research/factor_library"
+    },
+    "factor_exposure_report": {
+      "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+      "factor_set_id": "cn_equity_style_factor_pack",
+      "universe_id": "cn_a_large_cap",
+      "asof_date": "2026-03-20",
+      "methodology_version": "hala.factor.exposure.v1",
+      "exposures": [
+        {
+          "factor_id": "value_book_to_price",
+          "net_exposure": 0.84,
+          "gross_exposure": 0.91,
+          "diagnostic_tag": "stable"
+        },
+        {
+          "factor_id": "quality_return_on_equity",
+          "net_exposure": 0.37,
+          "gross_exposure": 0.44,
+          "diagnostic_tag": "stable"
+        },
+        {
+          "factor_id": "low_volatility_63d",
+          "net_exposure": -0.29,
+          "gross_exposure": 0.35,
+          "diagnostic_tag": "stable"
+        },
+        {
+          "factor_id": "liquidity_turnover_21d",
+          "net_exposure": 0.18,
+          "gross_exposure": 0.27,
+          "diagnostic_tag": "watch"
+        }
+      ],
+      "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+      "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+      "diagnostics": [
+        {
+          "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+          "severity": "info",
+          "message": "exposure report carries diagnostics and lineage references",
+          "context": {
+            "factor_count": 4
+          }
+        }
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.finance.market_data.foundation.v1",
+      "asset_path": "factor_research/exposure_reports/latest"
+    },
+    "factor_exposure_report_summary": {
+      "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+      "factor_set_id": "cn_equity_style_factor_pack",
+      "universe_id": "cn_a_large_cap",
+      "factor_count": 4,
+      "watch_factor_count": 1,
+      "largest_abs_exposure": 0.84,
+      "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+      "lineage_asset": "factor_research/exposure_reports/latest/lineage"
+    },
+    "frozen_formal_objects": [
+      "factor_library",
+      "factor_exposure_report"
+    ],
+    "factor_ids": [
+      "value_book_to_price",
+      "quality_return_on_equity",
+      "low_volatility_63d",
+      "liquidity_turnover_21d"
+    ],
+    "watch_factor_ids": [
+      "liquidity_turnover_21d"
+    ],
+    "template_consumers": [
+      "desktop_shell.workspace",
+      "project_space"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_FACTOR_LIBRARY_EXPOSURE_BUNDLE_READY",
+        "severity": "info",
+        "message": "factor library and exposure report are frozen as a reusable template bundle",
+        "context": {
+          "factor_count": 4,
+          "watch_factor_count": 1,
+          "workflow_id": "sequence_cleaning_and_feature_construction"
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "templates/factor_library_exposure_bundle"
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_PERMISSIONED_PIPELINE_PUBLIC_SAMPLE_READY",
+      "severity": "info",
+      "message": "permissioned tick-to-feature public sample is frozen with access, repair, clipping, and factor outputs",
+      "context": {
+        "anchor_date": "2026-03-22",
+        "effective_session_date": "2026-03-23",
+        "repaired_count": 13,
+        "clipped_count": 4
+      }
+    }
+  ]
+}

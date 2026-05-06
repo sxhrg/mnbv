@@ -1,0 +1,326 @@
+{
+  "asset_path": "teaching_samples/ivp_teaching_sample",
+  "diagnostics": [
+    {
+      "code": "HALA_ODE_SAMPLE_READY",
+      "context": {
+        "sample_id": "ivp_teaching_sample"
+      },
+      "message": "ode ivp teaching sample assets are ready for frozen-stage validation",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_DIAGNOSTIC_TAGS_FROZEN",
+      "context": {
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "ode.system_definition_object",
+          "ode.initial_value_specification",
+          "ode.step_trace_record",
+          "ode.result_archive"
+        ]
+      },
+      "message": "teaching sample uses the shared runtime diagnostic tags and error model",
+      "severity": "info"
+    }
+  ],
+  "expected_diagnostic_tags": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "ode.system_definition_object",
+    "ode.initial_value_specification",
+    "ode.step_trace_record",
+    "ode.result_archive"
+  ],
+  "initial_values": {
+    "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+    "consistent": true,
+    "project_entry": "hala.project.ode_ivp",
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "source_tag": "teaching_sample",
+    "state_labels": [
+      "y"
+    ],
+    "system_id": "teaching.ivp.exponential_decay",
+    "t0": 0.0,
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp",
+    "y0": [
+      1.0
+    ]
+  },
+  "pack_id": "ode_ivp_teaching_sample_pack",
+  "project_entry": "hala.project.ode_ivp",
+  "public": true,
+  "reference_profile": "matlab_ode_suite_workflow_reference",
+  "required_gate_ids": [
+    "functional_object_coverage",
+    "workflow_coverage",
+    "teaching_and_reproduction_error"
+  ],
+  "result_archive": {
+    "asset_path": "dynamics_result_object_pack/result_archive",
+    "diagnostics": [
+      {
+        "code": "HALA_ODE_SAMPLE_READY",
+        "context": {
+          "sample_id": "ivp_teaching_sample"
+        },
+        "message": "ode ivp teaching sample assets are ready for frozen-stage validation",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ODE_DIAGNOSTIC_TAGS_FROZEN",
+        "context": {
+          "diagnostic_tags": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "ode.system_definition_object",
+            "ode.initial_value_specification",
+            "ode.step_trace_record",
+            "ode.result_archive"
+          ]
+        },
+        "message": "teaching sample uses the shared runtime diagnostic tags and error model",
+        "severity": "info"
+      }
+    ],
+    "initial_values": {
+      "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+      "consistent": true,
+      "project_entry": "hala.project.ode_ivp",
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "source_tag": "teaching_sample",
+      "state_labels": [
+        "y"
+      ],
+      "system_id": "teaching.ivp.exponential_decay",
+      "t0": 0.0,
+      "version_tag": "hala.ode.foundation.v1",
+      "workspace_entry": "hala.workspace.ode_ivp",
+      "y0": [
+        1.0
+      ]
+    },
+    "message": "teaching sample freezes the official ivp object flow from system definition through result archive without ad hoc scripts",
+    "project_entry": "hala.project.ode_ivp",
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "status": "success",
+    "step_trace": {
+      "accepted_steps": 6,
+      "asset_path": "time_advance_event_cache_pack/step_trace_record",
+      "error_control_profile": {
+        "adaptive": true,
+        "atol": 1e-09,
+        "dense_output": true,
+        "error_norm_kind": "weighted_rms",
+        "initial_step": 0.1,
+        "max_step": 0.5,
+        "max_steps": 512,
+        "method_family": "explicit_runge_kutta",
+        "min_step": 0.0,
+        "rtol": 1e-06,
+        "solver_name": "dopri5",
+        "step_controller": "pid",
+        "tolerance_mode": "scalar"
+      },
+      "event_hits": 0,
+      "project_entry": "hala.project.ode_ivp",
+      "rejected_steps": 0,
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "solver_name": "dopri5",
+      "state_preview": [
+        [
+          1.0
+        ],
+        [
+          0.6065306597
+        ],
+        [
+          0.3678794412
+        ],
+        [
+          0.2231301601
+        ],
+        [
+          0.1353352832
+        ],
+        [
+          0.0820849986
+        ],
+        [
+          0.0497870684
+        ]
+      ],
+      "system_id": "teaching.ivp.exponential_decay",
+      "time_grid": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0
+      ],
+      "version_tag": "hala.ode.foundation.v1",
+      "workspace_entry": "hala.workspace.ode_ivp"
+    },
+    "system_definition": {
+      "asset_path": "dynamics_result_object_pack/system_definition_object",
+      "event_rule_contracts": [
+        {
+          "direction": "falling",
+          "enabled": true,
+          "rule_name": "threshold_crossing",
+          "source_tag": "teaching_sample",
+          "terminal": false
+        }
+      ],
+      "event_rule_names": [
+        "threshold_crossing"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "n_vars": 1,
+      "parameter_bindings": [
+        {
+          "parameter_name": "decay_rate",
+          "parameter_value": 1.0,
+          "role": "model_parameter",
+          "source_tag": "teaching_sample"
+        }
+      ],
+      "parameter_names": [
+        "decay_rate"
+      ],
+      "project_entry": "hala.project.ode_ivp",
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "system_id": "teaching.ivp.exponential_decay",
+      "system_type": "explicit_ode",
+      "version_tag": "hala.ode.foundation.v1",
+      "workspace_entry": "hala.workspace.ode_ivp"
+    },
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "sample_id": "ivp_teaching_sample",
+  "scenario": "ODE IVP teaching example",
+  "scheduler_entry": "hala.scheduler.ode_ivp",
+  "schema_version": 1,
+  "step_trace": {
+    "accepted_steps": 6,
+    "asset_path": "time_advance_event_cache_pack/step_trace_record",
+    "error_control_profile": {
+      "adaptive": true,
+      "atol": 1e-09,
+      "dense_output": true,
+      "error_norm_kind": "weighted_rms",
+      "initial_step": 0.1,
+      "max_step": 0.5,
+      "max_steps": 512,
+      "method_family": "explicit_runge_kutta",
+      "min_step": 0.0,
+      "rtol": 1e-06,
+      "solver_name": "dopri5",
+      "step_controller": "pid",
+      "tolerance_mode": "scalar"
+    },
+    "event_hits": 0,
+    "project_entry": "hala.project.ode_ivp",
+    "rejected_steps": 0,
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "solver_name": "dopri5",
+    "state_preview": [
+      [
+        1.0
+      ],
+      [
+        0.6065306597
+      ],
+      [
+        0.3678794412
+      ],
+      [
+        0.2231301601
+      ],
+      [
+        0.1353352832
+      ],
+      [
+        0.0820849986
+      ],
+      [
+        0.0497870684
+      ]
+    ],
+    "system_id": "teaching.ivp.exponential_decay",
+    "time_grid": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp"
+  },
+  "system_definition": {
+    "asset_path": "dynamics_result_object_pack/system_definition_object",
+    "event_rule_contracts": [
+      {
+        "direction": "falling",
+        "enabled": true,
+        "rule_name": "threshold_crossing",
+        "source_tag": "teaching_sample",
+        "terminal": false
+      }
+    ],
+    "event_rule_names": [
+      "threshold_crossing"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "n_vars": 1,
+    "parameter_bindings": [
+      {
+        "parameter_name": "decay_rate",
+        "parameter_value": 1.0,
+        "role": "model_parameter",
+        "source_tag": "teaching_sample"
+      }
+    ],
+    "parameter_names": [
+      "decay_rate"
+    ],
+    "project_entry": "hala.project.ode_ivp",
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "system_id": "teaching.ivp.exponential_decay",
+    "system_type": "explicit_ode",
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp"
+  },
+  "version_tag": "hala.ode.foundation.v1",
+  "workflow_id": "teaching_example_delivery",
+  "workspace_entry": "hala.workspace.ode_ivp"
+}

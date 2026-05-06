@@ -1,0 +1,12 @@
+[package]
+name = "hala-stats"
+version = "0.1.0"
+edition = "2021"
+description = "Probability distributions, hypothesis testing, Bayesian, MCMC, regression"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-linalg = { path = "../hala-linalg" }
+ndarray = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }

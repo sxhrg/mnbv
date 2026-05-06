@@ -1,0 +1,313 @@
+{
+  "asset_path": "industrial_case_and_public_regression_package/finite_volume_sample_pack/industrial_regression_mixing_channel",
+  "diagnostics": [
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "solver_strategy_and_turbulence_configuration"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "solver_strategy_and_turbulence_configuration"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    }
+  ],
+  "field_cache_pack": {
+    "asset_path": "solver_and_field_cache_package/field_cache_pack/industrial_regression_mixing_channel",
+    "baseline_face_updates": 7,
+    "diagnostics": [
+      {
+        "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+        "context": {
+          "workflow_lane": "solver_strategy_and_turbulence_configuration"
+        },
+        "message": "formal finite-volume objects cover the required workflow lane",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+        "context": {
+          "throughput_ratio": 1.0
+        },
+        "message": "finite-volume face updates satisfy the frozen baseline ratio",
+        "severity": "info"
+      }
+    ],
+    "discretization_record": {
+      "asset_path": "solver_and_field_cache_package/discretization_record/industrial_regression_mixing_channel",
+      "balance_error": 0.0,
+      "cfl": 0.008,
+      "control_volume_id": "industrial_regression_mixing_channel",
+      "convection_scheme": "upwind",
+      "diagnostics": [],
+      "diffusion_scheme": "two_point_flux",
+      "dt": 0.04,
+      "equation_name": "scalar_transport_1d",
+      "old_field": [
+        0.2,
+        0.4,
+        0.9,
+        0.8,
+        0.5,
+        0.3
+      ],
+      "pressure_velocity_coupling": "segregated_reference",
+      "residual_l1": 0.0020533333333333467,
+      "schema_version": 1,
+      "source_term": [
+        0.0,
+        0.01,
+        0.02,
+        0.02,
+        0.01,
+        0.0
+      ],
+      "time_integration": "explicit_euler",
+      "turbulence_model": "laminar_reference",
+      "updated_field": [
+        0.20064,
+        0.39976000000000006,
+        0.89488,
+        0.8009600000000001,
+        0.50312,
+        0.30224
+      ],
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+    },
+    "equation_name": "scalar_transport_1d",
+    "face_update_count": 7,
+    "flux_table": {
+      "asset_path": "solver_and_field_cache_package/flux_table/industrial_regression_mixing_channel",
+      "control_volume_id": "industrial_regression_mixing_channel",
+      "convective_flux": [
+        0.020000000000000004,
+        0.020000000000000004,
+        0.04000000000000001,
+        0.09000000000000001,
+        0.08000000000000002,
+        0.05,
+        0.03
+      ],
+      "diagnostics": [],
+      "diffusive_flux": [
+        -0.0,
+        -0.008,
+        -0.02,
+        0.003999999999999999,
+        0.012000000000000002,
+        0.008,
+        -0.0
+      ],
+      "face_diffusivity": [
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "face_velocity": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "reconstruction_scheme": "upwind_two_point_flux",
+      "schema_version": 1,
+      "total_flux": [
+        0.020000000000000004,
+        0.012000000000000004,
+        0.020000000000000007,
+        0.09400000000000001,
+        0.09200000000000001,
+        0.058,
+        0.03
+      ],
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+    },
+    "hardware_lane": "c_reference",
+    "pack_id": "field_cache_pack.industrial_regression_mixing_channel",
+    "sample_id": "industrial_regression_mixing_channel",
+    "schema_version": 1,
+    "throughput_ratio": 1.0,
+    "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+  },
+  "pack_id": "finite_volume_sample_pack.industrial_regression_mixing_channel",
+  "public": true,
+  "reference_profile": "comsol_result_interpretation_threshold",
+  "result_object_pack": {
+    "asset_path": "fluid_thermal_result_object_package/result_object_pack/industrial_regression_mixing_channel",
+    "control_volume_object": {
+      "asset_path": "fluid_thermal_result_object_package/control_volume_object/industrial_regression_mixing_channel",
+      "cell_centers": [
+        0.25,
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75
+      ],
+      "cell_volumes": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "cell_widths": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "control_volume_id": "industrial_regression_mixing_channel",
+      "diagnostics": [],
+      "face_areas": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "integration_targets": [
+        "fluid_thermal_result_object_package",
+        "solver_and_field_cache_package",
+        "industrial_case_and_public_regression_package",
+        "unified_desktop_shell_workspace",
+        "unified_task_scheduler",
+        "unified_project_engineering_space"
+      ],
+      "left_boundary": {
+        "kind": "dirichlet",
+        "value": 0.2
+      },
+      "material_asset_id": "scalar_transport_1d",
+      "mesh_asset_id": "industrial_regression_mixing_channel",
+      "right_boundary": {
+        "kind": "outflow",
+        "value": 0.0
+      },
+      "schema_version": 1,
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+        "context": {
+          "workflow_lane": "solver_strategy_and_turbulence_configuration"
+        },
+        "message": "formal finite-volume objects cover the required workflow lane",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+        "context": {
+          "throughput_ratio": 1.0
+        },
+        "message": "finite-volume face updates satisfy the frozen baseline ratio",
+        "severity": "info"
+      }
+    ],
+    "interpretation_report": {
+      "asset_path": "fluid_thermal_result_object_package/interpretation_report/industrial_regression_mixing_channel",
+      "control_volume_id": "industrial_regression_mixing_channel",
+      "diagnostics": [
+        {
+          "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+          "context": {
+            "workflow_lane": "solver_strategy_and_turbulence_configuration"
+          },
+          "message": "formal finite-volume objects cover the required workflow lane",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+          "context": {
+            "throughput_ratio": 1.0
+          },
+          "message": "finite-volume face updates satisfy the frozen baseline ratio",
+          "severity": "info"
+        }
+      ],
+      "gates": {
+        "functional_completeness": true,
+        "numerical_stability": true,
+        "performance_ceiling": true
+      },
+      "schema_version": 1,
+      "summary_metrics": {
+        "balance_error": 0.0,
+        "cfl": 0.008,
+        "max_field": 0.89488,
+        "min_field": 0.20064,
+        "overshoot": 0.0,
+        "residual_l1": 0.0020533333333333467,
+        "throughput_ratio": 1.0,
+        "undershoot": 0.0
+      },
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+      "workflow_lane": "solver_strategy_and_turbulence_configuration"
+    },
+    "pack_id": "result_object_pack.industrial_regression_mixing_channel",
+    "primary_result_name": "scalar_field",
+    "result_cell_count": 6,
+    "result_preview": [
+      0.20064,
+      0.39976000000000006,
+      0.89488,
+      0.8009600000000001,
+      0.50312,
+      0.30224
+    ],
+    "sample_id": "industrial_regression_mixing_channel",
+    "schema_version": 1,
+    "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+    "workflow_lanes": [
+      "solver_strategy_and_turbulence_configuration"
+    ],
+    "workspace_targets": [
+      "fluid_thermal_result_object_package",
+      "solver_and_field_cache_package",
+      "industrial_case_and_public_regression_package",
+      "unified_desktop_shell_workspace",
+      "unified_task_scheduler",
+      "unified_project_engineering_space"
+    ]
+  },
+  "sample_id": "industrial_regression_mixing_channel",
+  "scenario": "Industrial operating condition regression case pack",
+  "schema_version": 1,
+  "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+  "workflow_id": "solver_strategy_and_turbulence_configuration"
+}

@@ -1,0 +1,443 @@
+{
+  "asset_path": "usability_interaction_regression_sample_pack",
+  "expected_diagnostic_tags": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "notebook.session_object",
+    "notebook.execution_trace",
+    "notebook.variable_snapshot",
+    "notebook.recovery_record"
+  ],
+  "project_entry": "hala.project.interactive_notebook_kernel",
+  "recovery_cache_pack": {
+    "asset_path": "execution_recovery_cache_pack",
+    "debug_profile_id": "debug.research.repro",
+    "diagnostics": [
+      {
+        "code": "HALA_NOTEBOOK_SAMPLE_READY",
+        "context": {
+          "sample_pack_id": "script-engineering-reproduction-experiment",
+          "session_id": "notebook-research-session",
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        },
+        "message": "Script editor and engineering editor scientific reproduction experiment assets are ready for frozen-stage validation",
+        "severity": "info"
+      }
+    ],
+    "execution_traces": [
+      {
+        "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+        "cell_id": "cell-101",
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "duration_ms": 17.0,
+        "engine_profile": "python_surface",
+        "error_domain": "HALA_DOMAIN_CORE",
+        "execution_index": 1,
+        "finished_at_ns": 19500000,
+        "input_summary": "mount_reproduction_bundle()",
+        "output_assets": [
+          "workspace_session_result_object_pack"
+        ],
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "referenced_snapshot_ids": [],
+        "runtime_status": "HALA_OK",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-research-session",
+        "started_at_ns": 2500000,
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+      },
+      {
+        "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+        "cell_id": "cell-102",
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "duration_ms": 57.0,
+        "engine_profile": "python_surface",
+        "error_domain": "HALA_DOMAIN_CORE",
+        "execution_index": 2,
+        "finished_at_ns": 81000000,
+        "input_summary": "replay_script_and_engineering_editors()",
+        "output_assets": [
+          "execution_recovery_cache_pack"
+        ],
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "referenced_snapshot_ids": [
+          "snap-research-sweep",
+          "snap-research-drift"
+        ],
+        "runtime_status": "HALA_OK",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-research-session",
+        "started_at_ns": 24000000,
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+      }
+    ],
+    "project_entry": "hala.project.interactive_notebook_kernel",
+    "recovery_record": {
+      "asset_path": "execution_recovery_cache_pack/recovery_record",
+      "cache_asset_path": "execution_recovery_cache_pack",
+      "clean_shutdown": false,
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "notebook.session_object",
+        "notebook.execution_trace",
+        "notebook.variable_snapshot",
+        "notebook.recovery_record"
+      ],
+      "error_domain": "HALA_DOMAIN_CORE",
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "record_id": "notebook-research-session-recovery",
+      "restored_cell_ids": [
+        "cell-102",
+        "cell-103"
+      ],
+      "resume_token": "notebook-research-session-resume-token",
+      "runtime_status": "HALA_OK",
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "schema_version": 1,
+      "session_id": "notebook-research-session",
+      "snapshot_ids": [
+        "snap-research-sweep",
+        "snap-research-drift"
+      ],
+      "trigger": "reproduction_resume",
+      "version_tag": "hala.notebook.foundation.v1",
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+    },
+    "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+    "schema_version": 1,
+    "session_id": "notebook-research-session",
+    "variable_snapshots": [
+      {
+        "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+        "descriptor": {
+          "contiguous": true,
+          "device_id": 0,
+          "device_kind": "cpu",
+          "diagnostics": [],
+          "dtype": "float64",
+          "itemsize": 8,
+          "name": "variable_snapshot",
+          "nbytes": 72,
+          "ndim": 2,
+          "shape": [
+            3,
+            3
+          ],
+          "size": 9,
+          "storage_order": "row_major",
+          "strides": [
+            24,
+            8
+          ],
+          "writeable": true
+        },
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "dtype": "float64",
+        "preview": [
+          0.25,
+          0.98,
+          0.01,
+          0.5,
+          0.87,
+          0.02,
+          0.75,
+          0.81
+        ],
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "runtime_status": "HALA_OK",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-research-session",
+        "shape": [
+          3,
+          3
+        ],
+        "snapshot_id": "snap-research-sweep",
+        "storage_kind": "dense_array",
+        "variable_name": "sweep_summary",
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+      },
+      {
+        "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+        "descriptor": {
+          "dtype": "float64"
+        },
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "dtype": "float64",
+        "preview": 3.5e-10,
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "runtime_status": "HALA_OK",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-research-session",
+        "shape": [],
+        "snapshot_id": "snap-research-drift",
+        "storage_kind": "scalar",
+        "variable_name": "replay_drift_ratio",
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+      }
+    ],
+    "version_tag": "hala.notebook.foundation.v1",
+    "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+  },
+  "reference_profile": "matlab_live_editor_result_interpretation_threshold",
+  "required_gate_ids": [
+    "workflow_coverage",
+    "numerical_replay_stability",
+    "interaction_restore_latency"
+  ],
+  "sample_pack_id": "script-engineering-reproduction-experiment",
+  "scenario": "Script editor and engineering editor scientific reproduction experiment",
+  "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+  "schema_version": 1,
+  "version_tag": "hala.notebook.foundation.v1",
+  "workflow_id": "execution_configuration_and_debug_strategy",
+  "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+  "workspace_result_pack": {
+    "asset_path": "workspace_session_result_object_pack",
+    "diagnostics": [
+      {
+        "code": "HALA_NOTEBOOK_SAMPLE_READY",
+        "context": {
+          "sample_pack_id": "script-engineering-reproduction-experiment",
+          "session_id": "notebook-research-session",
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        },
+        "message": "Script editor and engineering editor scientific reproduction experiment assets are ready for frozen-stage validation",
+        "severity": "info"
+      }
+    ],
+    "execution_traces": [
+      {
+        "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+        "cell_id": "cell-101",
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "duration_ms": 17.0,
+        "engine_profile": "python_surface",
+        "error_domain": "HALA_DOMAIN_CORE",
+        "execution_index": 1,
+        "finished_at_ns": 19500000,
+        "input_summary": "mount_reproduction_bundle()",
+        "output_assets": [
+          "workspace_session_result_object_pack"
+        ],
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "referenced_snapshot_ids": [],
+        "runtime_status": "HALA_OK",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-research-session",
+        "started_at_ns": 2500000,
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+      },
+      {
+        "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+        "cell_id": "cell-102",
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "duration_ms": 57.0,
+        "engine_profile": "python_surface",
+        "error_domain": "HALA_DOMAIN_CORE",
+        "execution_index": 2,
+        "finished_at_ns": 81000000,
+        "input_summary": "replay_script_and_engineering_editors()",
+        "output_assets": [
+          "execution_recovery_cache_pack"
+        ],
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "referenced_snapshot_ids": [
+          "snap-research-sweep",
+          "snap-research-drift"
+        ],
+        "runtime_status": "HALA_OK",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-research-session",
+        "started_at_ns": 24000000,
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+      }
+    ],
+    "project_entry": "hala.project.interactive_notebook_kernel",
+    "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+    "schema_version": 1,
+    "session_object": {
+      "active_cell_id": "cell-103",
+      "asset_path": "workspace_session_result_object_pack/notebook_session_object",
+      "attached_documents": [
+        "workspace/docs/script_engineering_reproduction_experiment.md"
+      ],
+      "cell_order": [
+        "cell-101",
+        "cell-102",
+        "cell-103"
+      ],
+      "debug_profile_id": "debug.research.repro",
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "notebook.session_object",
+        "notebook.execution_trace",
+        "notebook.variable_snapshot",
+        "notebook.recovery_record"
+      ],
+      "execution_profile_id": "exec.research.replay",
+      "kernel_language": "python",
+      "kernel_name": "hala",
+      "notebook_path": "workspace/notebooks/script_engineering_reproduction_experiment.hnb",
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "schema_version": 1,
+      "session_id": "notebook-research-session",
+      "version_tag": "hala.notebook.foundation.v1",
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    "variable_snapshots": [
+      {
+        "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+        "descriptor": {
+          "contiguous": true,
+          "device_id": 0,
+          "device_kind": "cpu",
+          "diagnostics": [],
+          "dtype": "float64",
+          "itemsize": 8,
+          "name": "variable_snapshot",
+          "nbytes": 72,
+          "ndim": 2,
+          "shape": [
+            3,
+            3
+          ],
+          "size": 9,
+          "storage_order": "row_major",
+          "strides": [
+            24,
+            8
+          ],
+          "writeable": true
+        },
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "dtype": "float64",
+        "preview": [
+          0.25,
+          0.98,
+          0.01,
+          0.5,
+          0.87,
+          0.02,
+          0.75,
+          0.81
+        ],
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "runtime_status": "HALA_OK",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-research-session",
+        "shape": [
+          3,
+          3
+        ],
+        "snapshot_id": "snap-research-sweep",
+        "storage_kind": "dense_array",
+        "variable_name": "sweep_summary",
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+      },
+      {
+        "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+        "descriptor": {
+          "dtype": "float64"
+        },
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "dtype": "float64",
+        "preview": 3.5e-10,
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "runtime_status": "HALA_OK",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-research-session",
+        "shape": [],
+        "snapshot_id": "snap-research-drift",
+        "storage_kind": "scalar",
+        "variable_name": "replay_drift_ratio",
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+      }
+    ],
+    "version_tag": "hala.notebook.foundation.v1",
+    "workflow_outputs": [
+      "workspace_session_result_object_pack",
+      "execution_recovery_cache_pack"
+    ],
+    "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+  }
+}

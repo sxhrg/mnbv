@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:id="tei-paper-001" xml:lang="en" version="4.7.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Shared TEI Intake For Literature Workspaces</title>
+        <author>HaLa Text Foundation Team</author>
+      </titleStmt>
+      <publicationStmt>
+        <idno type="hala">tei-001</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Internal validation sample for TEI declaration capture during foundation freeze.</p>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <note type="unit-declaration">citation_count=documents; confidence=ratio</note>
+      <note type="precision-declaration">bm25=1e-6; confidence=1e-4</note>
+    </encodingDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>TEI declaration intake remains internal validation while metadata fields are frozen into formal project objects.</p>
+    </body>
+  </text>
+</TEI>

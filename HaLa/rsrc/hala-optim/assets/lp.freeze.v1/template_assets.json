@@ -1,0 +1,18 @@
+[
+  {
+    "asset_path": "industrial_case_and_regression_sample_bundle/templates/lp_teaching_template",
+    "commitment": "public_mainline",
+    "reference_profile": "matlab_optimization_toolbox_workflow_reference",
+    "scenario": "linear programming teaching sample",
+    "template_id": "lp_teaching_template",
+    "workflow_id": "optimization_object_modeling_and_constraint_boundary_confirmation"
+  },
+  {
+    "asset_path": "industrial_case_and_regression_sample_bundle/templates/qp_research_reproduction_template",
+    "commitment": "internal_validation",
+    "reference_profile": "gurobi_capability_threshold",
+    "scenario": "quadratic programming research reproduction experiment",
+    "template_id": "qp_research_reproduction_template",
+    "workflow_id": "solver_selection_and_stopping_criteria_configuration"
+  }
+]

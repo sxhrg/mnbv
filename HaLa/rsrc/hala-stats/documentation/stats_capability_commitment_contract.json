@@ -1,0 +1,725 @@
+{
+  "packet": "P1-STATS-CAPABILITY-COMMITMENT-001",
+  "topic": "descriptive_and_robust_statistics",
+  "workflow_stage": "foundation_freeze",
+  "semantic_version": "1.0.0",
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "documentation/stats_capability_commitment_contract.json",
+  "public_mainline_capabilities": [
+    "statistical_summary_object",
+    "robust_metrics_table",
+    "distribution_compare_card",
+    "outlier_sample_record",
+    "stats_result_object_package",
+    "stats_estimation_test_cache_package",
+    "stats_public_sample_packages",
+    "stats_acceptance_suite",
+    "stats_foundation_packet",
+    "stats_workspace_entry"
+  ],
+  "internal_validation_capabilities": [
+    "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+    "r_methodology_reference",
+    "scipy_stats_reference",
+    "avx2_descriptive_batch_evaluation",
+    "avx512_regression_test_batch_evaluation",
+    "cuda_sampling_bayesian_subtask_evaluation",
+    "external_reference_exit_plan"
+  ],
+  "capability_commitments": [
+    {
+      "capability_id": "statistical_summary_object",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Frozen descriptive summary carrier for object modeling, cleaning normalization, and inference configuration workflows.",
+      "direct_workflows": [
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration",
+        "statistical_object_modeling_and_experiment_boundary_confirmation"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "robust_metrics_table",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Frozen robust-statistics carrier for heavy-tail, contamination, and stability-sensitive workflows.",
+      "direct_workflows": [
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration",
+        "statistical_object_modeling_and_experiment_boundary_confirmation"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "distribution_compare_card",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Frozen distribution comparison carrier for normality and reference-family interpretation.",
+      "direct_workflows": [
+        "model_selection_and_inference_configuration",
+        "statistical_object_modeling_and_experiment_boundary_confirmation"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "outlier_sample_record",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Frozen abnormal-sample carrier for cleaning and experiment-boundary confirmation.",
+      "direct_workflows": [
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration",
+        "statistical_object_modeling_and_experiment_boundary_confirmation"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "stats_result_object_package",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Primary formal package that carries summary, robust, distribution, outlier, and cache objects.",
+      "direct_workflows": [
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration",
+        "statistical_object_modeling_and_experiment_boundary_confirmation"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "stats_estimation_test_cache_package",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Formal cache package for quantiles, robust locations, and test statistics reused by downstream inference.",
+      "direct_workflows": [
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "stats_public_sample_packages",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Public sample packages that anchor teaching and replication workflows to deterministic result objects.",
+      "direct_workflows": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [
+        "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+        "r_methodology_capability_threshold",
+        "scipy_stats_result_interpretation_threshold"
+      ],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "stats_acceptance_suite",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Quantified acceptance surface for functional completeness, numerical stability, and performance ceiling.",
+      "direct_workflows": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [
+        "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+        "r_methodology_capability_threshold",
+        "scipy_stats_result_interpretation_threshold"
+      ],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "stats_foundation_packet",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Foundation-freeze packet that bundles object semantics, deliverables, bridge plans, and workflow closure.",
+      "direct_workflows": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [
+        "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+        "r_methodology_capability_threshold",
+        "scipy_stats_result_interpretation_threshold"
+      ],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "stats_workspace_entry",
+      "current_commitment": "public_mainline",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "purpose": "Formal workspace entry that routes frozen assets into desktop shell, task scheduler, and project space.",
+      "direct_workflows": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [
+        "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+        "r_methodology_capability_threshold",
+        "scipy_stats_result_interpretation_threshold"
+      ],
+      "promotion_rule": "Already frozen as a public mainline surface in foundation_freeze; object names, parameter semantics, diagnostic tags, and integration routes must remain regression-stable before capability expansion.",
+      "exit_condition": "The capability remains public only while it continues to pass the quantified acceptance gates and stays aligned with shared runtime, memory, and container foundations.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+      "current_commitment": "internal_validation",
+      "target_commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": null,
+      "purpose": "Workflow organization reference used to benchmark self-owned stage closure and migration samples.",
+      "direct_workflows": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "reference_profiles": [
+        "matlab_statistics_and_machine_learning_toolbox_workflow_reference"
+      ],
+      "promotion_rule": "Never becomes the default runtime path; only workflow organization lessons may be absorbed before first usable capability.",
+      "exit_condition": "All public workflows stay on native result-object and cache-package carriers without toolbox-shaped shims.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "r_methodology_reference",
+      "current_commitment": "internal_validation",
+      "target_commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": null,
+      "purpose": "Methodology threshold reference used to calibrate templates, wording, and result interpretation standards.",
+      "direct_workflows": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "reference_profiles": [
+        "r_methodology_capability_threshold"
+      ],
+      "promotion_rule": "Stays internal; only self-owned wording, thresholds, and examples may inherit its methodology.",
+      "exit_condition": "Templates and explanation cards no longer depend on external package semantics or runtime compatibility.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "scipy_stats_reference",
+      "current_commitment": "internal_validation",
+      "target_commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": null,
+      "purpose": "Interpretation and threshold comparison reference for normality, outlier, and robust-statistics outputs.",
+      "direct_workflows": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "reference_profiles": [
+        "scipy_stats_result_interpretation_threshold"
+      ],
+      "promotion_rule": "Stays internal; result interpretation thresholds may be mirrored, but SciPy-shaped formats never become the default runtime surface.",
+      "exit_condition": "Diagnostic tags and cache packages remain stable without temporary SciPy bridges.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "avx2_descriptive_batch_evaluation",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "purpose": "Internal evaluation lane for accelerated descriptive-statistics batch paths on AVX2-capable CPUs.",
+      "direct_workflows": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization"
+      ],
+      "integration_targets": [
+        "task_scheduler"
+      ],
+      "shared_foundation_dependencies": [
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [],
+      "promotion_rule": "Promote only in performance closure after measurable end-user throughput or latency gains are observed without changing frozen object semantics.",
+      "exit_condition": "Promotion requires acceptance-gate stability and stable routing through result packages and workspace entry.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "avx512_regression_test_batch_evaluation",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "purpose": "Internal evaluation lane for AVX-512-assisted regression and hypothesis-test batch computation.",
+      "direct_workflows": [
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [
+        "task_scheduler"
+      ],
+      "shared_foundation_dependencies": [
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [],
+      "promotion_rule": "Promote only when the wider batch path produces a verified user-facing speedup and preserves diagnostics.",
+      "exit_condition": "Promotion requires stable regression/test cache packages and no drift in acceptance samples.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "cuda_sampling_bayesian_subtask_evaluation",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "purpose": "Internal evaluation lane for CUDA-backed sampling or parallel Bayesian subtasks feeding later workflows.",
+      "direct_workflows": [
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [
+        "task_scheduler"
+      ],
+      "shared_foundation_dependencies": [
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "reference_profiles": [],
+      "promotion_rule": "Promote only in performance closure when GPU offload improves user-visible workflow completion time and keeps object routes unchanged.",
+      "exit_condition": "Promotion requires deterministic task-scheduler integration and unchanged public result-object semantics.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "capability_id": "external_reference_exit_plan",
+      "current_commitment": "internal_validation",
+      "target_commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": null,
+      "purpose": "Internal bridge-governance capability that records scope, replacement plan, and exit conditions for temporary external references.",
+      "direct_workflows": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "integration_targets": [],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "reference_profiles": [
+        "matlab_statistics_and_machine_learning_toolbox_workflow_reference",
+        "r_methodology_capability_threshold",
+        "scipy_stats_result_interpretation_threshold"
+      ],
+      "promotion_rule": "Stays internal; its role is to remove bridge-only artifacts before first usable capability rather than becoming a user-facing runtime surface.",
+      "exit_condition": "All public workflows and sample packs pass without private exception models, private caches, or bridge-only artifacts.",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    }
+  ],
+  "workflow_relationships": [
+    {
+      "workflow_id": "statistical_object_modeling_and_experiment_boundary_confirmation",
+      "display_name": "Statistical Object Modeling And Experiment Boundary Confirmation",
+      "required_objects": [
+        "statistical_summary_object",
+        "robust_metrics_table",
+        "distribution_compare_card",
+        "outlier_sample_record"
+      ],
+      "outputs": [
+        "stats_result_object_package"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "data_ingestion_and_cleaning_normalization",
+      "display_name": "Data Ingestion And Cleaning Normalization",
+      "required_objects": [
+        "statistical_summary_object",
+        "robust_metrics_table",
+        "outlier_sample_record"
+      ],
+      "outputs": [
+        "stats_result_object_package",
+        "stats_estimation_test_cache_package"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "model_selection_and_inference_configuration",
+      "display_name": "Model Selection And Inference Configuration",
+      "required_objects": [
+        "statistical_summary_object",
+        "robust_metrics_table",
+        "distribution_compare_card",
+        "outlier_sample_record"
+      ],
+      "outputs": [
+        "stats_result_object_package",
+        "stats_estimation_test_cache_package"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "foundation_freeze_ready": true,
+  "shared_foundation_reuse_points": [
+    {
+      "reuse_id": "shared_statistical_summary_contract",
+      "foundation_owner": "document_02.shared_object_register",
+      "foundation_asset": "stats_result_object_package/statistical_summary_object",
+      "reuse_kind": "formal_object",
+      "purpose": "Write back the frozen statistical summary carrier so modeling, cleaning, and inference workflows reuse one summary-object contract.",
+      "required_objects": [
+        "statistical_summary_object"
+      ],
+      "workflow_lanes": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "diagnostic_tags": [
+        "HALA_STATS_FOUNDATION_FROZEN"
+      ],
+      "writeback_target": "document_02.shared_statistical_summary_contracts",
+      "commitment": "public_mainline",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "reuse_id": "shared_stats_diagnostic_contract",
+      "foundation_owner": "runtime.error_model",
+      "foundation_asset": "runtime.diagnostic_tags",
+      "reuse_kind": "diagnostic_contract",
+      "purpose": "Write back reusable diagnostic tags for empty-input, non-finite filtering, weight sanitation, and workspace freeze signaling.",
+      "required_objects": [
+        "statistical_summary_object",
+        "robust_metrics_table",
+        "distribution_compare_card",
+        "outlier_sample_record"
+      ],
+      "workflow_lanes": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "diagnostic_tags": [
+        "HALA_STATS_MISSING_VALUES_FILTERED",
+        "HALA_STATS_NONFINITE_VALUES_FILTERED",
+        "HALA_STATS_WEIGHT_NONFINITE_FILTERED",
+        "HALA_STATS_WEIGHT_SUM_NONPOSITIVE",
+        "HALA_STATS_WORKSPACE_ENTRY_FROZEN"
+      ],
+      "writeback_target": "document_02.shared_diagnostic_contracts",
+      "commitment": "public_mainline",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "reuse_id": "shared_descriptive_robust_teaching_template",
+      "foundation_owner": "document_02.shared_template_register",
+      "foundation_asset": "templates/descriptive_robust_teaching_template.json",
+      "reuse_kind": "workflow_template",
+      "purpose": "Write back the teaching template that standardizes descriptive-summary, robust-metric, and outlier-record handoff for repeated data-intake tasks.",
+      "required_objects": [
+        "statistical_summary_object",
+        "robust_metrics_table",
+        "outlier_sample_record"
+      ],
+      "workflow_lanes": [
+        "data_ingestion_and_cleaning_normalization",
+        "statistical_object_modeling_and_experiment_boundary_confirmation"
+      ],
+      "diagnostic_tags": [
+        "HALA_STATS_CAPABILITY_BOUNDARY_FROZEN"
+      ],
+      "writeback_target": "document_02.shared_workflow_templates",
+      "commitment": "public_mainline",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    },
+    {
+      "reuse_id": "shared_result_package_baseline_profile",
+      "foundation_owner": "document_02.shared_benchmark_register",
+      "foundation_asset": "performance_profiles/stats_result_object_package_baseline.json",
+      "reuse_kind": "benchmark_profile",
+      "purpose": "Write back the throughput floor and result-package benchmark so downstream modules reuse one baseline for package-level performance commitments.",
+      "required_objects": [
+        "statistical_summary_object",
+        "robust_metrics_table",
+        "distribution_compare_card",
+        "outlier_sample_record"
+      ],
+      "workflow_lanes": [
+        "statistical_object_modeling_and_experiment_boundary_confirmation",
+        "data_ingestion_and_cleaning_normalization",
+        "model_selection_and_inference_configuration"
+      ],
+      "diagnostic_tags": [
+        "HALA_STATS_ACCEPTANCE_PERFORMANCE_FAIL"
+      ],
+      "writeback_target": "document_02.shared_performance_baselines",
+      "commitment": "public_mainline",
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1"
+    }
+  ],
+  "foundation_backflow_targets": [
+    "document_02.shared_statistical_summary_contracts",
+    "document_02.shared_diagnostic_contracts",
+    "document_02.shared_workflow_templates",
+    "document_02.shared_performance_baselines"
+  ],
+  "backflow_contract_asset": "documentation/stats_foundation_backflow_contract.json",
+  "stage_checklist_asset": "documentation/stats_foundation_stage_checklist.json",
+  "shared_foundation_alignment": {
+    "runtime_error_model": "reuse hala.core.foundation.DiagnosticRecord and shared diagnostic severities instead of private exception semantics",
+    "allocator_and_object_pool": "reuse shared dense array storage and avoid private intermediate cache models",
+    "array_tensor_sparse_container": "normalize all data through shared dense descriptor and array diagnostics before result packaging",
+    "numeric_special_core": "reuse shared distribution primitives and special function surfaces for normality and distribution comparison metrics"
+  },
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "bridge_routes": [
+    {
+      "bridge_id": "matlab_statistics_toolbox_reference",
+      "external_system": "MATLAB Statistics and Machine Learning Toolbox",
+      "scope": "workflow organization and acceptance sample comparison only",
+      "replacement_plan": "promote self-owned result object and cache package contracts as the primary workflow surface",
+      "exit_condition": "all public acceptance samples and templates run through native result packages without toolbox-shaped compatibility shims",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "bridge_id": "r_methodology_reference",
+      "external_system": "R ecosystem methodology",
+      "scope": "capability threshold and explanation wording only",
+      "replacement_plan": "retain only template wording and interpretation benchmarks while keeping implementation fully self-owned",
+      "exit_condition": "formal templates and explanation cards no longer depend on external runtime or package semantics",
+      "target_stage": "foundation_freeze"
+    },
+    {
+      "bridge_id": "scipy_stats_reference",
+      "external_system": "SciPy Stats",
+      "scope": "result interpretation and diagnostic threshold comparison only",
+      "replacement_plan": "freeze self-owned normality, outlier, and robust metric surfaces before first usable capability",
+      "exit_condition": "cache package and diagnostic tags remain stable without temporary SciPy format bridges",
+      "target_stage": "foundation_freeze"
+    }
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_descriptive_batch_evaluation",
+    "avx512_regression_test_batch_evaluation",
+    "cuda_sampling_bayesian_subtask_evaluation"
+  ],
+  "promotion_gate": {
+    "evaluation_stage": "performance_closure",
+    "rule": "Only promote an internal validation capability when quantified acceptance, workspace routing, and user-visible workflow gains all stay positive."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "template_bundle": "multiprecision_workflow_templates",
+  "stage": "foundation_freeze",
+  "templates": [
+    {
+      "asset_id": "multiprecision_enterprise_batch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "freeze the enterprise batch template that promotes precision only when promotion-card evidence and trace replay justify the cost",
+      "asset_bundle": "project_package.multiprecision_foundation"
+    },
+    {
+      "asset_id": "multiprecision_interactive_review_template",
+      "workflow": "result_interpretation_error_review",
+      "summary": "freeze the interactive review template that pairs trusted-result evidence with the switch-trace archive for report delivery",
+      "asset_bundle": "report_archive.multiprecision_foundation"
+    }
+  ]
+}

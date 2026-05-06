@@ -1,0 +1,64 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "stage": "base_freeze",
+  "bundle_id": "graph_template_bundle_v1",
+  "deliverable_id": "graph_template_bundle",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "templates": [
+    {
+      "template_id": "knowledge_graph_import_template",
+      "display_name": "Knowledge Graph Import Template",
+      "scenario": "knowledge_entity_relations",
+      "workflow_lane": "graph_import_structure_cleaning",
+      "asset_path": "rsrc/hala-graph/assets/knowledge_graph_template.json",
+      "primary_object_id": "graph-warehouse-knowledge-v1",
+      "required_objects": [
+        "graph-warehouse-knowledge-v1"
+      ],
+      "public": true
+    },
+    {
+      "template_id": "transport_replay_path_template",
+      "display_name": "Transport Replay Path Template",
+      "scenario": "transport_network",
+      "workflow_lane": "path_and_flow_problem_solving",
+      "asset_path": "rsrc/hala-graph/assets/transport_replay_template.json",
+      "primary_object_id": "path-task-transport-replayed-v1",
+      "required_objects": [
+        "graph-warehouse-transport-base-v1",
+        "dynamic-replay-transport-v1",
+        "graph-warehouse-transport-replayed-v1",
+        "path-task-transport-replayed-v1"
+      ],
+      "public": true
+    },
+    {
+      "template_id": "community_report_template",
+      "display_name": "Community Discovery Template",
+      "scenario": "community_network_mining",
+      "workflow_lane": "community_and_structure_diagnostics",
+      "asset_path": "rsrc/hala-graph/assets/community_report_template.json",
+      "primary_object_id": "community-report-network-v1",
+      "required_objects": [
+        "graph-warehouse-community-v1",
+        "community-report-network-v1"
+      ],
+      "public": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_TEMPLATE_BUNDLE_READY",
+      "severity": "info",
+      "message": "graph template bundle is frozen as a formal stage deliverable with reusable workflow bindings",
+      "context": {
+        "bundle_id": "graph_template_bundle_v1",
+        "template_count": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "stage": "base_freeze",
+  "manifest_id": "graph_acceptance_manifest_v1",
+  "deliverable_id": "graph_acceptance_manifest",
+  "dimensions": [
+    "graph_result_correctness",
+    "graph_scale_expandability",
+    "memory_footprint_and_compression_efficiency"
+  ],
+  "thresholds": {
+    "correctness_floor": 0.999,
+    "min_nodes": 1000000.0,
+    "min_edges": 5000000.0,
+    "min_compression_ratio": 2.5,
+    "max_bytes_per_edge": 40.0
+  },
+  "cases": [
+    {
+      "case_id": "knowledge_graph_warehouse_freeze_sample",
+      "stage": "base_freeze",
+      "scenario": "knowledge_entity_relations",
+      "asset_path": "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+      "required_objects": [
+        "graph-warehouse-knowledge-v1"
+      ],
+      "workflow_lanes": [
+        "graph_import_structure_cleaning"
+      ],
+      "thresholds": {
+        "correctness_floor": 0.999,
+        "metadata_field_completion": 1.0,
+        "diagnostic_trace_completeness": 1.0,
+        "version_trace_required": 1.0,
+        "table_contract_ready": 1.0
+      },
+      "evidence": [
+        "fingerprint",
+        "metadata_field_completion",
+        "diagnostic_trace_completeness",
+        "version_trace",
+        "table_contract_ready"
+      ],
+      "public": true
+    },
+    {
+      "case_id": "transport_replay_path_chain",
+      "stage": "base_freeze",
+      "scenario": "transport_network",
+      "asset_path": "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+      "required_objects": [
+        "graph-warehouse-transport-base-v1",
+        "dynamic-replay-transport-v1",
+        "graph-warehouse-transport-replayed-v1",
+        "path-task-transport-replayed-v1",
+        "flow-benchmark-transport-replayed-v1"
+      ],
+      "workflow_lanes": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "thresholds": {
+        "correctness_floor": 0.999,
+        "min_compression_ratio": 2.5,
+        "diagnostic_trace_completeness": 1.0,
+        "version_trace_required": 1.0,
+        "flow_benchmark_ready": 1.0,
+        "table_contract_ready": 1.0
+      },
+      "evidence": [
+        "replay_apply_compare",
+        "path_chain_metrics",
+        "flow_benchmark_metrics",
+        "projected_compression_ratio",
+        "diagnostic_trace_completeness",
+        "version_trace_required",
+        "table_contract_ready"
+      ],
+      "public": true
+    },
+    {
+      "case_id": "community_report_bridge_baseline",
+      "stage": "base_freeze",
+      "scenario": "community_network_mining",
+      "asset_path": "rsrc/hala-graph/assets/community_report.json",
+      "required_objects": [
+        "graph-warehouse-community-v1",
+        "community-report-network-v1"
+      ],
+      "workflow_lanes": [
+        "community_and_structure_diagnostics"
+      ],
+      "thresholds": {
+        "correctness_floor": 0.999,
+        "bridge_count_min": 3.0,
+        "diagnostic_trace_completeness": 1.0,
+        "version_trace_required": 1.0,
+        "table_contract_ready": 1.0
+      },
+      "evidence": [
+        "community_membership",
+        "bridge_edges",
+        "diagnostic_trace",
+        "version_trace_required",
+        "table_contract_ready"
+      ],
+      "public": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_ACCEPTANCE_MANIFEST_READY",
+      "severity": "info",
+      "message": "graph acceptance manifest freezes quantitative thresholds and evidence requirements for all base-freeze cases",
+      "context": {
+        "manifest_id": "graph_acceptance_manifest_v1",
+        "case_count": 3
+      }
+    }
+  ]
+}

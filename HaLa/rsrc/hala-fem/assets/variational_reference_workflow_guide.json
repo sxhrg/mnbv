@@ -1,0 +1,166 @@
+{
+  "asset_path": "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+  "category": "reference_workflow_guide",
+  "commitment": "internal_validation",
+  "diagnostics": [
+    {
+      "code": "HALA_FEM_FOUNDATION_DOCUMENT_FROZEN",
+      "context": {
+        "asset_path": "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+        "category": "reference_workflow_guide",
+        "document_id": "reference_workflow_guide.weak_form_variational_framework"
+      },
+      "message": "foundation-freeze document asset has been formalized for stable reuse",
+      "severity": "info"
+    }
+  ],
+  "display_name": "Weak Form Reference Workflow Guide",
+  "document_id": "reference_workflow_guide.weak_form_variational_framework",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [
+    "comsol_multiphysics_workflow_reference",
+    "ansys_mechanical_capability_threshold",
+    "fenicsx_result_interpretation_threshold"
+  ],
+  "related_capabilities": [
+    "comsol_workflow_migration_reference",
+    "ansys_mechanical_capability_threshold",
+    "fenicsx_result_interpretation_threshold"
+  ],
+  "required_assets": [
+    "rsrc/hala-fem/assets/variational_public_workflow_guide.json",
+    "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+    "rsrc/hala-fem/workspace_entry/variational_workspace_entry.json",
+    "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json"
+  ],
+  "schema_version": 1,
+  "sections": {
+    "public_entry_assets": [
+      "rsrc/hala-fem/assets/variational_public_workflow_guide.json",
+      "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+      "rsrc/hala-fem/workspace_entry/variational_workspace_entry.json",
+      "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+      "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction"
+    ],
+    "reference_boundaries": [
+      {
+        "bridge_id": "comsol_workflow_reference_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "weak_form_object, variational_formulation_archive, constraint_record, and interpretation_report fully cover the public workflows without COMSOL-side assets",
+        "replacement_plan": "preserve only the workflow thresholds while moving formal object packaging, constraint records, and workspace entry assets to self-developed HaLa FEM paths before first_usable_capability",
+        "scope": "workflow organization, migration wording, and teaching sample acceptance reference only",
+        "upstream": "COMSOL Multiphysics"
+      },
+      {
+        "bridge_id": "ansys_mechanical_capability_threshold_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "numerical stability and performance gates are evaluated exclusively from assembly_and_solver_cache_pack and multiphysics_regression_sample_pack",
+        "replacement_plan": "retain threshold values but promote HaLa-owned regression packs and solver cache packs as the only accepted evidence during cross_module_coordination",
+        "scope": "capability thresholds, result explanation wording, and hardware-promotion comparison only",
+        "upstream": "Ansys Mechanical"
+      },
+      {
+        "bridge_id": "fenicsx_result_interpretation_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "public templates and interpretation reports explain teaching and research workflows without external FEniCSx references",
+        "replacement_plan": "replace FEniCSx-oriented template wording with self-hosted weak-form teaching and research reproduction packs before performance_closure",
+        "scope": "template assets and result interpretation standards only",
+        "upstream": "FEniCSx"
+      },
+      {
+        "bridge_id": "fenics_runtime_validation_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "all public workflows run through hala_fem foundation objects and native or Python reference paths without FEniCS runtime dispatch",
+        "replacement_plan": "retire the runtime bridge once the self-developed weak-form entry, assembly route, and workspace-ready regression packs are used in all public workflows",
+        "scope": "internal validation of weak form assembly and baseline solution checks only",
+        "upstream": "FEniCS_dolfin"
+      }
+    ],
+    "role_targets": [
+      {
+        "primary_assets": [
+          "task.fem.weak_form.teaching.001",
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example"
+        ],
+        "role": "finite_element_application_researcher"
+      },
+      {
+        "primary_assets": [
+          "task.fem.mesh_research.001",
+          "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction"
+        ],
+        "role": "finite_element_algorithm_engineer"
+      }
+    ],
+    "workflow_mapping": [
+      {
+        "display_name": "PDE Modeling And Weak Boundary Confirmation",
+        "outputs": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "reference_usage": {
+          "ansys_mechanical_capability_threshold": "capability thresholds and comparison language only",
+          "comsol_multiphysics_workflow_reference": "workflow organization and migration wording only",
+          "fenicsx_result_interpretation_threshold": "template and result-interpretation calibration only"
+        },
+        "required_objects": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+      },
+      {
+        "display_name": "Geometry Mesh And Material Asset Loading",
+        "outputs": [
+          "variational_formulation_archive"
+        ],
+        "reference_usage": {
+          "ansys_mechanical_capability_threshold": "capability thresholds and comparison language only",
+          "comsol_multiphysics_workflow_reference": "workflow organization and migration wording only",
+          "fenicsx_result_interpretation_threshold": "template and result-interpretation calibration only"
+        },
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive"
+        ],
+        "workflow_id": "geometry_mesh_and_material_asset_loading"
+      },
+      {
+        "display_name": "Discretization Strategy And Solver Configuration",
+        "outputs": [
+          "interpretation_report",
+          "result_object_pack",
+          "assembly_solve_cache_pack",
+          "workspace_entry"
+        ],
+        "reference_usage": {
+          "ansys_mechanical_capability_threshold": "capability thresholds and comparison language only",
+          "comsol_multiphysics_workflow_reference": "workflow organization and migration wording only",
+          "fenicsx_result_interpretation_threshold": "template and result-interpretation calibration only"
+        },
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "workflow_id": "discretization_strategy_and_solver_configuration"
+      }
+    ]
+  },
+  "stage": "foundation_freeze",
+  "summary": "Documents how HaLa's self-developed FEM workflow maps to COMSOL, Ansys Mechanical, and FEniCSx reference boundaries without turning those projects into the default runtime.",
+  "version_tag": "hala.fem.variational.v1",
+  "workflow_lanes": [
+    "pde_modeling_and_weak_boundary_confirmation",
+    "geometry_mesh_and_material_asset_loading",
+    "discretization_strategy_and_solver_configuration"
+  ]
+}

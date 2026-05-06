@@ -1,0 +1,119 @@
+{
+  "metrics": {
+    "formal_object_coverage_ratio": 1.0,
+    "required_workflow_coverage_ratio": 1.0,
+    "capability_contract_coverage_ratio": 1.0,
+    "module_relationship_coverage_ratio": 1.0,
+    "stage_deliverable_coverage_ratio": 1.0,
+    "bridge_plan_coverage_ratio": 1.0,
+    "promotion_rule_coverage_ratio": 1.0,
+    "workflow_acceptance_case_coverage_ratio": 1.0,
+    "frozen_sample_reproducibility_ratio": 1.0,
+    "whole_machine_route_coverage_ratio": 1.0,
+    "finite_signal_ratio_and_nonfinite_count": 1.0,
+    "normalized_samples_per_second_ratio": 1.0,
+    "acceptance_pass_ratio": 1.0,
+    "native_self_check_available_ratio": 0.0,
+    "native_self_check_pass_ratio": 0.0,
+    "native_self_check_freeze_readiness_ratio": 1.0,
+    "native_self_check_source_contract_ratio": 1.0,
+    "native_source_contract_marker_coverage_ratio": 1.0
+  },
+  "case_reports": [
+    {
+      "version": "HALA_BLOCK_DIAGRAM_ACCEPTANCE_V1",
+      "diagram_name": "BlockDiagramTeachingSample",
+      "functional_completeness": 1.0,
+      "numerical_stability": 1.0,
+      "performance_ceiling": 1.0,
+      "compile_seconds": 3.779999997277628e-05,
+      "simulation_seconds": 0.0052083000000493485,
+      "samples_per_second": 288577.8468954859,
+      "nonfinite_signal_count": 0,
+      "accepted": true,
+      "passed": true,
+      "failure_count": 0,
+      "messages": [],
+      "thresholds": {
+        "functional_completeness_min": 0.95,
+        "numerical_stability_min": 1.0,
+        "performance_ceiling_min": 1.0,
+        "min_samples_per_second": 1500.0,
+        "max_compile_seconds": 0.5,
+        "max_simulation_seconds": 1.0,
+        "max_nonfinite_signals": 0
+      },
+      "diagnostics": []
+    },
+    {
+      "version": "HALA_BLOCK_DIAGRAM_ACCEPTANCE_V1",
+      "diagram_name": "MultiDomainResearchReproSample",
+      "functional_completeness": 0.96,
+      "numerical_stability": 1.0,
+      "performance_ceiling": 1.0,
+      "compile_seconds": 6.660000008196221e-05,
+      "simulation_seconds": 0.28114259999983915,
+      "samples_per_second": 12474.096775095652,
+      "nonfinite_signal_count": 0,
+      "accepted": true,
+      "passed": true,
+      "failure_count": 0,
+      "messages": [],
+      "thresholds": {
+        "functional_completeness_min": 0.95,
+        "numerical_stability_min": 1.0,
+        "performance_ceiling_min": 1.0,
+        "min_samples_per_second": 1500.0,
+        "max_compile_seconds": 0.75,
+        "max_simulation_seconds": 1.25,
+        "max_nonfinite_signals": 0
+      },
+      "diagnostics": []
+    }
+  ],
+  "passed": true,
+  "failing_gate_ids": [],
+  "diagnostics": [
+    {
+      "code": "HALA_BLOCKDIAGRAM_NATIVE_SOURCE_CONTRACT_MARKERS_READY",
+      "severity": "info",
+      "message": "block-diagram native source contract carries every required freeze-stage marker",
+      "context": {
+        "required_marker_count": 16,
+        "source_contract_paths": [
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+        ]
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_NATIVE_SELF_CHECK_DEFERRED",
+      "severity": "info",
+      "message": "block-diagram native self-check probing is deferred until the required promotion stage; set HALA_SIMULATE_BLOCKDIAGRAM_EAGER_NATIVE_PROBE=1 to force bridge discovery",
+      "context": {
+        "symbol": "hala_simulate_blockdiag_run_self_check",
+        "required_stage": "first_usable_capability",
+        "freeze_blocking": false,
+        "source_contract_frozen": true,
+        "source_contract_paths": [
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.h",
+          "F:/xunlie/xunlie/backstage-master/HaLa/csrc/legacy/simulate/hala_simulate_blockdiag_freeze.c"
+        ]
+      }
+    },
+    {
+      "code": "HALA_BLOCKDIAGRAM_ACCEPTANCE_EVALUATED",
+      "severity": "info",
+      "message": "block-diagram foundation acceptance evaluation is ready",
+      "context": {
+        "case_count": 2,
+        "failing_gate_ids": [],
+        "native_self_check_passed": false,
+        "native_self_check_symbol_available": false,
+        "native_self_check_freeze_blocking": false,
+        "native_self_check_required_stage": "first_usable_capability",
+        "public_only": true
+      }
+    }
+  ]
+}

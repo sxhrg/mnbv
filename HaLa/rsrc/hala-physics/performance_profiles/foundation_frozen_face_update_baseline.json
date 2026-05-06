@@ -1,0 +1,49 @@
+{
+  "asset_path": "performance_profiles/foundation_frozen_face_update_baseline",
+  "baseline_metrics": [
+    {
+      "device": "cpu.scalar",
+      "kernel_name": "scalar_transport_1d",
+      "metric_id": "face_updates_per_second",
+      "unit": "faces_per_second",
+      "value": 2400000.0,
+      "workflow_id": "solver_strategy_and_turbulence_configuration"
+    },
+    {
+      "device": "cpu.scalar",
+      "kernel_name": "boundary_confirmation",
+      "metric_id": "boundary_reconstruction_per_second",
+      "unit": "faces_per_second",
+      "value": 920000.0,
+      "workflow_id": "fluid_object_modeling_and_boundary_confirmation"
+    },
+    {
+      "device": "cpu.scalar",
+      "kernel_name": "field_cache_pack",
+      "metric_id": "field_cache_pack_builds_per_second",
+      "unit": "packs_per_second",
+      "value": 450.0,
+      "workflow_id": "mesh_asset_and_material_loading"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_PHYSICS_FV_BASELINE_FROZEN",
+      "context": {
+        "baseline_metric_count": 3
+      },
+      "message": "foundation-frozen face-update baseline is ready for long-horizon regression and hardware promotion review",
+      "severity": "info"
+    }
+  ],
+  "packet": "P1-PHYSICS-FV-FACE-UPDATE-BASELINE-001",
+  "reference_profile": "openfoam_capability_threshold",
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "stage": "foundation_freeze"
+}

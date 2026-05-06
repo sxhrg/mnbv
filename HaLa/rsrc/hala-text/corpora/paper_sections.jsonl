@@ -1,0 +1,3 @@
+{"paper_id":"paper-001","section":"title","text":"Structured Parsing For Shared Literature Workspaces"}
+{"paper_id":"paper-001","section":"abstract","text":"The study compares TXT, CSV, and JSONL intake paths before terminology alignment and relation extraction."}
+{"paper_id":"paper-001","section":"methods","text":"BM25 retrieval, JATS normalization, and alias governance are evaluated under a unified diagnostic modèle."}

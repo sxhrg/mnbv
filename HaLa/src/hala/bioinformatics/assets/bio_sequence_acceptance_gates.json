@@ -1,0 +1,123 @@
+{
+  "object_type": "hala.bio_sequence_acceptance_gates",
+  "version": "1.0.0-foundation-freeze",
+  "acceptance_gates": [
+    {
+      "gate_id": "bio_correctness_public_cases",
+      "dimension": "biological_result_correctness",
+      "metric_id": "public_case_pass_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "bio_sequence_acceptance_samples",
+        "bio_sequence_workspace_templates"
+      ]
+    },
+    {
+      "gate_id": "public_input_object_coverage",
+      "dimension": "workflow_integration",
+      "metric_id": "public_input_object_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "bio_sequence_acceptance_samples",
+        "bio_sequence_formal_asset_archive"
+      ]
+    },
+    {
+      "gate_id": "formal_asset_metadata_completion",
+      "dimension": "diagnostic_traceability",
+      "metric_id": "formal_asset_metadata_completion",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "bio_sequence_foundation_freeze_manifest",
+        "bio_sequence_workspace_templates"
+      ]
+    },
+    {
+      "gate_id": "formal_output_archive_coverage",
+      "dimension": "workflow_integration",
+      "metric_id": "formal_output_archive_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "bio_sequence_formal_asset_archive",
+        "bio_sequence_foundation_freeze_manifest"
+      ]
+    },
+    {
+      "gate_id": "formal_output_traceability",
+      "dimension": "diagnostic_traceability",
+      "metric_id": "formal_output_traceability_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "bio_sequence_formal_asset_archive",
+        "bio_sequence_workspace_templates"
+      ]
+    },
+    {
+      "gate_id": "formal_route_archive_coverage",
+      "dimension": "workflow_integration",
+      "metric_id": "formal_route_archive_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "bio_sequence_acceptance_samples",
+        "bio_sequence_formal_asset_archive"
+      ]
+    },
+    {
+      "gate_id": "version_trace_completion",
+      "dimension": "diagnostic_traceability",
+      "metric_id": "version_trace_completion",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "bio_sequence_foundation_freeze_manifest",
+        "bio_sequence_workspace_templates"
+      ]
+    },
+    {
+      "gate_id": "workflow_bridge_scope_violations",
+      "dimension": "workflow_integration",
+      "metric_id": "max_bridge_scope_violations",
+      "comparator": "<=",
+      "threshold": 0.0,
+      "unit": "count",
+      "evidence_assets": [
+        "bio_sequence_foundation_freeze_manifest"
+      ]
+    },
+    {
+      "gate_id": "medical_image_handoff_ready",
+      "dimension": "medical_image_precision_handoff",
+      "metric_id": "medical_image_handoff_ready_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "bio_sequence_foundation_freeze_manifest"
+      ]
+    },
+    {
+      "gate_id": "throughput_degradation_documented",
+      "dimension": "throughput_and_memory",
+      "metric_id": "hardware_degradation_path_ready_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "bio_sequence_foundation_freeze_manifest"
+      ]
+    }
+  ]
+}

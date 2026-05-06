@@ -1,0 +1,13 @@
+[package]
+name = "hala-finance"
+version = "0.1.0"
+edition = "2021"
+description = "Option pricing, portfolio optimization, risk analysis"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-linalg = { path = "../hala-linalg" }
+hala-optim = { path = "../hala-optim" }
+hala-stats = { path = "../hala-stats" }
+ndarray = { workspace = true }
+thiserror = { workspace = true }

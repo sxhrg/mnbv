@@ -1,0 +1,14 @@
+{
+  "package_id": "project_package.series_foundation",
+  "formal_objects": [
+    "series_term_cache",
+    "convergence_criterion_card",
+    "acceleration_strategy_record",
+    "truncation_error_description"
+  ],
+  "workflow_bindings": [
+    "numeric_execution_batch_dispatch",
+    "result_interpretation_error_review",
+    "performance_diagnosis_tuning"
+  ]
+}

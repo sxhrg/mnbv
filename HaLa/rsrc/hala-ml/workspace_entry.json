@@ -1,0 +1,1823 @@
+{
+  "acceptance_evaluation": {
+    "asset_path": "regression_reports/acceptance_evaluation.json",
+    "diagnostic_count": 10,
+    "diagnostics": [
+      {
+        "code": "HALA_ML_AUTODIFF_EXPERIMENT_SAMPLE",
+        "context": {
+          "sample_id": "autodiff_experiment_boundary_confirmation"
+        },
+        "message": "experiment-boundary sample is frozen as a public object-modeling and task-boundary asset",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_INGRESS_SAMPLE",
+        "context": {
+          "sample_id": "autodiff_data_ingress_sample_loading"
+        },
+        "message": "data-ingress sample is frozen as a public asset-loading and trace-routing asset",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_PUBLIC_SAMPLE",
+        "context": {
+          "sample_id": "autodiff_teaching_sample"
+        },
+        "message": "teaching sample is frozen as a public regression and onboarding asset",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_RESEARCH_SAMPLE",
+        "context": {
+          "sample_id": "computation_graph_execution_graph_reproduction"
+        },
+        "message": "research reproduction sample is frozen as a public execution-graph comparison asset",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 1.0,
+          "comparator": ">=",
+          "gate_id": "formal_object_coverage",
+          "metric_id": "formal_object_coverage_ratio",
+          "threshold": 1.0
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 1.0,
+          "comparator": ">=",
+          "gate_id": "required_workflow_coverage",
+          "metric_id": "required_workflow_coverage_ratio",
+          "threshold": 1.0
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 3.92785907131e-10,
+          "comparator": "<=",
+          "gate_id": "derivative_consistency_relative_error",
+          "metric_id": "max_relative_error",
+          "threshold": 1e-06
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 8.73612293617e-12,
+          "comparator": "<=",
+          "gate_id": "derivative_consistency_absolute_error",
+          "metric_id": "max_absolute_error",
+          "threshold": 1e-08
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 1.0,
+          "comparator": ">=",
+          "gate_id": "frozen_baseline_throughput",
+          "metric_id": "normalized_throughput_to_frozen_baseline",
+          "threshold": 1.0
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_SUITE_PASSED",
+        "context": {
+          "failing_gate_ids": [],
+          "sample_count": 4
+        },
+        "message": "tensor autodiff acceptance suite passed",
+        "severity": "info"
+      }
+    ],
+    "evaluated_sample_count": 4,
+    "failing_gate_count": 0,
+    "failing_gate_ids": [],
+    "functional_completeness_passed": true,
+    "metrics": {
+      "formal_object_coverage_ratio": 1.0,
+      "max_absolute_error": 8.73612293617e-12,
+      "max_relative_error": 3.92785907131e-10,
+      "normalized_throughput_to_frozen_baseline": 1.0,
+      "required_workflow_coverage_ratio": 1.0
+    },
+    "numerical_stability_passed": true,
+    "passed": true,
+    "performance_ceiling_passed": true,
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1"
+  },
+  "acceptance_samples": [
+    {
+      "asset_path": "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+      "backpropagation_trace": {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "gradient_norm_preview": [
+          1.0,
+          1.0,
+          0.0,
+          0.5,
+          0.353553390593,
+          0.0
+        ],
+        "graph_id": "autodiff_experiment_boundary_confirmation",
+        "max_depth": 4,
+        "operations": [
+          "sum",
+          "add",
+          "leaf",
+          "matmul",
+          "leaf",
+          "leaf"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "visit_count": 6,
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "computation_graph_snapshot": {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "edge_count": 5,
+        "graph_id": "autodiff_experiment_boundary_confirmation",
+        "leaf_count": 3,
+        "max_depth": 4,
+        "node_count": 6,
+        "op_histogram": {
+          "add": 1,
+          "leaf": 3,
+          "matmul": 1,
+          "sum": 1
+        },
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "derivative_consistency_report": {
+        "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+        "checked_entries": 4,
+        "failed_entries": 0,
+        "graph_id": "autodiff_experiment_boundary_confirmation",
+        "max_abs_error": 6.21469583412e-12,
+        "max_rel_error": 9.44012712051e-11,
+        "passed": true,
+        "schema_version": 1,
+        "tolerance_abs": 1e-08,
+        "tolerance_rel": 1e-06,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_ML_AUTODIFF_EXPERIMENT_SAMPLE",
+          "context": {
+            "sample_id": "autodiff_experiment_boundary_confirmation"
+          },
+          "message": "experiment-boundary sample is frozen as a public object-modeling and task-boundary asset",
+          "severity": "info"
+        }
+      ],
+      "documentation_asset": "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+      "gradient_object": {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "l2_norm": 0.353553390593,
+        "max_abs": 0.25,
+        "parameter_name": "boundary_weight",
+        "schema_version": 1,
+        "tensor_shape": [
+          2,
+          2
+        ],
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "public": true,
+      "reference_profile": "pytorch_workflow_reference",
+      "sample_id": "autodiff_experiment_boundary_confirmation",
+      "scenario": "Experiment object modeling and task boundary confirmation sample",
+      "schema_version": 1,
+      "version_tag": "hala.ml.autodiff.foundation.v1",
+      "workflow_id": "experiment_object_modeling_and_task_boundary_confirmation"
+    },
+    {
+      "asset_path": "teaching_samples/autodiff_data_ingress_sample_loading.json",
+      "backpropagation_trace": {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "gradient_norm_preview": [
+          1.0,
+          0.5,
+          0.5,
+          0.0,
+          0.353553390593,
+          0.488140604744,
+          0.0
+        ],
+        "graph_id": "autodiff_data_ingress_sample_loading",
+        "max_depth": 5,
+        "operations": [
+          "mean",
+          "sigmoid",
+          "add",
+          "leaf",
+          "matmul",
+          "leaf",
+          "leaf"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "visit_count": 7,
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "computation_graph_snapshot": {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "edge_count": 6,
+        "graph_id": "autodiff_data_ingress_sample_loading",
+        "leaf_count": 3,
+        "max_depth": 5,
+        "node_count": 7,
+        "op_histogram": {
+          "add": 1,
+          "leaf": 3,
+          "matmul": 1,
+          "mean": 1,
+          "sigmoid": 1
+        },
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "derivative_consistency_report": {
+        "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+        "checked_entries": 4,
+        "failed_entries": 0,
+        "graph_id": "autodiff_data_ingress_sample_loading",
+        "max_abs_error": 7.10246297733e-12,
+        "max_rel_error": 1.84355113062e-10,
+        "passed": true,
+        "schema_version": 1,
+        "tolerance_abs": 1e-08,
+        "tolerance_rel": 1e-06,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_ML_AUTODIFF_INGRESS_SAMPLE",
+          "context": {
+            "sample_id": "autodiff_data_ingress_sample_loading"
+          },
+          "message": "data-ingress sample is frozen as a public asset-loading and trace-routing asset",
+          "severity": "info"
+        }
+      ],
+      "documentation_asset": "teaching_samples/autodiff_data_ingress_sample_loading.json",
+      "gradient_object": {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "l2_norm": 0.488140604744,
+        "max_abs": 0.3125,
+        "parameter_name": "ingress_weight",
+        "schema_version": 1,
+        "tensor_shape": [
+          2,
+          2
+        ],
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "public": true,
+      "reference_profile": "pytorch_workflow_reference",
+      "sample_id": "autodiff_data_ingress_sample_loading",
+      "scenario": "Data ingress and sample asset loading sample",
+      "schema_version": 1,
+      "version_tag": "hala.ml.autodiff.foundation.v1",
+      "workflow_id": "data_ingress_and_sample_asset_loading"
+    },
+    {
+      "asset_path": "teaching_samples/autodiff_teaching_sample.json",
+      "backpropagation_trace": {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "gradient_norm_preview": [
+          1.0,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          0.625,
+          0.0
+        ],
+        "graph_id": "autodiff_teaching_sample",
+        "max_depth": 4,
+        "operations": [
+          "mean",
+          "relu",
+          "add",
+          "leaf",
+          "matmul",
+          "leaf",
+          "leaf"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "visit_count": 7,
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "computation_graph_snapshot": {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "edge_count": 6,
+        "graph_id": "autodiff_teaching_sample",
+        "leaf_count": 3,
+        "max_depth": 4,
+        "node_count": 7,
+        "op_histogram": {
+          "add": 1,
+          "leaf": 3,
+          "matmul": 1,
+          "mean": 1,
+          "relu": 1
+        },
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "derivative_consistency_report": {
+        "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+        "checked_entries": 4,
+        "failed_entries": 0,
+        "graph_id": "autodiff_teaching_sample",
+        "max_abs_error": 8.73612293617e-12,
+        "max_rel_error": 1.39777966959e-10,
+        "passed": true,
+        "schema_version": 1,
+        "tolerance_abs": 1e-08,
+        "tolerance_rel": 1e-06,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_ML_AUTODIFF_PUBLIC_SAMPLE",
+          "context": {
+            "sample_id": "autodiff_teaching_sample"
+          },
+          "message": "teaching sample is frozen as a public regression and onboarding asset",
+          "severity": "info"
+        }
+      ],
+      "documentation_asset": "teaching_samples/autodiff_teaching_sample.json",
+      "gradient_object": {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "l2_norm": 0.625,
+        "max_abs": 0.4375,
+        "parameter_name": "teaching_weight",
+        "schema_version": 1,
+        "tensor_shape": [
+          2,
+          2
+        ],
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "public": true,
+      "reference_profile": "pytorch_workflow_reference",
+      "sample_id": "autodiff_teaching_sample",
+      "scenario": "Tensor automatic differentiation teaching sample",
+      "schema_version": 1,
+      "version_tag": "hala.ml.autodiff.foundation.v1",
+      "workflow_id": "model_selection_and_training_configuration"
+    },
+    {
+      "asset_path": "research_samples/computation_graph_execution_graph_reproduction.json",
+      "backpropagation_trace": {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "gradient_norm_preview": [
+          1.0,
+          0.5,
+          0.443567506323,
+          0.323887186736,
+          0.0,
+          0.323887186736,
+          0.216694461725,
+          0.200030609229,
+          0.0
+        ],
+        "graph_id": "computation_graph_execution_graph_reproduction",
+        "max_depth": 6,
+        "operations": [
+          "mean",
+          "tanh",
+          "log",
+          "add",
+          "leaf",
+          "pow_scalar",
+          "matmul",
+          "leaf",
+          "leaf"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "visit_count": 9,
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "computation_graph_snapshot": {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "edge_count": 8,
+        "graph_id": "computation_graph_execution_graph_reproduction",
+        "leaf_count": 3,
+        "max_depth": 6,
+        "node_count": 9,
+        "op_histogram": {
+          "add": 1,
+          "leaf": 3,
+          "log": 1,
+          "matmul": 1,
+          "mean": 1,
+          "pow_scalar": 1,
+          "tanh": 1
+        },
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "derivative_consistency_report": {
+        "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+        "checked_entries": 4,
+        "failed_entries": 0,
+        "graph_id": "computation_graph_execution_graph_reproduction",
+        "max_abs_error": 8.6011510414e-12,
+        "max_rel_error": 3.92785907131e-10,
+        "passed": true,
+        "schema_version": 1,
+        "tolerance_abs": 1e-08,
+        "tolerance_rel": 1e-06,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_ML_AUTODIFF_RESEARCH_SAMPLE",
+          "context": {
+            "sample_id": "computation_graph_execution_graph_reproduction"
+          },
+          "message": "research reproduction sample is frozen as a public execution-graph comparison asset",
+          "severity": "info"
+        }
+      ],
+      "documentation_asset": "research_samples/computation_graph_execution_graph_reproduction.json",
+      "gradient_object": {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "l2_norm": 0.200030609229,
+        "max_abs": 0.139130883817,
+        "parameter_name": "research_theta",
+        "schema_version": 1,
+        "tensor_shape": [
+          2,
+          2
+        ],
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "public": true,
+      "reference_profile": "jax_result_explanation_threshold",
+      "sample_id": "computation_graph_execution_graph_reproduction",
+      "scenario": "Computation graph and execution graph research reproduction",
+      "schema_version": 1,
+      "version_tag": "hala.ml.autodiff.foundation.v1",
+      "workflow_id": "model_selection_and_training_configuration"
+    }
+  ],
+  "asset_path": "workspace_entry.json",
+  "diagnostics": [
+    {
+      "code": "HALA_ML_AUTODIFF_RUNTIME_REUSE",
+      "context": {
+        "runtime_alignment": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ]
+      },
+      "message": "tensor autodiff freezes runtime error semantics and diagnostic tags from the shared runtime",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_REFERENCE_BOUNDARY",
+      "context": {
+        "reference_profiles": [
+          "pytorch_workflow_reference",
+          "tensorflow_capability_threshold",
+          "jax_result_explanation_threshold"
+        ]
+      },
+      "message": "PyTorch is a workflow reference while TensorFlow and JAX define capability and interpretation thresholds",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_EXTERNAL_BRIDGE_DISABLED",
+      "context": {
+        "bridge_id": "temporary_pytorch_tensor_bridge"
+      },
+      "message": "external tensor bridges remain temporary validation tools and are not enabled by default",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_PUBLIC_SAMPLES",
+      "context": {
+        "documentation_assets": [
+          "foundation_docs/tensor_autodiff_foundation_freeze.json",
+          "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+          "teaching_samples/autodiff_data_ingress_sample_loading.json",
+          "teaching_samples/autodiff_teaching_sample.json",
+          "research_samples/computation_graph_execution_graph_reproduction.json"
+        ]
+      },
+      "message": "foundation freeze includes public teaching and research reproduction assets instead of temporary scripts",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_EXPERIMENT_SAMPLE",
+      "context": {
+        "sample_id": "autodiff_experiment_boundary_confirmation"
+      },
+      "message": "experiment-boundary sample is frozen as a public object-modeling and task-boundary asset",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_INGRESS_SAMPLE",
+      "context": {
+        "sample_id": "autodiff_data_ingress_sample_loading"
+      },
+      "message": "data-ingress sample is frozen as a public asset-loading and trace-routing asset",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_PUBLIC_SAMPLE",
+      "context": {
+        "sample_id": "autodiff_teaching_sample"
+      },
+      "message": "teaching sample is frozen as a public regression and onboarding asset",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_RESEARCH_SAMPLE",
+      "context": {
+        "sample_id": "computation_graph_execution_graph_reproduction"
+      },
+      "message": "research reproduction sample is frozen as a public execution-graph comparison asset",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 1.0,
+        "comparator": ">=",
+        "gate_id": "formal_object_coverage",
+        "metric_id": "formal_object_coverage_ratio",
+        "threshold": 1.0
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 1.0,
+        "comparator": ">=",
+        "gate_id": "required_workflow_coverage",
+        "metric_id": "required_workflow_coverage_ratio",
+        "threshold": 1.0
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 3.92785907131e-10,
+        "comparator": "<=",
+        "gate_id": "derivative_consistency_relative_error",
+        "metric_id": "max_relative_error",
+        "threshold": 1e-06
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 8.73612293617e-12,
+        "comparator": "<=",
+        "gate_id": "derivative_consistency_absolute_error",
+        "metric_id": "max_absolute_error",
+        "threshold": 1e-08
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+      "context": {
+        "actual": 1.0,
+        "comparator": ">=",
+        "gate_id": "frozen_baseline_throughput",
+        "metric_id": "normalized_throughput_to_frozen_baseline",
+        "threshold": 1.0
+      },
+      "message": "tensor autodiff acceptance gate passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_ACCEPTANCE_SUITE_PASSED",
+      "context": {
+        "failing_gate_ids": [],
+        "sample_count": 4
+      },
+      "message": "tensor autodiff acceptance suite passed",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ML_AUTODIFF_WORKSPACE_ENTRY",
+      "context": {
+        "integration_entries": [
+          "hala.ml.autodiff.desktop_workspace_entry",
+          "hala.ml.autodiff.scheduler_trace_entry",
+          "hala.ml.autodiff.project_gradient_entry"
+        ]
+      },
+      "message": "autodiff foundation packet is bound to desktop workspace, scheduler and project-space entries",
+      "severity": "info"
+    }
+  ],
+  "documentation_assets": [
+    "foundation_docs/tensor_autodiff_foundation_freeze.json",
+    "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+    "teaching_samples/autodiff_data_ingress_sample_loading.json",
+    "teaching_samples/autodiff_teaching_sample.json",
+    "research_samples/computation_graph_execution_graph_reproduction.json"
+  ],
+  "entry_id": "hala.ml.autodiff.workspace_entry",
+  "foundation_packet": {
+    "acceptance_cases": [
+      {
+        "asset_path": "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+        "case_id": "autodiff_experiment_boundary_confirmation",
+        "documentation_asset": "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+        "max_absolute_error": 1e-08,
+        "max_relative_error": 1e-06,
+        "public_sample": true,
+        "reference_profile": "pytorch_workflow_reference",
+        "required_objects": [
+          "gradient_object",
+          "computation_graph_snapshot"
+        ],
+        "scenario": "Experiment object modeling and task boundary confirmation sample",
+        "workflow_id": "experiment_object_modeling_and_task_boundary_confirmation"
+      },
+      {
+        "asset_path": "teaching_samples/autodiff_data_ingress_sample_loading.json",
+        "case_id": "autodiff_data_ingress_sample_loading",
+        "documentation_asset": "teaching_samples/autodiff_data_ingress_sample_loading.json",
+        "max_absolute_error": 1e-08,
+        "max_relative_error": 1e-06,
+        "public_sample": true,
+        "reference_profile": "pytorch_workflow_reference",
+        "required_objects": [
+          "backpropagation_trace",
+          "computation_graph_snapshot"
+        ],
+        "scenario": "Data ingress and sample asset loading sample",
+        "workflow_id": "data_ingress_and_sample_asset_loading"
+      },
+      {
+        "asset_path": "teaching_samples/autodiff_teaching_sample.json",
+        "case_id": "autodiff_teaching_sample",
+        "documentation_asset": "teaching_samples/autodiff_teaching_sample.json",
+        "max_absolute_error": 1e-08,
+        "max_relative_error": 1e-06,
+        "public_sample": true,
+        "reference_profile": "pytorch_workflow_reference",
+        "required_objects": [
+          "gradient_object",
+          "backpropagation_trace",
+          "derivative_consistency_report",
+          "computation_graph_snapshot"
+        ],
+        "scenario": "Tensor automatic differentiation teaching sample",
+        "workflow_id": "model_selection_and_training_configuration"
+      },
+      {
+        "asset_path": "research_samples/computation_graph_execution_graph_reproduction.json",
+        "case_id": "computation_graph_execution_graph_reproduction",
+        "documentation_asset": "research_samples/computation_graph_execution_graph_reproduction.json",
+        "max_absolute_error": 1e-08,
+        "max_relative_error": 1e-06,
+        "public_sample": true,
+        "reference_profile": "jax_result_explanation_threshold",
+        "required_objects": [
+          "gradient_object",
+          "backpropagation_trace",
+          "derivative_consistency_report",
+          "computation_graph_snapshot"
+        ],
+        "scenario": "Computation graph and execution graph research reproduction",
+        "workflow_id": "model_selection_and_training_configuration"
+      }
+    ],
+    "acceptance_gates": [
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "packages/model_training_result_object_pack/gradient_object.json",
+          "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+          "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+          "packages/model_training_result_object_pack/computation_graph_snapshot.json"
+        ],
+        "gate_id": "formal_object_coverage",
+        "metric_id": "formal_object_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "experiment_object_modeling_and_task_boundary_confirmation",
+          "data_ingress_and_sample_asset_loading",
+          "model_selection_and_training_configuration",
+          "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+          "teaching_samples/autodiff_data_ingress_sample_loading.json",
+          "teaching_samples/autodiff_teaching_sample.json",
+          "research_samples/computation_graph_execution_graph_reproduction.json"
+        ],
+        "gate_id": "required_workflow_coverage",
+        "metric_id": "required_workflow_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+          "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+          "teaching_samples/autodiff_data_ingress_sample_loading.json",
+          "teaching_samples/autodiff_teaching_sample.json",
+          "research_samples/computation_graph_execution_graph_reproduction.json"
+        ],
+        "gate_id": "derivative_consistency_relative_error",
+        "metric_id": "max_relative_error",
+        "threshold": 1e-06,
+        "unit": "relative_error"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "packages/model_governance_regression_sample_pack/derivative_consistency_report.json"
+        ],
+        "gate_id": "derivative_consistency_absolute_error",
+        "metric_id": "max_absolute_error",
+        "threshold": 1e-08,
+        "unit": "absolute_error"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "performance_ceiling",
+        "evidence_assets": [
+          "avx2_feature_processing_and_tree_batch_path",
+          "avx512_tensor_operator_and_small_batch_training_path",
+          "cuda_training_and_inference_batch_path"
+        ],
+        "gate_id": "frozen_baseline_throughput",
+        "metric_id": "normalized_throughput_to_frozen_baseline",
+        "threshold": 1.0,
+        "unit": "baseline_ratio"
+      }
+    ],
+    "asset_packs": [
+      {
+        "asset_root": "packages/model_training_result_object_pack",
+        "commitment": "public_mainline",
+        "formal_objects": [
+          "gradient_object",
+          "computation_graph_snapshot"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "pack_id": "model_training_result_object_pack"
+      },
+      {
+        "asset_root": "packages/gradient_execution_cache_pack",
+        "commitment": "public_mainline",
+        "formal_objects": [
+          "backpropagation_trace"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "pack_id": "gradient_execution_cache_pack"
+      },
+      {
+        "asset_root": "packages/model_governance_regression_sample_pack",
+        "commitment": "public_mainline",
+        "formal_objects": [
+          "derivative_consistency_report"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "pack_id": "model_governance_regression_sample_pack"
+      }
+    ],
+    "capability_contracts": [
+      {
+        "capability_id": "formal_gradient_object",
+        "commitment": "public_mainline",
+        "promotion_rule": "object_schema_frozen_and_regression_backed",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "experiment_object_modeling_and_task_boundary_confirmation",
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_backpropagation_trace",
+        "commitment": "public_mainline",
+        "promotion_rule": "trace_object_frozen_and_scheduler_ready",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "data_ingress_and_sample_asset_loading",
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_derivative_consistency_report",
+        "commitment": "public_mainline",
+        "promotion_rule": "numeric_stability_gate_is_quantified",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_computation_graph_snapshot",
+        "commitment": "public_mainline",
+        "promotion_rule": "graph_snapshot_is_workspace_and_project_ready",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "experiment_object_modeling_and_task_boundary_confirmation",
+          "data_ingress_and_sample_asset_loading",
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "workflow_experiment_object_modeling_and_task_boundary_confirmation",
+        "commitment": "public_mainline",
+        "promotion_rule": "formal_objects_cover_experiment_boundary_confirmation",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "experiment_object_modeling_and_task_boundary_confirmation"
+        ]
+      },
+      {
+        "capability_id": "workflow_data_ingress_and_sample_asset_loading",
+        "commitment": "public_mainline",
+        "promotion_rule": "trace_and_snapshot_assets_cover_ingress_workflow",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "data_ingress_and_sample_asset_loading"
+        ]
+      },
+      {
+        "capability_id": "workflow_model_selection_and_training_configuration",
+        "commitment": "public_mainline",
+        "promotion_rule": "all_four_formal_objects_pass_three_gate_regression",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "workspace_entry",
+        "commitment": "public_mainline",
+        "promotion_rule": "workspace_entry_binds_frozen_packet_acceptance_and_routing",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "experiment_object_modeling_and_task_boundary_confirmation",
+          "data_ingress_and_sample_asset_loading",
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "pytorch_workflow_migration_reference",
+        "commitment": "internal_validation",
+        "promotion_rule": "bridge_is_removed_from_public_workflow",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "tensorflow_capability_threshold",
+        "commitment": "internal_validation",
+        "promotion_rule": "capability_floor_is_met_without_external_default_runtime",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "jax_template_threshold",
+        "commitment": "internal_validation",
+        "promotion_rule": "result_explanation_template_matches_research_threshold",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "avx2_tree_and_feature_evaluation",
+        "commitment": "internal_validation",
+        "promotion_rule": "feature_processing_path_beats_frozen_baseline",
+        "promotion_stage": "performance_closure",
+        "workflows": [
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "avx512_tensor_small_batch_evaluation",
+        "commitment": "internal_validation",
+        "promotion_rule": "small_batch_tensor_path_beats_frozen_baseline",
+        "promotion_stage": "performance_closure",
+        "workflows": [
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "cuda_training_inference_batch_evaluation",
+        "commitment": "internal_validation",
+        "promotion_rule": "cuda_path_improves_user_workflow_experience",
+        "promotion_stage": "performance_closure",
+        "workflows": [
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "capability_id": "external_bridge_exit_plan",
+        "commitment": "internal_validation",
+        "promotion_rule": "self_hosted_objects_replace_external_bridge_everywhere",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "model_selection_and_training_configuration"
+        ]
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_ML_AUTODIFF_RUNTIME_REUSE",
+        "context": {
+          "runtime_alignment": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "memory.object_pool",
+            "array.tensor_sparse_container",
+            "numeric.special_function_core"
+          ]
+        },
+        "message": "tensor autodiff freezes runtime error semantics and diagnostic tags from the shared runtime",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_REFERENCE_BOUNDARY",
+        "context": {
+          "reference_profiles": [
+            "pytorch_workflow_reference",
+            "tensorflow_capability_threshold",
+            "jax_result_explanation_threshold"
+          ]
+        },
+        "message": "PyTorch is a workflow reference while TensorFlow and JAX define capability and interpretation thresholds",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_EXTERNAL_BRIDGE_DISABLED",
+        "context": {
+          "bridge_id": "temporary_pytorch_tensor_bridge"
+        },
+        "message": "external tensor bridges remain temporary validation tools and are not enabled by default",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_PUBLIC_SAMPLES",
+        "context": {
+          "documentation_assets": [
+            "foundation_docs/tensor_autodiff_foundation_freeze.json",
+            "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+            "teaching_samples/autodiff_data_ingress_sample_loading.json",
+            "teaching_samples/autodiff_teaching_sample.json",
+            "research_samples/computation_graph_execution_graph_reproduction.json"
+          ]
+        },
+        "message": "foundation freeze includes public teaching and research reproduction assets instead of temporary scripts",
+        "severity": "info"
+      }
+    ],
+    "documentation_assets": [
+      "foundation_docs/tensor_autodiff_foundation_freeze.json",
+      "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+      "teaching_samples/autodiff_data_ingress_sample_loading.json",
+      "teaching_samples/autodiff_teaching_sample.json",
+      "research_samples/computation_graph_execution_graph_reproduction.json"
+    ],
+    "external_bridge_plan": {
+      "bridge_id": "temporary_pytorch_tensor_bridge",
+      "enabled_by_default": false,
+      "exit_conditions": [
+        "self_hosted_gradient_object_and_computation_graph_snapshot_are_stable",
+        "three_gate_regression_passes_long_term",
+        "formal_workflows_no_longer_require_external_tensor_bridge"
+      ],
+      "reference_projects": [
+        "PyTorch",
+        "TensorFlow",
+        "JAX"
+      ],
+      "replacement_stage": "first_usable_capability",
+      "temporary_scope": [
+        "migration_validation",
+        "template_reference_parity"
+      ]
+    },
+    "formal_objects": [
+      {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "commitment": "public_mainline",
+        "display_name": "Gradient Object",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "gradient_object",
+        "required_by_workflows": [
+          "experiment_object_modeling_and_task_boundary_confirmation",
+          "model_selection_and_training_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1"
+      },
+      {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "commitment": "public_mainline",
+        "display_name": "Backpropagation Trace",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "backpropagation_trace",
+        "required_by_workflows": [
+          "data_ingress_and_sample_asset_loading",
+          "model_selection_and_training_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1"
+      },
+      {
+        "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+        "commitment": "public_mainline",
+        "display_name": "Derivative Consistency Report",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "derivative_consistency_report",
+        "required_by_workflows": [
+          "model_selection_and_training_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1"
+      },
+      {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "commitment": "public_mainline",
+        "display_name": "Computation Graph Snapshot",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "computation_graph_snapshot",
+        "required_by_workflows": [
+          "experiment_object_modeling_and_task_boundary_confirmation",
+          "data_ingress_and_sample_asset_loading",
+          "model_selection_and_training_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1"
+      }
+    ],
+    "hardware_evaluation_lanes": [
+      "avx2_feature_processing_and_tree_batch_path",
+      "avx512_tensor_operator_and_small_batch_training_path",
+      "cuda_training_and_inference_batch_path"
+    ],
+    "integration_entries": [
+      {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "entry_id": "hala.ml.autodiff.desktop_workspace_entry",
+        "primary_object_id": "computation_graph_snapshot",
+        "target_system": "desktop_shell.workspace"
+      },
+      {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "entry_id": "hala.ml.autodiff.scheduler_trace_entry",
+        "primary_object_id": "backpropagation_trace",
+        "target_system": "task_scheduler"
+      },
+      {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "entry_id": "hala.ml.autodiff.project_gradient_entry",
+        "primary_object_id": "gradient_object",
+        "target_system": "project_space"
+      }
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "internal_validation_capabilities": [
+      "pytorch_workflow_migration_reference",
+      "tensorflow_capability_threshold",
+      "jax_template_threshold",
+      "avx2_tree_and_feature_evaluation",
+      "avx512_tensor_small_batch_evaluation",
+      "cuda_training_inference_batch_evaluation",
+      "external_bridge_exit_plan"
+    ],
+    "packet": "P1-ML-AUTODIFF-FOUNDATION-001",
+    "promotion_rules": [
+      {
+        "capability_id": "pytorch_workflow_migration_reference",
+        "current_stage": "foundation_frozen",
+        "evidence_assets": [
+          "foundation_docs/tensor_autodiff_foundation_freeze.json",
+          "workspace_entry.json",
+          "teaching_samples/autodiff_teaching_sample.json"
+        ],
+        "next_stage": "first_usable_capability",
+        "promotion_rule": "remove the temporary PyTorch bridge from public workflows once self-hosted formal objects remain stable in long-horizon regression",
+        "rule_id": "pytorch_reference_exit"
+      },
+      {
+        "capability_id": "tensorflow_capability_threshold",
+        "current_stage": "foundation_frozen",
+        "evidence_assets": [
+          "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+          "foundation_packet.json"
+        ],
+        "next_stage": "first_usable_capability",
+        "promotion_rule": "advance only after self-hosted autodiff meets the quantified capability floor without importing an external default runtime",
+        "rule_id": "tensorflow_capability_floor_promotion"
+      },
+      {
+        "capability_id": "jax_template_threshold",
+        "current_stage": "foundation_frozen",
+        "evidence_assets": [
+          "research_samples/computation_graph_execution_graph_reproduction.json",
+          "packages/model_training_result_object_pack/computation_graph_snapshot.json"
+        ],
+        "next_stage": "first_usable_capability",
+        "promotion_rule": "advance only after research reproduction assets explain graph and derivative results without external replay tooling",
+        "rule_id": "jax_result_template_promotion"
+      },
+      {
+        "capability_id": "workspace_entry",
+        "current_stage": "first_usable_capability",
+        "evidence_assets": [
+          "workspace_entry.json",
+          "foundation_docs/tensor_autodiff_foundation_freeze.json"
+        ],
+        "next_stage": "cross_module_coordination",
+        "promotion_rule": "cross-module promotion requires identical formal object routes in desktop workspace task scheduler and project-space entries",
+        "rule_id": "cross_module_workspace_scheduler_project_binding"
+      },
+      {
+        "capability_id": "avx2_tree_and_feature_evaluation",
+        "current_stage": "cross_module_coordination",
+        "evidence_assets": [
+          "performance_profiles/hardware_promotion_evaluation.json",
+          "regression_reports/acceptance_evaluation.json"
+        ],
+        "next_stage": "performance_closure",
+        "promotion_rule": "promote only when the AVX2 feature-processing and tree-batch path produces visible workflow throughput gain",
+        "rule_id": "avx2_lane_promotion"
+      },
+      {
+        "capability_id": "avx512_tensor_small_batch_evaluation",
+        "current_stage": "cross_module_coordination",
+        "evidence_assets": [
+          "performance_profiles/hardware_promotion_evaluation.json",
+          "regression_reports/acceptance_evaluation.json"
+        ],
+        "next_stage": "performance_closure",
+        "promotion_rule": "promote only when the AVX-512 small-batch tensor path improves user-visible training latency without shifting object semantics",
+        "rule_id": "avx512_lane_promotion"
+      },
+      {
+        "capability_id": "cuda_training_inference_batch_evaluation",
+        "current_stage": "cross_module_coordination",
+        "evidence_assets": [
+          "performance_profiles/hardware_promotion_evaluation.json",
+          "workspace_entry.json"
+        ],
+        "next_stage": "performance_closure",
+        "promotion_rule": "promote only when the CUDA batch path improves training or inference experience and preserves formal asset routing",
+        "rule_id": "cuda_lane_promotion"
+      },
+      {
+        "capability_id": "external_bridge_exit_plan",
+        "current_stage": "foundation_frozen",
+        "evidence_assets": [
+          "foundation_docs/tensor_autodiff_foundation_freeze.json",
+          "workspace_entry.json",
+          "performance_profiles/hardware_promotion_evaluation.json"
+        ],
+        "next_stage": "first_usable_capability",
+        "promotion_rule": "advance only after every public workflow and reusable reclaim point no longer depends on a transient external tensor bridge",
+        "rule_id": "external_bridge_exit_plan_promotion"
+      }
+    ],
+    "public_capabilities": [
+      "formal_gradient_object",
+      "formal_backpropagation_trace",
+      "formal_derivative_consistency_report",
+      "formal_computation_graph_snapshot",
+      "workflow_experiment_object_modeling_and_task_boundary_confirmation",
+      "workflow_data_ingress_and_sample_asset_loading",
+      "workflow_model_selection_and_training_configuration",
+      "workspace_entry"
+    ],
+    "reference_profiles": [
+      "pytorch_workflow_reference",
+      "tensorflow_capability_threshold",
+      "jax_result_explanation_threshold"
+    ],
+    "relationship_contracts": [
+      {
+        "commitment": "public_mainline",
+        "counterpart": "unified_runtime_and_error_model",
+        "evidence_assets": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "foundation_packet.json"
+        ],
+        "relation_id": "shared_runtime_and_error_model",
+        "relation_kind": "shared_foundation_alignment",
+        "scope": "Autodiff object failures gate states and public diagnostics remain inside the unified runtime error model."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "unified_memory_allocator_and_object_pool",
+        "evidence_assets": [
+          "memory.object_pool",
+          "packages/gradient_execution_cache_pack/backpropagation_trace.json"
+        ],
+        "relation_id": "shared_memory_allocator_and_object_pool",
+        "relation_kind": "shared_foundation_alignment",
+        "scope": "Gradient and execution-cache intermediates cannot create a second allocator or private cache lifetime model."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "array_tensor_and_sparse_container",
+        "evidence_assets": [
+          "array.tensor_sparse_container",
+          "packages/model_training_result_object_pack/gradient_object.json",
+          "packages/model_training_result_object_pack/computation_graph_snapshot.json"
+        ],
+        "relation_id": "shared_array_tensor_sparse_container",
+        "relation_kind": "shared_foundation_alignment",
+        "scope": "Formal tensors and graph payloads stay attached to the shared tensor and sparse-container object exit."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "numeric_and_special_function_core",
+        "evidence_assets": [
+          "numeric.special_function_core",
+          "packages/model_governance_regression_sample_pack/derivative_consistency_report.json"
+        ],
+        "relation_id": "shared_numeric_and_special_function_core",
+        "relation_kind": "shared_foundation_alignment",
+        "scope": "Derivative validation and stabilized nonlinear operators reuse the numeric and special-function core for result interpretation."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "experiment_object_modeling_and_task_boundary_confirmation",
+        "evidence_assets": [
+          "packages/model_training_result_object_pack/gradient_object.json",
+          "packages/model_training_result_object_pack/computation_graph_snapshot.json"
+        ],
+        "relation_id": "workflow_experiment_object_modeling_binding",
+        "relation_kind": "workflow_binding",
+        "scope": "Gradient objects and computation-graph snapshots are the formal payloads for experiment boundary confirmation."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "data_ingress_and_sample_asset_loading",
+        "evidence_assets": [
+          "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+          "packages/model_training_result_object_pack/computation_graph_snapshot.json"
+        ],
+        "relation_id": "workflow_data_ingress_binding",
+        "relation_kind": "workflow_binding",
+        "scope": "Backpropagation traces and graph snapshots become formal ingress-side sample assets instead of temporary trace dumps."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "model_selection_and_training_configuration",
+        "evidence_assets": [
+          "packages/model_training_result_object_pack/gradient_object.json",
+          "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+          "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+          "packages/model_training_result_object_pack/computation_graph_snapshot.json"
+        ],
+        "relation_id": "workflow_training_configuration_binding",
+        "relation_kind": "workflow_binding",
+        "scope": "All four formal objects and the quantified gate set converge in the formal training-configuration workflow."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "unified_desktop_shell_workspace",
+        "evidence_assets": [
+          "workspace_entry.json",
+          "desktop_shell.workspace",
+          "packages/model_training_result_object_pack/computation_graph_snapshot.json"
+        ],
+        "relation_id": "whole_machine_desktop_workspace_binding",
+        "relation_kind": "whole_machine_integration",
+        "scope": "Computation-graph snapshots and packaged public samples enter the desktop shell through the frozen autodiff workspace entry."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "unified_task_scheduler",
+        "evidence_assets": [
+          "workspace_entry.json",
+          "task_scheduler",
+          "packages/gradient_execution_cache_pack/backpropagation_trace.json"
+        ],
+        "relation_id": "whole_machine_task_scheduler_binding",
+        "relation_kind": "whole_machine_integration",
+        "scope": "Backpropagation traces and execution-cache packs enter the unified task scheduler through the frozen autodiff workspace entry."
+      },
+      {
+        "commitment": "public_mainline",
+        "counterpart": "unified_project_and_engineering_space",
+        "evidence_assets": [
+          "workspace_entry.json",
+          "project_space",
+          "packages/model_training_result_object_pack/gradient_object.json",
+          "packages/model_training_result_object_pack/computation_graph_snapshot.json"
+        ],
+        "relation_id": "whole_machine_project_engineering_space_binding",
+        "relation_kind": "whole_machine_integration",
+        "scope": "Gradient objects and graph snapshots enter the unified project and engineering space through the frozen autodiff workspace entry."
+      },
+      {
+        "commitment": "internal_validation",
+        "counterpart": "PyTorch",
+        "evidence_assets": [
+          "pytorch_workflow_reference",
+          "teaching_samples/autodiff_teaching_sample.json"
+        ],
+        "relation_id": "pytorch_workflow_reference_boundary",
+        "relation_kind": "reference_boundary",
+        "scope": "PyTorch is used only as a workflow organization and migration reference rather than as the default runtime implementation."
+      },
+      {
+        "commitment": "internal_validation",
+        "counterpart": "TensorFlow_and_JAX",
+        "evidence_assets": [
+          "tensorflow_capability_threshold",
+          "jax_result_explanation_threshold",
+          "research_samples/computation_graph_execution_graph_reproduction.json"
+        ],
+        "relation_id": "tensorflow_and_jax_threshold_boundary",
+        "relation_kind": "reference_boundary",
+        "scope": "TensorFlow defines capability floor expectations while JAX anchors research-template interpretation and result explanation thresholds."
+      }
+    ],
+    "role_contracts": [
+      {
+        "abstraction_boundary": "Direct access to frozen objects diagnostics and workflow contracts is expected.",
+        "display_name": "Machine Learning Algorithm Engineer",
+        "productivity_goal": "Inspect gradient objects traces graph snapshots and promotion contracts directly while iterating on self-hosted training paths.",
+        "required_objects": [
+          "gradient_object",
+          "backpropagation_trace",
+          "derivative_consistency_report",
+          "computation_graph_snapshot"
+        ],
+        "role_id": "ml_algorithm_engineer",
+        "supported_workflows": [
+          "experiment_object_modeling_and_task_boundary_confirmation",
+          "data_ingress_and_sample_asset_loading",
+          "model_selection_and_training_configuration"
+        ]
+      },
+      {
+        "abstraction_boundary": "Works through formal packs templates and workspace routing while low-level execution caches remain encapsulated.",
+        "display_name": "Machine Learning Application Researcher",
+        "productivity_goal": "Complete formal experiment-boundary teaching or reproduction tasks through packaged samples templates and workspace entries without reasoning about private tensor internals.",
+        "required_objects": [
+          "gradient_object",
+          "derivative_consistency_report",
+          "computation_graph_snapshot"
+        ],
+        "role_id": "ml_application_researcher",
+        "supported_workflows": [
+          "experiment_object_modeling_and_task_boundary_confirmation",
+          "data_ingress_and_sample_asset_loading",
+          "model_selection_and_training_configuration"
+        ]
+      }
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "shared_foundation_alignment": {
+      "array.tensor_sparse_container": "Tensor values, gradient payloads and computation-graph attachments reuse the shared array and sparse container operator exit rather than bypassing formal tensor objects.",
+      "memory.object_pool": "Gradient objects, reverse traces and transient execution caches stay inside the shared allocator and object-pool boundary instead of shipping a private cache manager.",
+      "numeric.special_function_core": "Derivative checks and stabilized nonlinear operators reuse the numeric and special-function core so result interpretation stays aligned across modules.",
+      "runtime.diagnostic_tags": "Acceptance gates, workspace routing and teaching or research samples reuse unified diagnostic tags so desktop, scheduler and project-space tooling read one label set.",
+      "runtime.error_model": "Autodiff failures, gate status transitions and external-bridge exit criteria reuse the unified runtime error model instead of introducing a private exception vocabulary."
+    },
+    "shared_foundation_reuse_points": [
+      {
+        "evidence_assets": [
+          "runtime.error_model",
+          "foundation_docs/tensor_autodiff_foundation_freeze.json",
+          "regression_reports/acceptance_evaluation.json"
+        ],
+        "reuse_id": "shared_runtime_error_model",
+        "scope": "gradient object capture acceptance gates and workspace diagnostics reuse the shared runtime status model",
+        "shared_foundation": "unified_runtime_and_error_model",
+        "writeback_target": "doc02://unified_runtime_and_error_model/autodiff_error_semantics"
+      },
+      {
+        "evidence_assets": [
+          "runtime.diagnostic_tags",
+          "workspace_entry.json",
+          "teaching_samples/autodiff_teaching_sample.json"
+        ],
+        "reuse_id": "shared_runtime_diagnostic_tags",
+        "scope": "public samples scheduler traces and workspace entries reuse one diagnostic tag vocabulary",
+        "shared_foundation": "unified_runtime_and_error_model",
+        "writeback_target": "doc02://unified_runtime_and_error_model/autodiff_diagnostic_tags"
+      },
+      {
+        "evidence_assets": [
+          "memory.object_pool",
+          "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+          "packages/gradient_execution_cache_pack"
+        ],
+        "reuse_id": "shared_memory_allocator_and_object_pool",
+        "scope": "reverse execution cache and intermediate gradient buffers stay inside the shared allocator and object-pool boundary",
+        "shared_foundation": "unified_memory_allocator_and_object_pool",
+        "writeback_target": "doc02://unified_memory_allocator_and_object_pool/autodiff_execution_cache"
+      },
+      {
+        "evidence_assets": [
+          "array.tensor_sparse_container",
+          "packages/model_training_result_object_pack/gradient_object.json",
+          "packages/model_training_result_object_pack/computation_graph_snapshot.json"
+        ],
+        "reuse_id": "shared_array_tensor_and_sparse_container",
+        "scope": "formal tensors gradients and graph snapshots route through the shared tensor and sparse-container object model",
+        "shared_foundation": "array_tensor_and_sparse_container",
+        "writeback_target": "doc02://array_tensor_and_sparse_container/autodiff_tensor_object_routes"
+      },
+      {
+        "evidence_assets": [
+          "numeric.special_function_core",
+          "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+          "research_samples/computation_graph_execution_graph_reproduction.json"
+        ],
+        "reuse_id": "shared_numeric_and_special_function_core",
+        "scope": "stabilized nonlinear operators and derivative-consistency interpretation reuse the shared numeric and special-function core",
+        "shared_foundation": "numeric_and_special_function_core",
+        "writeback_target": "doc02://numeric_and_special_function_core/autodiff_stability_contracts"
+      },
+      {
+        "evidence_assets": [
+          "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+          "teaching_samples/autodiff_data_ingress_sample_loading.json",
+          "teaching_samples/autodiff_teaching_sample.json",
+          "research_samples/computation_graph_execution_graph_reproduction.json"
+        ],
+        "reuse_id": "formal_workflow_template_writeback",
+        "scope": "public experiment ingress teaching and research templates are written back into document-02 for next-stage workflow reuse",
+        "shared_foundation": "formal_engineering_assets",
+        "writeback_target": "doc02://formal_engineering_assets/tensor_autodiff_workflow_templates"
+      },
+      {
+        "evidence_assets": [
+          "regression_reports/acceptance_evaluation.json",
+          "performance_profiles/hardware_promotion_evaluation.json",
+          "packages/model_governance_regression_sample_pack/derivative_consistency_report.json"
+        ],
+        "reuse_id": "formal_benchmark_baseline_writeback",
+        "scope": "derivative-consistency and hardware baseline evidence are written back into document-02 for first-usable and performance-stage reuse",
+        "shared_foundation": "formal_engineering_assets",
+        "writeback_target": "doc02://formal_engineering_assets/tensor_autodiff_benchmark_baselines"
+      }
+    ],
+    "stage": "foundation_frozen",
+    "stage_exit_criteria": [
+      "four formal objects freeze naming version semantics parameter conventions and result interpretation together",
+      "three required workflows run through shared runtime diagnostics and formal asset packs without ad-hoc scripts",
+      "teaching and research public samples pass functional completeness numerical stability and performance ceiling gates",
+      "desktop workspace scheduler and project-space integration entries stay bound to the same formal object routes",
+      "temporary external tensor bridges remain validation-only and every reusable reclaim point is routed into doc02"
+    ],
+    "surface_packet": {
+      "available_backends": {
+        "c_ctypes": false,
+        "c_pybind": false,
+        "rust": false,
+        "zig": false
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_ML_AUTODIFF_FOUNDATION_ASSET_VIEW",
+          "context": {
+            "asset_view": "foundation_frozen",
+            "selected_backend": "python"
+          },
+          "message": "foundation assets pin tensor autodiff to a stable Python surface view so committed packets remain deterministic across hosts",
+          "severity": "info"
+        }
+      ],
+      "fallback_backend": "python",
+      "native_library_loaded": false,
+      "operations": [
+        "surface_packet",
+        "public_capabilities",
+        "internal_validation_capabilities",
+        "runtime_alignment",
+        "shared_foundation_alignment",
+        "shared_foundation_reuse_point",
+        "shared_foundation_reuse_points",
+        "documentation_assets",
+        "integration_targets",
+        "reference_profiles",
+        "hardware_evaluation_lanes",
+        "hardware_lane_promotion",
+        "hardware_lane_promotions",
+        "hardware_promotion_evaluation",
+        "stage_exit_criteria",
+        "formal_objects",
+        "workflow_contracts",
+        "relationship_contract",
+        "relationship_contracts",
+        "role_contract",
+        "role_contracts",
+        "acceptance_gates",
+        "asset_pack",
+        "asset_packs",
+        "capability_contract",
+        "capability_contracts",
+        "promotion_rule",
+        "promotion_rules",
+        "template_asset",
+        "template_assets",
+        "acceptance_cases",
+        "integration_entry",
+        "integration_entries",
+        "external_bridge_plan",
+        "acceptance_sample_packet",
+        "acceptance_sample_packets",
+        "acceptance_evaluation",
+        "gradient_object",
+        "backpropagation_trace",
+        "derivative_consistency_report",
+        "computation_graph_snapshot",
+        "experiment_boundary_sample_packet",
+        "data_ingress_sample_packet",
+        "teaching_sample_packet",
+        "research_reproduction_sample_packet",
+        "workspace_entry",
+        "workspace_route",
+        "workspace_routes",
+        "asset_bundle",
+        "refresh_assets",
+        "write_asset"
+      ],
+      "selected_backend": "python",
+      "surface": "tensor_autodiff"
+    },
+    "template_assets": [
+      {
+        "asset_path": "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+        "commitment": "public_mainline",
+        "documentation_asset": "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+        "reference_profile": "pytorch_workflow_reference",
+        "scenario": "Experiment object modeling and task boundary confirmation sample",
+        "template_id": "autodiff_experiment_boundary_confirmation",
+        "workflow_id": "experiment_object_modeling_and_task_boundary_confirmation"
+      },
+      {
+        "asset_path": "teaching_samples/autodiff_data_ingress_sample_loading.json",
+        "commitment": "public_mainline",
+        "documentation_asset": "teaching_samples/autodiff_data_ingress_sample_loading.json",
+        "reference_profile": "pytorch_workflow_reference",
+        "scenario": "Data ingress and sample asset loading sample",
+        "template_id": "autodiff_data_ingress_sample_loading",
+        "workflow_id": "data_ingress_and_sample_asset_loading"
+      },
+      {
+        "asset_path": "teaching_samples/autodiff_teaching_sample.json",
+        "commitment": "public_mainline",
+        "documentation_asset": "teaching_samples/autodiff_teaching_sample.json",
+        "reference_profile": "pytorch_workflow_reference",
+        "scenario": "Tensor automatic differentiation teaching sample",
+        "template_id": "autodiff_teaching_sample",
+        "workflow_id": "model_selection_and_training_configuration"
+      },
+      {
+        "asset_path": "research_samples/computation_graph_execution_graph_reproduction.json",
+        "commitment": "public_mainline",
+        "documentation_asset": "research_samples/computation_graph_execution_graph_reproduction.json",
+        "reference_profile": "jax_result_explanation_threshold",
+        "scenario": "Computation graph and execution graph research reproduction",
+        "template_id": "computation_graph_execution_graph_reproduction",
+        "workflow_id": "model_selection_and_training_configuration"
+      }
+    ],
+    "workflows": [
+      {
+        "commitment": "public_mainline",
+        "display_name": "Experiment Object Modeling And Task Boundary Confirmation",
+        "outputs": [
+          "computation_graph_snapshot"
+        ],
+        "reference_profile": "pytorch_workflow_reference",
+        "required_objects": [
+          "gradient_object",
+          "computation_graph_snapshot"
+        ],
+        "runtime_alignment": "runtime.error_model",
+        "workflow_id": "experiment_object_modeling_and_task_boundary_confirmation"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Data Ingress And Sample Asset Loading",
+        "outputs": [
+          "backpropagation_trace",
+          "computation_graph_snapshot"
+        ],
+        "reference_profile": "pytorch_workflow_reference",
+        "required_objects": [
+          "backpropagation_trace",
+          "computation_graph_snapshot"
+        ],
+        "runtime_alignment": "runtime.diagnostic_tags",
+        "workflow_id": "data_ingress_and_sample_asset_loading"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Model Selection And Training Configuration",
+        "outputs": [
+          "gradient_object",
+          "backpropagation_trace",
+          "derivative_consistency_report",
+          "computation_graph_snapshot"
+        ],
+        "reference_profile": "jax_result_explanation_threshold",
+        "required_objects": [
+          "gradient_object",
+          "backpropagation_trace",
+          "derivative_consistency_report",
+          "computation_graph_snapshot"
+        ],
+        "runtime_alignment": "runtime.error_model",
+        "workflow_id": "model_selection_and_training_configuration"
+      }
+    ]
+  },
+  "integration_entries": [
+    {
+      "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+      "entry_id": "hala.ml.autodiff.desktop_workspace_entry",
+      "primary_object_id": "computation_graph_snapshot",
+      "target_system": "desktop_shell.workspace"
+    },
+    {
+      "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+      "entry_id": "hala.ml.autodiff.scheduler_trace_entry",
+      "primary_object_id": "backpropagation_trace",
+      "target_system": "task_scheduler"
+    },
+    {
+      "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+      "entry_id": "hala.ml.autodiff.project_gradient_entry",
+      "primary_object_id": "gradient_object",
+      "target_system": "project_space"
+    }
+  ],
+  "schema_version": 1,
+  "selected_case_id": null,
+  "version_tag": "hala.ml.autodiff.foundation.v1"
+}

@@ -1,0 +1,33 @@
+{
+  "asset_id": "market_data_directory",
+  "asset_path": "market_data_directory",
+  "catalog_asset_path": "market_data_directory/catalog_asset",
+  "comparison_keys": [
+    "data_kind",
+    "provider",
+    "permission_scope",
+    "formats",
+    "latest_version_tag"
+  ],
+  "archive_formats": [
+    "json",
+    "csv",
+    "parquet"
+  ],
+  "workspace_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "entry_count": 6,
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_DIRECTORY_ARCHIVE_READY",
+      "severity": "info",
+      "message": "market data directory archive manifest is frozen for compare and archive workflows",
+      "context": {
+        "entry_count": 6
+      }
+    }
+  ]
+}

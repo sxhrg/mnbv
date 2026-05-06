@@ -1,0 +1,745 @@
+{
+  "packet": "P1-MULTIPRECISION-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "schema_version": 1,
+  "version_tag": "hala.numeric.multiprecision.foundation.v1",
+  "formal_objects": [
+    "multiprecision_session_summary",
+    "precision_switch_trace_archive",
+    "promotion_strategy_card_record",
+    "trusted_result_archive"
+  ],
+  "formal_object_catalog": [
+    {
+      "object_id": "multiprecision_session_summary",
+      "display_name": "高精度会话说明",
+      "public_object": "hala.numeric.MultiprecisionSessionSummary",
+      "summary": "freeze session-level precision policy, lifecycle stage, error-budget contract, and whole-machine routes as a stable engineering object",
+      "version_semantics": "session identity, lifecycle fields, and project/report routes are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_error_budgeting",
+        "numeric_execution_batch_dispatch"
+      ],
+      "integration_targets": [
+        "project_space",
+        "data_catalog",
+        "report_system"
+      ]
+    },
+    {
+      "object_id": "precision_switch_trace_archive",
+      "display_name": "多精度切换轨迹",
+      "public_object": "hala.numeric.PrecisionSwitchTraceArchive",
+      "summary": "record promotion and demotion order, reasons, and replay-ready transition evidence for batch execution and post-run review",
+      "version_semantics": "transition ordering, reason semantics, and replay-ready archive fields are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "project_space",
+        "data_catalog",
+        "report_system"
+      ]
+    },
+    {
+      "object_id": "promotion_strategy_card_record",
+      "display_name": "精度晋升策略卡",
+      "public_object": "hala.numeric.PromotionStrategyCardRecord",
+      "summary": "freeze the rules that decide when f64 promotes to dd/qd/arb and when the workflow returns to a lower precision tier",
+      "version_semantics": "policy names, threshold meanings, and promotion-ladder examples are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_error_budgeting",
+        "numeric_execution_batch_dispatch"
+      ],
+      "integration_targets": [
+        "project_space",
+        "data_catalog"
+      ]
+    },
+    {
+      "object_id": "trusted_result_archive",
+      "display_name": "可信结果归档",
+      "public_object": "hala.numeric.TrustedResultArchive",
+      "summary": "archive a verified high-precision result together with provenance, comparison label, and report/data routes",
+      "version_semantics": "verified flag, reliable-digit meaning, and provenance/report routes are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "project_space",
+        "data_catalog",
+        "report_system"
+      ]
+    }
+  ],
+  "formal_object_semantics": [
+    {
+      "object_id": "multiprecision_session_summary",
+      "semantic_scope": "高精度会话说明",
+      "project_route": "hala://project/numeric/multiprecision/multiprecision_session_summary",
+      "data_route": "hala://data/numeric/multiprecision/multiprecision_session_summary",
+      "report_route": "hala://report/numeric/multiprecision/multiprecision_session_summary",
+      "workflow_bindings": [
+        "algorithm_error_budgeting",
+        "numeric_execution_batch_dispatch"
+      ]
+    },
+    {
+      "object_id": "precision_switch_trace_archive",
+      "semantic_scope": "多精度切换轨迹",
+      "project_route": "hala://project/numeric/multiprecision/precision_switch_trace_archive",
+      "data_route": "hala://data/numeric/multiprecision/precision_switch_trace_archive",
+      "report_route": "hala://report/numeric/multiprecision/precision_switch_trace_archive",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ]
+    },
+    {
+      "object_id": "promotion_strategy_card_record",
+      "semantic_scope": "精度晋升策略卡",
+      "project_route": "hala://project/numeric/multiprecision/promotion_strategy_card_record",
+      "data_route": "hala://data/numeric/multiprecision/promotion_strategy_card_record",
+      "report_route": "hala://report/numeric/multiprecision/promotion_strategy_card_record",
+      "workflow_bindings": [
+        "algorithm_error_budgeting",
+        "numeric_execution_batch_dispatch"
+      ]
+    },
+    {
+      "object_id": "trusted_result_archive",
+      "semantic_scope": "可信结果归档",
+      "project_route": "hala://project/numeric/multiprecision/trusted_result_archive",
+      "data_route": "hala://data/numeric/multiprecision/trusted_result_archive",
+      "report_route": "hala://report/numeric/multiprecision/trusted_result_archive",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ]
+    }
+  ],
+  "public_capabilities": [
+    "hala.numeric.DoubleDouble",
+    "hala.numeric.PrecisionSession",
+    "hala.numeric.PrecisionSwitchTrace",
+    "hala.numeric.PromotionCard",
+    "hala.numeric.TrustedResult",
+    "hala.numeric.multiprecision_backend_report",
+    "hala.numeric.multiprecision_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "qd_arb_promotion_ladder",
+    "mixed_precision_scheduler_lane",
+    "wide_precision_proxy_lane"
+  ],
+  "workflow_bindings": [
+    "algorithm_error_budgeting",
+    "numeric_execution_batch_dispatch",
+    "result_interpretation_error_review"
+  ],
+  "shared_foundation_dependencies": {
+    "数组张量与稀疏容器": "route session and archive carriers through the shared project-space and data-catalog contracts",
+    "数值与特殊函数核心": "reuse double-double transcendental kernels and result-interpretation semantics",
+    "线性代数与稀疏求解": "promotion strategies must remain consumable by solver selection and ill-conditioning diagnostics"
+  },
+  "served_roles": [
+    "平台架构师",
+    "性能工程师"
+  ],
+  "integration_targets": [
+    "project_space",
+    "data_catalog",
+    "report_system"
+  ],
+  "whole_machine_routes": {
+    "project_space": "hala://project/numeric/multiprecision",
+    "data_catalog": "hala://data/numeric/multiprecision",
+    "report_system": "hala://report/numeric/multiprecision"
+  },
+  "acceptance_axes": [
+    {
+      "axis_id": "functionality",
+      "summary": "formal objects remain loadable, routable, and usable on the public numeric surface",
+      "quantitative": false,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "numerical_stability",
+      "summary": "trusted results and double-double reference behavior stay stable across source-backed replays",
+      "quantitative": false,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "performance_ceiling",
+      "summary": "native DD core and advanced exports stay promotable only behind quantified gates",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "memory_envelope",
+      "summary": "session summaries and switch traces stay bounded and replayable",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "error_diagnostics",
+      "summary": "promotion reasons, verification status, and archive provenance remain auditable",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "documentation_usability",
+      "summary": "contract and sample bundles explain formal-object usage without requiring runtime internals",
+      "quantitative": false,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "integration_readiness",
+      "summary": "project space, data catalog, and report system routes stay aligned to the same formal objects",
+      "quantitative": false,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "version_maintainability",
+      "summary": "formal-object ids and packet semantics remain stable until an explicit version-tag promotion",
+      "quantitative": false,
+      "frozen_in_stage": "foundation_freeze"
+    }
+  ],
+  "route_contracts": [
+    {
+      "route_id": "multiprecision_project_space_contract",
+      "target_surface": "project_space",
+      "required_objects": [
+        "multiprecision_session_summary",
+        "precision_switch_trace_archive",
+        "promotion_strategy_card_record",
+        "trusted_result_archive"
+      ],
+      "asset_bundle": "project_package.multiprecision_foundation",
+      "summary": "project space must persist the session summary, switch trace, promotion card, and trusted archive as versioned engineering nodes"
+    },
+    {
+      "route_id": "multiprecision_data_catalog_contract",
+      "target_surface": "data_catalog",
+      "required_objects": [
+        "multiprecision_session_summary",
+        "precision_switch_trace_archive",
+        "promotion_strategy_card_record",
+        "trusted_result_archive"
+      ],
+      "asset_bundle": "project_package.multiprecision_foundation",
+      "summary": "data catalog must index precision-switch provenance, promotion triggers, and trusted-result evidence for replay and audit queries"
+    },
+    {
+      "route_id": "multiprecision_report_system_contract",
+      "target_surface": "report_system",
+      "required_objects": [
+        "precision_switch_trace_archive",
+        "trusted_result_archive"
+      ],
+      "asset_bundle": "report_archive.multiprecision_foundation",
+      "summary": "report system must consume trace and trusted-result carriers together so review reports keep promotion reasons aligned with final evidence"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_id": "multiprecision_enterprise_batch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "freeze the enterprise batch template that promotes precision only when promotion-card evidence and trace replay justify the cost",
+      "asset_bundle": "project_package.multiprecision_foundation"
+    },
+    {
+      "asset_id": "multiprecision_interactive_review_template",
+      "workflow": "result_interpretation_error_review",
+      "summary": "freeze the interactive review template that pairs trusted-result evidence with the switch-trace archive for report delivery",
+      "asset_bundle": "report_archive.multiprecision_foundation"
+    }
+  ],
+  "public_sample_packages": [
+    "multiprecision_public_samples"
+  ],
+  "session_summary": {
+    "session_id": "session.numeric.multiprecision.foundation",
+    "initial_precision": "f64",
+    "final_precision": "f64",
+    "promotion_policy": "always",
+    "error_budget_digits": 12,
+    "operation_count": 6,
+    "trace_count": 6,
+    "lifecycle_stage": "foundation_freeze",
+    "project_package_id": "project_package.multiprecision_foundation",
+    "report_archive_id": "report_archive.multiprecision_foundation",
+    "workspace_route": "hala://project/numeric/multiprecision/session-summary",
+    "backend_ready": true,
+    "diagnostics": []
+  },
+  "switch_trace_archive": {
+    "trace_id": "trace.numeric.multiprecision.foundation",
+    "current_precision": "f64",
+    "event_count": 6,
+    "events": [
+      {
+        "event_index": 0,
+        "from_precision": "f64",
+        "to_precision": "dd",
+        "reason": "loss_of_digits"
+      },
+      {
+        "event_index": 1,
+        "from_precision": "dd",
+        "to_precision": "qd",
+        "reason": "ill_conditioned"
+      },
+      {
+        "event_index": 2,
+        "from_precision": "qd",
+        "to_precision": "arb",
+        "reason": "catastrophic"
+      },
+      {
+        "event_index": 3,
+        "from_precision": "arb",
+        "to_precision": "qd",
+        "reason": "stabilized"
+      },
+      {
+        "event_index": 4,
+        "from_precision": "qd",
+        "to_precision": "dd",
+        "reason": "restored"
+      },
+      {
+        "event_index": 5,
+        "from_precision": "dd",
+        "to_precision": "f64",
+        "reason": "at_floor"
+      }
+    ],
+    "monotonic_order": true,
+    "replay_ready": true,
+    "task_route": "hala://data/numeric/multiprecision/precision-switch-trace",
+    "report_archive_id": "report_archive.multiprecision_foundation",
+    "diagnostics": []
+  },
+  "promotion_strategy_card": {
+    "card_id": "card.numeric.multiprecision.foundation",
+    "policy": "on_ill",
+    "max_precision": "arb",
+    "current_precision": "arb",
+    "loss_threshold": 4.0,
+    "condition_threshold": 100000000.0,
+    "promotions_done": 3,
+    "demotions_done": 0,
+    "decision_examples": [
+      {
+        "case_id": "baseline",
+        "digits_lost": 0.0,
+        "condition_number": 1.0,
+        "suggested_precision": "f64"
+      },
+      {
+        "case_id": "loss_trigger",
+        "digits_lost": 5.0,
+        "condition_number": 1.0,
+        "suggested_precision": "dd"
+      },
+      {
+        "case_id": "ill_conditioned_trigger",
+        "digits_lost": 0.0,
+        "condition_number": 1000000000000.0,
+        "suggested_precision": "qd"
+      },
+      {
+        "case_id": "catastrophic_trigger",
+        "digits_lost": 8.0,
+        "condition_number": 1000000000000.0,
+        "suggested_precision": "arb"
+      }
+    ],
+    "allowed_internal_paths": [
+      "qd_arb_promotion_ladder",
+      "mixed_precision_scheduler_lane",
+      "wide_precision_proxy_lane"
+    ],
+    "project_package_id": "project_package.multiprecision_foundation",
+    "diagnostics": []
+  },
+  "trusted_result_archive": {
+    "archive_id": "archive.numeric.multiprecision.trusted-pi",
+    "value_f64": 3.141592653589793,
+    "value_dd_hi": 3.141592653589793,
+    "value_dd_lo": 1.2246467991473532e-16,
+    "computed_at": "dd",
+    "estimated_error": 0.0,
+    "reliable_digits": 31,
+    "verified": true,
+    "reference_label": "double_double_pi",
+    "provenance_tag": "foundation_freeze_reference_replay",
+    "data_catalog_route": "hala://data/numeric/multiprecision/trusted-result-archive",
+    "report_archive_id": "report_archive.multiprecision_foundation",
+    "diagnostics": []
+  },
+  "result_object_pack": {
+    "pack_id": "multiprecision_result_object_pack",
+    "formal_objects": [
+      "multiprecision_session_summary",
+      "precision_switch_trace_archive",
+      "promotion_strategy_card_record",
+      "trusted_result_archive"
+    ],
+    "carrier_routes": {
+      "multiprecision_session_summary": "hala://project/numeric/multiprecision/result-pack/multiprecision_session_summary",
+      "precision_switch_trace_archive": "hala://project/numeric/multiprecision/result-pack/precision_switch_trace_archive",
+      "promotion_strategy_card_record": "hala://project/numeric/multiprecision/result-pack/promotion_strategy_card_record",
+      "trusted_result_archive": "hala://project/numeric/multiprecision/result-pack/trusted_result_archive"
+    },
+    "project_package_id": "project_package.multiprecision_foundation"
+  },
+  "project_engineering_package": {
+    "package_id": "project_package.multiprecision_foundation",
+    "formal_objects": [
+      "multiprecision_session_summary",
+      "precision_switch_trace_archive",
+      "promotion_strategy_card_record",
+      "trusted_result_archive"
+    ],
+    "workflow_bindings": [
+      "algorithm_error_budgeting",
+      "numeric_execution_batch_dispatch",
+      "result_interpretation_error_review"
+    ],
+    "integration_targets": [
+      "project_space",
+      "data_catalog",
+      "report_system"
+    ],
+    "scheduler_route": "hala://project/numeric/multiprecision/batch-dispatch",
+    "data_catalog_route": "hala://data/numeric/multiprecision/project-package",
+    "public_sample_ids": [
+      "enterprise_batch_precision_promotion",
+      "interactive_precision_review"
+    ]
+  },
+  "report_archive": {
+    "archive_id": "report_archive.multiprecision_foundation",
+    "report_system_route": "hala://report/numeric/multiprecision/foundation-archive",
+    "archived_formal_objects": [
+      "multiprecision_session_summary",
+      "precision_switch_trace_archive",
+      "promotion_strategy_card_record",
+      "trusted_result_archive"
+    ],
+    "trusted_result_archive_id": "archive.numeric.multiprecision.trusted-pi",
+    "switch_trace_archive_id": "trace.numeric.multiprecision.foundation",
+    "acceptance_gate_ids": [
+      "dd_native_surface_gate",
+      "session_trace_envelope_gate",
+      "trusted_archive_diagnostics_gate"
+    ],
+    "summary": "freeze the project-space replay, data-catalog trace, trusted-result evidence, and acceptance report into a report-ready archive for Topic 03"
+  },
+  "workspace_entry": {
+    "entry_id": "workspace_entry.numeric_multiprecision_foundation",
+    "integration_targets": [
+      "project_space",
+      "data_catalog",
+      "report_system"
+    ],
+    "formal_object_entry_routes": {
+      "project_space": {
+        "multiprecision_session_summary": "hala://project/numeric/multiprecision/multiprecision_session_summary",
+        "precision_switch_trace_archive": "hala://project/numeric/multiprecision/precision_switch_trace_archive",
+        "promotion_strategy_card_record": "hala://project/numeric/multiprecision/promotion_strategy_card_record",
+        "trusted_result_archive": "hala://project/numeric/multiprecision/trusted_result_archive"
+      },
+      "data_catalog": {
+        "multiprecision_session_summary": "hala://data/numeric/multiprecision/multiprecision_session_summary",
+        "precision_switch_trace_archive": "hala://data/numeric/multiprecision/precision_switch_trace_archive",
+        "promotion_strategy_card_record": "hala://data/numeric/multiprecision/promotion_strategy_card_record",
+        "trusted_result_archive": "hala://data/numeric/multiprecision/trusted_result_archive"
+      },
+      "report_system": {
+        "multiprecision_session_summary": "hala://report/numeric/multiprecision/multiprecision_session_summary",
+        "precision_switch_trace_archive": "hala://report/numeric/multiprecision/precision_switch_trace_archive",
+        "promotion_strategy_card_record": "hala://report/numeric/multiprecision/promotion_strategy_card_record",
+        "trusted_result_archive": "hala://report/numeric/multiprecision/trusted_result_archive"
+      }
+    },
+    "route_contracts": [
+      {
+        "route_id": "multiprecision_project_space_contract",
+        "target_surface": "project_space",
+        "required_objects": [
+          "multiprecision_session_summary",
+          "precision_switch_trace_archive",
+          "promotion_strategy_card_record",
+          "trusted_result_archive"
+        ],
+        "asset_bundle": "project_package.multiprecision_foundation",
+        "summary": "project space must persist the session summary, switch trace, promotion card, and trusted archive as versioned engineering nodes"
+      },
+      {
+        "route_id": "multiprecision_data_catalog_contract",
+        "target_surface": "data_catalog",
+        "required_objects": [
+          "multiprecision_session_summary",
+          "precision_switch_trace_archive",
+          "promotion_strategy_card_record",
+          "trusted_result_archive"
+        ],
+        "asset_bundle": "project_package.multiprecision_foundation",
+        "summary": "data catalog must index precision-switch provenance, promotion triggers, and trusted-result evidence for replay and audit queries"
+      },
+      {
+        "route_id": "multiprecision_report_system_contract",
+        "target_surface": "report_system",
+        "required_objects": [
+          "precision_switch_trace_archive",
+          "trusted_result_archive"
+        ],
+        "asset_bundle": "report_archive.multiprecision_foundation",
+        "summary": "report system must consume trace and trusted-result carriers together so review reports keep promotion reasons aligned with final evidence"
+      }
+    ],
+    "template_assets": [
+      "multiprecision_enterprise_batch_template",
+      "multiprecision_interactive_review_template"
+    ],
+    "public_sample_packages": [
+      "multiprecision_public_samples"
+    ],
+    "project_package_ids": [
+      "project_package.multiprecision_foundation"
+    ],
+    "report_archive_ids": [
+      "report_archive.multiprecision_foundation"
+    ],
+    "public_sample_ids": [
+      "enterprise_batch_precision_promotion",
+      "interactive_precision_review"
+    ]
+  },
+  "public_samples": [
+    {
+      "sample_id": "enterprise_batch_precision_promotion",
+      "user_role": "性能工程师",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "promote a batch execution from f64 through dd/qd/arb only when the promotion card and session trace justify the extra cost",
+      "frozen_objects": [
+        "multiprecision_session_summary",
+        "precision_switch_trace_archive",
+        "promotion_strategy_card_record",
+        "trusted_result_archive"
+      ],
+      "expected_precision_path": [
+        "f64",
+        "dd",
+        "qd",
+        "arb"
+      ],
+      "project_package_id": "project_package.multiprecision_foundation",
+      "report_archive_id": "report_archive.multiprecision_foundation"
+    },
+    {
+      "sample_id": "interactive_precision_review",
+      "user_role": "平台架构师",
+      "workflow": "result_interpretation_error_review",
+      "summary": "inspect the trusted-result archive and the replayable precision-switch trace while tuning the promotion strategy card for a sensitive workflow",
+      "frozen_objects": [
+        "multiprecision_session_summary",
+        "precision_switch_trace_archive",
+        "promotion_strategy_card_record",
+        "trusted_result_archive"
+      ],
+      "expected_precision_path": [
+        "f64",
+        "dd",
+        "f64"
+      ],
+      "project_package_id": "project_package.multiprecision_foundation",
+      "report_archive_id": "report_archive.multiprecision_foundation"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "dd_native_surface_gate",
+      "dimension": "performance_ceiling",
+      "threshold": {
+        "dd_core_ready": true,
+        "dd_advanced_ready": true,
+        "max_pi_abs_error": 1e-15
+      },
+      "summary": "foundation_freeze requires the native double-double surface and advanced transcendental exports to remain available on the default path"
+    },
+    {
+      "gate_id": "session_trace_envelope_gate",
+      "dimension": "memory_envelope",
+      "threshold": {
+        "max_trace_entries": 6,
+        "operation_trace_ratio": "1:1",
+        "final_precision": "f64"
+      },
+      "summary": "session summaries and trace archives must stay bounded, replay-ready, and capable of returning to the base precision tier"
+    },
+    {
+      "gate_id": "trusted_archive_diagnostics_gate",
+      "dimension": "error_diagnostics",
+      "threshold": {
+        "verified": true,
+        "min_reliable_digits": 31,
+        "required_trace_reasons": [
+          "loss_of_digits",
+          "ill_conditioned",
+          "catastrophic",
+          "stabilized",
+          "restored",
+          "at_floor"
+        ]
+      },
+      "summary": "trusted results, promotion reasons, and replay metadata must stay auditable as formal diagnostic carriers"
+    }
+  ],
+  "acceptance_report": {
+    "passed": true,
+    "performance_pass": true,
+    "memory_pass": true,
+    "diagnostics_pass": true,
+    "gate_results": [
+      {
+        "gate_id": "dd_native_surface_gate",
+        "dimension": "performance_ceiling",
+        "passed": true,
+        "measured": {
+          "dd_core_ready": true,
+          "dd_advanced_ready": true,
+          "pi_abs_error": 0.0
+        },
+        "threshold": {
+          "dd_core_ready": true,
+          "dd_advanced_ready": true,
+          "max_pi_abs_error": 1e-15
+        },
+        "summary": "foundation_freeze requires the native double-double surface and advanced transcendental exports to remain available on the default path"
+      },
+      {
+        "gate_id": "session_trace_envelope_gate",
+        "dimension": "memory_envelope",
+        "passed": true,
+        "measured": {
+          "trace_count": 6,
+          "operation_count": 6,
+          "final_precision": "f64"
+        },
+        "threshold": {
+          "max_trace_entries": 6,
+          "operation_trace_ratio": "1:1",
+          "final_precision": "f64"
+        },
+        "summary": "session summaries and trace archives must stay bounded, replay-ready, and capable of returning to the base precision tier"
+      },
+      {
+        "gate_id": "trusted_archive_diagnostics_gate",
+        "dimension": "error_diagnostics",
+        "passed": true,
+        "measured": {
+          "trusted_verified": true,
+          "trusted_digits": 31,
+          "trace_reasons": [
+            "loss_of_digits",
+            "ill_conditioned",
+            "catastrophic",
+            "stabilized",
+            "restored",
+            "at_floor"
+          ]
+        },
+        "threshold": {
+          "verified": true,
+          "min_reliable_digits": 31,
+          "required_trace_reasons": [
+            "loss_of_digits",
+            "ill_conditioned",
+            "catastrophic",
+            "stabilized",
+            "restored",
+            "at_floor"
+          ]
+        },
+        "summary": "trusted results, promotion reasons, and replay metadata must stay auditable as formal diagnostic carriers"
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_MULTIPRECISION_FOUNDATION_FROZEN",
+        "severity": "info",
+        "message": "multiprecision foundation packet freezes session, trace, strategy-card, and trusted-archive carriers for Topic 03",
+        "context": {
+          "formal_objects": 4,
+          "workflows": 3,
+          "integration_targets": 3
+        }
+      }
+    ]
+  },
+  "asset_paths": [
+    "rsrc/hala-numeric/assets/multiprecision_foundation_freeze.json",
+    "rsrc/hala-numeric/packages/multiprecision_result_object_pack.json",
+    "rsrc/hala-numeric/packages/multiprecision_project_engineering_package.json",
+    "rsrc/hala-numeric/documentation/multiprecision_foundation_contract.json",
+    "rsrc/hala-numeric/templates/multiprecision_workflow_templates.json",
+    "rsrc/hala-numeric/public_samples/multiprecision_public_samples.json",
+    "rsrc/hala-numeric/workspace_entry/multiprecision_workspace_entry.json",
+    "rsrc/hala-numeric/acceptance_reports/multiprecision_foundation_freeze_regression.json",
+    "rsrc/hala-numeric/reports/multiprecision_report_archive.json"
+  ],
+  "surface_packet": {
+    "surface": "numeric_multiprecision",
+    "selected_backend": "c_ctypes",
+    "fallback_backend": "python",
+    "native_library_loaded": true,
+    "available_backends": {
+      "c_ctypes": true,
+      "c_pybind": true,
+      "rust": false,
+      "zig": false
+    },
+    "operations": [
+      "double_double",
+      "precision_promotion",
+      "trusted_archive"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_NUMERIC_MULTIPRECISION_CTYPES_ACTIVE",
+        "severity": "info",
+        "message": "numeric_multiprecision surface is dispatching through the ctypes native bridge",
+        "context": {
+          "backend": "c_ctypes"
+        }
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_NUMERIC_MULTIPRECISION_CTYPES_ACTIVE",
+      "severity": "info",
+      "message": "numeric_multiprecision surface is dispatching through the ctypes native bridge",
+      "context": {
+        "backend": "c_ctypes"
+      }
+    },
+    {
+      "code": "HALA_MULTIPRECISION_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "multiprecision foundation packet freezes session, trace, strategy-card, and trusted-archive carriers for Topic 03",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3,
+        "integration_targets": 3
+      }
+    }
+  ]
+}

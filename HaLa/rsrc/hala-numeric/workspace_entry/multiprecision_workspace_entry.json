@@ -1,0 +1,81 @@
+{
+  "entry_id": "workspace_entry.numeric_multiprecision_foundation",
+  "integration_targets": [
+    "project_space",
+    "data_catalog",
+    "report_system"
+  ],
+  "formal_object_entry_routes": {
+    "project_space": {
+      "multiprecision_session_summary": "hala://project/numeric/multiprecision/multiprecision_session_summary",
+      "precision_switch_trace_archive": "hala://project/numeric/multiprecision/precision_switch_trace_archive",
+      "promotion_strategy_card_record": "hala://project/numeric/multiprecision/promotion_strategy_card_record",
+      "trusted_result_archive": "hala://project/numeric/multiprecision/trusted_result_archive"
+    },
+    "data_catalog": {
+      "multiprecision_session_summary": "hala://data/numeric/multiprecision/multiprecision_session_summary",
+      "precision_switch_trace_archive": "hala://data/numeric/multiprecision/precision_switch_trace_archive",
+      "promotion_strategy_card_record": "hala://data/numeric/multiprecision/promotion_strategy_card_record",
+      "trusted_result_archive": "hala://data/numeric/multiprecision/trusted_result_archive"
+    },
+    "report_system": {
+      "multiprecision_session_summary": "hala://report/numeric/multiprecision/multiprecision_session_summary",
+      "precision_switch_trace_archive": "hala://report/numeric/multiprecision/precision_switch_trace_archive",
+      "promotion_strategy_card_record": "hala://report/numeric/multiprecision/promotion_strategy_card_record",
+      "trusted_result_archive": "hala://report/numeric/multiprecision/trusted_result_archive"
+    }
+  },
+  "route_contracts": [
+    {
+      "route_id": "multiprecision_project_space_contract",
+      "target_surface": "project_space",
+      "required_objects": [
+        "multiprecision_session_summary",
+        "precision_switch_trace_archive",
+        "promotion_strategy_card_record",
+        "trusted_result_archive"
+      ],
+      "asset_bundle": "project_package.multiprecision_foundation",
+      "summary": "project space must persist the session summary, switch trace, promotion card, and trusted archive as versioned engineering nodes"
+    },
+    {
+      "route_id": "multiprecision_data_catalog_contract",
+      "target_surface": "data_catalog",
+      "required_objects": [
+        "multiprecision_session_summary",
+        "precision_switch_trace_archive",
+        "promotion_strategy_card_record",
+        "trusted_result_archive"
+      ],
+      "asset_bundle": "project_package.multiprecision_foundation",
+      "summary": "data catalog must index precision-switch provenance, promotion triggers, and trusted-result evidence for replay and audit queries"
+    },
+    {
+      "route_id": "multiprecision_report_system_contract",
+      "target_surface": "report_system",
+      "required_objects": [
+        "precision_switch_trace_archive",
+        "trusted_result_archive"
+      ],
+      "asset_bundle": "report_archive.multiprecision_foundation",
+      "summary": "report system must consume trace and trusted-result carriers together so review reports keep promotion reasons aligned with final evidence"
+    }
+  ],
+  "template_assets": [
+    "multiprecision_enterprise_batch_template",
+    "multiprecision_interactive_review_template"
+  ],
+  "public_sample_packages": [
+    "multiprecision_public_samples"
+  ],
+  "project_package_ids": [
+    "project_package.multiprecision_foundation"
+  ],
+  "report_archive_ids": [
+    "report_archive.multiprecision_foundation"
+  ],
+  "public_sample_ids": [
+    "enterprise_batch_precision_promotion",
+    "interactive_precision_review"
+  ]
+}

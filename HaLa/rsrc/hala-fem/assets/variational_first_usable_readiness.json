@@ -1,0 +1,203 @@
+{
+  "acceptance_all_passed": true,
+  "blocking_bridge_count": 0,
+  "blocking_bridge_ids": [],
+  "blocking_reason_count": 0,
+  "blocking_reasons": [],
+  "bridge_free_public_workflow_count": 2,
+  "current_stage": "foundation_freeze",
+  "deliverable_count": 10,
+  "diagnostics": [
+    {
+      "code": "HALA_FEM_CTYPES_ACTIVE",
+      "context": {
+        "backend": "c_ctypes"
+      },
+      "message": "fem surface is dispatching through the ctypes native bridge",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_SHARED_DIAGNOSTIC_TAGS",
+      "context": {
+        "runtime_alignment": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ]
+      },
+      "message": "fem variational foundation reuses the shared runtime diagnostic model",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_EXTERNAL_BRIDGE_VALIDATION_ONLY",
+      "context": {
+        "ansys_mechanical_scope": "capability_threshold_only",
+        "comsol_bridge_scope": "acceptance_and_migration_reference_only",
+        "fenics_bridge_exit_condition": "all_public_workflows_run_through_hala_fem_foundation_objects_and_native_or_python_reference_paths",
+        "fenics_bridge_replacement_plan": "replace_with_self_developed_weak_form_entry_before_first_usable_stage",
+        "fenics_bridge_scope": "internal_validation_only",
+        "fenicsx_scope": "template_and_result_interpretation_reference_only"
+      },
+      "message": "external FEM bridges remain validation-only until the self-developed foundation objects own the public workflow",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_SHARED_REUSE_POINTS_FROZEN",
+      "context": {
+        "foundation_assets": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ],
+        "reuse_ids": [
+          "shared_runtime_error_model",
+          "shared_runtime_diagnostic_tags",
+          "shared_memory_object_pool",
+          "shared_tensor_sparse_container",
+          "shared_numeric_special_function_core"
+        ]
+      },
+      "message": "foundation freeze formalizes shared runtime, memory, container, and numeric reuse points for the FEM variational surface",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_FOUNDATION_FROZEN",
+      "context": {
+        "acceptance_cases": [
+          "acceptance_case.fem_variational_teaching_example",
+          "acceptance_case.fem_variational_research_patch_test"
+        ],
+        "capability_contracts": [
+          "formal_weak_form_object",
+          "formal_variational_formulation_archive",
+          "formal_constraint_record",
+          "formal_interpretation_report",
+          "formal_variational_task_sheet",
+          "formal_asset_pack_contracts",
+          "foundation_acceptance_report",
+          "foundation_stage_deliverables",
+          "formal_variational_workspace_entry",
+          "workflow_pde_modeling_and_weak_boundary_confirmation",
+          "workflow_geometry_mesh_and_material_asset_loading",
+          "workflow_discretization_strategy_and_solver_configuration",
+          "public_teaching_example_template",
+          "public_research_reproduction_template",
+          "stable_json_asset_import_export",
+          "comsol_workflow_migration_reference",
+          "ansys_mechanical_capability_threshold",
+          "fenicsx_result_interpretation_threshold",
+          "avx2_element_integration_batch_evaluation",
+          "avx512_assembly_and_sparse_solver_evaluation",
+          "cuda_element_integration_and_postprocess_evaluation",
+          "external_bridge_exit_plan"
+        ],
+        "formal_asset_packs": [
+          "pde_fem_result_object_pack",
+          "assembly_and_solver_cache_pack",
+          "multiphysics_regression_sample_pack"
+        ],
+        "formal_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "foundation_documents": [
+          "diagnostic_contract.weak_form_variational_framework",
+          "performance_baseline.weak_form_variational_framework",
+          "public_workflow_guide.weak_form_variational_framework",
+          "reference_workflow_guide.weak_form_variational_framework",
+          "hardware_promotion_plan.weak_form_variational_framework",
+          "external_bridge_exit_plan.weak_form_variational_framework"
+        ],
+        "shared_foundation_reuse_points": [
+          "shared_runtime_error_model",
+          "shared_runtime_diagnostic_tags",
+          "shared_memory_object_pool",
+          "shared_tensor_sparse_container",
+          "shared_numeric_special_function_core"
+        ],
+        "stage_deliverables": [
+          "foundation_function_contracts",
+          "foundation_performance_baseline",
+          "foundation_diagnostic_contracts",
+          "foundation_reference_documentation",
+          "foundation_task_sheet_bundle",
+          "foundation_template_assets",
+          "foundation_public_samples",
+          "foundation_acceptance_bundle",
+          "foundation_bridge_exit_checklist",
+          "foundation_workspace_entry"
+        ],
+        "task_sheet": [
+          "task.fem.weak_form.teaching.001",
+          "task.fem.mesh_research.001"
+        ]
+      },
+      "message": "weak-form and variational foundation packet freezes formal objects, asset packs, task sheets, acceptance cases, deliverables, and public samples",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_ACCEPTANCE_REPORT_FROZEN",
+      "context": {
+        "case_ids": [
+          "acceptance_case.fem_variational_teaching_example",
+          "acceptance_case.fem_variational_research_patch_test"
+        ],
+        "task_ids": [
+          "task.fem.weak_form.teaching.001",
+          "task.fem.mesh_research.001"
+        ]
+      },
+      "message": "foundation-freeze acceptance report aggregates public teaching and research FEM cases",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_TASK_TEACHING_PUBLIC",
+      "context": {
+        "task_id": "task.fem.weak_form.teaching.001"
+      },
+      "message": "teaching task is frozen as a public workflow entry for the application researcher role",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_TASK_RESEARCH_PUBLIC",
+      "context": {
+        "task_id": "task.fem.mesh_research.001"
+      },
+      "message": "research reproduction task is frozen as a public workflow entry for the algorithm engineer role",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_FEM_FIRST_USABLE_READY",
+      "context": {
+        "public_workflow_count": 2,
+        "ready_public_workflow_count": 2
+      },
+      "message": "FEM first-usable capability promotion is ready to exit the frozen stage",
+      "severity": "info"
+    }
+  ],
+  "formal_object_coverage_ratio": 1.0,
+  "foundation_ready": true,
+  "hardware_evaluation_lane_count": 4,
+  "integration_target_count": 3,
+  "internal_validation_capability_count": 7,
+  "pending_promotion_capability_count": 0,
+  "pending_promotion_capability_ids": [],
+  "public_acceptance_case_pass_ratio": 1.0,
+  "public_capability_count": 15,
+  "public_workflow_count": 2,
+  "ready_public_workflow_count": 2,
+  "reference_profile_count": 3,
+  "report_id": "fem_first_usable_readiness_report",
+  "status": "ready",
+  "target_stage": "first_usable_capability",
+  "target_stage_focus": "replace_with_self_developed_weak_form_entry_before_first_usable_stage",
+  "version_tag": "hala.fem.variational.v1",
+  "workflow_coverage_ratio": 1.0
+}

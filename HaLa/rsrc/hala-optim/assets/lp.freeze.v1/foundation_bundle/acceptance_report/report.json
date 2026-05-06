@@ -1,0 +1,119 @@
+{
+  "asset_path": "foundation_bundle/acceptance_report",
+  "case_ids": [
+    "lp_teaching_sample",
+    "lp_dense_regression_sample",
+    "lp_sparse_load_regression_sample",
+    "lp_factory_mix_regression_sample"
+  ],
+  "diagnostics": [],
+  "failed_case_ids": [],
+  "formal_object_coverage_ratio": 1.0,
+  "gate_results": [
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "foundation_bundle/foundation_packet",
+        "foundation_bundle/asset_catalog"
+      ],
+      "gate_id": "lp_functional_completeness_gate",
+      "metric_id": "formal_object_coverage_ratio",
+      "observed_value": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "foundation_bundle/formal_objects",
+        "foundation_bundle/workflow_contracts"
+      ],
+      "gate_id": "lp_workflow_contract_gate",
+      "metric_id": "workflow_coverage_ratio",
+      "observed_value": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "foundation_bundle/workflow_contracts",
+        "optimization_result_object_pack/result_object_bundle",
+        "model_and_solve_log_cache_bundle/solve_log_cache_bundle"
+      ],
+      "gate_id": "lp_workflow_output_gate",
+      "metric_id": "workflow_output_coverage_ratio",
+      "observed_value": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "foundation_bundle/workspace_routes",
+        "desktop_shell.workspace/lp_foundation_workspace_entry"
+      ],
+      "gate_id": "lp_workspace_route_gate",
+      "metric_id": "workspace_route_coverage_ratio",
+      "observed_value": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": "<=",
+      "dimension": "numerical_stability",
+      "evidence_assets": [
+        "optimization_result_object_pack/optimality_report",
+        "industrial_case_and_regression_sample_bundle"
+      ],
+      "gate_id": "lp_numerical_stability_gate",
+      "metric_id": "max_primal_violation",
+      "observed_value": 0.0,
+      "passed": true,
+      "threshold": 1e-07,
+      "unit": "residual"
+    },
+    {
+      "comparator": "<=",
+      "dimension": "performance_ceiling",
+      "evidence_assets": [
+        "model_and_solve_log_cache_bundle/solve_log_cache_bundle",
+        "industrial_case_and_regression_sample_bundle"
+      ],
+      "gate_id": "lp_performance_ceiling_gate",
+      "metric_id": "max_iterations",
+      "observed_value": 1.0,
+      "passed": true,
+      "threshold": 2000.0,
+      "unit": "iterations"
+    }
+  ],
+  "max_iterations": 1,
+  "max_objective_error": 0.0,
+  "max_primal_violation": 0.0,
+  "max_runtime_sec": 0.0,
+  "max_solution_error": 0.0,
+  "packet": "P1-LP-001",
+  "passed": true,
+  "passed_case_ids": [
+    "lp_teaching_sample",
+    "lp_dense_regression_sample",
+    "lp_sparse_load_regression_sample",
+    "lp_factory_mix_regression_sample"
+  ],
+  "report_id": "acceptance_report.lp.foundation",
+  "schema_version": "lp.freeze.v1",
+  "stage": "foundation_frozen",
+  "version_tag": "hala.optim.lp.freeze.v1",
+  "workflow_coverage_ratio": 1.0,
+  "workflow_output_coverage_ratio": 1.0,
+  "workspace_route_coverage_ratio": 1.0
+}

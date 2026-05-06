@@ -1,0 +1,10 @@
+[package]
+name = "hala-geometry"
+version = "0.1.0"
+edition = "2021"
+description = "Convex hull, triangulation, Voronoi, computational geometry"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+ndarray = { workspace = true }
+thiserror = { workspace = true }

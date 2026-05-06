@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "maintainability_pass": true,
+  "functionality_pass": true,
+  "numerical_stability_pass": true,
+  "gate_results": [
+    {
+      "gate_id": "units_version_contract_gate",
+      "dimension": "version_maintainability",
+      "passed": true,
+      "measured": {
+        "registry_symbols": [
+          "m",
+          "km",
+          "s",
+          "K",
+          "degC",
+          "eV",
+          "J",
+          "N"
+        ],
+        "context": "mesh_spacing",
+        "reason": "dimension_mismatch"
+      },
+      "threshold": {
+        "required_symbols": [
+          "m",
+          "km",
+          "s",
+          "K",
+          "degC",
+          "eV",
+          "J",
+          "N"
+        ],
+        "context": "mesh_spacing",
+        "reason": "dimension_mismatch"
+      },
+      "summary": "foundation_freeze requires canonical unit symbols, context wording, and mismatch reasons to stay stable across the public surface"
+    },
+    {
+      "gate_id": "units_functionality_gate",
+      "dimension": "functional_completeness",
+      "passed": true,
+      "measured": {
+        "distance_accepts_km": true,
+        "required_formal_objects": 4,
+        "asset_count": 8,
+        "record_compatible": true,
+        "record_used_auto_conversion": true
+      },
+      "threshold": {
+        "distance_accepts_km": true,
+        "required_formal_objects": 4,
+        "asset_count": 8
+      },
+      "summary": "foundation_freeze requires the registry, constraint cards, conversion records, and violation evidence to stay loadable and routable"
+    },
+    {
+      "gate_id": "units_numerical_stability_gate",
+      "dimension": "numerical_stability",
+      "passed": true,
+      "measured": {
+        "km_to_m": 1250.0,
+        "c_to_k": 298.15,
+        "ev_to_j": 1.602176634e-19
+      },
+      "threshold": {
+        "km_to_m": 1250.0,
+        "c_to_k": 298.15,
+        "ev_to_j": 1.602176634e-19,
+        "abs_tol": 1e-12,
+        "ev_abs_tol": 1e-30
+      },
+      "summary": "foundation_freeze requires scale and offset conversions to remain numerically stable for the frozen reference cases"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_UNITS_REGISTRY_READY",
+      "severity": "info",
+      "message": "units foundation runtime probe resolved the required registry symbols",
+      "context": {
+        "symbols": [
+          "m",
+          "km",
+          "s",
+          "K",
+          "degC",
+          "eV",
+          "J",
+          "N"
+        ]
+      }
+    },
+    {
+      "code": "HALA_UNITS_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "units foundation packet freezes registry, constraint, conversion, and violation carriers for Topic 16",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3,
+        "integration_targets": 3
+      }
+    }
+  ]
+}

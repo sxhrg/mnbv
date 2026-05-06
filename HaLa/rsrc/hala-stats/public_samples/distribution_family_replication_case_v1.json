@@ -1,0 +1,59 @@
+{
+  "case_id": "distribution_family_replication_case_v1",
+  "sample_id": "distribution_family_replication_case_v1",
+  "title": "Distribution Family Replication Sample",
+  "workflow_stage": "foundation_freeze",
+  "workflow_role": "research_replication",
+  "scenario": "Deterministic heavy-tail sample for robust scale, normality diagnostics, and distribution comparison workflow checks.",
+  "outlier_method": "modified_zscore",
+  "public": true,
+  "expected_tags": [
+    "research_replication",
+    "heavy_tail",
+    "distribution_compare"
+  ],
+  "workflow_lanes": [
+    "statistical_object_modeling_and_experiment_boundary_confirmation",
+    "model_selection_and_inference_configuration"
+  ],
+  "thresholds": {
+    "numerical_stability_maximum_drift": 1e-06
+  },
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "public_samples/distribution_family_replication_case_v1.json",
+  "values": [
+    -5.8,
+    -4.2,
+    -3.6,
+    -2.9,
+    -2.4,
+    -2.1,
+    -1.8,
+    -1.5,
+    -1.1,
+    -0.9,
+    -0.7,
+    -0.4,
+    -0.2,
+    0.0,
+    0.1,
+    0.3,
+    0.5,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.7,
+    2.0,
+    2.4,
+    2.9,
+    3.3,
+    3.8,
+    4.5,
+    5.2,
+    6.1,
+    7.4,
+    8.8
+  ]
+}

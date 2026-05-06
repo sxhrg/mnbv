@@ -1,0 +1,180 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "metadata": {
+    "schema_version": 1,
+    "revision": 1,
+    "lineage_revision": 0,
+    "object_kind": "graph_object_warehouse",
+    "source_format": "edge_table",
+    "directed": true,
+    "dynamic_graph": false,
+    "multi_attribute": true,
+    "object_id": "graph-warehouse-knowledge-v1",
+    "project_id": "hala-graph",
+    "workspace_id": "graph-freeze",
+    "object_name": "knowledge_graph_warehouse",
+    "stage": "base_freeze",
+    "scenario": "knowledge_entity_relations",
+    "created_at": "2026-03-22",
+    "updated_at": "2026-03-22",
+    "producer": "hala_graph.foundation"
+  },
+  "workspace_object_kind": "graph_object_warehouse",
+  "formal_asset_path": "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+  "compare_group": "knowledge_entity_relations",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "acceptance_case_ids": [
+    "knowledge_graph_warehouse_freeze_sample"
+  ],
+  "exportable_formats": [
+    "graphml",
+    "gexf",
+    "csr_binary",
+    "csc_binary",
+    "node_table",
+    "edge_table"
+  ],
+  "node_fields": [
+    {
+      "name": "label",
+      "kind": "text_utf8",
+      "unit": "",
+      "encoding": "utf-8",
+      "precision": "text"
+    },
+    {
+      "name": "entity_type",
+      "kind": "text_utf8",
+      "unit": "",
+      "encoding": "utf-8",
+      "precision": "text"
+    },
+    {
+      "name": "importance",
+      "kind": "float64",
+      "unit": "score",
+      "encoding": "ieee754",
+      "precision": "f64"
+    }
+  ],
+  "edge_fields": [
+    {
+      "name": "relation",
+      "kind": "text_utf8",
+      "unit": "",
+      "encoding": "utf-8",
+      "precision": "text"
+    },
+    {
+      "name": "confidence",
+      "kind": "float64",
+      "unit": "ratio",
+      "encoding": "ieee754",
+      "precision": "f64"
+    },
+    {
+      "name": "strength",
+      "kind": "float64",
+      "unit": "score",
+      "encoding": "ieee754",
+      "precision": "f64"
+    }
+  ],
+  "nodes": [
+    { "node_id": 0, "active": true, "attributes": { "label": "HaLa", "entity_type": "project", "importance": 1.0 } },
+    { "node_id": 1, "active": true, "attributes": { "label": "Storage", "entity_type": "asset", "importance": 0.88 } },
+    { "node_id": 2, "active": true, "attributes": { "label": "Compression", "entity_type": "asset", "importance": 0.93 } },
+    { "node_id": 3, "active": true, "attributes": { "label": "Replay", "entity_type": "workflow", "importance": 0.86 } },
+    { "node_id": 4, "active": true, "attributes": { "label": "PathTask", "entity_type": "workflow", "importance": 0.91 } },
+    { "node_id": 5, "active": true, "attributes": { "label": "CommunityReport", "entity_type": "report", "importance": 0.84 } }
+  ],
+  "edges": [
+    {
+      "src": 0,
+      "dst": 1,
+      "weight": 1.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "relation": "owns", "confidence": 0.97, "strength": 1.0 }
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "weight": 1.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "relation": "owns", "confidence": 0.98, "strength": 1.0 }
+    },
+    {
+      "src": 2,
+      "dst": 3,
+      "weight": 1.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "relation": "feeds", "confidence": 0.92, "strength": 1.0 }
+    },
+    {
+      "src": 3,
+      "dst": 4,
+      "weight": 1.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "relation": "produces", "confidence": 0.95, "strength": 1.0 }
+    },
+    {
+      "src": 2,
+      "dst": 4,
+      "weight": 1.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "relation": "supports", "confidence": 0.89, "strength": 1.0 }
+    },
+    {
+      "src": 1,
+      "dst": 5,
+      "weight": 1.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "relation": "archives", "confidence": 0.90, "strength": 1.0 }
+    },
+    {
+      "src": 4,
+      "dst": 5,
+      "weight": 1.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "relation": "emits", "confidence": 0.94, "strength": 1.0 }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_WAREHOUSE_FROZEN",
+      "severity": "info",
+      "message": "knowledge graph warehouse is frozen as a formal project asset",
+      "context": {
+        "object_id": "graph-warehouse-knowledge-v1",
+        "active_edge_count": 7
+      }
+    }
+  ],
+  "version_trace": [
+    {
+      "step_index": 0,
+      "stage": "warehouse_frozen",
+      "input_object_id": "",
+      "output_object_id": "graph-warehouse-knowledge-v1",
+      "note": "knowledge graph sample frozen as warehouse asset"
+    }
+  ]
+}

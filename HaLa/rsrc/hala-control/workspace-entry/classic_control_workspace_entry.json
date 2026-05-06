@@ -1,0 +1,473 @@
+{
+  "entry_id": "workspace_entry.classic_control_foundation",
+  "workspace_entry_id": "workspace_entry.classic_control_foundation",
+  "asset_path": "rsrc/hala-control/workspace-entry/classic_control_workspace_entry.json",
+  "foundation_packet_asset": "rsrc/hala-control/assets/classic_control_foundation_freeze.json",
+  "diagnostic_contract_asset": "rsrc/hala-control/assets/classic_control_diagnostic_contract.json",
+  "acceptance_profile_asset": "rsrc/hala-control/assets/classic_control_default_acceptance.json",
+  "performance_profile_asset": "rsrc/hala-control/assets/classic_control_performance_profile.json",
+  "integration_targets": [
+    "desktop_workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "route_count": 3,
+  "public_sample_count": 4,
+  "route_contracts": [
+    {
+      "route_id": "control.classic.desktop_workspace_entry",
+      "display_name": "Desktop Workspace Entry",
+      "target": "desktop_workspace",
+      "package_kinds": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "project_space_family": "hala_control",
+      "scheduler_lane": "hala.control.classic.foundation",
+      "public": true
+    },
+    {
+      "route_id": "control.classic.task_scheduler_entry",
+      "display_name": "Task Scheduler Entry",
+      "target": "task_scheduler",
+      "package_kinds": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "project_space_family": "hala_control",
+      "scheduler_lane": "hala.control.classic.foundation",
+      "public": true
+    },
+    {
+      "route_id": "control.classic.project_space_entry",
+      "display_name": "Project Space Entry",
+      "target": "project_space",
+      "package_kinds": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "project_space_family": "hala_control",
+      "scheduler_lane": "hala.control.classic.foundation",
+      "public": true
+    }
+  ],
+  "routes": [
+    {
+      "route_id": "control.classic.desktop_workspace_entry",
+      "display_name": "Desktop Workspace Entry",
+      "target": "desktop_workspace",
+      "package_kinds": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "project_space_family": "hala_control",
+      "scheduler_lane": "hala.control.classic.foundation",
+      "public": true
+    },
+    {
+      "route_id": "control.classic.task_scheduler_entry",
+      "display_name": "Task Scheduler Entry",
+      "target": "task_scheduler",
+      "package_kinds": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "project_space_family": "hala_control",
+      "scheduler_lane": "hala.control.classic.foundation",
+      "public": true
+    },
+    {
+      "route_id": "control.classic.project_space_entry",
+      "display_name": "Project Space Entry",
+      "target": "project_space",
+      "package_kinds": [
+        "control_identification_result_object_package",
+        "tuning_closed_loop_cache_package",
+        "bench_regression_sample_package"
+      ],
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "commitment": "public_freeze",
+      "project_space_family": "hala_control",
+      "scheduler_lane": "hala.control.classic.foundation",
+      "public": true
+    }
+  ],
+  "public_sample_packages": [
+    {
+      "sample_id": "classic_control_teaching_case_v1",
+      "title": "Classroom Servo Teaching Example",
+      "description": "Second-order servo teaching sample covering boundary confirmation, frequency-response interpretation, and stability-margin readout.",
+      "workflow_role": "teaching",
+      "package_kind": "bench_regression_sample_package",
+      "asset_path": "rsrc/hala-control/assets/classic_control_teaching_case_package.json",
+      "template_id": "classic_control_teaching_template",
+      "scenario": "classic_control_teaching_example",
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "sample_id": "classic_control_frequency_research_case_v1",
+      "title": "Frequency Toolchain Research Reproduction",
+      "description": "Nonminimum-phase research reproduction sample used to validate frequency-span selection, margin interpretation, and report reproducibility.",
+      "workflow_role": "research_reproduction",
+      "package_kind": "bench_regression_sample_package",
+      "asset_path": "rsrc/hala-control/assets/classic_control_frequency_research_case_package.json",
+      "template_id": "classic_control_frequency_research_template",
+      "scenario": "frequency_toolchain_research_reproduction",
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "sample_id": "classic_control_result_object_case_v1",
+      "title": "Formal Result Object Package Freeze Case",
+      "description": "Foundation-freeze result-object package used to lock modeling and identification handoff semantics on the formal package path.",
+      "workflow_role": "model_boundary_freeze",
+      "package_kind": "control_identification_result_object_package",
+      "asset_path": "rsrc/hala-control/assets/classic_control_result_object_case_package.json",
+      "template_id": "classic_control_teaching_template",
+      "scenario": "formal_result_object_path_freeze",
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "sample_id": "classic_control_tuning_cache_case_v1",
+      "title": "Controller Tuning Cache Example",
+      "description": "Closed-loop tuning cache sample covering controller selection, parameter freeze, and closed-loop snapshot reuse on the formal package path.",
+      "workflow_role": "tuning_configuration",
+      "package_kind": "tuning_closed_loop_cache_package",
+      "asset_path": "rsrc/hala-control/assets/classic_control_tuning_cache_case_package.json",
+      "template_id": "classic_control_teaching_template",
+      "scenario": "controller_selection_tuning_configuration",
+      "required_objects": [
+        "control_object",
+        "stability_margin_archive",
+        "frequency_response_record",
+        "explanation_report"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "acceptance_evaluation": {
+    "public_only": true,
+    "passed": true,
+    "case_report_count": 4,
+    "failing_gate_ids": [],
+    "metrics": {
+      "minimum_functional_completeness": 1.0,
+      "minimum_numeric_stability": 1.0,
+      "maximum_build_time_ms": 7.21489999887126,
+      "workflow_coverage_ratio": 1.0,
+      "package_kind_coverage_ratio": 1.0,
+      "frozen_sample_reproducibility_ratio": 1.0,
+      "frozen_asset_ready_ratio": 1.0,
+      "public_case_pass_ratio": 1.0,
+      "diagnostic_contract_ratio": 1.0
+    }
+  },
+  "public_acceptance_surface_count": 4,
+  "public_acceptance_surfaces": [
+    {
+      "case_id": "classic_control_teaching_case_v1",
+      "title": "Classroom Servo Teaching Example",
+      "package_kind": "bench_regression_sample_package",
+      "package_id": "55b3731abcef3c3a",
+      "template_id": "classic_control_teaching_template",
+      "asset_path": "rsrc/hala-control/assets/classic_control_teaching_case_package.json",
+      "workspace_entry_id": "workspace_entry.classic_control_foundation",
+      "route_ids": [
+        "control.classic.desktop_workspace_entry",
+        "control.classic.task_scheduler_entry",
+        "control.classic.project_space_entry"
+      ],
+      "route_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "failing_gate_ids": [],
+      "passed": true,
+      "metrics": {
+        "functional_completeness": 1.0,
+        "numeric_stability": 1.0,
+        "build_time_ms": 7.21489999887126,
+        "workflow_coverage_ratio": 1.0,
+        "package_kind_match": 1.0,
+        "frozen_package_id_match": 1.0,
+        "diagnostic_contract_ratio": 1.0
+      }
+    },
+    {
+      "case_id": "classic_control_frequency_research_case_v1",
+      "title": "Frequency Toolchain Research Reproduction",
+      "package_kind": "bench_regression_sample_package",
+      "package_id": "d724d71f0f4d5686",
+      "template_id": "classic_control_frequency_research_template",
+      "asset_path": "rsrc/hala-control/assets/classic_control_frequency_research_case_package.json",
+      "workspace_entry_id": "workspace_entry.classic_control_foundation",
+      "route_ids": [
+        "control.classic.desktop_workspace_entry",
+        "control.classic.task_scheduler_entry",
+        "control.classic.project_space_entry"
+      ],
+      "route_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "failing_gate_ids": [],
+      "passed": true,
+      "metrics": {
+        "functional_completeness": 1.0,
+        "numeric_stability": 1.0,
+        "build_time_ms": 2.091999998810934,
+        "workflow_coverage_ratio": 1.0,
+        "package_kind_match": 1.0,
+        "frozen_package_id_match": 1.0,
+        "diagnostic_contract_ratio": 1.0
+      }
+    },
+    {
+      "case_id": "classic_control_result_object_case_v1",
+      "title": "Formal Result Object Package Freeze Case",
+      "package_kind": "control_identification_result_object_package",
+      "package_id": "e5da5ac95ab95965",
+      "template_id": "classic_control_teaching_template",
+      "asset_path": "rsrc/hala-control/assets/classic_control_result_object_case_package.json",
+      "workspace_entry_id": "workspace_entry.classic_control_foundation",
+      "route_ids": [
+        "control.classic.desktop_workspace_entry",
+        "control.classic.task_scheduler_entry",
+        "control.classic.project_space_entry"
+      ],
+      "route_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "failing_gate_ids": [],
+      "passed": true,
+      "metrics": {
+        "functional_completeness": 1.0,
+        "numeric_stability": 1.0,
+        "build_time_ms": 1.6952999999375606,
+        "workflow_coverage_ratio": 1.0,
+        "package_kind_match": 1.0,
+        "frozen_package_id_match": 1.0,
+        "diagnostic_contract_ratio": 1.0
+      }
+    },
+    {
+      "case_id": "classic_control_tuning_cache_case_v1",
+      "title": "Controller Tuning Cache Example",
+      "package_kind": "tuning_closed_loop_cache_package",
+      "package_id": "8de75556231782c7",
+      "template_id": "classic_control_teaching_template",
+      "asset_path": "rsrc/hala-control/assets/classic_control_tuning_cache_case_package.json",
+      "workspace_entry_id": "workspace_entry.classic_control_foundation",
+      "route_ids": [
+        "control.classic.desktop_workspace_entry",
+        "control.classic.task_scheduler_entry",
+        "control.classic.project_space_entry"
+      ],
+      "route_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "failing_gate_ids": [],
+      "passed": true,
+      "metrics": {
+        "functional_completeness": 1.0,
+        "numeric_stability": 1.0,
+        "build_time_ms": 1.6827999997985899,
+        "workflow_coverage_ratio": 1.0,
+        "package_kind_match": 1.0,
+        "frozen_package_id_match": 1.0,
+        "diagnostic_contract_ratio": 1.0
+      }
+    }
+  ],
+  "template_assets": [
+    {
+      "template_id": "classic_control_teaching_template",
+      "scenario": "classic_control_teaching_example",
+      "workflow_id": "control_object_model_boundary_confirm",
+      "asset_path": "rsrc/hala-control/assets/classic_control_teaching_template.json",
+      "commitment": "public_freeze",
+      "reference_profile": "matlab_control_system_toolbox_workflow_reference",
+      "builder": "make_teaching_example_package"
+    },
+    {
+      "template_id": "classic_control_frequency_research_template",
+      "scenario": "frequency_toolchain_research_reproduction",
+      "workflow_id": "object_loading_identification_data_prepare",
+      "asset_path": "rsrc/hala-control/assets/classic_control_frequency_research_template.json",
+      "commitment": "public_freeze",
+      "reference_profile": "simulink_control_design_threshold_reference",
+      "builder": "make_frequency_research_package"
+    }
+  ],
+  "ready": true,
+  "status": "ready",
+  "acceptance_gate_ids": [
+    "classic_control_functional_completeness_gate",
+    "classic_control_package_path_gate",
+    "classic_control_numeric_stability_gate",
+    "classic_control_performance_ceiling_gate"
+  ],
+  "acceptance_case_ids": [
+    "classic_control_teaching_case_v1",
+    "classic_control_frequency_research_case_v1",
+    "classic_control_result_object_case_v1",
+    "classic_control_tuning_cache_case_v1"
+  ],
+  "supported_package_kinds": [
+    "bench_regression_sample_package",
+    "control_identification_result_object_package",
+    "tuning_closed_loop_cache_package"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_CONTROL_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "classic control analysis freezes formal objects, acceptance gates, templates, and machine entry routes",
+      "context": {
+        "frozen_objects": [
+          "control_object",
+          "stability_margin_archive",
+          "frequency_response_record",
+          "explanation_report"
+        ],
+        "integration_targets": [
+          "desktop_workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      }
+    },
+    {
+      "code": "HALA_CONTROL_ACCEPTANCE_GATE_PASSED",
+      "severity": "info",
+      "message": "classic-control foundation acceptance gates and frozen sample reproducibility checks are satisfied",
+      "context": {
+        "gate_count": 4
+      }
+    },
+    {
+      "code": "HALA_CONTROL_WORKSPACE_ROUTE_READY",
+      "severity": "info",
+      "message": "classic control workspace route contract is ready for whole-machine integration",
+      "context": {
+        "route_id": "control.classic.desktop_workspace_entry",
+        "target": "desktop_workspace",
+        "passed": true
+      }
+    },
+    {
+      "code": "HALA_CONTROL_WORKSPACE_ROUTE_READY",
+      "severity": "info",
+      "message": "classic control workspace route contract is ready for whole-machine integration",
+      "context": {
+        "route_id": "control.classic.task_scheduler_entry",
+        "target": "task_scheduler",
+        "passed": true
+      }
+    },
+    {
+      "code": "HALA_CONTROL_WORKSPACE_ROUTE_READY",
+      "severity": "info",
+      "message": "classic control workspace route contract is ready for whole-machine integration",
+      "context": {
+        "route_id": "control.classic.project_space_entry",
+        "target": "project_space",
+        "passed": true
+      }
+    },
+    {
+      "code": "HALA_CONTROL_WORKSPACE_ENTRY_READY",
+      "severity": "info",
+      "message": "classic control foundation workspace entry is ready for unified desktop, scheduler, and project routes",
+      "context": {
+        "entry_id": "workspace_entry.classic_control_foundation",
+        "route_count": 3,
+        "public_sample_count": 4
+      }
+    }
+  ]
+}

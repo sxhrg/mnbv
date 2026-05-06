@@ -1,0 +1,152 @@
+{
+  "acceptance_gate": {
+    "functionality_floor": 0.85,
+    "gate_id": "foundation-freeze-gate",
+    "long_regression_window": 16,
+    "performance_floor": 0.7,
+    "requires_engineer_workflow": true,
+    "requires_researcher_workflow": true,
+    "stability_floor": 0.9
+  },
+  "acceptance_report": {
+    "diagnostics": [
+      {
+        "code": "HALA_SYMBOLIC_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "gate_id": "foundation-freeze-gate",
+          "sample_id": "parser-research-piecewise"
+        },
+        "message": "symbolic foundation acceptance gate passed",
+        "severity": "info"
+      }
+    ],
+    "failing_dimensions": [],
+    "functionality_pass": true,
+    "functionality_score": 1.0,
+    "passed": true,
+    "performance_pass": true,
+    "performance_score": 0.9857142857142857,
+    "stability_pass": true,
+    "stability_score": 1.0
+  },
+  "asset_path": "research_samples/lexer_parser_reproduction_sample.json",
+  "frozen_objects": [
+    "expression-object",
+    "node-tag-table",
+    "shared-subexpression-index",
+    "ir-version-descriptor"
+  ],
+  "literal_semantic_probes": [
+    {
+      "actual_child_count": 0,
+      "actual_root_tag": "TUPLE",
+      "expected_child_count": 0,
+      "expected_root_tag": "TUPLE",
+      "expression_text": "()",
+      "probe_id": "empty-tuple-literal",
+      "status": "ok",
+      "validation_issue_count": 0
+    },
+    {
+      "actual_child_count": 0,
+      "actual_root_tag": "LIST",
+      "expected_child_count": 0,
+      "expected_root_tag": "LIST",
+      "expression_text": "{}",
+      "probe_id": "empty-list-literal",
+      "status": "ok",
+      "validation_issue_count": 0
+    },
+    {
+      "actual_child_count": 0,
+      "actual_root_tag": "SEQUENCE",
+      "expected_child_count": 0,
+      "expected_root_tag": "SEQUENCE",
+      "expression_text": "[]",
+      "probe_id": "empty-sequence-literal",
+      "status": "ok",
+      "validation_issue_count": 0
+    }
+  ],
+  "primary_asset_pack": {
+    "asset_path": "packages/rule-and-rewrite-cache-package/rewrite_cache_template.json",
+    "commitment": "public_mainline",
+    "display_name": "Rule And Rewrite Cache Package",
+    "included_objects": [
+      "expression-object",
+      "node-tag-table",
+      "shared-subexpression-index",
+      "ir-version-descriptor"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "pack_id": "rule-and-rewrite-cache-package",
+    "schema_version": 1,
+    "version_tag": "hala.symbolic.foundation.v1",
+    "workflow_mask": [
+      "input-parsing-and-formula-asset-loading",
+      "rule-selection-and-derivation-strategy-configuration"
+    ]
+  },
+  "required_tag_names": [
+    "PIECEWISE",
+    "GE",
+    "LT",
+    "NEG",
+    "POW"
+  ],
+  "required_workflows": [
+    "input-parsing-and-formula-asset-loading"
+  ],
+  "rule_rewrite_cache_asset": "packages/rule-and-rewrite-cache-package/rewrite_cache_template.json",
+  "sample": {
+    "asset_path": "research_samples/lexer_parser_reproduction_sample.json",
+    "expected_interpretation": "the node-tag table should keep control-form arity and relation semantics interpretable for parser experiments",
+    "expression_text": "Piecewise((x^2, x >= 0), (-x, x < 0))",
+    "minimum_functionality_score": 0.85,
+    "minimum_node_count": 8,
+    "minimum_performance_score": 0.6,
+    "minimum_shared_subexpression_count": 0,
+    "minimum_stability_score": 0.9,
+    "required_workflows": [
+      "input-parsing-and-formula-asset-loading"
+    ],
+    "sample_id": "parser-research-piecewise",
+    "scenario_name": "lexer-parser-research-reproduction"
+  },
+  "template_assets": [
+    {
+      "asset_id": "lexer_parser_reproduction_sample",
+      "asset_path": "research_samples/lexer_parser_reproduction_sample.json",
+      "commitment": "public_mainline",
+      "display_name": "Lexer Parser Reproduction Sample",
+      "required_workflows": [
+        "input-parsing-and-formula-asset-loading"
+      ],
+      "scenario_name": "lexer-parser-research-reproduction"
+    }
+  ],
+  "workflow_contracts": [
+    {
+      "benchmark_reference": "sympy-parser-and-asset-interpretation-threshold",
+      "downstream_consumer": "rule-selection-and-derivation-strategy-configuration",
+      "produced_assets": [
+        "rule-and-rewrite-cache-package",
+        "hybrid-symbolic-numeric-sample-package"
+      ],
+      "public_commitment": true,
+      "public_scope": "public-mainline",
+      "upstream_dependency": "expression-modeling-and-domain-boundary-confirmation",
+      "workflow_id": "input-parsing-and-formula-asset-loading"
+    }
+  ],
+  "workspace_status": "ok",
+  "workspace_targets": [
+    "hala://desktop/symbolic-workspace/expression-object",
+    "hala://scheduler/symbolic-ir",
+    "hala://project/symbolic-assets"
+  ]
+}

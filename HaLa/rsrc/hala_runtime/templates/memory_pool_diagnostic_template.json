@@ -1,0 +1,11 @@
+{
+  "template_id": "template.memory_pool.diagnostic_snapshot",
+  "packet": "P1-MEMPOOL-FOUNDATION-001",
+  "required_sections": [
+    "page_pool",
+    "object_pools",
+    "device_leases",
+    "leak_records",
+    "fragmentation"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "plan_id": "external_reference_exit",
+  "stage": "foundation_frozen",
+  "topic": "schematic_modeling",
+  "bridges": [
+    {
+      "bridge_id": "ltspice_workflow_reference",
+      "upstream": "LTspice",
+      "scope": "workflow comparison, migration wording, and teaching sample organization only",
+      "replacement_plan": "retain self-owned object model and keep LTspice mapping in template assets only",
+      "exit_condition": "formal schematic objects and teaching samples run end-to-end without LTspice-specific assumptions"
+    },
+    {
+      "bridge_id": "pspice_capability_threshold",
+      "upstream": "PSpice",
+      "scope": "capability threshold comparison, template wording, and acceptance result interpretation only",
+      "replacement_plan": "keep self-owned acceptance gates and use PSpice numbers only as benchmark evidence",
+      "exit_condition": "frozen acceptance cases and solver narratives remain stable on self-owned implementations"
+    },
+    {
+      "bridge_id": "simscape_result_interpretation_reference",
+      "upstream": "MATLAB Simscape Electrical",
+      "scope": "result interpretation standards and template threshold comparison only",
+      "replacement_plan": "move all public explanation cards and templates to self-owned interpretation rules",
+      "exit_condition": "public workflows explain operating conditions and results without Simscape-specific bridge text"
+    }
+  ]
+}

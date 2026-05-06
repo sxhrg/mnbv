@@ -1,0 +1,12 @@
+[package]
+name = "hala-robotics"
+version = "0.1.0"
+edition = "2021"
+description = "Kinematics, dynamics, trajectory planning, control"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-linalg = { path = "../hala-linalg" }
+hala-optim = { path = "../hala-optim" }
+ndarray = { workspace = true }
+thiserror = { workspace = true }

@@ -1,0 +1,156 @@
+{
+  "asset_id": "market_data_access_strategy",
+  "strategies": [
+    {
+      "strategy_id": "access_strategy.market_data_access_and_permission_management.quant_researcher",
+      "workflow_id": "market_data_access_and_permission_management",
+      "role_id": "quant_researcher",
+      "workflow_binding_id": "binding_market_data_access_and_permission_management",
+      "access_profile_id": "market_data_access_quant_researcher",
+      "calendar_id": "cn_trading_calendar_core",
+      "directory_asset_id": "market_data_catalog",
+      "access_registry_id": "dataset_access_grant",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant"
+      ],
+      "workflow_outputs": [
+        "market_data_catalog",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "required_permission_scopes": [
+        "research_public",
+        "research_restricted",
+        "desk_restricted"
+      ],
+      "requested_entry_ids": [
+        "historical_equity_1d_bars_cn_a",
+        "macro_indicator_monthly_cn_cpi"
+      ],
+      "requested_purposes": [
+        "research",
+        "research"
+      ],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "dataset_access_grant",
+        "market_data_access_strategy"
+      ],
+      "workspace_target": "task_scheduler",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_READY"
+    },
+    {
+      "strategy_id": "access_strategy.sequence_cleaning_and_feature_construction.quant_researcher",
+      "workflow_id": "sequence_cleaning_and_feature_construction",
+      "role_id": "quant_researcher",
+      "workflow_binding_id": "binding_sequence_cleaning_and_feature_construction",
+      "access_profile_id": "sequence_feature_quant_researcher",
+      "calendar_id": "cn_trading_calendar_core",
+      "directory_asset_id": "market_data_catalog",
+      "access_registry_id": "dataset_access_grant",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library"
+      ],
+      "workflow_outputs": [
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "required_permission_scopes": [
+        "research_public",
+        "research_restricted"
+      ],
+      "requested_entry_ids": [
+        "futures_tick_trades_cffex_if",
+        "cn_equity_style_factor_pack"
+      ],
+      "requested_purposes": [
+        "feature_engineering",
+        "factor_research"
+      ],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "factor_library",
+        "factor_exposure_report"
+      ],
+      "workspace_target": "desktop_shell.workspace",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_READY"
+    },
+    {
+      "strategy_id": "access_strategy.pricing_and_calibration_experiments.financial_engineering_algorithm_engineer",
+      "workflow_id": "pricing_and_calibration_experiments",
+      "role_id": "financial_engineering_algorithm_engineer",
+      "workflow_binding_id": "binding_pricing_and_calibration_experiments",
+      "access_profile_id": "pricing_calibration_engineer",
+      "calendar_id": "cn_trading_calendar_core",
+      "directory_asset_id": "market_data_catalog",
+      "access_registry_id": "dataset_access_grant",
+      "required_objects": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "workflow_outputs": [
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "required_permission_scopes": [
+        "desk_restricted",
+        "research_restricted"
+      ],
+      "requested_entry_ids": [
+        "options_l2_order_book_sse50etf",
+        "cny_irs_yield_curve_panel"
+      ],
+      "requested_purposes": [
+        "pricing_research",
+        "curve_calibration"
+      ],
+      "served_assets": [
+        "market_data_catalog",
+        "trading_calendar_service",
+        "yield_curve_panel_warehouse",
+        "factor_exposure_report"
+      ],
+      "workspace_target": "project_space",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_READY"
+    }
+  ],
+  "workflow_ids": [
+    "market_data_access_and_permission_management",
+    "sequence_cleaning_and_feature_construction",
+    "pricing_and_calibration_experiments"
+  ],
+  "role_ids": [
+    "quant_researcher",
+    "financial_engineering_algorithm_engineer"
+  ],
+  "calendar_ids": [
+    "cn_trading_calendar_core"
+  ],
+  "access_registry_id": "dataset_access_grant",
+  "workflow_coverage_ratio": 1.0,
+  "audit_asset": "market_data_directory/access_strategy_registry/audit",
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_ACCESS_STRATEGY_REGISTRY_READY",
+      "severity": "info",
+      "message": "market data access strategy registry freezes workflow, role, permission, and served-asset contracts for every foundation workflow",
+      "context": {
+        "strategy_count": 3,
+        "workflow_count": 3,
+        "role_count": 2,
+        "workflow_coverage_ratio": 1.0
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1",
+  "asset_path": "market_data_directory/access_strategy_registry"
+}

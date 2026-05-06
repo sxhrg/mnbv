@@ -1,0 +1,211 @@
+{
+  "packet": "P1-FLOAT-MODEL-001",
+  "stage": "foundation_freeze",
+  "metrics": {
+    "功能完整性": {
+      "formal_objects": 4,
+      "public_samples": 3,
+      "workflow_bindings": 3,
+      "integration_targets": 3,
+      "delivery_categories": 6,
+      "input_unit_normalization_public_sample": 1
+    },
+    "数值稳定性": {
+      "sqrt2_reference_max_ulp": 1,
+      "paired_nan_policy": 1,
+      "paired_inf_policy": 1,
+      "teaching_halfway_cases": 4
+    },
+    "性能上限": {
+      "round_mode_switch_snapshot_ns_budget": 2000,
+      "reference_compare_batch_size": 1024,
+      "formal_object_batch_validation_size": 256
+    }
+  },
+  "metric_sources": {
+    "功能完整性": {
+      "formal_objects": "packet_contract",
+      "public_samples": "packet_contract",
+      "workflow_bindings": "packet_contract",
+      "integration_targets": "packet_contract",
+      "delivery_categories": "packet_contract",
+      "input_unit_normalization_public_sample": "public_sample_diagnostic"
+    },
+    "数值稳定性": {
+      "sqrt2_reference_max_ulp": "comparison_policy",
+      "paired_nan_policy": "comparison_policy",
+      "paired_inf_policy": "comparison_policy",
+      "teaching_halfway_cases": "public_sample_diagnostic"
+    },
+    "性能上限": {
+      "round_mode_switch_snapshot_ns_budget": "threshold_baseline",
+      "reference_compare_batch_size": "internal_validation_sample",
+      "formal_object_batch_validation_size": "internal_validation_sample"
+    }
+  },
+  "runtime_probes_enabled": false,
+  "gate_results": [
+    {
+      "gate_id": "formal_object_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "formal_objects",
+      "comparator": "gte",
+      "threshold": 4,
+      "actual_value": 4,
+      "passed": true,
+      "description": "freeze exactly four formal objects before capability expansion"
+    },
+    {
+      "gate_id": "public_sample_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "public_samples",
+      "comparator": "gte",
+      "threshold": 3,
+      "actual_value": 3,
+      "passed": true,
+      "description": "publish all three formal public samples"
+    },
+    {
+      "gate_id": "input_unit_normalization_public_sample_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "input_unit_normalization_public_sample",
+      "comparator": "eq",
+      "threshold": 1,
+      "actual_value": 1,
+      "passed": true,
+      "description": "publish a public input-unit normalization sample that carries frozen precision, rounding, and exception evidence"
+    },
+    {
+      "gate_id": "workflow_binding_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "workflow_bindings",
+      "comparator": "gte",
+      "threshold": 3,
+      "actual_value": 3,
+      "passed": true,
+      "description": "bind directly to the three required numeric workflows"
+    },
+    {
+      "gate_id": "integration_target_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "integration_targets",
+      "comparator": "gte",
+      "threshold": 3,
+      "actual_value": 3,
+      "passed": true,
+      "description": "wire desktop shell, task scheduler, and project space together"
+    },
+    {
+      "gate_id": "delivery_category_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "delivery_categories",
+      "comparator": "gte",
+      "threshold": 6,
+      "actual_value": 6,
+      "passed": true,
+      "description": "cover functionality, performance, diagnostics, documentation, templates, and public samples"
+    },
+    {
+      "gate_id": "sqrt2_reference_gate",
+      "dimension": "numerical_stability",
+      "metric_name": "sqrt2_reference_max_ulp",
+      "comparator": "lte",
+      "threshold": 4,
+      "actual_value": 1,
+      "passed": true,
+      "description": "keep the sqrt(2) reference archive inside the ULP ceiling"
+    },
+    {
+      "gate_id": "paired_nan_policy_gate",
+      "dimension": "numerical_stability",
+      "metric_name": "paired_nan_policy",
+      "comparator": "eq",
+      "threshold": 1,
+      "actual_value": 1,
+      "passed": true,
+      "description": "paired NaN comparison must remain accepted"
+    },
+    {
+      "gate_id": "paired_inf_policy_gate",
+      "dimension": "numerical_stability",
+      "metric_name": "paired_inf_policy",
+      "comparator": "eq",
+      "threshold": 1,
+      "actual_value": 1,
+      "passed": true,
+      "description": "paired infinity comparison must only pass on matching signs"
+    },
+    {
+      "gate_id": "teaching_halfway_cases_gate",
+      "dimension": "numerical_stability",
+      "metric_name": "teaching_halfway_cases",
+      "comparator": "gte",
+      "threshold": 4,
+      "actual_value": 4,
+      "passed": true,
+      "description": "freeze the halfway rounding teaching sample"
+    },
+    {
+      "gate_id": "round_mode_snapshot_budget_gate",
+      "dimension": "performance_ceiling",
+      "metric_name": "round_mode_switch_snapshot_ns_budget",
+      "comparator": "lte",
+      "threshold": 2000,
+      "actual_value": 2000,
+      "passed": true,
+      "description": "reserve the rounding snapshot budget for native promotion"
+    },
+    {
+      "gate_id": "reference_compare_batch_size_gate",
+      "dimension": "performance_ceiling",
+      "metric_name": "reference_compare_batch_size",
+      "comparator": "gte",
+      "threshold": 1024,
+      "actual_value": 1024,
+      "passed": true,
+      "description": "validate batch reference comparison scale before performance promotion"
+    },
+    {
+      "gate_id": "formal_object_batch_validation_gate",
+      "dimension": "performance_ceiling",
+      "metric_name": "formal_object_batch_validation_size",
+      "comparator": "gte",
+      "threshold": 256,
+      "actual_value": 256,
+      "passed": true,
+      "description": "support batched validation on the frozen object semantics"
+    }
+  ],
+  "passed": true,
+  "diagnostics": [
+    {
+      "code": "HALA_FLOAT_MODEL_ACCEPTANCE_GATES_FROZEN",
+      "severity": "info",
+      "message": "float-model foundation meets the quantified gates for foundation freeze",
+      "context": {
+        "gate_count": 13,
+        "metrics": {
+          "功能完整性": {
+            "formal_objects": 4,
+            "public_samples": 3,
+            "workflow_bindings": 3,
+            "integration_targets": 3,
+            "delivery_categories": 6,
+            "input_unit_normalization_public_sample": 1
+          },
+          "数值稳定性": {
+            "sqrt2_reference_max_ulp": 1,
+            "paired_nan_policy": 1,
+            "paired_inf_policy": 1,
+            "teaching_halfway_cases": 4
+          },
+          "性能上限": {
+            "round_mode_switch_snapshot_ns_budget": 2000,
+            "reference_compare_batch_size": 1024,
+            "formal_object_batch_validation_size": 256
+          }
+        }
+      }
+    }
+  ]
+}

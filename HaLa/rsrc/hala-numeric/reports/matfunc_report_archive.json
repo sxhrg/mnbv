@@ -1,0 +1,9 @@
+{
+  "archive_id": "report_archive.matfunc_foundation",
+  "acceptance_axes": [
+    "documentation_usability",
+    "integration_readiness",
+    "version_maintainability"
+  ],
+  "route": "hala://diagnostic/numeric/matfunc/archive"
+}

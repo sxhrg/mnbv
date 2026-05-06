@@ -1,0 +1,848 @@
+{
+  "version": "HALA_BLOCK_DIAGRAM_PACKAGE_V1",
+  "block_diagram_object": {
+    "version": "HALA_BLOCK_DIAGRAM_OBJECT_V1",
+    "object_id": "BlockDiagramHardwarePromotionEvaluation_object",
+    "diagram_name": "BlockDiagramHardwarePromotionEvaluation",
+    "display_name": "BlockDiagramHardwarePromotionEvaluation",
+    "schema_version": "hala.simulate.blockdiagram.object.v1",
+    "stage_name": "foundation_freeze",
+    "workspace_entry": "hala.workspace.blockdiagram",
+    "scheduler_entry": "hala.scheduler.blockdiagram",
+    "project_entry": "hala.project.blockdiagram",
+    "result_package": "model_and_simulation_result_object_package",
+    "cache_package": "component_and_solver_cache_package",
+    "regression_package": "industry_model_and_regression_sample_package",
+    "revision": 1,
+    "blocks": [
+      {
+        "block_name": "realtime_reference",
+        "display_name": "realtime_reference",
+        "block_kind": "Step",
+        "n_inputs": 0,
+        "n_outputs": 1,
+        "direct_feedthrough": false,
+        "parameters": {
+          "step_time": 0.25,
+          "initial_value": 0.0,
+          "final_value": 1.0
+        },
+        "parameter_units": {
+          "step_time": "s",
+          "initial_value": "",
+          "final_value": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "input",
+        "diagnostics": []
+      },
+      {
+        "block_name": "batch_reference",
+        "display_name": "batch_reference",
+        "block_kind": "Constant",
+        "n_inputs": 0,
+        "n_outputs": 1,
+        "direct_feedthrough": false,
+        "parameters": {
+          "value": 4.0
+        },
+        "parameter_units": {
+          "value": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "input",
+        "diagnostics": []
+      },
+      {
+        "block_name": "batch_window",
+        "display_name": "batch_window",
+        "block_kind": "Delay",
+        "n_inputs": 1,
+        "n_outputs": 1,
+        "direct_feedthrough": false,
+        "parameters": {
+          "initial_value": 4.0,
+          "steps": 2
+        },
+        "parameter_units": {
+          "initial_value": "",
+          "steps": "samples"
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "internal",
+        "diagnostics": []
+      },
+      {
+        "block_name": "scan_reference",
+        "display_name": "scan_reference",
+        "block_kind": "Constant",
+        "n_inputs": 0,
+        "n_outputs": 1,
+        "direct_feedthrough": false,
+        "parameters": {
+          "value": 2.0
+        },
+        "parameter_units": {
+          "value": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "input",
+        "diagnostics": []
+      },
+      {
+        "block_name": "scan_queue",
+        "display_name": "scan_queue",
+        "block_kind": "Delay",
+        "n_inputs": 1,
+        "n_outputs": 1,
+        "direct_feedthrough": false,
+        "parameters": {
+          "initial_value": 2.0,
+          "steps": 1
+        },
+        "parameter_units": {
+          "initial_value": "",
+          "steps": "samples"
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "internal",
+        "diagnostics": []
+      },
+      {
+        "block_name": "roi_accumulator",
+        "display_name": "roi_accumulator",
+        "block_kind": "Integrator",
+        "n_inputs": 1,
+        "n_outputs": 1,
+        "direct_feedthrough": false,
+        "parameters": {
+          "initial_value": 0.0
+        },
+        "parameter_units": {
+          "initial_value": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "output",
+        "diagnostics": []
+      },
+      {
+        "block_name": "avx2_realtime_lane",
+        "display_name": "avx2_realtime_lane",
+        "block_kind": "Gain",
+        "n_inputs": 1,
+        "n_outputs": 1,
+        "direct_feedthrough": true,
+        "parameters": {
+          "K": 1.15
+        },
+        "parameter_units": {
+          "K": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "internal",
+        "diagnostics": []
+      },
+      {
+        "block_name": "avx512_batch_lane",
+        "display_name": "avx512_batch_lane",
+        "block_kind": "Gain",
+        "n_inputs": 1,
+        "n_outputs": 1,
+        "direct_feedthrough": true,
+        "parameters": {
+          "K": 0.35
+        },
+        "parameter_units": {
+          "K": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "internal",
+        "diagnostics": []
+      },
+      {
+        "block_name": "cuda_scan_lane",
+        "display_name": "cuda_scan_lane",
+        "block_kind": "Gain",
+        "n_inputs": 1,
+        "n_outputs": 1,
+        "direct_feedthrough": true,
+        "parameters": {
+          "K": 0.55
+        },
+        "parameter_units": {
+          "K": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "internal",
+        "diagnostics": []
+      },
+      {
+        "block_name": "hardware_roi_sum",
+        "display_name": "hardware_roi_sum",
+        "block_kind": "Sum",
+        "n_inputs": 3,
+        "n_outputs": 1,
+        "direct_feedthrough": true,
+        "parameters": {
+          "weights": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "parameter_units": {
+          "weights": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "internal",
+        "diagnostics": []
+      }
+    ],
+    "entry_blocks": [
+      "realtime_reference",
+      "batch_reference",
+      "scan_reference"
+    ],
+    "exit_blocks": [
+      "roi_accumulator"
+    ],
+    "boundary_inputs": [],
+    "boundary_outputs": [
+      "roi_accumulator.out[0]"
+    ],
+    "execution_order": [
+      "realtime_reference",
+      "batch_reference",
+      "batch_window",
+      "scan_reference",
+      "scan_queue",
+      "roi_accumulator",
+      "avx2_realtime_lane",
+      "avx512_batch_lane",
+      "cuda_scan_lane",
+      "hardware_roi_sum"
+    ],
+    "diagnostics": []
+  },
+  "connection_topology_table": {
+    "version": "HALA_CONNECTION_TOPOLOGY_TABLE_V1",
+    "topology_id": "BlockDiagramHardwarePromotionEvaluation_topology",
+    "diagram_name": "BlockDiagramHardwarePromotionEvaluation",
+    "block_count": 10,
+    "connection_count": 9,
+    "connections": [
+      {
+        "source": {
+          "block_name": "realtime_reference",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "realtime_reference.out[0]"
+        },
+        "target": {
+          "block_name": "avx2_realtime_lane",
+          "port_index": 0,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "avx2_realtime_lane.in[0]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      },
+      {
+        "source": {
+          "block_name": "avx2_realtime_lane",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "avx2_realtime_lane.out[0]"
+        },
+        "target": {
+          "block_name": "hardware_roi_sum",
+          "port_index": 0,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "hardware_roi_sum.in[0]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      },
+      {
+        "source": {
+          "block_name": "batch_reference",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "batch_reference.out[0]"
+        },
+        "target": {
+          "block_name": "batch_window",
+          "port_index": 0,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "batch_window.in[0]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      },
+      {
+        "source": {
+          "block_name": "batch_window",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "batch_window.out[0]"
+        },
+        "target": {
+          "block_name": "avx512_batch_lane",
+          "port_index": 0,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "avx512_batch_lane.in[0]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      },
+      {
+        "source": {
+          "block_name": "avx512_batch_lane",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "avx512_batch_lane.out[0]"
+        },
+        "target": {
+          "block_name": "hardware_roi_sum",
+          "port_index": 1,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "hardware_roi_sum.in[1]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      },
+      {
+        "source": {
+          "block_name": "scan_reference",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "scan_reference.out[0]"
+        },
+        "target": {
+          "block_name": "scan_queue",
+          "port_index": 0,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "scan_queue.in[0]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      },
+      {
+        "source": {
+          "block_name": "scan_queue",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "scan_queue.out[0]"
+        },
+        "target": {
+          "block_name": "cuda_scan_lane",
+          "port_index": 0,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "cuda_scan_lane.in[0]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      },
+      {
+        "source": {
+          "block_name": "cuda_scan_lane",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "cuda_scan_lane.out[0]"
+        },
+        "target": {
+          "block_name": "hardware_roi_sum",
+          "port_index": 2,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "hardware_roi_sum.in[2]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      },
+      {
+        "source": {
+          "block_name": "hardware_roi_sum",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "hardware_roi_sum.out[0]"
+        },
+        "target": {
+          "block_name": "roi_accumulator",
+          "port_index": 0,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "roi_accumulator.in[0]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      }
+    ],
+    "fan_in": {
+      "realtime_reference": 0,
+      "avx2_realtime_lane": 1,
+      "batch_reference": 0,
+      "batch_window": 1,
+      "avx512_batch_lane": 1,
+      "scan_reference": 0,
+      "scan_queue": 1,
+      "cuda_scan_lane": 1,
+      "hardware_roi_sum": 3,
+      "roi_accumulator": 1
+    },
+    "fan_out": {
+      "realtime_reference": 1,
+      "avx2_realtime_lane": 1,
+      "batch_reference": 1,
+      "batch_window": 1,
+      "avx512_batch_lane": 1,
+      "scan_reference": 1,
+      "scan_queue": 1,
+      "cuda_scan_lane": 1,
+      "hardware_roi_sum": 1,
+      "roi_accumulator": 0
+    },
+    "delayed_edges": 0,
+    "diagnostics": []
+  },
+  "layout_record": {
+    "version": "HALA_LAYOUT_RECORD_V1",
+    "layout_id": "BlockDiagramHardwarePromotionEvaluation_layout",
+    "diagram_name": "BlockDiagramHardwarePromotionEvaluation",
+    "canvas_name": "BlockDiagramHardwarePromotionEvaluation_canvas",
+    "nodes": [
+      {
+        "block_name": "realtime_reference",
+        "x": 40.0,
+        "y": 40.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 0
+      },
+      {
+        "block_name": "batch_reference",
+        "x": 40.0,
+        "y": 180.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 0
+      },
+      {
+        "block_name": "scan_reference",
+        "x": 40.0,
+        "y": 320.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 0
+      },
+      {
+        "block_name": "avx2_realtime_lane",
+        "x": 280.0,
+        "y": 40.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 1
+      },
+      {
+        "block_name": "batch_window",
+        "x": 280.0,
+        "y": 180.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 1
+      },
+      {
+        "block_name": "scan_queue",
+        "x": 280.0,
+        "y": 320.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 1
+      },
+      {
+        "block_name": "avx512_batch_lane",
+        "x": 520.0,
+        "y": 40.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 2
+      },
+      {
+        "block_name": "cuda_scan_lane",
+        "x": 520.0,
+        "y": 180.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 2
+      },
+      {
+        "block_name": "hardware_roi_sum",
+        "x": 760.0,
+        "y": 40.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 3
+      },
+      {
+        "block_name": "roi_accumulator",
+        "x": 1000.0,
+        "y": 40.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 4
+      }
+    ],
+    "wires": [
+      {
+        "source_key": "realtime_reference.out[0]",
+        "target_key": "avx2_realtime_lane.in[0]",
+        "vertices": [
+          [
+            220.0,
+            84.0
+          ],
+          [
+            250.0,
+            84.0
+          ],
+          [
+            250.0,
+            84.0
+          ],
+          [
+            280.0,
+            84.0
+          ]
+        ]
+      },
+      {
+        "source_key": "avx2_realtime_lane.out[0]",
+        "target_key": "hardware_roi_sum.in[0]",
+        "vertices": [
+          [
+            460.0,
+            84.0
+          ],
+          [
+            610.0,
+            84.0
+          ],
+          [
+            610.0,
+            84.0
+          ],
+          [
+            760.0,
+            84.0
+          ]
+        ]
+      },
+      {
+        "source_key": "batch_reference.out[0]",
+        "target_key": "batch_window.in[0]",
+        "vertices": [
+          [
+            220.0,
+            224.0
+          ],
+          [
+            250.0,
+            224.0
+          ],
+          [
+            250.0,
+            224.0
+          ],
+          [
+            280.0,
+            224.0
+          ]
+        ]
+      },
+      {
+        "source_key": "batch_window.out[0]",
+        "target_key": "avx512_batch_lane.in[0]",
+        "vertices": [
+          [
+            460.0,
+            224.0
+          ],
+          [
+            490.0,
+            224.0
+          ],
+          [
+            490.0,
+            84.0
+          ],
+          [
+            520.0,
+            84.0
+          ]
+        ]
+      },
+      {
+        "source_key": "avx512_batch_lane.out[0]",
+        "target_key": "hardware_roi_sum.in[1]",
+        "vertices": [
+          [
+            700.0,
+            84.0
+          ],
+          [
+            730.0,
+            84.0
+          ],
+          [
+            730.0,
+            84.0
+          ],
+          [
+            760.0,
+            84.0
+          ]
+        ]
+      },
+      {
+        "source_key": "scan_reference.out[0]",
+        "target_key": "scan_queue.in[0]",
+        "vertices": [
+          [
+            220.0,
+            364.0
+          ],
+          [
+            250.0,
+            364.0
+          ],
+          [
+            250.0,
+            364.0
+          ],
+          [
+            280.0,
+            364.0
+          ]
+        ]
+      },
+      {
+        "source_key": "scan_queue.out[0]",
+        "target_key": "cuda_scan_lane.in[0]",
+        "vertices": [
+          [
+            460.0,
+            364.0
+          ],
+          [
+            490.0,
+            364.0
+          ],
+          [
+            490.0,
+            224.0
+          ],
+          [
+            520.0,
+            224.0
+          ]
+        ]
+      },
+      {
+        "source_key": "cuda_scan_lane.out[0]",
+        "target_key": "hardware_roi_sum.in[2]",
+        "vertices": [
+          [
+            700.0,
+            224.0
+          ],
+          [
+            730.0,
+            224.0
+          ],
+          [
+            730.0,
+            84.0
+          ],
+          [
+            760.0,
+            84.0
+          ]
+        ]
+      },
+      {
+        "source_key": "hardware_roi_sum.out[0]",
+        "target_key": "roi_accumulator.in[0]",
+        "vertices": [
+          [
+            940.0,
+            84.0
+          ],
+          [
+            970.0,
+            84.0
+          ],
+          [
+            970.0,
+            84.0
+          ],
+          [
+            1000.0,
+            84.0
+          ]
+        ]
+      }
+    ],
+    "viewport": {
+      "width": 1280.0,
+      "height": 720.0,
+      "zoom": 1.0,
+      "center_x": 590.0,
+      "center_y": 204.0
+    },
+    "diagnostics": []
+  },
+  "semantic_card": {
+    "version": "HALA_SEMANTIC_CARD_V1",
+    "card_id": "BlockDiagramHardwarePromotionEvaluation_semantic_card",
+    "diagram_name": "BlockDiagramHardwarePromotionEvaluation",
+    "title": "BlockDiagramHardwarePromotionEvaluation",
+    "summary": "Internal hardware-promotion evaluation lane for staged AVX2, AVX-512, and CUDA ROI validation.",
+    "notes": [
+      "aligned with hala_runtime error and diagnostic semantics",
+      "aligned with hala_memory pool-backed object and cache allocation",
+      "aligned with hala_container dense and sparse descriptor payloads",
+      "aligned with shared numeric special-function core",
+      "aligned with frozen parameter schema and boundary role semantics"
+    ],
+    "workflow_bindings": [
+      "model_object_modeling_and_system_boundary_confirmation",
+      "asset_loading_and_component_configuration",
+      "solver_strategy_and_experiment_configuration"
+    ],
+    "public_capabilities": [
+      "hardware_promotion_lane_freeze",
+      "performance_profile_export",
+      "roi_regression_capture"
+    ],
+    "internal_validation_capabilities": [
+      "format_bridge_exit_plan",
+      "avx2_realtime_component_evaluation",
+      "avx512_batch_simulation_evaluation",
+      "cuda_parameter_scan_evaluation"
+    ],
+    "promotion_path": [
+      "freeze_internal_performance_lane",
+      "validate_realtime_component_roi",
+      "validate_batch_simulation_roi",
+      "validate_parameter_scan_roi",
+      "promote_selected_hardware_path"
+    ],
+    "asset_paths": [
+      "model_and_simulation_result_object_package",
+      "component_and_solver_cache_package",
+      "industry_model_and_regression_sample_package"
+    ],
+    "reference_systems": [
+      "Simulink_workflow_reference",
+      "OpenModelica_capability_threshold_reference",
+      "Modelica_result_interpretation_reference"
+    ],
+    "integration_targets": [
+      "unified_desktop_shell_workspace",
+      "unified_task_scheduler",
+      "unified_project_engineering_space"
+    ],
+    "solver_profiles": [
+      "fixed_step_euler",
+      "fixed_step_rk4"
+    ],
+    "boundary_inputs": [],
+    "boundary_outputs": [
+      "roi_accumulator.out[0]"
+    ],
+    "external_bridge_scope": "temporary_fmi_import_bridge_for_internal_validation",
+    "replacement_plan": "replace bridge with native asset loading before first_usable_capability",
+    "exit_condition": "no public workflow depends on external bridge after foundation_freeze",
+    "acceptance_thresholds": {
+      "functional_completeness_min": 0.95,
+      "numerical_stability_min": 1.0,
+      "performance_ceiling_min": 1.0,
+      "min_samples_per_second": 1500.0,
+      "max_compile_seconds": 0.75,
+      "max_simulation_seconds": 1.25,
+      "max_nonfinite_signals": 0
+    },
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

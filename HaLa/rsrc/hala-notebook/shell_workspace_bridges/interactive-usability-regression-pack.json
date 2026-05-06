@@ -1,0 +1,329 @@
+{
+  "active_context_json": "{\"active_document_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"active_panel_id\":\"f6243b1b-c31f-ae01-46fa-c1753c0dd1ff\",\"active_project_id\":\"42791649-db0d-1ad2-68f1-37174457152a\",\"breadcrumb\":[{\"context_type\":\"Notebook\",\"label\":\"interactive_usability_regression_pack.hnb\",\"target_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"timestamp\":3000000},{\"context_type\":\"Editor\",\"label\":\"interactive_usability_regression_pack.md\",\"target_id\":\"146aebe6-7cea-0aa5-8de6-451b09dd20ca\",\"timestamp\":3000001},{\"context_type\":\"ResultView\",\"label\":\"interactive-usability-regression-pack results\",\"target_id\":\"a9c3c033-2847-be20-52f9-455f2ac84ce1\",\"timestamp\":61500000}],\"context_id\":\"3db43df2-247d-ea17-09fa-4b76ff25b82d\",\"context_type\":\"Notebook\",\"forward_stack\":[],\"notebook_focus\":{\"active_cell_id\":\"cell-203\",\"notebook_document_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"notebook_panel_id\":\"f6243b1b-c31f-ae01-46fa-c1753c0dd1ff\",\"recovery_record_id\":\"notebook-regression-session-recovery\",\"result_panel_id\":\"a9c3c033-2847-be20-52f9-455f2ac84ce1\",\"sample_pack_id\":\"interactive-usability-regression-pack\",\"session_id\":\"notebook-regression-session\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\"}}",
+  "active_context_payload": {
+    "active_document_id": "7d3a8c16-30b4-09b4-a6f2-2925836c34aa",
+    "active_panel_id": "f6243b1b-c31f-ae01-46fa-c1753c0dd1ff",
+    "active_project_id": "42791649-db0d-1ad2-68f1-37174457152a",
+    "breadcrumb": [
+      {
+        "context_type": "Notebook",
+        "label": "interactive_usability_regression_pack.hnb",
+        "target_id": "7d3a8c16-30b4-09b4-a6f2-2925836c34aa",
+        "timestamp": 3000000
+      },
+      {
+        "context_type": "Editor",
+        "label": "interactive_usability_regression_pack.md",
+        "target_id": "146aebe6-7cea-0aa5-8de6-451b09dd20ca",
+        "timestamp": 3000001
+      },
+      {
+        "context_type": "ResultView",
+        "label": "interactive-usability-regression-pack results",
+        "target_id": "a9c3c033-2847-be20-52f9-455f2ac84ce1",
+        "timestamp": 61500000
+      }
+    ],
+    "context_id": "3db43df2-247d-ea17-09fa-4b76ff25b82d",
+    "context_type": "Notebook",
+    "forward_stack": [],
+    "notebook_focus": {
+      "active_cell_id": "cell-203",
+      "notebook_document_id": "7d3a8c16-30b4-09b4-a6f2-2925836c34aa",
+      "notebook_panel_id": "f6243b1b-c31f-ae01-46fa-c1753c0dd1ff",
+      "recovery_record_id": "notebook-regression-session-recovery",
+      "result_panel_id": "a9c3c033-2847-be20-52f9-455f2ac84ce1",
+      "sample_pack_id": "interactive-usability-regression-pack",
+      "session_id": "notebook-regression-session",
+      "workspace_result_asset_path": "workspace_session_result_object_pack",
+      "workspace_session_id": "b122a86e-4eff-6ecf-c23b-8a8d9e756f17"
+    }
+  },
+  "asset_path": "shell_workspace_bridges/interactive-usability-regression-pack",
+  "crash_recovery_snapshot_json": "{\"active_context_json\":\"{\\\"active_document_id\\\":\\\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\\\",\\\"active_panel_id\\\":\\\"f6243b1b-c31f-ae01-46fa-c1753c0dd1ff\\\",\\\"active_project_id\\\":\\\"42791649-db0d-1ad2-68f1-37174457152a\\\",\\\"breadcrumb\\\":[{\\\"context_type\\\":\\\"Notebook\\\",\\\"label\\\":\\\"interactive_usability_regression_pack.hnb\\\",\\\"target_id\\\":\\\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\\\",\\\"timestamp\\\":3000000},{\\\"context_type\\\":\\\"Editor\\\",\\\"label\\\":\\\"interactive_usability_regression_pack.md\\\",\\\"target_id\\\":\\\"146aebe6-7cea-0aa5-8de6-451b09dd20ca\\\",\\\"timestamp\\\":3000001},{\\\"context_type\\\":\\\"ResultView\\\",\\\"label\\\":\\\"interactive-usability-regression-pack results\\\",\\\"target_id\\\":\\\"a9c3c033-2847-be20-52f9-455f2ac84ce1\\\",\\\"timestamp\\\":61500000}],\\\"context_id\\\":\\\"3db43df2-247d-ea17-09fa-4b76ff25b82d\\\",\\\"context_type\\\":\\\"Notebook\\\",\\\"forward_stack\\\":[],\\\"notebook_focus\\\":{\\\"active_cell_id\\\":\\\"cell-203\\\",\\\"notebook_document_id\\\":\\\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\\\",\\\"notebook_panel_id\\\":\\\"f6243b1b-c31f-ae01-46fa-c1753c0dd1ff\\\",\\\"recovery_record_id\\\":\\\"notebook-regression-session-recovery\\\",\\\"result_panel_id\\\":\\\"a9c3c033-2847-be20-52f9-455f2ac84ce1\\\",\\\"sample_pack_id\\\":\\\"interactive-usability-regression-pack\\\",\\\"session_id\\\":\\\"notebook-regression-session\\\",\\\"workspace_result_asset_path\\\":\\\"workspace_session_result_object_pack\\\",\\\"workspace_session_id\\\":\\\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\\\"}}\",\"created_at\":61500000,\"layout_state_json\":\"{\\\"floating_panels\\\":[{\\\"dock_position\\\":\\\"Bottom\\\",\\\"height_ratio\\\":0.24,\\\"locked\\\":false,\\\"min_height\\\":180,\\\"min_width\\\":320,\\\"minimized\\\":false,\\\"panel_id\\\":\\\"a9c3c033-2847-be20-52f9-455f2ac84ce1\\\",\\\"panel_role\\\":\\\"result_dock\\\",\\\"recovery_record_id\\\":\\\"notebook-regression-session-recovery\\\",\\\"sample_pack_id\\\":\\\"interactive-usability-regression-pack\\\",\\\"session_id\\\":\\\"notebook-regression-session\\\",\\\"tab_group_id\\\":null,\\\"title\\\":\\\"interactive-usability-regression-pack result dock\\\",\\\"visible\\\":true,\\\"width_ratio\\\":0.72}],\\\"layout_id\\\":\\\"9121a3e3-191e-ed41-7f27-f90b6b0537f5\\\",\\\"layout_name\\\":\\\"Notebook Workspace interactive-usability-regression-pack\\\",\\\"root\\\":{\\\"active_cell_id\\\":\\\"cell-203\\\",\\\"dock_position\\\":\\\"Center\\\",\\\"document_id\\\":\\\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\\\",\\\"document_role\\\":\\\"notebook_session\\\",\\\"height_ratio\\\":0.76,\\\"locked\\\":false,\\\"min_height\\\":220,\\\"min_width\\\":320,\\\"minimized\\\":false,\\\"panel_id\\\":\\\"f6243b1b-c31f-ae01-46fa-c1753c0dd1ff\\\",\\\"panel_role\\\":\\\"notebook_editor\\\",\\\"session_id\\\":\\\"notebook-regression-session\\\",\\\"tab_group_id\\\":null,\\\"title\\\":\\\"interactive_usability_regression_pack.hnb\\\",\\\"visible\\\":true,\\\"width_ratio\\\":0.72}}\",\"notebook_recovery_state\":{\"active_cell_id\":\"cell-203\",\"active_context_id\":\"3db43df2-247d-ea17-09fa-4b76ff25b82d\",\"cache_asset_path\":\"execution_recovery_cache_pack\",\"clean_shutdown\":false,\"layout_id\":\"9121a3e3-191e-ed41-7f27-f90b6b0537f5\",\"notebook_path\":\"workspace/notebooks/interactive_usability_regression_pack.hnb\",\"record_id\":\"notebook-regression-session-recovery\",\"recovery_record_asset_path\":\"execution_recovery_cache_pack/recovery_record\",\"restored_cell_ids\":[\"cell-202\",\"cell-203\"],\"result_dock_id\":\"47f785cd-0125-cd45-44fc-b505896ac579\",\"resume_token\":\"notebook-regression-session-resume-token\",\"sample_pack_id\":\"interactive-usability-regression-pack\",\"session_id\":\"notebook-regression-session\",\"snapshot_ids\":[\"snap-regression-diff\",\"snap-regression-margin\"],\"trigger\":\"interaction_regression_restore\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\"},\"open_documents\":[{\"active_cell_id\":\"cell-203\",\"cursor_column\":1,\"cursor_line\":3,\"document_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"document_role\":\"notebook_session\",\"file_path\":\"workspace/notebooks/interactive_usability_regression_pack.hnb\",\"is_modified\":true,\"sample_pack_id\":\"interactive-usability-regression-pack\",\"scroll_position\":2,\"session_id\":\"notebook-regression-session\"},{\"cursor_column\":1,\"cursor_line\":1,\"document_id\":\"146aebe6-7cea-0aa5-8de6-451b09dd20ca\",\"document_role\":\"attached_document\",\"file_path\":\"workspace/docs/interactive_usability_regression_pack.md\",\"is_modified\":false,\"linked_notebook_document_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"sample_pack_id\":\"interactive-usability-regression-pack\",\"scroll_position\":0,\"session_id\":\"notebook-regression-session\"}],\"session_state_json\":\"{\\\"active_project_id\\\":\\\"42791649-db0d-1ad2-68f1-37174457152a\\\",\\\"created_at\\\":3000000,\\\"environment_variables\\\":{\\\"HALA_NOTEBOOK_DEBUG_PROFILE\\\":\\\"debug.interaction.regression\\\",\\\"HALA_NOTEBOOK_EXECUTION_PROFILE\\\":\\\"exec.interaction.regression\\\",\\\"HALA_NOTEBOOK_KERNEL\\\":\\\"hala\\\",\\\"HALA_NOTEBOOK_PATH\\\":\\\"workspace/notebooks/interactive_usability_regression_pack.hnb\\\",\\\"HALA_NOTEBOOK_SAMPLE_PACK\\\":\\\"interactive-usability-regression-pack\\\",\\\"HALA_NOTEBOOK_SESSION_ID\\\":\\\"notebook-regression-session\\\",\\\"HALA_PROJECT_ENTRY\\\":\\\"hala.project.interactive_notebook_kernel\\\",\\\"HALA_SCHEDULER_ENTRY\\\":\\\"hala.scheduler.interactive_notebook_kernel\\\",\\\"HALA_WORKSPACE_ENTRY\\\":\\\"hala.workspace.interactive_notebook_kernel\\\"},\\\"last_active_at\\\":61500000,\\\"notebook_binding\\\":{\\\"active_cell_id\\\":\\\"cell-203\\\",\\\"binding_id\\\":\\\"d0a662c1-3996-e9ff-dced-09c9adec5b9f\\\",\\\"debug_profile_id\\\":\\\"debug.interaction.regression\\\",\\\"execution_profile_id\\\":\\\"exec.interaction.regression\\\",\\\"kernel_language\\\":\\\"python\\\",\\\"kernel_name\\\":\\\"hala\\\",\\\"notebook_path\\\":\\\"workspace/notebooks/interactive_usability_regression_pack.hnb\\\",\\\"project_entry\\\":\\\"hala.project.interactive_notebook_kernel\\\",\\\"recovery_cache_asset_path\\\":\\\"execution_recovery_cache_pack\\\",\\\"recovery_record_id\\\":\\\"notebook-regression-session-recovery\\\",\\\"sample_pack_id\\\":\\\"interactive-usability-regression-pack\\\",\\\"scheduler_entry\\\":\\\"hala.scheduler.interactive_notebook_kernel\\\",\\\"session_id\\\":\\\"notebook-regression-session\\\",\\\"workspace_entry\\\":\\\"hala.workspace.interactive_notebook_kernel\\\",\\\"workspace_result_asset_path\\\":\\\"workspace_session_result_object_pack\\\",\\\"workspace_session_id\\\":\\\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\\\"},\\\"session_id\\\":\\\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\\\",\\\"session_name\\\":\\\"Notebook Workspace interactive-usability-regression-pack\\\",\\\"state\\\":\\\"Active\\\"}\",\"snapshot_id\":\"7583520d-c3d6-a118-9e51-8a2296b01f99\",\"unsaved_changes\":[{\"active_cell_id\":\"cell-203\",\"backup_path\":\"recovery/interactive-usability-regression-pack/interactive_usability_regression_pack.hnb.autosave\",\"change_type\":0,\"description\":\"interactive-usability-regression-pack notebook autosave recovery bridge\",\"document_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"record_id\":\"notebook-regression-session-recovery\",\"resume_token\":\"notebook-regression-session-resume-token\",\"sample_pack_id\":\"interactive-usability-regression-pack\",\"session_id\":\"notebook-regression-session\"}]}",
+  "crash_recovery_snapshot_payload": {
+    "active_context_json": "{\"active_document_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"active_panel_id\":\"f6243b1b-c31f-ae01-46fa-c1753c0dd1ff\",\"active_project_id\":\"42791649-db0d-1ad2-68f1-37174457152a\",\"breadcrumb\":[{\"context_type\":\"Notebook\",\"label\":\"interactive_usability_regression_pack.hnb\",\"target_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"timestamp\":3000000},{\"context_type\":\"Editor\",\"label\":\"interactive_usability_regression_pack.md\",\"target_id\":\"146aebe6-7cea-0aa5-8de6-451b09dd20ca\",\"timestamp\":3000001},{\"context_type\":\"ResultView\",\"label\":\"interactive-usability-regression-pack results\",\"target_id\":\"a9c3c033-2847-be20-52f9-455f2ac84ce1\",\"timestamp\":61500000}],\"context_id\":\"3db43df2-247d-ea17-09fa-4b76ff25b82d\",\"context_type\":\"Notebook\",\"forward_stack\":[],\"notebook_focus\":{\"active_cell_id\":\"cell-203\",\"notebook_document_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"notebook_panel_id\":\"f6243b1b-c31f-ae01-46fa-c1753c0dd1ff\",\"recovery_record_id\":\"notebook-regression-session-recovery\",\"result_panel_id\":\"a9c3c033-2847-be20-52f9-455f2ac84ce1\",\"sample_pack_id\":\"interactive-usability-regression-pack\",\"session_id\":\"notebook-regression-session\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\"}}",
+    "created_at": 61500000,
+    "layout_state_json": "{\"floating_panels\":[{\"dock_position\":\"Bottom\",\"height_ratio\":0.24,\"locked\":false,\"min_height\":180,\"min_width\":320,\"minimized\":false,\"panel_id\":\"a9c3c033-2847-be20-52f9-455f2ac84ce1\",\"panel_role\":\"result_dock\",\"recovery_record_id\":\"notebook-regression-session-recovery\",\"sample_pack_id\":\"interactive-usability-regression-pack\",\"session_id\":\"notebook-regression-session\",\"tab_group_id\":null,\"title\":\"interactive-usability-regression-pack result dock\",\"visible\":true,\"width_ratio\":0.72}],\"layout_id\":\"9121a3e3-191e-ed41-7f27-f90b6b0537f5\",\"layout_name\":\"Notebook Workspace interactive-usability-regression-pack\",\"root\":{\"active_cell_id\":\"cell-203\",\"dock_position\":\"Center\",\"document_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"document_role\":\"notebook_session\",\"height_ratio\":0.76,\"locked\":false,\"min_height\":220,\"min_width\":320,\"minimized\":false,\"panel_id\":\"f6243b1b-c31f-ae01-46fa-c1753c0dd1ff\",\"panel_role\":\"notebook_editor\",\"session_id\":\"notebook-regression-session\",\"tab_group_id\":null,\"title\":\"interactive_usability_regression_pack.hnb\",\"visible\":true,\"width_ratio\":0.72}}",
+    "notebook_recovery_state": {
+      "active_cell_id": "cell-203",
+      "active_context_id": "3db43df2-247d-ea17-09fa-4b76ff25b82d",
+      "cache_asset_path": "execution_recovery_cache_pack",
+      "clean_shutdown": false,
+      "layout_id": "9121a3e3-191e-ed41-7f27-f90b6b0537f5",
+      "notebook_path": "workspace/notebooks/interactive_usability_regression_pack.hnb",
+      "record_id": "notebook-regression-session-recovery",
+      "recovery_record_asset_path": "execution_recovery_cache_pack/recovery_record",
+      "restored_cell_ids": [
+        "cell-202",
+        "cell-203"
+      ],
+      "result_dock_id": "47f785cd-0125-cd45-44fc-b505896ac579",
+      "resume_token": "notebook-regression-session-resume-token",
+      "sample_pack_id": "interactive-usability-regression-pack",
+      "session_id": "notebook-regression-session",
+      "snapshot_ids": [
+        "snap-regression-diff",
+        "snap-regression-margin"
+      ],
+      "trigger": "interaction_regression_restore",
+      "workspace_result_asset_path": "workspace_session_result_object_pack",
+      "workspace_session_id": "b122a86e-4eff-6ecf-c23b-8a8d9e756f17"
+    },
+    "open_documents": [
+      {
+        "active_cell_id": "cell-203",
+        "cursor_column": 1,
+        "cursor_line": 3,
+        "document_id": "7d3a8c16-30b4-09b4-a6f2-2925836c34aa",
+        "document_role": "notebook_session",
+        "file_path": "workspace/notebooks/interactive_usability_regression_pack.hnb",
+        "is_modified": true,
+        "sample_pack_id": "interactive-usability-regression-pack",
+        "scroll_position": 2,
+        "session_id": "notebook-regression-session"
+      },
+      {
+        "cursor_column": 1,
+        "cursor_line": 1,
+        "document_id": "146aebe6-7cea-0aa5-8de6-451b09dd20ca",
+        "document_role": "attached_document",
+        "file_path": "workspace/docs/interactive_usability_regression_pack.md",
+        "is_modified": false,
+        "linked_notebook_document_id": "7d3a8c16-30b4-09b4-a6f2-2925836c34aa",
+        "sample_pack_id": "interactive-usability-regression-pack",
+        "scroll_position": 0,
+        "session_id": "notebook-regression-session"
+      }
+    ],
+    "session_state_json": "{\"active_project_id\":\"42791649-db0d-1ad2-68f1-37174457152a\",\"created_at\":3000000,\"environment_variables\":{\"HALA_NOTEBOOK_DEBUG_PROFILE\":\"debug.interaction.regression\",\"HALA_NOTEBOOK_EXECUTION_PROFILE\":\"exec.interaction.regression\",\"HALA_NOTEBOOK_KERNEL\":\"hala\",\"HALA_NOTEBOOK_PATH\":\"workspace/notebooks/interactive_usability_regression_pack.hnb\",\"HALA_NOTEBOOK_SAMPLE_PACK\":\"interactive-usability-regression-pack\",\"HALA_NOTEBOOK_SESSION_ID\":\"notebook-regression-session\",\"HALA_PROJECT_ENTRY\":\"hala.project.interactive_notebook_kernel\",\"HALA_SCHEDULER_ENTRY\":\"hala.scheduler.interactive_notebook_kernel\",\"HALA_WORKSPACE_ENTRY\":\"hala.workspace.interactive_notebook_kernel\"},\"last_active_at\":61500000,\"notebook_binding\":{\"active_cell_id\":\"cell-203\",\"binding_id\":\"d0a662c1-3996-e9ff-dced-09c9adec5b9f\",\"debug_profile_id\":\"debug.interaction.regression\",\"execution_profile_id\":\"exec.interaction.regression\",\"kernel_language\":\"python\",\"kernel_name\":\"hala\",\"notebook_path\":\"workspace/notebooks/interactive_usability_regression_pack.hnb\",\"project_entry\":\"hala.project.interactive_notebook_kernel\",\"recovery_cache_asset_path\":\"execution_recovery_cache_pack\",\"recovery_record_id\":\"notebook-regression-session-recovery\",\"sample_pack_id\":\"interactive-usability-regression-pack\",\"scheduler_entry\":\"hala.scheduler.interactive_notebook_kernel\",\"session_id\":\"notebook-regression-session\",\"workspace_entry\":\"hala.workspace.interactive_notebook_kernel\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\"},\"session_id\":\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\",\"session_name\":\"Notebook Workspace interactive-usability-regression-pack\",\"state\":\"Active\"}",
+    "snapshot_id": "7583520d-c3d6-a118-9e51-8a2296b01f99",
+    "unsaved_changes": [
+      {
+        "active_cell_id": "cell-203",
+        "backup_path": "recovery/interactive-usability-regression-pack/interactive_usability_regression_pack.hnb.autosave",
+        "change_type": 0,
+        "description": "interactive-usability-regression-pack notebook autosave recovery bridge",
+        "document_id": "7d3a8c16-30b4-09b4-a6f2-2925836c34aa",
+        "record_id": "notebook-regression-session-recovery",
+        "resume_token": "notebook-regression-session-resume-token",
+        "sample_pack_id": "interactive-usability-regression-pack",
+        "session_id": "notebook-regression-session"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_NOTEBOOK_SAMPLE_VALIDATED",
+      "context": {
+        "sample_pack_id": "interactive-usability-regression-pack",
+        "snapshot_count": 2,
+        "trace_count": 2,
+        "workflow_id": "execution_configuration_and_debug_strategy"
+      },
+      "message": "sample pack satisfies frozen notebook object and workflow invariants",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_NOTEBOOK_SHELL_BRIDGE_READY",
+      "context": {
+        "open_document_count": 2,
+        "result_entry_count": 6,
+        "sample_pack_id": "interactive-usability-regression-pack"
+      },
+      "message": "notebook sample pack has been projected into workspace session, active context, result dock, and crash recovery shell payloads",
+      "severity": "info"
+    }
+  ],
+  "layout_payload": {
+    "floating_panels": [
+      {
+        "dock_position": "Bottom",
+        "height_ratio": 0.24,
+        "locked": false,
+        "min_height": 180,
+        "min_width": 320,
+        "minimized": false,
+        "panel_id": "a9c3c033-2847-be20-52f9-455f2ac84ce1",
+        "panel_role": "result_dock",
+        "recovery_record_id": "notebook-regression-session-recovery",
+        "sample_pack_id": "interactive-usability-regression-pack",
+        "session_id": "notebook-regression-session",
+        "tab_group_id": null,
+        "title": "interactive-usability-regression-pack result dock",
+        "visible": true,
+        "width_ratio": 0.72
+      }
+    ],
+    "layout_id": "9121a3e3-191e-ed41-7f27-f90b6b0537f5",
+    "layout_name": "Notebook Workspace interactive-usability-regression-pack",
+    "root": {
+      "active_cell_id": "cell-203",
+      "dock_position": "Center",
+      "document_id": "7d3a8c16-30b4-09b4-a6f2-2925836c34aa",
+      "document_role": "notebook_session",
+      "height_ratio": 0.76,
+      "locked": false,
+      "min_height": 220,
+      "min_width": 320,
+      "minimized": false,
+      "panel_id": "f6243b1b-c31f-ae01-46fa-c1753c0dd1ff",
+      "panel_role": "notebook_editor",
+      "session_id": "notebook-regression-session",
+      "tab_group_id": null,
+      "title": "interactive_usability_regression_pack.hnb",
+      "visible": true,
+      "width_ratio": 0.72
+    }
+  },
+  "layout_state_json": "{\"floating_panels\":[{\"dock_position\":\"Bottom\",\"height_ratio\":0.24,\"locked\":false,\"min_height\":180,\"min_width\":320,\"minimized\":false,\"panel_id\":\"a9c3c033-2847-be20-52f9-455f2ac84ce1\",\"panel_role\":\"result_dock\",\"recovery_record_id\":\"notebook-regression-session-recovery\",\"sample_pack_id\":\"interactive-usability-regression-pack\",\"session_id\":\"notebook-regression-session\",\"tab_group_id\":null,\"title\":\"interactive-usability-regression-pack result dock\",\"visible\":true,\"width_ratio\":0.72}],\"layout_id\":\"9121a3e3-191e-ed41-7f27-f90b6b0537f5\",\"layout_name\":\"Notebook Workspace interactive-usability-regression-pack\",\"root\":{\"active_cell_id\":\"cell-203\",\"dock_position\":\"Center\",\"document_id\":\"7d3a8c16-30b4-09b4-a6f2-2925836c34aa\",\"document_role\":\"notebook_session\",\"height_ratio\":0.76,\"locked\":false,\"min_height\":220,\"min_width\":320,\"minimized\":false,\"panel_id\":\"f6243b1b-c31f-ae01-46fa-c1753c0dd1ff\",\"panel_role\":\"notebook_editor\",\"session_id\":\"notebook-regression-session\",\"tab_group_id\":null,\"title\":\"interactive_usability_regression_pack.hnb\",\"visible\":true,\"width_ratio\":0.72}}",
+  "packet": "P1-NOTEBOOK-SHELL-BRIDGE-013",
+  "result_dock_json": "{\"dock_id\":\"47f785cd-0125-cd45-44fc-b505896ac579\",\"entries\":[{\"created_at\":3000000,\"data_size_bytes\":128,\"metadata\":{\"asset_path\":\"workspace_session_result_object_pack\",\"notebook_path\":\"workspace/notebooks/interactive_usability_regression_pack.hnb\",\"session_id\":\"notebook-regression-session\",\"workflow_id\":\"execution_configuration_and_debug_strategy\"},\"pinned\":true,\"result_id\":\"5553ab8a-499d-70a7-4761-a1e06218e536\",\"result_type\":\"Report\",\"source_task_id\":\"d70c2929-8528-0219-4649-1b6026e1c026\",\"summary\":\"Interactive usability regression pack\",\"title\":\"interactive-usability-regression-pack workspace package\"},{\"created_at\":16000000,\"data_size_bytes\":64,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/cell_execution_trace\",\"cell_id\":\"cell-201\",\"engine_profile\":\"python_surface\",\"runtime_status\":\"HALA_OK\"},\"pinned\":false,\"result_id\":\"d066d50f-bbba-b131-9f0f-faad0a139721\",\"result_type\":\"Log\",\"source_task_id\":\"08c05925-6618-8f61-0caa-3e6ba6515778\",\"summary\":\"restore_interaction_baseline()\",\"title\":\"cell-201 execution trace\"},{\"created_at\":61500000,\"data_size_bytes\":64,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/cell_execution_trace\",\"cell_id\":\"cell-202\",\"engine_profile\":\"python_surface\",\"runtime_status\":\"HALA_OK\"},\"pinned\":false,\"result_id\":\"4bb6e309-06de-d647-0362-d23b2eae2e32\",\"result_type\":\"Log\",\"source_task_id\":\"00cb69be-ef5a-3264-a20a-729f30d34679\",\"summary\":\"diff_interaction_expectations()\",\"title\":\"cell-202 execution trace\"},{\"created_at\":61500000,\"data_size_bytes\":72,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/variable_snapshot\",\"dtype\":\"float64\",\"shape\":\"[3,3]\",\"snapshot_id\":\"snap-regression-diff\",\"storage_kind\":\"dense_array\"},\"pinned\":true,\"result_id\":\"937b6db4-65b1-a560-a25f-a1fcca3380b0\",\"result_type\":\"Table\",\"source_task_id\":\"bcc84f1c-e7f0-7659-57e1-35e07171dab5\",\"summary\":\"float64 3x3\",\"title\":\"interaction_diff_table\"},{\"created_at\":61500000,\"data_size_bytes\":4,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/variable_snapshot\",\"dtype\":\"float64\",\"shape\":\"[]\",\"snapshot_id\":\"snap-regression-margin\",\"storage_kind\":\"scalar\"},\"pinned\":true,\"result_id\":\"e09d69fd-bdc0-5720-d0ae-452682d25fa6\",\"result_type\":\"Scalar\",\"source_task_id\":\"7131f65b-c14d-f454-c20a-f646e9a8ad7b\",\"summary\":\"float64 scalar\",\"title\":\"restore_budget_margin_ms\"},{\"created_at\":61500000,\"data_size_bytes\":64,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/recovery_record\",\"clean_shutdown\":\"false\",\"record_id\":\"notebook-regression-session-recovery\",\"resume_token\":\"notebook-regression-session-resume-token\"},\"pinned\":true,\"result_id\":\"079671c2-bb90-0b35-7bab-84f933ffb26d\",\"result_type\":\"Report\",\"source_task_id\":\"d9947cdf-822e-d9d7-93ad-407b34401275\",\"summary\":\"interaction_regression_restore\",\"title\":\"interactive-usability-regression-pack recovery record\"}],\"max_entries\":32,\"max_total_bytes\":4096}",
+  "result_dock_payload": {
+    "dock_id": "47f785cd-0125-cd45-44fc-b505896ac579",
+    "entries": [
+      {
+        "created_at": 3000000,
+        "data_size_bytes": 128,
+        "metadata": {
+          "asset_path": "workspace_session_result_object_pack",
+          "notebook_path": "workspace/notebooks/interactive_usability_regression_pack.hnb",
+          "session_id": "notebook-regression-session",
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        },
+        "pinned": true,
+        "result_id": "5553ab8a-499d-70a7-4761-a1e06218e536",
+        "result_type": "Report",
+        "source_task_id": "d70c2929-8528-0219-4649-1b6026e1c026",
+        "summary": "Interactive usability regression pack",
+        "title": "interactive-usability-regression-pack workspace package"
+      },
+      {
+        "created_at": 16000000,
+        "data_size_bytes": 64,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+          "cell_id": "cell-201",
+          "engine_profile": "python_surface",
+          "runtime_status": "HALA_OK"
+        },
+        "pinned": false,
+        "result_id": "d066d50f-bbba-b131-9f0f-faad0a139721",
+        "result_type": "Log",
+        "source_task_id": "08c05925-6618-8f61-0caa-3e6ba6515778",
+        "summary": "restore_interaction_baseline()",
+        "title": "cell-201 execution trace"
+      },
+      {
+        "created_at": 61500000,
+        "data_size_bytes": 64,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+          "cell_id": "cell-202",
+          "engine_profile": "python_surface",
+          "runtime_status": "HALA_OK"
+        },
+        "pinned": false,
+        "result_id": "4bb6e309-06de-d647-0362-d23b2eae2e32",
+        "result_type": "Log",
+        "source_task_id": "00cb69be-ef5a-3264-a20a-729f30d34679",
+        "summary": "diff_interaction_expectations()",
+        "title": "cell-202 execution trace"
+      },
+      {
+        "created_at": 61500000,
+        "data_size_bytes": 72,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+          "dtype": "float64",
+          "shape": "[3,3]",
+          "snapshot_id": "snap-regression-diff",
+          "storage_kind": "dense_array"
+        },
+        "pinned": true,
+        "result_id": "937b6db4-65b1-a560-a25f-a1fcca3380b0",
+        "result_type": "Table",
+        "source_task_id": "bcc84f1c-e7f0-7659-57e1-35e07171dab5",
+        "summary": "float64 3x3",
+        "title": "interaction_diff_table"
+      },
+      {
+        "created_at": 61500000,
+        "data_size_bytes": 4,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+          "dtype": "float64",
+          "shape": "[]",
+          "snapshot_id": "snap-regression-margin",
+          "storage_kind": "scalar"
+        },
+        "pinned": true,
+        "result_id": "e09d69fd-bdc0-5720-d0ae-452682d25fa6",
+        "result_type": "Scalar",
+        "source_task_id": "7131f65b-c14d-f454-c20a-f646e9a8ad7b",
+        "summary": "float64 scalar",
+        "title": "restore_budget_margin_ms"
+      },
+      {
+        "created_at": 61500000,
+        "data_size_bytes": 64,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/recovery_record",
+          "clean_shutdown": "false",
+          "record_id": "notebook-regression-session-recovery",
+          "resume_token": "notebook-regression-session-resume-token"
+        },
+        "pinned": true,
+        "result_id": "079671c2-bb90-0b35-7bab-84f933ffb26d",
+        "result_type": "Report",
+        "source_task_id": "d9947cdf-822e-d9d7-93ad-407b34401275",
+        "summary": "interaction_regression_restore",
+        "title": "interactive-usability-regression-pack recovery record"
+      }
+    ],
+    "max_entries": 32,
+    "max_total_bytes": 4096
+  },
+  "sample_pack_id": "interactive-usability-regression-pack",
+  "schema_version": 1,
+  "session_id": "notebook-regression-session",
+  "version_tag": "hala.notebook.foundation.v1",
+  "workspace_session_json": "{\"active_project_id\":\"42791649-db0d-1ad2-68f1-37174457152a\",\"created_at\":3000000,\"environment_variables\":{\"HALA_NOTEBOOK_DEBUG_PROFILE\":\"debug.interaction.regression\",\"HALA_NOTEBOOK_EXECUTION_PROFILE\":\"exec.interaction.regression\",\"HALA_NOTEBOOK_KERNEL\":\"hala\",\"HALA_NOTEBOOK_PATH\":\"workspace/notebooks/interactive_usability_regression_pack.hnb\",\"HALA_NOTEBOOK_SAMPLE_PACK\":\"interactive-usability-regression-pack\",\"HALA_NOTEBOOK_SESSION_ID\":\"notebook-regression-session\",\"HALA_PROJECT_ENTRY\":\"hala.project.interactive_notebook_kernel\",\"HALA_SCHEDULER_ENTRY\":\"hala.scheduler.interactive_notebook_kernel\",\"HALA_WORKSPACE_ENTRY\":\"hala.workspace.interactive_notebook_kernel\"},\"last_active_at\":61500000,\"notebook_binding\":{\"active_cell_id\":\"cell-203\",\"binding_id\":\"d0a662c1-3996-e9ff-dced-09c9adec5b9f\",\"debug_profile_id\":\"debug.interaction.regression\",\"execution_profile_id\":\"exec.interaction.regression\",\"kernel_language\":\"python\",\"kernel_name\":\"hala\",\"notebook_path\":\"workspace/notebooks/interactive_usability_regression_pack.hnb\",\"project_entry\":\"hala.project.interactive_notebook_kernel\",\"recovery_cache_asset_path\":\"execution_recovery_cache_pack\",\"recovery_record_id\":\"notebook-regression-session-recovery\",\"sample_pack_id\":\"interactive-usability-regression-pack\",\"scheduler_entry\":\"hala.scheduler.interactive_notebook_kernel\",\"session_id\":\"notebook-regression-session\",\"workspace_entry\":\"hala.workspace.interactive_notebook_kernel\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\"},\"session_id\":\"b122a86e-4eff-6ecf-c23b-8a8d9e756f17\",\"session_name\":\"Notebook Workspace interactive-usability-regression-pack\",\"state\":\"Active\"}",
+  "workspace_session_payload": {
+    "active_project_id": "42791649-db0d-1ad2-68f1-37174457152a",
+    "created_at": 3000000,
+    "environment_variables": {
+      "HALA_NOTEBOOK_DEBUG_PROFILE": "debug.interaction.regression",
+      "HALA_NOTEBOOK_EXECUTION_PROFILE": "exec.interaction.regression",
+      "HALA_NOTEBOOK_KERNEL": "hala",
+      "HALA_NOTEBOOK_PATH": "workspace/notebooks/interactive_usability_regression_pack.hnb",
+      "HALA_NOTEBOOK_SAMPLE_PACK": "interactive-usability-regression-pack",
+      "HALA_NOTEBOOK_SESSION_ID": "notebook-regression-session",
+      "HALA_PROJECT_ENTRY": "hala.project.interactive_notebook_kernel",
+      "HALA_SCHEDULER_ENTRY": "hala.scheduler.interactive_notebook_kernel",
+      "HALA_WORKSPACE_ENTRY": "hala.workspace.interactive_notebook_kernel"
+    },
+    "last_active_at": 61500000,
+    "notebook_binding": {
+      "active_cell_id": "cell-203",
+      "binding_id": "d0a662c1-3996-e9ff-dced-09c9adec5b9f",
+      "debug_profile_id": "debug.interaction.regression",
+      "execution_profile_id": "exec.interaction.regression",
+      "kernel_language": "python",
+      "kernel_name": "hala",
+      "notebook_path": "workspace/notebooks/interactive_usability_regression_pack.hnb",
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "recovery_cache_asset_path": "execution_recovery_cache_pack",
+      "recovery_record_id": "notebook-regression-session-recovery",
+      "sample_pack_id": "interactive-usability-regression-pack",
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "session_id": "notebook-regression-session",
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+      "workspace_result_asset_path": "workspace_session_result_object_pack",
+      "workspace_session_id": "b122a86e-4eff-6ecf-c23b-8a8d9e756f17"
+    },
+    "session_id": "b122a86e-4eff-6ecf-c23b-8a8d9e756f17",
+    "session_name": "Notebook Workspace interactive-usability-regression-pack",
+    "state": "Active"
+  }
+}

@@ -1,0 +1,1685 @@
+{
+  "packet": "P1-TEXT-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_semantics": "text.foundation.v1",
+  "frozen_objects": [
+    "text_intake_report",
+    "text_corpus_catalog",
+    "literature_parsing_task_sheet",
+    "term_alias_glossary",
+    "entity_relation_sample_set"
+  ],
+  "public_capabilities": [
+    "text_intake_report",
+    "encoding_probe",
+    "encoding_normalization",
+    "encoding_detection_and_repair",
+    "text_cleaning_and_utf8_normalization",
+    "corpus_metadata_backbone",
+    "text_corpus_catalog",
+    "literature_parsing_task_sheet",
+    "term_alias_glossary",
+    "entity_relation_sample_set",
+    "text_acceptance_evaluation",
+    "workspace_entry",
+    "txt_csv_jsonl_formal_interop"
+  ],
+  "internal_validation_only_capabilities": [
+    "pdf_bridge_import",
+    "epub_bridge_import",
+    "office_bridge_import",
+    "pdf_epub_office_bridge_import",
+    "tei_structure_probe",
+    "jats_structure_probe",
+    "rule_lexical_analysis",
+    "subword_tokenization_and_benchmarking",
+    "entity_relation_seeding",
+    "inverted_index_and_bm25_alignment",
+    "avx2_byte_clean_lane",
+    "avx512_vector_match_lane",
+    "gpu_encoder_retrieval_lane",
+    "external_bridge_exit_plan"
+  ],
+  "workflows_served": [
+    {
+      "id": "text_intake_and_encoding_governance",
+      "status": "public",
+      "entrypoints": [
+        "text_intake_report",
+        "text_corpus_catalog"
+      ]
+    },
+    {
+      "id": "terminology_and_structure_parsing",
+      "status": "public",
+      "entrypoints": [
+        "literature_parsing_task_sheet",
+        "term_alias_glossary"
+      ]
+    },
+    {
+      "id": "semantic_modeling_and_knowledge_extraction",
+      "status": "public",
+      "entrypoints": [
+        "text_intake_report",
+        "term_alias_glossary",
+        "entity_relation_sample_set"
+      ]
+    }
+  ],
+  "workflow_contracts": [
+    {
+      "workflow_id": "text_intake_and_encoding_governance",
+      "display_name": "Text Intake And Encoding Governance",
+      "required_objects": [
+        "text_intake_report",
+        "text_corpus_catalog"
+      ],
+      "outputs": [
+        "text_intake_report",
+        "text_corpus_catalog"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "terminology_and_structure_parsing",
+      "display_name": "Terminology And Structure Parsing",
+      "required_objects": [
+        "text_corpus_catalog",
+        "literature_parsing_task_sheet",
+        "term_alias_glossary"
+      ],
+      "outputs": [
+        "term_alias_glossary",
+        "entity_relation_sample_set"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "semantic_modeling_and_knowledge_extraction",
+      "display_name": "Semantic Modeling And Knowledge Extraction",
+      "required_objects": [
+        "text_intake_report",
+        "term_alias_glossary",
+        "entity_relation_sample_set"
+      ],
+      "outputs": [
+        "entity_relation_sample_set"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "formal_objects": [
+    {
+      "object_id": "text_intake_report",
+      "display_name": "Text Intake Report",
+      "asset_path": "rsrc/hala-text/assets/text_foundation_freeze.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "text_intake_and_encoding_governance",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "schema_version": 1,
+      "version_tag": "text.foundation.v1"
+    },
+    {
+      "object_id": "text_corpus_catalog",
+      "display_name": "Text Corpus Catalog",
+      "asset_path": "rsrc/hala-text/assets/text_corpus_catalog.jsonl",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "schema_version": 1,
+      "version_tag": "text.foundation.v1"
+    },
+    {
+      "object_id": "literature_parsing_task_sheet",
+      "display_name": "Literature Parsing Task Sheet",
+      "asset_path": "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "schema_version": 1,
+      "version_tag": "text.foundation.v1"
+    },
+    {
+      "object_id": "term_alias_glossary",
+      "display_name": "Term Alias Glossary",
+      "asset_path": "rsrc/hala-text/assets/term_glossary_aliases.jsonl",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "schema_version": 1,
+      "version_tag": "text.foundation.v1"
+    },
+    {
+      "object_id": "entity_relation_sample_set",
+      "display_name": "Entity Relation Sample Set",
+      "asset_path": "rsrc/hala-text/assets/entity_relation_samples.jsonl",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "schema_version": 1,
+      "version_tag": "text.foundation.v1"
+    }
+  ],
+  "object_semantic_contracts": [
+    {
+      "object_id": "text_intake_report",
+      "record_kind": "text_intake_report",
+      "asset_path": "rsrc/hala-text/assets/text_foundation_freeze.json",
+      "primary_key": "document_id",
+      "field_names": [
+        "version_tag",
+        "document_id",
+        "asset_path",
+        "format_kind",
+        "source_encoding",
+        "normalized_encoding",
+        "declared_encoding",
+        "byte_count",
+        "character_count",
+        "line_count",
+        "record_count",
+        "content_hash_fnv1a",
+        "repair_count",
+        "structure_profile",
+        "metadata_fields",
+        "metadata_declarations",
+        "normalization_actions",
+        "workspace_object_kind",
+        "workflow_lane",
+        "project_space_family",
+        "integration_targets",
+        "normalized_text",
+        "diagnostics"
+      ],
+      "integration_fields": [
+        "document_id",
+        "asset_path",
+        "workspace_object_kind",
+        "workflow_lane",
+        "project_space_family",
+        "integration_targets"
+      ],
+      "trace_fields": [
+        "version_tag",
+        "metadata_fields",
+        "metadata_declarations",
+        "normalization_actions",
+        "diagnostics"
+      ],
+      "notes": "Generated runtime report that freezes intake routing, normalized encoding state, and diagnostic semantics."
+    },
+    {
+      "object_id": "text_corpus_catalog",
+      "record_kind": "text_corpus_catalog_entry",
+      "asset_path": "rsrc/hala-text/assets/text_corpus_catalog.jsonl",
+      "primary_key": "corpus_id",
+      "field_names": [
+        "corpus_id",
+        "display_name",
+        "asset_path",
+        "format_kind",
+        "encoding",
+        "commitment",
+        "language_hint",
+        "scenario",
+        "source_type",
+        "workspace_object_kind",
+        "workflow_id",
+        "acceptance_case_id",
+        "project_space_family",
+        "workflow_lanes",
+        "acceptance_case_ids",
+        "metadata_fields",
+        "status",
+        "integration_targets",
+        "workspace_views",
+        "reuse_targets",
+        "comparison_group",
+        "archive_policy",
+        "version_tag",
+        "version_trace",
+        "version_trace_count",
+        "diagnostic_trace_count",
+        "diagnostics"
+      ],
+      "integration_fields": [
+        "asset_path",
+        "workspace_object_kind",
+        "workflow_id",
+        "workflow_lanes",
+        "acceptance_case_id",
+        "acceptance_case_ids",
+        "project_space_family",
+        "integration_targets",
+        "workspace_views",
+        "reuse_targets"
+      ],
+      "trace_fields": [
+        "metadata_fields",
+        "version_tag",
+        "version_trace",
+        "version_trace_count",
+        "diagnostic_trace_count",
+        "diagnostics"
+      ],
+      "notes": "Workspace-facing corpus directory entry used for viewing, reuse, comparison, and archive workflows."
+    },
+    {
+      "object_id": "literature_parsing_task_sheet",
+      "record_kind": "literature_parsing_task_sheet",
+      "asset_path": "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+      "primary_key": "task_id",
+      "field_names": [
+        "task_id",
+        "title",
+        "scenario",
+        "primary_role",
+        "input_object",
+        "output_object",
+        "workflow_id",
+        "acceptance_case_id",
+        "asset_path",
+        "workspace_object_kind",
+        "commitment",
+        "input_corpus_ids",
+        "required_outputs",
+        "workflow_lanes",
+        "scheduler_lane",
+        "downstream_workflows",
+        "template_ids",
+        "required_bridge_ids",
+        "acceptance_case_ids",
+        "status",
+        "version_tag",
+        "version_trace",
+        "version_trace_count",
+        "diagnostic_trace_count",
+        "diagnostics"
+      ],
+      "integration_fields": [
+        "asset_path",
+        "workspace_object_kind",
+        "workflow_id",
+        "workflow_lanes",
+        "scheduler_lane",
+        "downstream_workflows",
+        "template_ids",
+        "required_bridge_ids",
+        "input_object",
+        "output_object"
+      ],
+      "trace_fields": [
+        "acceptance_case_id",
+        "acceptance_case_ids",
+        "version_tag",
+        "version_trace",
+        "version_trace_count",
+        "diagnostic_trace_count",
+        "diagnostics"
+      ],
+      "notes": "Formal task object that anchors real literature and enterprise workflows onto frozen scheduler and template lanes."
+    },
+    {
+      "object_id": "term_alias_glossary",
+      "record_kind": "term_alias_glossary",
+      "asset_path": "rsrc/hala-text/assets/term_glossary_aliases.jsonl",
+      "primary_key": "term_id",
+      "field_names": [
+        "term_id",
+        "canonical_name",
+        "primary_alias",
+        "domain",
+        "definition",
+        "aliases",
+        "alias_descriptors",
+        "workspace_object_kind",
+        "provenance",
+        "asset_path",
+        "revision",
+        "owner_workflows",
+        "lineage_tags",
+        "diagnostic_labels",
+        "metadata",
+        "status",
+        "alias_count",
+        "version_tag",
+        "version_trace",
+        "version_trace_count",
+        "diagnostic_trace_count",
+        "diagnostics"
+      ],
+      "integration_fields": [
+        "workspace_object_kind",
+        "provenance",
+        "asset_path",
+        "owner_workflows",
+        "metadata"
+      ],
+      "trace_fields": [
+        "revision",
+        "lineage_tags",
+        "diagnostic_labels",
+        "version_tag",
+        "version_trace",
+        "version_trace_count",
+        "diagnostic_trace_count",
+        "diagnostics"
+      ],
+      "notes": "Traceable terminology asset with explicit alias provenance, revision history, and diagnostic labels."
+    },
+    {
+      "object_id": "entity_relation_sample_set",
+      "record_kind": "entity_relation_sample_set",
+      "asset_path": "rsrc/hala-text/assets/entity_relation_samples.jsonl",
+      "primary_key": "sample_id",
+      "field_names": [
+        "sample_id",
+        "scenario",
+        "source_corpus_id",
+        "text",
+        "head_term_id",
+        "tail_term_id",
+        "relation_type",
+        "evidence_text",
+        "asset_path",
+        "workspace_object_kind",
+        "consumer_workflows",
+        "entities",
+        "relations",
+        "entity_ids",
+        "relation_ids",
+        "entity_count",
+        "relation_count",
+        "version_tag",
+        "version_trace",
+        "version_trace_count",
+        "diagnostic_trace_count",
+        "diagnostics"
+      ],
+      "integration_fields": [
+        "asset_path",
+        "workspace_object_kind",
+        "source_corpus_id",
+        "consumer_workflows"
+      ],
+      "trace_fields": [
+        "entity_ids",
+        "relation_ids",
+        "version_tag",
+        "version_trace",
+        "version_trace_count",
+        "diagnostic_trace_count",
+        "diagnostics"
+      ],
+      "notes": "Formal relation example object used by terminology parsing and semantic extraction without downstream renaming."
+    }
+  ],
+  "runtime_bindings": [
+    {
+      "binding_id": "runtime.error_model",
+      "shared_layer": "unified_runtime_and_error_model",
+      "target": "hala.core.foundation.DiagnosticRecord",
+      "status": "required",
+      "diagnostic_label": "runtime.error_model",
+      "notes": "Text intake and acceptance diagnostics must reuse the shared runtime error object."
+    },
+    {
+      "binding_id": "runtime.diagnostic_tags",
+      "shared_layer": "unified_runtime_and_error_model",
+      "target": "hala.core.foundation.DiagnosticSeverity",
+      "status": "required",
+      "diagnostic_label": "runtime.diagnostic_tags",
+      "notes": "Text module diagnostics must stay on the shared diagnostic tag vocabulary."
+    },
+    {
+      "binding_id": "memory.object_pool",
+      "shared_layer": "allocator_and_object_pool",
+      "target": "csrc/legacy/text/hala_text_intake.h reusable buffer contract",
+      "status": "required",
+      "diagnostic_label": "memory.object_pool",
+      "notes": "Decoded text buffers and normalization caches must reuse the shared reusable buffer contract."
+    },
+    {
+      "binding_id": "array.tensor_sparse_container",
+      "shared_layer": "array_tensor_sparse_container",
+      "target": "shared array and sparse container lane",
+      "status": "required",
+      "diagnostic_label": "array.tensor_sparse_container",
+      "notes": "Record staging, term tables, and inverted-index preparation must avoid private container forks."
+    },
+    {
+      "binding_id": "task_scheduler",
+      "shared_layer": "task_scheduler",
+      "target": "unified scheduler lanes",
+      "status": "required",
+      "diagnostic_label": "task_scheduler",
+      "notes": "Batch intake, bridge imports, and lexical diagnostics must stay on unified scheduler lanes."
+    }
+  ],
+  "capability_commitments": [
+    {
+      "capability_id": "encoding_detection_and_repair",
+      "display_name": "Encoding Detection And Repair",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "formal_objects": [
+        "text_intake_report",
+        "text_corpus_catalog"
+      ],
+      "acceptance_gate_ids": [
+        "gate.text.public_case_pass_ratio",
+        "gate.text.public_encoding_variants",
+        "gate.text.decoded_character_ratio",
+        "gate.text.control_code_residue"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "frozen_public_mainline"
+    },
+    {
+      "capability_id": "text_cleaning_and_utf8_normalization",
+      "display_name": "Text Cleaning And UTF-8 Normalization",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "formal_objects": [
+        "text_intake_report",
+        "text_corpus_catalog"
+      ],
+      "acceptance_gate_ids": [
+        "gate.text.public_case_pass_ratio",
+        "gate.text.bytes_per_character",
+        "gate.text.metadata_overhead"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "frozen_public_mainline"
+    },
+    {
+      "capability_id": "corpus_metadata_backbone",
+      "display_name": "Corpus Metadata Backbone",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "formal_objects": [
+        "text_corpus_catalog",
+        "literature_parsing_task_sheet",
+        "term_alias_glossary",
+        "entity_relation_sample_set"
+      ],
+      "acceptance_gate_ids": [
+        "gate.text.term_fields",
+        "gate.text.relation_fields",
+        "gate.text.task_sheet_fields",
+        "gate.text.metadata_overhead"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "frozen_public_mainline"
+    },
+    {
+      "capability_id": "rule_lexical_analysis",
+      "display_name": "Rule Lexical Analysis",
+      "commitment": "internal_validation",
+      "stage": "foundation_freeze",
+      "workflow_lanes": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "formal_objects": [
+        "term_alias_glossary",
+        "entity_relation_sample_set"
+      ],
+      "acceptance_gate_ids": [
+        "gate.text.lexical_trace_fields",
+        "gate.text.term_fields",
+        "gate.text.relation_fields"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "first_usable_capability"
+    },
+    {
+      "capability_id": "subword_tokenization_and_benchmarking",
+      "display_name": "Subword Tokenization And Benchmarking",
+      "commitment": "internal_validation",
+      "stage": "foundation_freeze",
+      "workflow_lanes": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "formal_objects": [
+        "text_intake_report",
+        "literature_parsing_task_sheet",
+        "term_alias_glossary"
+      ],
+      "acceptance_gate_ids": [
+        "gate.text.lexical_trace_fields",
+        "gate.text.task_sheet_fields"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "first_usable_capability"
+    },
+    {
+      "capability_id": "entity_relation_seeding",
+      "display_name": "Entity Relation Seeding",
+      "commitment": "internal_validation",
+      "stage": "foundation_freeze",
+      "workflow_lanes": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "formal_objects": [
+        "term_alias_glossary",
+        "entity_relation_sample_set"
+      ],
+      "acceptance_gate_ids": [
+        "gate.text.lexical_trace_fields",
+        "gate.text.term_fields",
+        "gate.text.relation_fields"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "cross_module_coordination"
+    },
+    {
+      "capability_id": "inverted_index_and_bm25_alignment",
+      "display_name": "Inverted Index And BM25 Alignment",
+      "commitment": "internal_validation",
+      "stage": "foundation_freeze",
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "formal_objects": [
+        "text_intake_report",
+        "text_corpus_catalog",
+        "term_alias_glossary",
+        "entity_relation_sample_set"
+      ],
+      "acceptance_gate_ids": [
+        "gate.text.public_case_pass_ratio",
+        "gate.text.term_fields",
+        "gate.text.relation_fields",
+        "gate.text.task_sheet_fields"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "cross_module_coordination"
+    },
+    {
+      "capability_id": "pdf_epub_office_bridge_import",
+      "display_name": "PDF EPUB Office Bridge Import",
+      "commitment": "internal_validation",
+      "stage": "foundation_freeze",
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "formal_objects": [
+        "text_intake_report",
+        "text_corpus_catalog"
+      ],
+      "acceptance_gate_ids": [
+        "gate.text.public_case_pass_ratio"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "promotion_target": "first_party_replacement_required"
+    }
+  ],
+  "shared_foundation_alignment": {
+    "runtime_error_model": "hala.core.foundation.DiagnosticRecord",
+    "allocator_and_object_pool": "csrc/legacy/text/hala_text_intake.h reusable buffer contract",
+    "array_tensor_sparse_container": "record counting and inverted index staging must reuse shared containers",
+    "numeric_special_core": "statistical estimation beyond heuristics must be upstreamed before expansion",
+    "task_scheduler": "batch intake and encoding governance must stay on the unified scheduler lanes"
+  },
+  "acceptance_thresholds": {
+    "parsing_correctness": {
+      "required_public_formats": [
+        "txt",
+        "csv",
+        "jsonl"
+      ],
+      "required_public_encodings": [
+        "utf-8",
+        "latin-1",
+        "cp1252",
+        "utf-16-le"
+      ],
+      "min_public_encoding_variant_count": 4.0,
+      "max_control_code_residue": 0,
+      "min_decoded_character_ratio": 1.0
+    },
+    "retrieval_and_extraction_effect": {
+      "min_term_alias_field_completion": 1.0,
+      "min_relation_sample_field_completion": 1.0,
+      "min_task_sheet_field_completion": 1.0,
+      "min_lexical_trace_field_completion": 1.0
+    },
+    "throughput_and_memory_efficiency": {
+      "max_normalized_bytes_per_character": 4.0,
+      "max_metadata_overhead_ratio": 0.2
+    }
+  },
+  "acceptance_gates": [
+    {
+      "gate_id": "gate.text.public_case_pass_ratio",
+      "dimension": "parsing_correctness",
+      "metric_id": "public_case_pass_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/research_review_utf8.txt",
+        "rsrc/hala-text/corpora/research_review_latin1.txt",
+        "rsrc/hala-text/corpora/enterprise_kb.csv",
+        "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+        "rsrc/hala-text/corpora/paper_sections.jsonl",
+        "rsrc/hala-text/corpora/paper_sections_utf16.jsonl"
+      ]
+    },
+    {
+      "gate_id": "gate.text.public_encoding_variants",
+      "dimension": "parsing_correctness",
+      "metric_id": "public_encoding_variant_count",
+      "comparator": ">=",
+      "threshold": 4.0,
+      "unit": "count",
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/research_review_utf8.txt",
+        "rsrc/hala-text/corpora/research_review_latin1.txt",
+        "rsrc/hala-text/corpora/enterprise_kb.csv",
+        "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+        "rsrc/hala-text/corpora/paper_sections.jsonl",
+        "rsrc/hala-text/corpora/paper_sections_utf16.jsonl"
+      ]
+    },
+    {
+      "gate_id": "gate.text.decoded_character_ratio",
+      "dimension": "parsing_correctness",
+      "metric_id": "min_decoded_character_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/research_review_utf8.txt",
+        "rsrc/hala-text/corpora/research_review_latin1.txt",
+        "rsrc/hala-text/corpora/enterprise_kb.csv",
+        "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+        "rsrc/hala-text/corpora/paper_sections.jsonl",
+        "rsrc/hala-text/corpora/paper_sections_utf16.jsonl"
+      ]
+    },
+    {
+      "gate_id": "gate.text.control_code_residue",
+      "dimension": "parsing_correctness",
+      "metric_id": "max_control_code_residue",
+      "comparator": "<=",
+      "threshold": 0.0,
+      "unit": "count",
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/research_review_utf8.txt",
+        "rsrc/hala-text/corpora/research_review_latin1.txt",
+        "rsrc/hala-text/corpora/enterprise_kb.csv",
+        "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+        "rsrc/hala-text/corpora/paper_sections.jsonl",
+        "rsrc/hala-text/corpora/paper_sections_utf16.jsonl"
+      ]
+    },
+    {
+      "gate_id": "gate.text.term_fields",
+      "dimension": "retrieval_and_extraction",
+      "metric_id": "term_alias_field_completion",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-text/assets/term_glossary_aliases.jsonl"
+      ]
+    },
+    {
+      "gate_id": "gate.text.relation_fields",
+      "dimension": "retrieval_and_extraction",
+      "metric_id": "relation_sample_field_completion",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-text/assets/entity_relation_samples.jsonl"
+      ]
+    },
+    {
+      "gate_id": "gate.text.task_sheet_fields",
+      "dimension": "retrieval_and_extraction",
+      "metric_id": "task_sheet_field_completion",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-text/assets/literature_parsing_tasks.jsonl"
+      ]
+    },
+    {
+      "gate_id": "gate.text.lexical_trace_fields",
+      "dimension": "retrieval_and_extraction",
+      "metric_id": "lexical_trace_field_completion",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl"
+      ]
+    },
+    {
+      "gate_id": "gate.text.bytes_per_character",
+      "dimension": "throughput_and_memory",
+      "metric_id": "max_normalized_bytes_per_character",
+      "comparator": "<=",
+      "threshold": 4.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/research_review_utf8.txt",
+        "rsrc/hala-text/corpora/research_review_latin1.txt",
+        "rsrc/hala-text/corpora/enterprise_kb.csv",
+        "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+        "rsrc/hala-text/corpora/paper_sections.jsonl",
+        "rsrc/hala-text/corpora/paper_sections_utf16.jsonl"
+      ]
+    },
+    {
+      "gate_id": "gate.text.metadata_overhead",
+      "dimension": "throughput_and_memory",
+      "metric_id": "max_metadata_overhead_ratio",
+      "comparator": "<=",
+      "threshold": 0.2,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/research_review_utf8.txt",
+        "rsrc/hala-text/corpora/research_review_latin1.txt",
+        "rsrc/hala-text/corpora/enterprise_kb.csv",
+        "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+        "rsrc/hala-text/corpora/paper_sections.jsonl",
+        "rsrc/hala-text/corpora/paper_sections_utf16.jsonl"
+      ]
+    }
+  ],
+  "foundation_packet_acceptance_gate_ids": [
+    "gate.text.public_case_pass_ratio",
+    "gate.text.public_encoding_variants",
+    "gate.text.decoded_character_ratio",
+    "gate.text.control_code_residue",
+    "gate.text.term_fields",
+    "gate.text.relation_fields",
+    "gate.text.task_sheet_fields",
+    "gate.text.bytes_per_character",
+    "gate.text.metadata_overhead"
+  ],
+  "supplemental_acceptance_gate_ids": [
+    "gate.text.lexical_trace_fields"
+  ],
+  "foundation_packet_lexical_trace_ids": [
+    "corpus.research.review.v1.lexical_trace",
+    "corpus.enterprise.kb.v1.lexical_trace",
+    "corpus.paper.sections.v1.lexical_trace",
+    "corpus.jats.metadata.v1.lexical_trace"
+  ],
+  "supplemental_lexical_trace_ids": [
+    "corpus.tei.metadata.v1.lexical_trace"
+  ],
+  "acceptance_cases": [
+    {
+      "case_id": "txt_research_review_utf8",
+      "stage": "foundation_freeze",
+      "scenario": "scientific literature review baseline intake",
+      "format_kind": "txt",
+      "asset_path": "rsrc/hala-text/corpora/research_review_utf8.txt",
+      "expected_encoding": "utf-8",
+      "expected_record_count": 1,
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "thresholds": {
+        "min_character_count": 180.0
+      },
+      "public": true
+    },
+    {
+      "case_id": "txt_research_review_latin1",
+      "stage": "foundation_freeze",
+      "scenario": "scientific literature review legacy latin-1 intake",
+      "format_kind": "txt",
+      "asset_path": "rsrc/hala-text/corpora/research_review_latin1.txt",
+      "expected_encoding": "latin-1",
+      "expected_record_count": 1,
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "thresholds": {
+        "min_character_count": 180.0
+      },
+      "public": true
+    },
+    {
+      "case_id": "csv_enterprise_knowledge_rows",
+      "stage": "foundation_freeze",
+      "scenario": "enterprise knowledge base row intake",
+      "format_kind": "csv",
+      "asset_path": "rsrc/hala-text/corpora/enterprise_kb.csv",
+      "expected_encoding": "utf-8",
+      "expected_record_count": 3,
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "thresholds": {
+        "min_record_count": 3.0
+      },
+      "public": true
+    },
+    {
+      "case_id": "csv_enterprise_knowledge_cp1252_rows",
+      "stage": "foundation_freeze",
+      "scenario": "enterprise knowledge base cp1252 row intake",
+      "format_kind": "csv",
+      "asset_path": "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+      "expected_encoding": "cp1252",
+      "expected_record_count": 3,
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "thresholds": {
+        "min_record_count": 3.0
+      },
+      "public": true
+    },
+    {
+      "case_id": "jsonl_paper_sections_stream",
+      "stage": "foundation_freeze",
+      "scenario": "JSONL paper section stream for structured parsing",
+      "format_kind": "jsonl",
+      "asset_path": "rsrc/hala-text/corpora/paper_sections.jsonl",
+      "expected_encoding": "utf-8",
+      "expected_record_count": 3,
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "thresholds": {
+        "min_record_count": 3.0
+      },
+      "public": true
+    },
+    {
+      "case_id": "jsonl_paper_sections_utf16_stream",
+      "stage": "foundation_freeze",
+      "scenario": "UTF-16 JSONL paper section stream for structured parsing",
+      "format_kind": "jsonl",
+      "asset_path": "rsrc/hala-text/corpora/paper_sections_utf16.jsonl",
+      "expected_encoding": "utf-16-le",
+      "expected_record_count": 3,
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "thresholds": {
+        "min_record_count": 3.0
+      },
+      "public": true
+    },
+    {
+      "case_id": "xml_jats_metadata_probe",
+      "stage": "foundation_freeze",
+      "scenario": "JATS metadata probe kept for internal validation only",
+      "format_kind": "jats",
+      "asset_path": "rsrc/hala-text/corpora/jats_metadata.xml",
+      "expected_encoding": "utf-8",
+      "expected_record_count": 1,
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "thresholds": {
+        "min_character_count": 120.0
+      },
+      "public": false
+    },
+    {
+      "case_id": "xml_tei_metadata_probe",
+      "stage": "foundation_freeze",
+      "scenario": "TEI metadata probe kept for internal validation only",
+      "asset_path": "rsrc/hala-text/corpora/tei_metadata.tei.xml",
+      "format_kind": "tei",
+      "expected_encoding": "utf-8",
+      "expected_record_count": 1,
+      "min_character_count": 120,
+      "min_decoded_character_ratio": 1.0,
+      "max_normalized_bytes_per_character": 4.0,
+      "max_metadata_overhead_ratio": 0.2,
+      "max_control_code_residue": 0,
+      "public": false,
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "thresholds": {
+        "min_character_count": 120.0,
+        "min_decoded_character_ratio": 1.0,
+        "max_normalized_bytes_per_character": 4.0,
+        "max_metadata_overhead_ratio": 0.2,
+        "max_control_code_residue": 0.0
+      }
+    }
+  ],
+  "foundation_packet_acceptance_case_ids": [
+    "txt_research_review_utf8",
+    "txt_research_review_latin1",
+    "csv_enterprise_knowledge_cp1252_rows",
+    "jsonl_paper_sections_utf16_stream"
+  ],
+  "supplemental_acceptance_case_ids": [
+    "csv_enterprise_knowledge_rows",
+    "jsonl_paper_sections_stream",
+    "xml_jats_metadata_probe",
+    "xml_tei_metadata_probe"
+  ],
+  "template_assets": [
+    {
+      "template_id": "template.review.txt",
+      "scenario": "scientific_literature_review_and_citation_analysis",
+      "workflow_id": "text_intake_and_encoding_governance",
+      "asset_path": "rsrc/hala-text/corpora/research_review_utf8.txt",
+      "commitment": "public_mainline",
+      "reference_profile": "grobid_object_model_baseline"
+    },
+    {
+      "template_id": "template.review.latin1.txt",
+      "scenario": "scientific_literature_review_and_citation_analysis",
+      "workflow_id": "text_intake_and_encoding_governance",
+      "asset_path": "rsrc/hala-text/corpora/research_review_latin1.txt",
+      "commitment": "public_mainline",
+      "reference_profile": "grobid_object_model_baseline"
+    },
+    {
+      "template_id": "template.enterprise.csv",
+      "scenario": "enterprise_knowledge_base_construction",
+      "workflow_id": "text_intake_and_encoding_governance",
+      "asset_path": "rsrc/hala-text/corpora/enterprise_kb.csv",
+      "commitment": "public_mainline",
+      "reference_profile": "elasticsearch_interop_threshold"
+    },
+    {
+      "template_id": "template.enterprise.cp1252.csv",
+      "scenario": "enterprise_knowledge_base_construction",
+      "workflow_id": "text_intake_and_encoding_governance",
+      "asset_path": "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+      "commitment": "public_mainline",
+      "reference_profile": "elasticsearch_interop_threshold"
+    },
+    {
+      "template_id": "template.sections.jsonl",
+      "scenario": "scientific_literature_review_and_citation_analysis",
+      "workflow_id": "terminology_and_structure_parsing",
+      "asset_path": "rsrc/hala-text/corpora/paper_sections.jsonl",
+      "commitment": "public_mainline",
+      "reference_profile": "huggingface_workflow_reference"
+    },
+    {
+      "template_id": "template.sections.utf16.jsonl",
+      "scenario": "scientific_literature_review_and_citation_analysis",
+      "workflow_id": "terminology_and_structure_parsing",
+      "asset_path": "rsrc/hala-text/corpora/paper_sections_utf16.jsonl",
+      "commitment": "public_mainline",
+      "reference_profile": "huggingface_workflow_reference"
+    },
+    {
+      "template_id": "template.jats.xml",
+      "scenario": "scientific_literature_review_and_citation_analysis",
+      "workflow_id": "terminology_and_structure_parsing",
+      "asset_path": "rsrc/hala-text/corpora/jats_metadata.xml",
+      "commitment": "internal_validation",
+      "reference_profile": "grobid_object_model_baseline"
+    },
+    {
+      "template_id": "template.tei.xml",
+      "scenario": "scientific_literature_review_and_citation_analysis",
+      "workflow_id": "terminology_and_structure_parsing",
+      "asset_path": "rsrc/hala-text/corpora/tei_metadata.tei.xml",
+      "commitment": "internal_validation",
+      "reference_profile": "grobid_object_model_baseline"
+    }
+  ],
+  "promotion_milestones": [
+    {
+      "milestone_id": "promote.encoding_detection_and_repair.mainline",
+      "capability_id": "encoding_detection_and_repair",
+      "current_stage": "foundation_freeze",
+      "target_stage": "foundation_freeze",
+      "owner_workflows": [
+        "text_intake_and_encoding_governance"
+      ],
+      "required_gate_ids": [
+        "gate.text.public_case_pass_ratio",
+        "gate.text.public_encoding_variants",
+        "gate.text.decoded_character_ratio",
+        "gate.text.control_code_residue"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/research_review_utf8.txt",
+        "rsrc/hala-text/corpora/research_review_latin1.txt",
+        "rsrc/hala-text/corpora/enterprise_kb.csv",
+        "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+        "rsrc/hala-text/corpora/paper_sections.jsonl",
+        "rsrc/hala-text/corpora/paper_sections_utf16.jsonl"
+      ],
+      "exit_criteria": [
+        "Self-developed detector produces stable UTF-8, Latin-1, CP1252, and UTF-16 paths on frozen acceptance cases.",
+        "All public intake formats remain available through unified runtime diagnostics and formal intake reports."
+      ]
+    },
+    {
+      "milestone_id": "promote.rule_lexical_analysis.mainline",
+      "capability_id": "rule_lexical_analysis",
+      "current_stage": "foundation_freeze",
+      "target_stage": "first_usable_capability",
+      "owner_workflows": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "required_gate_ids": [
+        "gate.text.lexical_trace_fields",
+        "gate.text.term_fields",
+        "gate.text.relation_fields"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-text/assets/term_glossary_aliases.jsonl",
+        "rsrc/hala-text/assets/entity_relation_samples.jsonl",
+        "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl",
+        "rsrc/hala-text/corpora/tei_metadata.tei.xml"
+      ],
+      "exit_criteria": [
+        "Lexer chain emits stable diagnostic steps and traceable rule identifiers.",
+        "Terminology and relation assets remain reproducible under shared error vocabulary and benchmark labels."
+      ]
+    },
+    {
+      "milestone_id": "promote.subword_tokenization_and_benchmarking.mainline",
+      "capability_id": "subword_tokenization_and_benchmarking",
+      "current_stage": "foundation_freeze",
+      "target_stage": "first_usable_capability",
+      "owner_workflows": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "required_gate_ids": [
+        "gate.text.lexical_trace_fields",
+        "gate.text.task_sheet_fields"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+        "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl",
+        "rsrc/hala-text/corpora/paper_sections_utf16.jsonl"
+      ],
+      "exit_criteria": [
+        "Subword and tokenization benchmarks reuse the shared diagnostic vocabulary and lexical trace labels.",
+        "Tokenizer failures explain themselves through the same exception language used by text intake and lexical tracing."
+      ]
+    },
+    {
+      "milestone_id": "promote.entity_relation_seeding.coord",
+      "capability_id": "entity_relation_seeding",
+      "current_stage": "foundation_freeze",
+      "target_stage": "cross_module_coordination",
+      "owner_workflows": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "required_gate_ids": [
+        "gate.text.lexical_trace_fields",
+        "gate.text.term_fields",
+        "gate.text.relation_fields"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-text/assets/term_glossary_aliases.jsonl",
+        "rsrc/hala-text/assets/entity_relation_samples.jsonl",
+        "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl"
+      ],
+      "exit_criteria": [
+        "Glossary-backed entity matches remain reproducible under the frozen term and lexical trace surfaces.",
+        "Connector relation rules preserve evidence text and formal term identifiers through semantic modeling handoff review."
+      ]
+    },
+    {
+      "milestone_id": "promote.inverted_index_and_bm25_alignment.coord",
+      "capability_id": "inverted_index_and_bm25_alignment",
+      "current_stage": "foundation_freeze",
+      "target_stage": "cross_module_coordination",
+      "owner_workflows": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "required_gate_ids": [
+        "gate.text.public_case_pass_ratio",
+        "gate.text.term_fields",
+        "gate.text.relation_fields",
+        "gate.text.task_sheet_fields"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-text/assets/text_corpus_catalog.jsonl",
+        "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+        "rsrc/hala-text/assets/term_glossary_aliases.jsonl",
+        "rsrc/hala-text/assets/entity_relation_samples.jsonl"
+      ],
+      "exit_criteria": [
+        "BM25 and inverted-index planning stay attached to frozen intake objects and terminology workflows.",
+        "No retrieval path requires format-specific temporary scripts outside the formal project assets."
+      ]
+    }
+  ],
+  "external_bridge_plans": [
+    {
+      "bridge_id": "bridge.pdf_import",
+      "source_family": "pdf",
+      "target_objects": [
+        "text_intake_report",
+        "text_corpus_catalog"
+      ],
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "commitment": "internal_validation",
+      "scope": "Metadata extraction and text-line recovery only; not a public canonical parser.",
+      "replacement_plan": "Replace the bridge with a first-party PDF intake path before first usable capability stage ends.",
+      "exit_condition": "Representative scholarly PDF samples can generate unified intake reports, visual previews, and database-consumable text without external parser dependence.",
+      "fallback_path": "Keep PDF bridge off public mainline and emit scoped diagnostics when bridge-only behavior is used.",
+      "diagnostic_code": "HALA_TEXT_BRIDGE_SCOPE_PDF"
+    },
+    {
+      "bridge_id": "bridge.epub_import",
+      "source_family": "epub",
+      "target_objects": [
+        "text_intake_report",
+        "text_corpus_catalog"
+      ],
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance"
+      ],
+      "commitment": "internal_validation",
+      "scope": "Container unpacking and chapter text extraction for validation tasks only.",
+      "replacement_plan": "Replace temporary EPUB bridge code with a first-party packaged-text intake reader before public commitment.",
+      "exit_condition": "EPUB chapter streams enter the same intake, visualization, and project-space objects as TXT/CSV/JSONL without format-specific shell scripts.",
+      "fallback_path": "Disable public export for bridge-only EPUB runs and record the replacement debt in diagnostics.",
+      "diagnostic_code": "HALA_TEXT_BRIDGE_SCOPE_EPUB"
+    },
+    {
+      "bridge_id": "bridge.office_import",
+      "source_family": "office",
+      "target_objects": [
+        "text_intake_report",
+        "text_corpus_catalog"
+      ],
+      "workflow_lanes": [
+        "text_intake_and_encoding_governance"
+      ],
+      "commitment": "internal_validation",
+      "scope": "Office text bridge is limited to temporary validation of DOCX/PPTX extraction paths.",
+      "replacement_plan": "Graduate to a first-party Office text extraction path only after metadata and text normalization match the formal intake object contract.",
+      "exit_condition": "Office-derived text can feed the desktop shell, unified reports, and database consumers using the same formal object types as public text formats.",
+      "fallback_path": "Report bridge dependency through runtime diagnostics and prevent bridge path from becoming a silent default.",
+      "diagnostic_code": "HALA_TEXT_BRIDGE_SCOPE_OFFICE"
+    },
+    {
+      "bridge_id": "bridge.xml_structure_probe",
+      "source_family": "xml",
+      "target_objects": [
+        "text_intake_report",
+        "text_corpus_catalog",
+        "term_alias_glossary"
+      ],
+      "workflow_lanes": [
+        "terminology_and_structure_parsing"
+      ],
+      "commitment": "internal_validation",
+      "scope": "XML/JATS/TEI probing is allowed for structure validation and metadata mapping during foundation freeze.",
+      "replacement_plan": "Promote first-party XML structure walkers and object emitters before XML becomes a public mainline capability.",
+      "exit_condition": "JATS/XML/TEI metadata, unit declarations, encoding declarations, and version traces are written directly into formal project objects without hidden bridge assumptions.",
+      "fallback_path": "Limit XML bridge use to scoped internal validation and emit explicit bridge diagnostics on every task sheet that consumes it.",
+      "diagnostic_code": "HALA_TEXT_BRIDGE_SCOPE_XML"
+    }
+  ],
+  "formal_asset_return_paths": [
+    {
+      "asset_id": "text_intake_report",
+      "return_target": "text_intake_report",
+      "source_workflows": [
+        "text_intake_and_encoding_governance",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "required_stage": "foundation_freeze"
+    },
+    {
+      "asset_id": "text_corpus_catalog",
+      "return_target": "text_corpus_catalog",
+      "source_workflows": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "required_stage": "foundation_freeze"
+    },
+    {
+      "asset_id": "literature_parsing_task_sheet",
+      "return_target": "literature_parsing_task_sheet",
+      "source_workflows": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "required_stage": "foundation_freeze"
+    },
+    {
+      "asset_id": "term_alias_glossary",
+      "return_target": "term_alias_glossary",
+      "source_workflows": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "required_stage": "foundation_freeze"
+    },
+    {
+      "asset_id": "entity_relation_sample_set",
+      "return_target": "entity_relation_sample_set",
+      "source_workflows": [
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "required_stage": "foundation_freeze"
+    }
+  ],
+  "dependency_alignments": [
+    {
+      "relation_id": "relation.workflow.text_intake",
+      "target_id": "text_intake_and_encoding_governance",
+      "target_label": "Text Intake And Encoding Governance",
+      "target_type": "workflow",
+      "relation_kind": "serves_workflow",
+      "status": "frozen",
+      "contract_summary": "Encoding detection, normalization, and formal intake reports are public inputs to the text intake and encoding governance lane.",
+      "evidence_assets": [
+        "rsrc/hala-text/assets/text_foundation_freeze.json",
+        "rsrc/hala-text/assets/text_corpus_catalog.jsonl"
+      ],
+      "notes": "This workflow owns the public TXT/CSV/JSONL intake promise."
+    },
+    {
+      "relation_id": "relation.workflow.terminology",
+      "target_id": "terminology_and_structure_parsing",
+      "target_label": "Terminology And Structure Parsing",
+      "target_type": "workflow",
+      "relation_kind": "serves_workflow",
+      "status": "frozen",
+      "contract_summary": "The literature task sheet, glossary, lexical trace samples, and internal XML probes feed terminology and structure parsing without renaming formal objects.",
+      "evidence_assets": [
+        "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+        "rsrc/hala-text/assets/term_glossary_aliases.jsonl",
+        "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl"
+      ],
+      "notes": "Rule lexical analysis remains internal validation until first usable capability, but its output contract is frozen now."
+    },
+    {
+      "relation_id": "relation.workflow.semantic_modeling",
+      "target_id": "semantic_modeling_and_knowledge_extraction",
+      "target_label": "Semantic Modeling And Knowledge Extraction",
+      "target_type": "workflow",
+      "relation_kind": "serves_workflow",
+      "status": "frozen",
+      "contract_summary": "Normalized intake reports, glossary records, and entity relation examples are frozen as the text-side handoff into semantic modeling and knowledge extraction.",
+      "evidence_assets": [
+        "rsrc/hala-text/assets/text_corpus_catalog.jsonl",
+        "rsrc/hala-text/assets/term_glossary_aliases.jsonl",
+        "rsrc/hala-text/assets/entity_relation_samples.jsonl"
+      ],
+      "notes": "This relation keeps BM25 and relation seeding attached to formal text assets."
+    },
+    {
+      "relation_id": "relation.foundation.runtime",
+      "target_id": "unified_runtime_and_error_model",
+      "target_label": "Unified Runtime And Error Model",
+      "target_type": "shared_layer",
+      "relation_kind": "shared_foundation_dependency",
+      "status": "frozen",
+      "contract_summary": "Text intake, normalization, acceptance, and lexical diagnostics reuse the shared runtime diagnostic object and tag vocabulary.",
+      "evidence_assets": [
+        "rsrc/hala-text/assets/text_foundation_freeze.json"
+      ],
+      "notes": "No second exception language is allowed for text failures."
+    },
+    {
+      "relation_id": "relation.reference.huggingface",
+      "target_id": "huggingface_workflow_reference",
+      "target_label": "Hugging Face Transformers",
+      "target_type": "reference_profile",
+      "relation_kind": "workflow_reference_only",
+      "status": "frozen",
+      "contract_summary": "HaLa borrows workflow organization and migration checkpoints as a reference, but tokenization, encoding governance, and failure semantics remain first-party implementations.",
+      "evidence_assets": [
+        "rsrc/hala-text/assets/text_foundation_freeze.json",
+        "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl"
+      ],
+      "notes": "Reference only; not a shipping dependency."
+    },
+    {
+      "relation_id": "relation.reference.grobid",
+      "target_id": "grobid_object_model_baseline",
+      "target_label": "GROBID",
+      "target_type": "reference_profile",
+      "relation_kind": "object_model_reference_only",
+      "status": "frozen",
+      "contract_summary": "GROBID informs scholarly object modeling, template asset design, and user-facing prompts, while XML/JATS/TEI handling remains scoped to first-party object emission and bridge exit plans.",
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/jats_metadata.xml",
+        "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+        "rsrc/hala-text/corpora/tei_metadata.tei.xml"
+      ],
+      "notes": "Reference only; not a shipping dependency."
+    },
+    {
+      "relation_id": "relation.reference.elasticsearch",
+      "target_id": "elasticsearch_interop_threshold",
+      "target_label": "Elasticsearch",
+      "target_type": "reference_profile",
+      "relation_kind": "capability_threshold_reference",
+      "status": "frozen",
+      "contract_summary": "Elasticsearch defines the capability floor for text interop, retrieval field completeness, and enterprise template compatibility.",
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/enterprise_kb.csv",
+        "rsrc/hala-text/assets/entity_relation_samples.jsonl"
+      ],
+      "notes": "Reference threshold only; not a runtime dependency."
+    }
+  ],
+  "documentation_assets": [
+    {
+      "document_id": "doc.text.foundation.freeze.packet",
+      "title": "Text Foundation Freeze Packet",
+      "asset_path": "rsrc/hala-text/assets/text_foundation_freeze.json",
+      "coverage_tags": [
+        "functionality",
+        "performance",
+        "diagnostics",
+        "documentation",
+        "templates",
+        "public_samples"
+      ],
+      "primary_audience": "module_integrator",
+      "status": "frozen",
+      "version_tag": "text.foundation.v1"
+    },
+    {
+      "document_id": "doc.text.corpus.catalog",
+      "title": "Text Corpus Catalog Asset",
+      "asset_path": "rsrc/hala-text/assets/text_corpus_catalog.jsonl",
+      "coverage_tags": [
+        "documentation",
+        "public_samples"
+      ],
+      "primary_audience": "workspace_user",
+      "status": "frozen",
+      "version_tag": "text.foundation.v1"
+    },
+    {
+      "document_id": "doc.text.literature.tasks",
+      "title": "Literature Parsing Task Sheet Asset",
+      "asset_path": "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+      "coverage_tags": [
+        "functionality",
+        "documentation"
+      ],
+      "primary_audience": "scientific_literature_computing_researcher",
+      "status": "frozen",
+      "version_tag": "text.foundation.v1"
+    },
+    {
+      "document_id": "doc.text.lexical.trace.samples",
+      "title": "Rule Lexical Trace Sample Asset",
+      "asset_path": "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl",
+      "coverage_tags": [
+        "diagnostics",
+        "templates"
+      ],
+      "primary_audience": "nlp_algorithm_engineer",
+      "status": "frozen",
+      "version_tag": "text.foundation.v1"
+    },
+    {
+      "document_id": "doc.text.acceptance.samples",
+      "title": "Frozen Public Acceptance Sample Set",
+      "asset_path": "rsrc/hala-text/corpora/paper_sections.jsonl",
+      "coverage_tags": [
+        "performance",
+        "public_samples"
+      ],
+      "primary_audience": "release_reviewer",
+      "status": "frozen",
+      "version_tag": "text.foundation.v1"
+    },
+    {
+      "document_id": "doc.text.tei.validation.sample",
+      "title": "TEI Metadata XML Validation Sample",
+      "asset_path": "rsrc/hala-text/corpora/tei_metadata.tei.xml",
+      "coverage_tags": [
+        "documentation",
+        "templates"
+      ],
+      "primary_audience": "scientific_literature_computing_researcher",
+      "status": "frozen",
+      "version_tag": "text.foundation.v1"
+    }
+  ],
+  "stage_checklist": [
+    {
+      "checklist_id": "freeze.object_semantics",
+      "area": "object_semantics",
+      "objective": "Freeze formal object semantics before capability expansion.",
+      "deliverables": [
+        "object_semantic_contracts",
+        "text_intake_report",
+        "text_corpus_catalog",
+        "literature_parsing_task_sheet",
+        "term_alias_glossary",
+        "entity_relation_sample_set"
+      ],
+      "completion_signal": "Formal object names, semantic contract fields, metadata fields, and return paths match across packet, workspace entry, and native tables.",
+      "status": "frozen",
+      "owner_workflows": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-text/assets/text_foundation_freeze.json",
+        "rsrc/hala-text/assets/text_corpus_catalog.jsonl",
+        "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+        "rsrc/hala-text/assets/term_glossary_aliases.jsonl",
+        "rsrc/hala-text/assets/entity_relation_samples.jsonl"
+      ]
+    },
+    {
+      "checklist_id": "freeze.shared_foundation_bindings",
+      "area": "shared_foundation",
+      "objective": "Declare the shared runtime, memory, container, and scheduler reuse points inside the frozen packet.",
+      "deliverables": [
+        "runtime_bindings",
+        "capability_commitments",
+        "dependency_alignments"
+      ],
+      "completion_signal": "Diagnostics, reusable buffers, and scheduler lanes point to shared foundations instead of private forks.",
+      "status": "frozen",
+      "owner_workflows": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-text/assets/text_foundation_freeze.json"
+      ]
+    },
+    {
+      "checklist_id": "freeze.acceptance_samples",
+      "area": "acceptance_samples",
+      "objective": "Freeze correctness, retrieval, and performance evidence on public sample corpora before first usable capability work starts.",
+      "deliverables": [
+        "acceptance_cases",
+        "acceptance_gates",
+        "text_corpus_catalog",
+        "rule_lexical_trace_samples"
+      ],
+      "completion_signal": "Public TXT, CSV, JSONL cases and internal XML probes produce reproducible diagnostics and thresholds.",
+      "status": "frozen",
+      "owner_workflows": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-text/corpora/research_review_utf8.txt",
+        "rsrc/hala-text/corpora/enterprise_kb.csv",
+        "rsrc/hala-text/corpora/paper_sections.jsonl",
+        "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl",
+        "rsrc/hala-text/corpora/tei_metadata.tei.xml"
+      ]
+    },
+    {
+      "checklist_id": "freeze.promotion_and_bridge_boundary",
+      "area": "promotion_boundaries",
+      "objective": "Freeze what is public now, what remains internal validation, and the explicit promotion or bridge exit conditions.",
+      "deliverables": [
+        "capability_commitments",
+        "promotion_milestones",
+        "external_bridge_plans",
+        "formal_asset_return_paths"
+      ],
+      "completion_signal": "Encoding detection and repair stay public mainline, rule lexical analysis stays internal validation, and every temporary bridge declares scope and exit criteria.",
+      "status": "frozen",
+      "owner_workflows": [
+        "text_intake_and_encoding_governance",
+        "terminology_and_structure_parsing",
+        "semantic_modeling_and_knowledge_extraction"
+      ],
+      "evidence_assets": [
+        "rsrc/hala-text/assets/text_foundation_freeze.json",
+        "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+        "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl",
+        "rsrc/hala-text/corpora/tei_metadata.tei.xml"
+      ]
+    }
+  ],
+  "asset_paths": [
+    "rsrc/hala-text/assets/text_foundation_freeze.json",
+    "rsrc/hala-text/assets/text_corpus_catalog.jsonl",
+    "rsrc/hala-text/assets/literature_parsing_tasks.jsonl",
+    "rsrc/hala-text/assets/term_glossary_aliases.jsonl",
+    "rsrc/hala-text/assets/entity_relation_samples.jsonl",
+    "rsrc/hala-text/assets/rule_lexical_trace_samples.jsonl",
+    "rsrc/hala-text/corpora/research_review_utf8.txt",
+    "rsrc/hala-text/corpora/research_review_latin1.txt",
+    "rsrc/hala-text/corpora/enterprise_kb.csv",
+    "rsrc/hala-text/corpora/enterprise_kb_cp1252.csv",
+    "rsrc/hala-text/corpora/paper_sections.jsonl",
+    "rsrc/hala-text/corpora/paper_sections_utf16.jsonl",
+    "rsrc/hala-text/corpora/jats_metadata.xml",
+    "rsrc/hala-text/corpora/tei_metadata.tei.xml"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [
+    "huggingface_workflow_reference",
+    "grobid_object_model_baseline",
+    "elasticsearch_interop_threshold"
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_byte_clean_lane",
+    "avx512_vector_match_lane",
+    "gpu_encoder_retrieval_lane"
+  ],
+  "external_bridge_policy": {
+    "temporary_bridges_must_declare_scope": "Any PDF, EPUB, Office, or XML bridge must declare replacement scope inside the formal packet.",
+    "replacement_plan_required": "External bridge usage must carry an in-repo exit plan before first usable capability stage.",
+    "core_encoding_detection_stays_in_house": "Encoding detection and repair remain first-party implementations."
+  }
+}

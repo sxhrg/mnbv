@@ -1,0 +1,67 @@
+{
+  "document_id": "reference_comparison_archive",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.float_model.foundation.v1",
+  "formal_object": {
+    "object_id": "reference_comparison_archive",
+    "display_name": "Reference Comparison Archive",
+    "asset_path": "数值内核结果对象包/reference_comparison_archive",
+    "object_kind": "comparison_archive",
+    "commitment_level": "public_mainline",
+    "primary_workflow": "algorithm_error_budgeting",
+    "integration_target": "project_space"
+  },
+  "semantics": {
+    "object_id": "reference_comparison_archive",
+    "display_name": "Reference Comparison Archive Semantics",
+    "version_tag": "hala.numeric.float_model.foundation.v1",
+    "version_semantics": "comparison fields, tolerance gates, NaN/Inf policy bits, and interpretation wording are frozen during foundation_freeze; widening comparison policy requires a new version review and regression baseline",
+    "parameter_contract": {
+      "computed/reference": "candidate result and reference baseline compared under the frozen archive policy",
+      "absolute_error/relative_error/ulp_error": "three-way error evidence retained together and never reduced to a single scalar",
+      "tolerance_abs/tolerance_rel/tolerance_ulp": "frozen acceptance gates for the archive evaluation",
+      "within_abs_tol/within_rel_tol/within_ulp_tol": "per-gate pass flags retained for diagnostics and public explanation",
+      "both_nan/both_inf/passed": "special-case and final decision flags governed by the shared comparison policy",
+      "interpretation": "human-readable explanation used by public samples and downstream result interpretation"
+    },
+    "interpretation_contract": "archives three-way error evidence for algorithm error budgeting and public result explanation, while reusing shared diagnostic tags and special-case handling instead of topic-local comparison rules",
+    "shared_foundation_alignment": [
+      "runtime.diagnostic_tags",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "pack_carrier_routes": {
+      "float_model_result_object_pack": "数值内核结果对象包/reference_comparison_archive",
+      "float_model_diagnostic_cache_pack": "误差与诊断缓存包/reference_comparison_archive"
+    },
+    "workspace_entry_routes": {
+      "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/reference_comparison_archive",
+      "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/reference_comparison_archive",
+      "project_space": "hala://project/numeric/float-model-assets/reference_comparison_archive"
+    }
+  },
+  "baseline_archive": {
+    "computed": 1.414213562373095,
+    "reference": 1.4142135623730951,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 1.570092458683775e-16,
+    "ulp_error": 1,
+    "tolerance_abs": 1e-15,
+    "tolerance_rel": 1e-15,
+    "tolerance_ulp": 4,
+    "within_abs_tol": true,
+    "within_rel_tol": true,
+    "within_ulp_tol": true,
+    "both_nan": false,
+    "both_inf": false,
+    "passed": true,
+    "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+  },
+  "result_object_route": "数值内核结果对象包/reference_comparison_archive",
+  "diagnostic_cache_route": "误差与诊断缓存包/reference_comparison_archive",
+  "workspace_entry_routes": {
+    "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/reference_comparison_archive",
+    "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/reference_comparison_archive",
+    "project_space": "hala://project/numeric/float-model-assets/reference_comparison_archive"
+  }
+}

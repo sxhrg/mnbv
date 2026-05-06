@@ -1,0 +1,9 @@
+{
+  "archive_id": "report_archive.random_foundation",
+  "acceptance_axes": [
+    "performance_ceiling",
+    "memory_envelope",
+    "error_diagnostics"
+  ],
+  "route": "hala://report/numeric/random/archive"
+}

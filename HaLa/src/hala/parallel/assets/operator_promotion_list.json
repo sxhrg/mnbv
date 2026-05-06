@@ -1,0 +1,191 @@
+{
+  "object_type": "hala.operator_promotion_list",
+  "version": "1.0.0-foundation-freeze",
+  "topic_id": "topic_02_thread_pool_and_work_stealing",
+  "stage": "foundation_freeze",
+  "operator_count": 4,
+  "ticket_template_asset_ref": "assets/gpu_job_ticket_template.json",
+  "thread_pool_template_asset_ref": "assets/thread_pool_config_templates.json",
+  "workflow_scope": [
+    "desktop_research_batch",
+    "interactive_realtime_analysis",
+    "gpu_submission_recovery"
+  ],
+  "candidate_class_coverage": [
+    "cpu_microkernel",
+    "gpu_kernel",
+    "io_assist_operator"
+  ],
+  "required_fields": [
+    "operator_id",
+    "workflow",
+    "kernel_name",
+    "current_executor",
+    "target_executor",
+    "promotion_stage",
+    "status",
+    "ticket_template_ref",
+    "thread_pool_template_ref",
+    "benchmark_hook",
+    "diagnostic_record",
+    "version_trace",
+    "blocking_reasons",
+    "exit_criteria"
+  ],
+  "notes": [
+    "Each candidate is frozen against an existing scheduler acceptance workflow.",
+    "ticket_template_ref must bind to the existing gpu_job_ticket_template asset.",
+    "thread_pool_template_ref must bind to a concrete template inside thread_pool_config_templates.",
+    "benchmark_hook is a deferred contract label only; no benchmark harness is added at foundation freeze."
+  ],
+  "operators": [
+    {
+      "operator_id": "cpu_microkernel.prepare_cpu_tiles",
+      "candidate_class": "cpu_microkernel",
+      "workflow": "desktop_research_batch",
+      "kernel_name": "prepare_cpu_tiles",
+      "current_executor": "thread_pool",
+      "target_executor": "thread_pool.work_stealing",
+      "promotion_stage": "first_usable_capabilities",
+      "status": "foundation_frozen_candidate",
+      "ticket_template_ref": "assets/gpu_job_ticket_template.json",
+      "thread_pool_template_ref": "assets/thread_pool_config_templates.json#/templates/desktop_research_batch",
+      "benchmark_hook": "deferred://topic02/operators/cpu_microkernel.prepare_cpu_tiles",
+      "diagnostic_record": {
+        "record_id": "diag.operator_promotion.prepare_cpu_tiles",
+        "diagnostic_tag": "foundation-freeze",
+        "acceptance_profile_ref": "workflow_runtime/scheduler_acceptance_profile.json#desktop_research_batch",
+        "acceptance_evidence_ref": "workflow_runtime/scheduler_acceptance_evidence.json#desktop_research_batch",
+        "last_validated_status": "passes",
+        "version_trace": "freeze.1"
+      },
+      "version_trace": {
+        "asset_version": "freeze.1",
+        "source_workflow": "desktop_research_batch",
+        "source_thread_pool_template": "desktop_research_batch",
+        "source_ticket_template": "gpu_job_ticket_template",
+        "change_scope": "topic02.operator_promotion_list.minimal_closure"
+      },
+      "blocking_reasons": [
+        "await_topic02_cpu_microkernel_benchmark_lane",
+        "needs_work_stealing_tail_latency_trace_for_desktop_batch"
+      ],
+      "exit_criteria": [
+        "desktop_research_batch acceptance profile remains green with thread_pool.work_stealing enabled",
+        "schedule_log keeps deterministic ordering for task_id 2 under steal-domain tracing",
+        "desktop_research_batch thread pool template remains the only tuning source of truth"
+      ]
+    },
+    {
+      "operator_id": "gpu_kernel.submit_preview_gpu",
+      "candidate_class": "gpu_kernel",
+      "workflow": "interactive_realtime_analysis",
+      "kernel_name": "submit_preview_gpu",
+      "current_executor": "gpu_queue",
+      "target_executor": "gpu_queue.persistent_submit",
+      "promotion_stage": "first_usable_capabilities",
+      "status": "foundation_frozen_candidate",
+      "ticket_template_ref": "assets/gpu_job_ticket_template.json",
+      "thread_pool_template_ref": "assets/thread_pool_config_templates.json#/templates/interactive_realtime_analysis",
+      "benchmark_hook": "deferred://topic02/operators/gpu_kernel.submit_preview_gpu",
+      "diagnostic_record": {
+        "record_id": "diag.operator_promotion.submit_preview_gpu",
+        "diagnostic_tag": "foundation-freeze",
+        "acceptance_profile_ref": "workflow_runtime/scheduler_acceptance_profile.json#interactive_realtime_analysis",
+        "acceptance_evidence_ref": "workflow_runtime/scheduler_acceptance_evidence.json#interactive_realtime_analysis",
+        "last_validated_status": "passes",
+        "version_trace": "freeze.1"
+      },
+      "version_trace": {
+        "asset_version": "freeze.1",
+        "source_workflow": "interactive_realtime_analysis",
+        "source_thread_pool_template": "interactive_realtime_analysis",
+        "source_ticket_template": "gpu_job_ticket_template",
+        "change_scope": "topic02.operator_promotion_list.minimal_closure"
+      },
+      "blocking_reasons": [
+        "await_persistent_submit_lane_benchmark_for_preview_path",
+        "needs_gpu_ticket_replay_trace_on_queue_1_before_promotion"
+      ],
+      "exit_criteria": [
+        "interactive_realtime_analysis realtime acceptance gates remain above their minimum pass thresholds",
+        "gpu job ticket fields remain schema compatible with gpu_job_ticket_template",
+        "inline_preview_then_cpu_replay fallback remains preserved in the interactive thread pool template"
+      ]
+    },
+    {
+      "operator_id": "io_assist_operator.load_snapshot",
+      "candidate_class": "io_assist_operator",
+      "workflow": "desktop_research_batch",
+      "kernel_name": "load_snapshot",
+      "current_executor": "io_queue",
+      "target_executor": "thread_pool.io_assist",
+      "promotion_stage": "first_usable_capabilities",
+      "status": "foundation_frozen_candidate",
+      "ticket_template_ref": "assets/gpu_job_ticket_template.json",
+      "thread_pool_template_ref": "assets/thread_pool_config_templates.json#/templates/desktop_research_batch",
+      "benchmark_hook": "deferred://topic02/operators/io_assist_operator.load_snapshot",
+      "diagnostic_record": {
+        "record_id": "diag.operator_promotion.load_snapshot",
+        "diagnostic_tag": "foundation-freeze",
+        "acceptance_profile_ref": "workflow_runtime/scheduler_acceptance_profile.json#desktop_research_batch",
+        "acceptance_evidence_ref": "workflow_runtime/scheduler_acceptance_evidence.json#desktop_research_batch",
+        "last_validated_status": "passes",
+        "version_trace": "freeze.1"
+      },
+      "version_trace": {
+        "asset_version": "freeze.1",
+        "source_workflow": "desktop_research_batch",
+        "source_thread_pool_template": "desktop_research_batch",
+        "source_ticket_template": "gpu_job_ticket_template",
+        "change_scope": "topic02.operator_promotion_list.minimal_closure"
+      },
+      "blocking_reasons": [
+        "await_io_assist_lane_benchmark_for_snapshot_ingest",
+        "needs_mixed_io_cpu_trace_with_desktop_batch_acceptance_artifacts"
+      ],
+      "exit_criteria": [
+        "load_snapshot remains deterministic when routed through a thread_pool.io_assist lane",
+        "desktop_research_batch schedule_log continues to emit the same first task ordering",
+        "desktop_research_batch thread pool degradation path still preserves correctness before lane reduction"
+      ]
+    },
+    {
+      "operator_id": "gpu_kernel.drain_gpu_queue",
+      "candidate_class": "gpu_kernel",
+      "workflow": "gpu_submission_recovery",
+      "kernel_name": "drain_gpu_queue",
+      "current_executor": "gpu_queue",
+      "target_executor": "gpu_queue.recovery_submit",
+      "promotion_stage": "first_usable_capabilities",
+      "status": "foundation_frozen_candidate",
+      "ticket_template_ref": "assets/gpu_job_ticket_template.json",
+      "thread_pool_template_ref": "assets/thread_pool_config_templates.json#/templates/gpu_submission_recovery",
+      "benchmark_hook": "deferred://topic02/operators/gpu_kernel.drain_gpu_queue",
+      "diagnostic_record": {
+        "record_id": "diag.operator_promotion.drain_gpu_queue",
+        "diagnostic_tag": "foundation-freeze",
+        "acceptance_profile_ref": "workflow_runtime/scheduler_acceptance_profile.json#gpu_submission_recovery",
+        "acceptance_evidence_ref": "workflow_runtime/scheduler_acceptance_evidence.json#gpu_submission_recovery",
+        "last_validated_status": "passes",
+        "version_trace": "freeze.1"
+      },
+      "version_trace": {
+        "asset_version": "freeze.1",
+        "source_workflow": "gpu_submission_recovery",
+        "source_thread_pool_template": "gpu_submission_recovery",
+        "source_ticket_template": "gpu_job_ticket_template",
+        "change_scope": "topic02.operator_promotion_list.minimal_closure"
+      },
+      "blocking_reasons": [
+        "await_recovery_queue_drain_benchmark_lane",
+        "needs_gpu_submission_recovery_replay_trace_for_queue_drain_promotion"
+      ],
+      "exit_criteria": [
+        "gpu_submission_recovery acceptance evidence keeps trace_passes true with recovery-submit routing",
+        "gpu job ticket template remains the explicit schema contract for recovery queue drain tickets",
+        "gpu_submission_recovery thread pool fallback stays keep_submitters_alive_then_cpu_replay"
+      ]
+    }
+  ]
+}

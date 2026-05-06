@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel", "cmake>=3.18", "pybind11>=2.10", "ninja>=1.11"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hala"
+version = "0.2.0.dev0"
+description = "HaLa - scientific computing platform targeting MATLAB/Mathematica-class workflows"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+authors = [{ name = "HaLa Contributors" }]
+keywords = [
+    "scientific-computing",
+    "numerical-analysis",
+    "symbolic-computation",
+    "visualization",
+    "matlab-alternative",
+    "mathematica-alternative",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: C",
+    "Programming Language :: C++",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy>=1.20.0",
+    "scipy>=1.7.0",
+    "sympy>=1.9",
+    "matplotlib>=3.5.0",
+]
+
+[project.optional-dependencies]
+control = ["control>=0.9", "slycot"]
+simulate = ["OMPython>=3.4"]
+fem = ["fenics>=2019"]
+circuit = ["PySpice>=1.5"]
+image = ["opencv-python>=4.5", "scikit-image>=0.19"]
+ml = ["scikit-learn>=1.0"]
+interactive = ["plotly>=5.0.0", "ipywidgets>=8.0"]
+full = [
+    "hala[control,simulate,fem,circuit,image,ml,interactive]",
+    "pandas>=1.3.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+    "black>=22.0.0",
+    "isort>=5.10.0",
+    "mypy>=0.950",
+    "sphinx>=4.0.0",
+]
+
+[project.scripts]
+hala = "hala.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/hala-project/hala"
+Documentation = "https://hala-project.github.io/hala"
+Repository = "https://github.com/hala-project/hala"
+Issues = "https://github.com/hala-project/hala/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --cov=hala --cov-report=term-missing"

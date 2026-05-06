@@ -1,0 +1,214 @@
+{
+  "acceptance_evaluation": {
+    "asset_path": "regression_reports/acceptance_evaluation.json",
+    "diagnostic_count": 10,
+    "diagnostics": [
+      {
+        "code": "HALA_ML_AUTODIFF_EXPERIMENT_SAMPLE",
+        "context": {
+          "sample_id": "autodiff_experiment_boundary_confirmation"
+        },
+        "message": "experiment-boundary sample is frozen as a public object-modeling and task-boundary asset",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_INGRESS_SAMPLE",
+        "context": {
+          "sample_id": "autodiff_data_ingress_sample_loading"
+        },
+        "message": "data-ingress sample is frozen as a public asset-loading and trace-routing asset",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_PUBLIC_SAMPLE",
+        "context": {
+          "sample_id": "autodiff_teaching_sample"
+        },
+        "message": "teaching sample is frozen as a public regression and onboarding asset",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_RESEARCH_SAMPLE",
+        "context": {
+          "sample_id": "computation_graph_execution_graph_reproduction"
+        },
+        "message": "research reproduction sample is frozen as a public execution-graph comparison asset",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 1.0,
+          "comparator": ">=",
+          "gate_id": "formal_object_coverage",
+          "metric_id": "formal_object_coverage_ratio",
+          "threshold": 1.0
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 1.0,
+          "comparator": ">=",
+          "gate_id": "required_workflow_coverage",
+          "metric_id": "required_workflow_coverage_ratio",
+          "threshold": 1.0
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 3.92785907131e-10,
+          "comparator": "<=",
+          "gate_id": "derivative_consistency_relative_error",
+          "metric_id": "max_relative_error",
+          "threshold": 1e-06
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 8.73612293617e-12,
+          "comparator": "<=",
+          "gate_id": "derivative_consistency_absolute_error",
+          "metric_id": "max_absolute_error",
+          "threshold": 1e-08
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "actual": 1.0,
+          "comparator": ">=",
+          "gate_id": "frozen_baseline_throughput",
+          "metric_id": "normalized_throughput_to_frozen_baseline",
+          "threshold": 1.0
+        },
+        "message": "tensor autodiff acceptance gate passed",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ML_AUTODIFF_ACCEPTANCE_SUITE_PASSED",
+        "context": {
+          "failing_gate_ids": [],
+          "sample_count": 4
+        },
+        "message": "tensor autodiff acceptance suite passed",
+        "severity": "info"
+      }
+    ],
+    "evaluated_sample_count": 4,
+    "failing_gate_count": 0,
+    "failing_gate_ids": [],
+    "functional_completeness_passed": true,
+    "metrics": {
+      "formal_object_coverage_ratio": 1.0,
+      "max_absolute_error": 8.73612293617e-12,
+      "max_relative_error": 3.92785907131e-10,
+      "normalized_throughput_to_frozen_baseline": 1.0,
+      "required_workflow_coverage_ratio": 1.0
+    },
+    "numerical_stability_passed": true,
+    "passed": true,
+    "performance_ceiling_passed": true,
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1"
+  },
+  "asset_path": "performance_profiles/hardware_promotion_evaluation.json",
+  "external_bridge_plan": {
+    "bridge_id": "temporary_pytorch_tensor_bridge",
+    "enabled_by_default": false,
+    "exit_conditions": [
+      "self_hosted_gradient_object_and_computation_graph_snapshot_are_stable",
+      "three_gate_regression_passes_long_term",
+      "formal_workflows_no_longer_require_external_tensor_bridge"
+    ],
+    "reference_projects": [
+      "PyTorch",
+      "TensorFlow",
+      "JAX"
+    ],
+    "replacement_stage": "first_usable_capability",
+    "temporary_scope": [
+      "migration_validation",
+      "template_reference_parity"
+    ]
+  },
+  "hardware_evaluation_lanes": [
+    "avx2_feature_processing_and_tree_batch_path",
+    "avx512_tensor_operator_and_small_batch_training_path",
+    "cuda_training_and_inference_batch_path"
+  ],
+  "lane_promotions": [
+    {
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "default_status": "validation_only",
+      "evidence_assets": [
+        "performance_profiles/hardware_promotion_evaluation.json",
+        "regression_reports/acceptance_evaluation.json"
+      ],
+      "lane_id": "avx2_feature_processing_and_tree_batch_path",
+      "promotion_rule": "keep only if feature processing and tree-model batch workflows speed up materially for users",
+      "target_stage": "performance_closure",
+      "user_visible_metric": "feature_and_tree_batch_latency_or_throughput_gain"
+    },
+    {
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "default_status": "validation_only",
+      "evidence_assets": [
+        "performance_profiles/hardware_promotion_evaluation.json",
+        "regression_reports/acceptance_evaluation.json"
+      ],
+      "lane_id": "avx512_tensor_operator_and_small_batch_training_path",
+      "promotion_rule": "keep only if AVX-512 tensor kernels improve small-batch training latency without splitting result objects",
+      "target_stage": "performance_closure",
+      "user_visible_metric": "small_batch_training_step_latency_gain"
+    },
+    {
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "default_status": "validation_only",
+      "evidence_assets": [
+        "performance_profiles/hardware_promotion_evaluation.json",
+        "workspace_entry.json"
+      ],
+      "lane_id": "cuda_training_and_inference_batch_path",
+      "promotion_rule": "keep only if CUDA improves real training or inference workflows while formal packs and diagnostics remain stable",
+      "target_stage": "performance_closure",
+      "user_visible_metric": "training_or_inference_batch_latency_and_throughput_gain"
+    }
+  ],
+  "packet": "P1-ML-AUTODIFF-FOUNDATION-001",
+  "promotion_rule": "promote_only_when_user_visible_training_or_inference_experience_improves",
+  "reference_profiles": [
+    "pytorch_workflow_reference",
+    "tensorflow_capability_threshold",
+    "jax_result_explanation_threshold"
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "stage": "foundation_frozen",
+  "stage_exit_criteria": [
+    "four formal objects freeze naming version semantics parameter conventions and result interpretation together",
+    "three required workflows run through shared runtime diagnostics and formal asset packs without ad-hoc scripts",
+    "teaching and research public samples pass functional completeness numerical stability and performance ceiling gates",
+    "desktop workspace scheduler and project-space integration entries stay bound to the same formal object routes",
+    "temporary external tensor bridges remain validation-only and every reusable reclaim point is routed into doc02"
+  ],
+  "version_tag": "hala.ml.autodiff.foundation.v1"
+}

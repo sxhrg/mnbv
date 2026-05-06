@@ -1,0 +1,11 @@
+[package]
+name = "hala-optim"
+version = "0.1.0"
+edition = "2021"
+description = "Unconstrained, constrained, global optimization, LP, SQP"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+ndarray = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }

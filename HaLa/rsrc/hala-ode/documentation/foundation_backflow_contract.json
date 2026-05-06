@@ -1,0 +1,239 @@
+{
+  "asset_path": "documentation/foundation_backflow_contract.json",
+  "diagnostics": [
+    {
+      "code": "HALA_ODE_SHARED_BACKFLOW_RULE_FROZEN",
+      "context": {
+        "backflow_target_count": 4,
+        "coverage_ratio": 1.0,
+        "reuse_point_count": 4
+      },
+      "message": "reusable ODE objects, diagnostics, templates, and benchmark baselines now have explicit document-02 writeback targets",
+      "severity": "info"
+    }
+  ],
+  "external_bridges": [
+    {
+      "bridge_id": "matlab_workflow_reference_bridge",
+      "commitment": "internal_validation",
+      "exit_condition": "all public workflows pass frozen acceptance gates using hala-owned assets and runtime diagnostics without MATLAB replay",
+      "replacement_plan": "replace reference-only comparisons with self-hosted regression assets under dynamics_result_object_pack and regression_samples/industrial_operating_condition_regression_pack before first_usable_capability",
+      "scope": "workflow comparison, migration wording, and acceptance-sample alignment only",
+      "upstream": "MATLAB ODE Suite"
+    },
+    {
+      "bridge_id": "sundials_result_interpretation_bridge",
+      "commitment": "internal_validation",
+      "exit_condition": "result_archive and diagnostic tags explain stiff and evented runs without external solver replay",
+      "replacement_plan": "retain numeric thresholds but migrate result packaging, event archives, and workspace integration to hala_ode during cross_module_coordination",
+      "scope": "stiff-solver interpretation thresholds and diagnostic wording calibration",
+      "upstream": "SUNDIALS"
+    },
+    {
+      "bridge_id": "temporary_reference_format_bridge",
+      "commitment": "internal_validation",
+      "exit_condition": "formal object packs load all required teaching, regression, and research assets without ad-hoc bridge scripts",
+      "replacement_plan": "promote imported baselines into dynamics_result_object_pack and time_advance_event_cache_pack before first_usable_capability",
+      "scope": "one-way ingestion of legacy teaching and regression baselines during foundation_frozen",
+      "upstream": "reference_csv_json_import"
+    }
+  ],
+  "foundation_backflow_targets": [
+    "document_02.shared_dynamics_object_contracts",
+    "document_02.shared_runtime_diagnostic_contracts",
+    "document_02.shared_workflow_templates",
+    "document_02.shared_benchmark_profiles"
+  ],
+  "foundation_freeze_ready": true,
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "packet": "P1-ODE-BACKFLOW-001",
+  "required_reuse_kinds": [
+    "benchmark_profile",
+    "diagnostic_contract",
+    "formal_object",
+    "workflow_template"
+  ],
+  "shared_foundation_alignment": {
+    "allocator_and_object_pool": "memory.object_pool",
+    "array_tensor_sparse_container": "array.tensor_sparse_container",
+    "diagnostic_tags": "runtime.diagnostic_tags",
+    "numeric_special_core": "numeric.special_function_core",
+    "runtime_error_model": "runtime.error_model"
+  },
+  "shared_foundation_reuse_points": [
+    {
+      "commitment": "public_mainline",
+      "diagnostic_tags": [
+        "ode.system_definition_object"
+      ],
+      "foundation_asset": "dynamics_result_object_pack/system_definition_object",
+      "foundation_owner": "document_02.shared_object_register",
+      "purpose": "Write back the frozen system-definition carrier so system modeling, event-rule loading, and solver-selection workflows reuse one official ODE IVP object contract.",
+      "required_objects": [
+        "system_definition_object"
+      ],
+      "reuse_id": "shared_ode_system_definition_contract",
+      "reuse_kind": "formal_object",
+      "workflow_lanes": [
+        "system_modeling_and_initial_value_confirmation",
+        "event_rule_loading",
+        "solver_selection_and_error_control"
+      ],
+      "writeback_target": "document_02.shared_dynamics_object_contracts"
+    },
+    {
+      "commitment": "public_mainline",
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "ode.system_definition_object",
+        "ode.initial_value_specification",
+        "ode.step_trace_record",
+        "ode.result_archive"
+      ],
+      "foundation_asset": "runtime.diagnostic_tags",
+      "foundation_owner": "runtime.error_model",
+      "purpose": "Write back the shared runtime diagnostic tags and error-model bindings so result interpretation, invalid-input handling, and workspace freeze signaling never fork into a private ODE exception model.",
+      "required_objects": [
+        "system_definition_object",
+        "initial_value_specification",
+        "step_trace_record",
+        "result_archive"
+      ],
+      "reuse_id": "shared_ode_runtime_diagnostic_contract",
+      "reuse_kind": "diagnostic_contract",
+      "workflow_lanes": [
+        "system_modeling_and_initial_value_confirmation",
+        "event_rule_loading",
+        "solver_selection_and_error_control"
+      ],
+      "writeback_target": "document_02.shared_runtime_diagnostic_contracts"
+    },
+    {
+      "commitment": "public_mainline",
+      "diagnostic_tags": [
+        "runtime.diagnostic_tags",
+        "ode.initial_value_specification",
+        "ode.step_trace_record",
+        "ode.result_archive"
+      ],
+      "foundation_asset": "teaching_samples/ivp_teaching_sample",
+      "foundation_owner": "document_02.shared_template_register",
+      "purpose": "Write back the frozen teaching, shooting-method, and industrial-event template family so repeated ODE IVP workflows start from one official asset path instead of ad hoc scripts.",
+      "required_objects": [
+        "initial_value_specification",
+        "step_trace_record",
+        "result_archive"
+      ],
+      "reuse_id": "shared_ode_workflow_template_pack",
+      "reuse_kind": "workflow_template",
+      "workflow_lanes": [
+        "event_rule_loading",
+        "solver_selection_and_error_control"
+      ],
+      "writeback_target": "document_02.shared_workflow_templates"
+    },
+    {
+      "commitment": "public_mainline",
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "ode.step_trace_record",
+        "ode.result_archive"
+      ],
+      "foundation_asset": "performance_profiles/foundation_frozen_cpu_baseline",
+      "foundation_owner": "document_02.shared_benchmark_register",
+      "purpose": "Write back the frozen throughput floor and hardware-promotion evidence so event-heavy and solver-selection workloads reuse one benchmark baseline before any AVX2, AVX-512, or CUDA lane is promoted.",
+      "required_objects": [
+        "step_trace_record",
+        "result_archive"
+      ],
+      "reuse_id": "shared_ode_foundation_baseline_profile",
+      "reuse_kind": "benchmark_profile",
+      "workflow_lanes": [
+        "event_rule_loading",
+        "solver_selection_and_error_control"
+      ],
+      "writeback_target": "document_02.shared_benchmark_profiles"
+    }
+  ],
+  "stage": "foundation_frozen",
+  "supporting_assets": [
+    "foundation_packet.json",
+    "workspace_entry.json",
+    "teaching_samples/ivp_teaching_sample.json",
+    "research_samples/bvp_shooting_method_reproduction.json",
+    "regression_samples/industrial_operating_condition_regression_pack.json",
+    "performance_profiles/foundation_frozen_cpu_baseline.json"
+  ],
+  "topic": "ode_initial_value_problem",
+  "version_semantics": "hala.ode.foundation.v1",
+  "workflow_relationships": [
+    {
+      "commitment": "public_mainline",
+      "display_name": "System Modeling And Initial Value Confirmation",
+      "outputs": [
+        "system_definition_object",
+        "initial_value_specification"
+      ],
+      "required_objects": [
+        "system_definition_object",
+        "initial_value_specification"
+      ],
+      "workflow_id": "system_modeling_and_initial_value_confirmation"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "Event Rule Loading",
+      "outputs": [
+        "step_trace_record"
+      ],
+      "required_objects": [
+        "system_definition_object",
+        "initial_value_specification",
+        "step_trace_record"
+      ],
+      "workflow_id": "event_rule_loading"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "Solver Selection And Error Control",
+      "outputs": [
+        "result_archive"
+      ],
+      "required_objects": [
+        "system_definition_object",
+        "initial_value_specification",
+        "step_trace_record",
+        "result_archive"
+      ],
+      "workflow_id": "solver_selection_and_error_control"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "Teaching Example Delivery",
+      "outputs": [
+        "result_archive"
+      ],
+      "required_objects": [
+        "result_archive"
+      ],
+      "workflow_id": "teaching_example_delivery"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "Shooting Method Reproduction",
+      "outputs": [
+        "result_archive"
+      ],
+      "required_objects": [
+        "result_archive"
+      ],
+      "workflow_id": "shooting_method_reproduction"
+    }
+  ],
+  "writeback_rule": "Any reusable object, diagnostic, template, or benchmark repeatedly invoked by system modeling and initial-value confirmation, event-rule loading, or solver selection and error-control must be written back to document 02 instead of staying private to the ODE topic."
+}

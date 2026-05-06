@@ -1,0 +1,11 @@
+[package]
+name = "hala-ode"
+version = "0.1.0"
+edition = "2021"
+description = "Stiff/non-stiff ODE solvers, adaptive stepping, event detection"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+ndarray = { workspace = true }
+thiserror = { workspace = true }
+serde_json = "1"

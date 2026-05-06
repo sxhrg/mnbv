@@ -1,0 +1,36 @@
+{
+  "entry_id": "workspace_entry.numeric_diff_foundation",
+  "integration_targets": [
+    "task_scheduler",
+    "project_space",
+    "data_catalog"
+  ],
+  "formal_object_entry_routes": {
+    "task_scheduler": {
+      "difference_template_archive": "hala://scheduler/numeric/diff/difference_template_archive",
+      "sensitivity_result_pack": "hala://scheduler/numeric/diff/sensitivity_result_pack",
+      "noise_amplification_diagnostic": "hala://scheduler/numeric/diff/noise_amplification_diagnostic",
+      "step_size_selection_record": "hala://scheduler/numeric/diff/step_size_selection_record"
+    },
+    "project_space": {
+      "difference_template_archive": "hala://project/numeric/diff/difference_template_archive",
+      "sensitivity_result_pack": "hala://project/numeric/diff/sensitivity_result_pack",
+      "noise_amplification_diagnostic": "hala://project/numeric/diff/noise_amplification_diagnostic",
+      "step_size_selection_record": "hala://project/numeric/diff/step_size_selection_record"
+    },
+    "data_catalog": {
+      "difference_template_archive": "hala://data/numeric/diff/difference_template_archive",
+      "sensitivity_result_pack": "hala://data/numeric/diff/sensitivity_result_pack",
+      "noise_amplification_diagnostic": "hala://data/numeric/diff/noise_amplification_diagnostic",
+      "step_size_selection_record": "hala://data/numeric/diff/step_size_selection_record"
+    }
+  },
+  "template_assets": [
+    "diff_input_profile_template",
+    "diff_error_budget_template",
+    "diff_batch_template"
+  ],
+  "public_sample_packages": [
+    "diff_public_samples"
+  ]
+}

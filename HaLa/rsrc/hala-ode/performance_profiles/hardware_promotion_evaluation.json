@@ -1,0 +1,42 @@
+{
+  "asset_path": "performance_profiles/hardware_promotion_evaluation",
+  "exit_rule": "promotion remains internal validation until throughput gains survive long-horizon regression, event-heavy workloads, and end-user workflow review",
+  "packet": "P1-ODE-HARDWARE-EVAL-001",
+  "promotion_candidates": [
+    {
+      "baseline_metric_id": "state_steps_per_second",
+      "baseline_value": 1050000.0,
+      "candidate_value": 1420000.0,
+      "lane": "avx2_batch_stepping",
+      "promotion_condition": "candidate_value >= 1.25 * baseline_value",
+      "user_visible_gain_required": true,
+      "user_workflow": "solver_selection_and_error_control"
+    },
+    {
+      "baseline_metric_id": "stiff_step_updates_per_second",
+      "baseline_value": 420000.0,
+      "candidate_value": 570000.0,
+      "lane": "avx512_jacobian_error_control",
+      "promotion_condition": "candidate_value >= 1.25 * baseline_value",
+      "user_visible_gain_required": true,
+      "user_workflow": "event_rule_loading"
+    },
+    {
+      "baseline_metric_id": "parameter_scan_cases_per_second",
+      "baseline_value": 180.0,
+      "candidate_value": 840.0,
+      "lane": "cuda_parameter_sweep",
+      "promotion_condition": "candidate_value >= 3.00 * baseline_value",
+      "user_visible_gain_required": true,
+      "user_workflow": "solver_selection_and_error_control"
+    }
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "stage": "foundation_frozen"
+}

@@ -1,0 +1,129 @@
+{
+  "asset_path": "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+  "category": "external_bridge_exit_plan",
+  "commitment": "internal_validation",
+  "diagnostics": [
+    {
+      "code": "HALA_FEM_FOUNDATION_DOCUMENT_FROZEN",
+      "context": {
+        "asset_path": "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+        "category": "external_bridge_exit_plan",
+        "document_id": "external_bridge_exit_plan.weak_form_variational_framework"
+      },
+      "message": "foundation-freeze document asset has been formalized for stable reuse",
+      "severity": "info"
+    }
+  ],
+  "display_name": "Weak Form External Bridge Exit Plan",
+  "document_id": "external_bridge_exit_plan.weak_form_variational_framework",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [
+    "comsol_multiphysics_workflow_reference"
+  ],
+  "related_capabilities": [
+    "comsol_workflow_migration_reference",
+    "external_bridge_exit_plan"
+  ],
+  "required_assets": [
+    "rsrc/hala-fem/assets/variational_public_workflow_guide.json",
+    "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+    "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+    "rsrc/hala-fem/workspace_entry/variational_workspace_entry.json"
+  ],
+  "schema_version": 1,
+  "sections": {
+    "bridge_inventory": [
+      {
+        "bridge_id": "comsol_workflow_reference_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "weak_form_object, variational_formulation_archive, constraint_record, and interpretation_report fully cover the public workflows without COMSOL-side assets",
+        "replacement_plan": "preserve only the workflow thresholds while moving formal object packaging, constraint records, and workspace entry assets to self-developed HaLa FEM paths before first_usable_capability",
+        "scope": "workflow organization, migration wording, and teaching sample acceptance reference only",
+        "upstream": "COMSOL Multiphysics"
+      },
+      {
+        "bridge_id": "ansys_mechanical_capability_threshold_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "numerical stability and performance gates are evaluated exclusively from assembly_and_solver_cache_pack and multiphysics_regression_sample_pack",
+        "replacement_plan": "retain threshold values but promote HaLa-owned regression packs and solver cache packs as the only accepted evidence during cross_module_coordination",
+        "scope": "capability thresholds, result explanation wording, and hardware-promotion comparison only",
+        "upstream": "Ansys Mechanical"
+      },
+      {
+        "bridge_id": "fenicsx_result_interpretation_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "public templates and interpretation reports explain teaching and research workflows without external FEniCSx references",
+        "replacement_plan": "replace FEniCSx-oriented template wording with self-hosted weak-form teaching and research reproduction packs before performance_closure",
+        "scope": "template assets and result interpretation standards only",
+        "upstream": "FEniCSx"
+      },
+      {
+        "bridge_id": "fenics_runtime_validation_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "all public workflows run through hala_fem foundation objects and native or Python reference paths without FEniCS runtime dispatch",
+        "replacement_plan": "retire the runtime bridge once the self-developed weak-form entry, assembly route, and workspace-ready regression packs are used in all public workflows",
+        "scope": "internal validation of weak form assembly and baseline solution checks only",
+        "upstream": "FEniCS_dolfin"
+      }
+    ],
+    "bridge_policy": {
+      "ansys_mechanical_scope": "capability_threshold_only",
+      "comsol_bridge_scope": "acceptance_and_migration_reference_only",
+      "fenics_bridge_exit_condition": "all_public_workflows_run_through_hala_fem_foundation_objects_and_native_or_python_reference_paths",
+      "fenics_bridge_replacement_plan": "replace_with_self_developed_weak_form_entry_before_first_usable_stage",
+      "fenics_bridge_scope": "internal_validation_only",
+      "fenicsx_scope": "template_and_result_interpretation_reference_only"
+    },
+    "exit_checklist": [
+      "every public workflow must load HaLa-owned weak_form_object, variational_formulation_archive, constraint_record, and interpretation_report assets",
+      "no public workflow may dispatch through COMSOL or FEniCS runtime assets",
+      "comparison references from Ansys Mechanical and FEniCSx remain threshold-only and interpretation-only inputs"
+    ],
+    "public_workflow_entry_assets": [
+      "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+      "rsrc/hala-fem/workspace_entry/variational_workspace_entry.json",
+      "pde_fem_result_object_pack",
+      "assembly_and_solver_cache_pack",
+      "multiphysics_regression_sample_pack"
+    ],
+    "retirement_rules": [
+      {
+        "capability_id": "comsol_workflow_migration_reference",
+        "condition": "public task sheets, teaching templates, and regression samples are loaded and executed from HaLa-owned weak_form_object, variational_formulation_archive, constraint_record, and interpretation_report assets without COMSOL-side project artifacts",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "target_outcome": "retire_and_replace",
+        "target_stage": "first_usable_capability"
+      },
+      {
+        "capability_id": "external_bridge_exit_plan",
+        "condition": "every public workflow enters through HaLa-owned result packs, cache packs, task sheets, and workspace entry assets without ad hoc bridge scripts or external runtime dispatch",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "target_outcome": "retire_and_replace",
+        "target_stage": "first_usable_capability"
+      }
+    ]
+  },
+  "stage": "foundation_freeze",
+  "summary": "Freezes the allowed scope, replacement route, and exit checklist for temporary external runtime or format bridges before first usable promotion.",
+  "version_tag": "hala.fem.variational.v1",
+  "workflow_lanes": [
+    "pde_modeling_and_weak_boundary_confirmation",
+    "geometry_mesh_and_material_asset_loading",
+    "discretization_strategy_and_solver_configuration"
+  ]
+}

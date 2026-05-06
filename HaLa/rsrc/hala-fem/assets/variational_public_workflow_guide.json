@@ -1,0 +1,986 @@
+{
+  "asset_path": "rsrc/hala-fem/assets/variational_public_workflow_guide.json",
+  "category": "public_workflow_guide",
+  "commitment": "public_mainline",
+  "diagnostics": [
+    {
+      "code": "HALA_FEM_FOUNDATION_DOCUMENT_FROZEN",
+      "context": {
+        "asset_path": "rsrc/hala-fem/assets/variational_public_workflow_guide.json",
+        "category": "public_workflow_guide",
+        "document_id": "public_workflow_guide.weak_form_variational_framework"
+      },
+      "message": "foundation-freeze document asset has been formalized for stable reuse",
+      "severity": "info"
+    }
+  ],
+  "display_name": "Weak Form Public Workflow Guide",
+  "document_id": "public_workflow_guide.weak_form_variational_framework",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [],
+  "related_capabilities": [
+    "foundation_stage_deliverables",
+    "formal_variational_task_sheet",
+    "formal_variational_workspace_entry",
+    "workflow_pde_modeling_and_weak_boundary_confirmation",
+    "workflow_geometry_mesh_and_material_asset_loading",
+    "workflow_discretization_strategy_and_solver_configuration"
+  ],
+  "required_assets": [
+    "rsrc/hala-fem/assets/variational_foundation_freeze.json",
+    "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+    "rsrc/hala-fem/workspace_entry/variational_workspace_entry.json",
+    "rsrc/hala-fem/assets/variational_diagnostic_contract.json",
+    "rsrc/hala-fem/assets/variational_performance_baseline.json"
+  ],
+  "schema_version": 1,
+  "sections": {
+    "formal_asset_packs": [
+      {
+        "asset_root": "pde_fem_result_object_pack",
+        "commitment": "public_mainline",
+        "contained_assets": [
+          "weak_form_object",
+          "constraint_record",
+          "interpretation_report",
+          "result_object_pack"
+        ],
+        "pack_id": "pde_fem_result_object_pack",
+        "reuse_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "asset_root": "assembly_and_solver_cache_pack",
+        "commitment": "public_mainline",
+        "contained_assets": [
+          "variational_formulation_archive",
+          "assembly_solve_cache_pack"
+        ],
+        "pack_id": "assembly_and_solver_cache_pack",
+        "reuse_workflows": [
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "asset_root": "multiphysics_regression_sample_pack",
+        "commitment": "public_mainline",
+        "contained_assets": [
+          "variational_sample_pack/teaching_example",
+          "variational_sample_pack/research_reproduction",
+          "acceptance_report"
+        ],
+        "pack_id": "multiphysics_regression_sample_pack",
+        "reuse_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      }
+    ],
+    "formal_objects": [
+      {
+        "asset_path": "pde_fem_result_object_pack/weak_form_object",
+        "commitment": "public_mainline",
+        "display_name": "Weak Form Object",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "weak_form_object",
+        "required_by_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1"
+      },
+      {
+        "asset_path": "assembly_and_solver_cache_pack/variational_formulation_archive",
+        "commitment": "public_mainline",
+        "display_name": "Variational Formulation Archive",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "variational_formulation_archive",
+        "required_by_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1"
+      },
+      {
+        "asset_path": "pde_fem_result_object_pack/constraint_record",
+        "commitment": "public_mainline",
+        "display_name": "Constraint Record",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "constraint_record",
+        "required_by_workflows": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "discretization_strategy_and_solver_configuration"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1"
+      },
+      {
+        "asset_path": "pde_fem_result_object_pack/interpretation_report",
+        "commitment": "public_mainline",
+        "display_name": "Interpretation Report",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "interpretation_report",
+        "required_by_workflows": [
+          "discretization_strategy_and_solver_configuration",
+          "teaching_example_delivery",
+          "mesh_and_element_management_research_reproduction"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.fem.variational.v1"
+      }
+    ],
+    "internal_validation_only": [
+      {
+        "capability_id": "comsol_workflow_migration_reference",
+        "display_name": "COMSOL Workflow Migration Reference",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "promotion_outcome": "retire_and_replace",
+        "promotion_target_stage": "first_usable_capability",
+        "scope_summary": "internal validation-only workflow reference used to compare organization and migration wording until HaLa-owned assets fully replace external guidance"
+      },
+      {
+        "capability_id": "ansys_mechanical_capability_threshold",
+        "display_name": "Ansys Mechanical Capability Threshold",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "promotion_outcome": "keep_internal_validation",
+        "promotion_target_stage": "cross_module_coordination",
+        "scope_summary": "internal validation-only threshold used to benchmark capability expectations without becoming the default implementation or acceptance authority"
+      },
+      {
+        "capability_id": "fenicsx_result_interpretation_threshold",
+        "display_name": "FEniCSx Result Interpretation Threshold",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report",
+          "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction"
+        ],
+        "promotion_outcome": "retire_and_replace",
+        "promotion_target_stage": "cross_module_coordination",
+        "scope_summary": "internal validation-only reference used to calibrate interpretation wording and template expectations until HaLa-owned explanations stand on their own"
+      },
+      {
+        "capability_id": "avx2_element_integration_batch_evaluation",
+        "display_name": "AVX2 Element Integration Batch Evaluation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "promotion_outcome": "promote_public_mainline",
+        "promotion_target_stage": "performance_closure",
+        "scope_summary": "internal validation-only hardware lane used to decide whether AVX2 batching delivers enough user-visible value to become a mainline promise"
+      },
+      {
+        "capability_id": "avx512_assembly_and_sparse_solver_evaluation",
+        "display_name": "AVX-512 Assembly And Sparse Solver Evaluation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "promotion_outcome": "promote_public_mainline",
+        "promotion_target_stage": "performance_closure",
+        "scope_summary": "internal validation-only hardware lane used to decide whether AVX-512 assembly and sparse solve paths justify a mainline commitment"
+      },
+      {
+        "capability_id": "cuda_element_integration_and_postprocess_evaluation",
+        "display_name": "CUDA Element Integration And Postprocess Evaluation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "pde_fem_result_object_pack/result_object_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "promotion_outcome": "promote_public_mainline",
+        "promotion_target_stage": "performance_closure",
+        "scope_summary": "internal validation-only GPU lane used to decide whether CUDA integration and postprocess acceleration materially changes turnaround time for public workflows"
+      },
+      {
+        "capability_id": "external_bridge_exit_plan",
+        "display_name": "External Bridge Exit Plan",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "promotion_outcome": "retire_and_replace",
+        "promotion_target_stage": "first_usable_capability",
+        "scope_summary": "internal validation-only bridge checklist used to retire temporary external runtime or format bridges before first usable promotion"
+      }
+    ],
+    "public_commitments": [
+      {
+        "capability_id": "formal_weak_form_object",
+        "commitment": "public_mainline",
+        "display_name": "Formal Weak Form Object",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/weak_form_object"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline contract freezing weak-form objects as the formal PDE and weak-boundary entry surface",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_variational_formulation_archive",
+        "commitment": "public_mainline",
+        "display_name": "Formal Variational Formulation Archive",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/variational_formulation_archive"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "variational_formulation_archive"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline contract freezing the archive handoff between PDE modeling, mesh and material loading, and solver configuration",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_constraint_record",
+        "commitment": "public_mainline",
+        "display_name": "Formal Constraint Record",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/constraint_record"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "constraint_record"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline contract freezing weak and strong boundary records with shared runtime diagnostics",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_interpretation_report",
+        "commitment": "public_mainline",
+        "display_name": "Formal Interpretation Report",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline contract freezing result explanation, gate metrics, and researcher-facing interpretation wording",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_variational_task_sheet",
+        "commitment": "public_mainline",
+        "display_name": "Formal Variational Task Sheet",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline task-sheet entry points freeze the formal teaching and research workflows for algorithm engineers and application researchers",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_asset_pack_contracts",
+        "commitment": "public_mainline",
+        "display_name": "Formal Asset Pack Contracts",
+        "evidence_assets": [
+          "pde_fem_result_object_pack",
+          "assembly_and_solver_cache_pack",
+          "multiphysics_regression_sample_pack"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline asset-pack contracts freeze result, cache, and regression sample bundle boundaries for reuse across the FEM workflow",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "foundation_acceptance_report",
+        "commitment": "public_mainline",
+        "display_name": "Foundation Acceptance Report",
+        "evidence_assets": [
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline acceptance reporting freezes quantified functional, numerical, and performance gates for long-term regression",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "foundation_stage_deliverables",
+        "commitment": "public_mainline",
+        "display_name": "Foundation Stage Deliverables",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_diagnostic_contract.json",
+          "rsrc/hala-fem/assets/variational_performance_baseline.json",
+          "rsrc/hala-fem/assets/variational_public_workflow_guide.json",
+          "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "multiphysics_regression_sample_pack/acceptance_report",
+          "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline stage deliverables freeze the functional, diagnostic, documentation, bridge-exit, template, sample, and workspace outputs required in the foundation phase",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "formal_variational_workspace_entry",
+        "commitment": "public_mainline",
+        "display_name": "Formal Variational Workspace Entry",
+        "evidence_assets": [
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline workspace entry freezes the desktop shell, task scheduler, and project-space handoff for FEM foundation assets",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "workflow_pde_modeling_and_weak_boundary_confirmation",
+        "commitment": "public_mainline",
+        "display_name": "Workflow: PDE Modeling And Weak Boundary Confirmation",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/weak_form_object",
+          "pde_fem_result_object_pack/constraint_record",
+          "assembly_and_solver_cache_pack/variational_formulation_archive"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline PDE modeling freezes the weak-form object, boundary confirmation record, and archive outputs as a formal workflow lane",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation"
+        ]
+      },
+      {
+        "capability_id": "workflow_geometry_mesh_and_material_asset_loading",
+        "commitment": "public_mainline",
+        "display_name": "Workflow: Geometry Mesh And Material Asset Loading",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/variational_formulation_archive",
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline geometry, mesh, and material loading freezes the archive path that bridges asset loading into assembly and solve preparation",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "geometry_mesh_and_material_asset_loading"
+        ]
+      },
+      {
+        "capability_id": "workflow_discretization_strategy_and_solver_configuration",
+        "commitment": "public_mainline",
+        "display_name": "Workflow: Discretization Strategy And Solver Configuration",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report",
+          "pde_fem_result_object_pack/result_object_pack",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline discretization and solver configuration freezes result, cache, interpretation, and workspace outputs as a formal workflow lane",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "public_teaching_example_template",
+        "commitment": "public_mainline",
+        "display_name": "Public Teaching Example Template",
+        "evidence_assets": [
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline teaching examples freeze a user-facing weak-form workflow template that application researchers can run without low-level implementation knowledge",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "public_research_reproduction_template",
+        "commitment": "public_mainline",
+        "display_name": "Public Research Reproduction Template",
+        "evidence_assets": [
+          "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline research reproduction freezes a patch-test workflow template for algorithm engineers validating mesh and element behavior",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "capability_id": "stable_json_asset_import_export",
+        "commitment": "public_mainline",
+        "display_name": "Stable JSON Asset Import Export",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_foundation_freeze.json",
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+          "rsrc/hala-fem/workspace_entry/variational_workspace_entry.json",
+          "rsrc/hala-fem/assets/variational_diagnostic_contract.json",
+          "rsrc/hala-fem/assets/variational_performance_baseline.json",
+          "rsrc/hala-fem/assets/variational_public_workflow_guide.json"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "promotion_rule_ref": "",
+        "public_entry": true,
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "schema_version": 1,
+        "scope_summary": "public mainline JSON contracts freeze manifest, task-sheet, and workspace serialization as the official import-export path instead of temporary scripts",
+        "stage": "foundation_freeze",
+        "version_tag": "hala.fem.variational.v1",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      }
+    ],
+    "public_entry_assets": [
+      "rsrc/hala-fem/assets/variational_foundation_freeze.json",
+      "rsrc/hala-fem/assets/variational_task_sheet.jsonl",
+      "rsrc/hala-fem/workspace_entry/variational_workspace_entry.json",
+      "pde_fem_result_object_pack",
+      "assembly_and_solver_cache_pack",
+      "multiphysics_regression_sample_pack"
+    ],
+    "reference_boundary_assets": [
+      "rsrc/hala-fem/assets/variational_reference_workflow_guide.json",
+      "rsrc/hala-fem/assets/variational_external_bridge_exit_plan.json",
+      "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json"
+    ],
+    "role_entry_points": [
+      {
+        "acceptance_case_ids": [
+          "acceptance_case.fem_variational_teaching_example"
+        ],
+        "asset_paths": [
+          "multiphysics_regression_sample_pack/variational_sample_pack/teaching_example",
+          "pde_fem_result_object_pack/result_object_pack/teaching_example",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack/teaching_example",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "required_outputs": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report",
+          "result_object_pack",
+          "assembly_solve_cache_pack",
+          "workspace_entry"
+        ],
+        "role": "finite_element_application_researcher",
+        "scenario": "weak_form_and_variational_framework_teaching_example",
+        "task_id": "task.fem.weak_form.teaching.001",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      },
+      {
+        "acceptance_case_ids": [
+          "acceptance_case.fem_variational_research_patch_test"
+        ],
+        "asset_paths": [
+          "multiphysics_regression_sample_pack/variational_sample_pack/research_reproduction",
+          "pde_fem_result_object_pack/result_object_pack/research_reproduction",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack/research_reproduction",
+          "desktop_shell.workspace/variational_workspace_entry"
+        ],
+        "required_outputs": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report",
+          "result_object_pack",
+          "assembly_solve_cache_pack",
+          "workspace_entry"
+        ],
+        "role": "finite_element_algorithm_engineer",
+        "scenario": "mesh_and_element_management_research_reproduction",
+        "task_id": "task.fem.mesh_research.001",
+        "workflow_lanes": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ]
+      }
+    ],
+    "shared_foundation_requirements": {
+      "runtime_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "shared_reuse_points": [
+        {
+          "commitment": "public_mainline",
+          "diagnostic_tags": [
+            "shared_runtime_error_model",
+            "formal_object_contract"
+          ],
+          "foundation_asset": "runtime.error_model",
+          "foundation_owner": "unified_runtime_and_error_model",
+          "purpose": "reuse the shared runtime error envelope for weak-form parsing, assembly validation, and result-package publication",
+          "required_objects": [
+            "weak_form_object",
+            "variational_formulation_archive",
+            "constraint_record",
+            "interpretation_report"
+          ],
+          "reuse_id": "shared_runtime_error_model",
+          "reuse_kind": "error_model",
+          "schema_version": 1,
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_lanes": [
+            "pde_modeling_and_weak_boundary_confirmation",
+            "geometry_mesh_and_material_asset_loading",
+            "discretization_strategy_and_solver_configuration"
+          ]
+        },
+        {
+          "commitment": "public_mainline",
+          "diagnostic_tags": [
+            "shared_runtime_error_model",
+            "shared_diagnostic_tags"
+          ],
+          "foundation_asset": "runtime.diagnostic_tags",
+          "foundation_owner": "unified_runtime_and_error_model",
+          "purpose": "reuse the shared diagnostic taxonomy for weak boundary confirmation, solver stability, and interpretation report wording",
+          "required_objects": [
+            "weak_form_object",
+            "constraint_record",
+            "interpretation_report"
+          ],
+          "reuse_id": "shared_runtime_diagnostic_tags",
+          "reuse_kind": "diagnostic_tags",
+          "schema_version": 1,
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_lanes": [
+            "pde_modeling_and_weak_boundary_confirmation",
+            "geometry_mesh_and_material_asset_loading",
+            "discretization_strategy_and_solver_configuration"
+          ]
+        },
+        {
+          "commitment": "public_mainline",
+          "diagnostic_tags": [
+            "shared_object_pool",
+            "assembly_cache_reuse"
+          ],
+          "foundation_asset": "memory.object_pool",
+          "foundation_owner": "unified_memory_allocator_and_object_pool",
+          "purpose": "reuse the shared object-pool policy for transient assembly buffers and solver-cache lifetimes instead of a private FEM cache model",
+          "required_objects": [
+            "variational_formulation_archive",
+            "constraint_record",
+            "interpretation_report"
+          ],
+          "reuse_id": "shared_memory_object_pool",
+          "reuse_kind": "allocation",
+          "schema_version": 1,
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_lanes": [
+            "pde_modeling_and_weak_boundary_confirmation",
+            "geometry_mesh_and_material_asset_loading",
+            "discretization_strategy_and_solver_configuration"
+          ]
+        },
+        {
+          "commitment": "public_mainline",
+          "diagnostic_tags": [
+            "tensor_sparse_container",
+            "formal_asset_pack"
+          ],
+          "foundation_asset": "array.tensor_sparse_container",
+          "foundation_owner": "array_tensor_and_sparse_container",
+          "purpose": "reuse the shared tensor and sparse-container contract for coefficient fields, local matrices, and result/cache payload transport",
+          "required_objects": [
+            "weak_form_object",
+            "variational_formulation_archive",
+            "interpretation_report"
+          ],
+          "reuse_id": "shared_tensor_sparse_container",
+          "reuse_kind": "tensor_sparse_container",
+          "schema_version": 1,
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_lanes": [
+            "pde_modeling_and_weak_boundary_confirmation",
+            "geometry_mesh_and_material_asset_loading",
+            "discretization_strategy_and_solver_configuration"
+          ]
+        },
+        {
+          "commitment": "public_mainline",
+          "diagnostic_tags": [
+            "numeric_special_function_core",
+            "reference_check"
+          ],
+          "foundation_asset": "numeric.special_function_core",
+          "foundation_owner": "numeric_and_special_function_core",
+          "purpose": "reuse the shared numeric kernel path for quadrature evaluation, basis-related coefficients, and postprocess reference checks",
+          "required_objects": [
+            "weak_form_object",
+            "variational_formulation_archive",
+            "interpretation_report"
+          ],
+          "reuse_id": "shared_numeric_special_function_core",
+          "reuse_kind": "numeric_kernel",
+          "schema_version": 1,
+          "version_tag": "hala.fem.variational.v1",
+          "workflow_lanes": [
+            "pde_modeling_and_weak_boundary_confirmation",
+            "geometry_mesh_and_material_asset_loading",
+            "discretization_strategy_and_solver_configuration"
+          ]
+        }
+      ]
+    },
+    "stage_boundaries": [
+      {
+        "internal_validation_scope": "retain external references, bridge-exit checklists, and hardware-evaluation plans as validation-only assets",
+        "public_scope": "freeze object semantics, public workflow entry assets, acceptance samples, and workspace integration without expanding hardware commitments",
+        "stage": "foundation_freeze"
+      },
+      {
+        "internal_validation_scope": "keep comparison-only references out of the default runtime",
+        "public_scope": "promote self-developed weak-form entry and public workflows once bridge-exit conditions are satisfied",
+        "stage": "first_usable_capability"
+      },
+      {
+        "internal_validation_scope": "evaluate external thresholds only as interpretation and migration references",
+        "public_scope": "stabilize cross-module handoff with PDE, mesh/material, and solve configuration flows",
+        "stage": "cross_module_coordination"
+      },
+      {
+        "internal_validation_scope": "retire unproven hardware paths instead of carrying them as permanent obligations",
+        "public_scope": "promote hardware lanes only when user-facing turnaround improves under existing gates",
+        "stage": "performance_closure"
+      }
+    ],
+    "workflow_sequence": [
+      {
+        "display_name": "PDE Modeling And Weak Boundary Confirmation",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "outputs": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "required_objects": [
+          "weak_form_object",
+          "constraint_record",
+          "variational_formulation_archive"
+        ],
+        "workflow_id": "pde_modeling_and_weak_boundary_confirmation"
+      },
+      {
+        "display_name": "Geometry Mesh And Material Asset Loading",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "outputs": [
+          "variational_formulation_archive"
+        ],
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive"
+        ],
+        "workflow_id": "geometry_mesh_and_material_asset_loading"
+      },
+      {
+        "display_name": "Discretization Strategy And Solver Configuration",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "outputs": [
+          "interpretation_report",
+          "result_object_pack",
+          "assembly_solve_cache_pack",
+          "workspace_entry"
+        ],
+        "required_objects": [
+          "weak_form_object",
+          "variational_formulation_archive",
+          "constraint_record",
+          "interpretation_report"
+        ],
+        "workflow_id": "discretization_strategy_and_solver_configuration"
+      }
+    ]
+  },
+  "stage": "foundation_freeze",
+  "summary": "Freezes the official public workflow entry, role-oriented tasks, external promise boundary, and asset handoff path that the weak-form surface exposes during the foundation-freeze phase.",
+  "version_tag": "hala.fem.variational.v1",
+  "workflow_lanes": [
+    "pde_modeling_and_weak_boundary_confirmation",
+    "geometry_mesh_and_material_asset_loading",
+    "discretization_strategy_and_solver_configuration"
+  ]
+}

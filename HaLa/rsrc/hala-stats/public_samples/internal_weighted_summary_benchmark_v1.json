@@ -1,0 +1,61 @@
+{
+  "case_id": "internal_weighted_summary_benchmark_v1",
+  "sample_id": "internal_weighted_summary_benchmark_v1",
+  "title": "Internal Weighted Summary Benchmark",
+  "workflow_stage": "foundation_freeze",
+  "workflow_role": "internal_validation",
+  "scenario": "Internal weighted summary and diagnostic baseline for bridge replacement and promotion checks.",
+  "outlier_method": "zscore",
+  "public": false,
+  "expected_tags": [
+    "internal_validation",
+    "weighted_summary",
+    "bridge_exit"
+  ],
+  "workflow_lanes": [
+    "data_ingestion_and_cleaning_normalization",
+    "model_selection_and_inference_configuration"
+  ],
+  "thresholds": {
+    "numerical_stability_maximum_drift": 1e-06
+  },
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "public_samples/internal_weighted_summary_benchmark_v1.json",
+  "values": [
+    1.1,
+    1.3,
+    1.8,
+    2.0,
+    2.2,
+    2.4,
+    2.7,
+    2.9,
+    3.1,
+    3.5,
+    3.8,
+    4.0,
+    4.4,
+    4.8,
+    5.2,
+    5.5
+  ],
+  "weights": [
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5
+  ]
+}

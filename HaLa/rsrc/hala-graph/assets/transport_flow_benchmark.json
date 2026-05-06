@@ -1,0 +1,76 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "metadata": {
+    "schema_version": 1,
+    "revision": 1,
+    "lineage_revision": 1,
+    "object_kind": "flow_benchmark_hook",
+    "source_format": "csr_binary",
+    "directed": false,
+    "dynamic_graph": true,
+    "multi_attribute": true,
+    "object_id": "flow-benchmark-transport-replayed-v1",
+    "project_id": "hala-graph",
+    "workspace_id": "graph-freeze",
+    "object_name": "transport_max_flow_min_cut_benchmark",
+    "stage": "base_freeze",
+    "scenario": "transport_network",
+    "created_at": "2026-03-22",
+    "updated_at": "2026-03-22",
+    "producer": "hala_graph.foundation"
+  },
+  "source_object_id": "graph-warehouse-transport-replayed-v1",
+  "formal_asset_path": "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+  "workflow_lanes": [
+    "path_and_flow_problem_solving"
+  ],
+  "algorithm": "edmonds_karp",
+  "source_node": 0,
+  "sink_node": 4,
+  "max_flow_value": 8.0,
+  "min_cut_value": 8.0,
+  "source_partition_nodes": [
+    0,
+    1,
+    2
+  ],
+  "sink_partition_nodes": [
+    3,
+    4
+  ],
+  "push_count": 11,
+  "pop_count": 8,
+  "relax_count": 8,
+  "augment_count": 2,
+  "benchmark_group": "graph_path_stable_chain",
+  "execution_chain": [
+    "warehouse_loaded",
+    "replay_applied",
+    "csr_csc_ready",
+    "max_flow_completed",
+    "min_cut_completed"
+  ],
+  "status": "ok",
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_FLOW_BENCHMARK_FROZEN",
+      "severity": "info",
+      "message": "transport flow benchmark freezes max-flow/min-cut diagnostics, counters, and cut partitions",
+      "context": {
+        "object_id": "flow-benchmark-transport-replayed-v1",
+        "max_flow_value": 8.0,
+        "min_cut_value": 8.0,
+        "augment_count": 2
+      }
+    }
+  ],
+  "version_trace": [
+    {
+      "step_index": 0,
+      "stage": "benchmark_frozen",
+      "input_object_id": "graph-warehouse-transport-replayed-v1",
+      "output_object_id": "flow-benchmark-transport-replayed-v1",
+      "note": "max-flow/min-cut benchmark frozen against replayed transport warehouse"
+    }
+  ]
+}

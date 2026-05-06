@@ -1,0 +1,12 @@
+{
+  "object_type": "hala.robotics_kinematics_bridge_exit_plan",
+  "plan_id": "robotics_kinematics_external_reference_exit",
+  "scope": "workflow references and interpretation thresholds only",
+  "references": [
+    "ROS 2 workflow",
+    "MATLAB Robotics System Toolbox",
+    "Isaac Sim"
+  ],
+  "replacement_plan": "keep public workflows, result packages, cache packages, and regression samples on self-owned implementations",
+  "exit_condition": "formal objects and public samples run end-to-end without external-library or external-format assumptions"
+}

@@ -1,0 +1,10 @@
+{
+  "max_threads": 4,
+  "cache_size": 1024,
+  "debug_mode": false,
+  "log_level": "info",
+  "timeout": 30,
+  "retry_count": 3,
+  "enable_compression": true,
+  "output_format": "json"
+}

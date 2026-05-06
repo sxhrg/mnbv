@@ -1,0 +1,31 @@
+{
+  "bundle_id": "delivery_guard.phase1.windows",
+  "summary": "freeze the phase1 Windows delivery guard so manifest routing and packaging evidence are versioned together",
+  "manifest_source_path": "rsrc/hala-numeric/distribution/units_offline_distribution_manifest.json",
+  "evidence": [
+    {
+      "evidence_id": "lane06_installed_package_smoke",
+      "kind": "installed_package_smoke_script",
+      "source_path": "ops/scripts/run_phase1_installed_package_smoke.ps1",
+      "required": true
+    },
+    {
+      "evidence_id": "lane06_windows_loader_probe",
+      "kind": "windows_loader_probe_script",
+      "source_path": "ops/scripts/run_phase1_windows_loader_probe.ps1",
+      "required": true
+    },
+    {
+      "evidence_id": "lane06_windows_regression_gate",
+      "kind": "windows_regression_gate_script",
+      "source_path": "ops/scripts/run_phase1_windows_regression_gate.ps1",
+      "required": true
+    },
+    {
+      "evidence_id": "lane06_packaging_evidence_document",
+      "kind": "packaging_evidence_document",
+      "source_path": "docs/phase1/windows_loader_packaging_evidence.md",
+      "required": true
+    }
+  ]
+}

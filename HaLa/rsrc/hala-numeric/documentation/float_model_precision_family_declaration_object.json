@@ -1,0 +1,131 @@
+{
+  "document_id": "precision_family_declaration",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.float_model.foundation.v1",
+  "formal_object": {
+    "object_id": "precision_family_declaration",
+    "display_name": "Precision Family Declaration",
+    "asset_path": "数值内核结果对象包/precision_family_declaration",
+    "object_kind": "declaration",
+    "commitment_level": "public_mainline",
+    "primary_workflow": "precision_policy_confirmation",
+    "integration_target": "desktop_shell.workspace"
+  },
+  "semantics": {
+    "object_id": "precision_family_declaration",
+    "display_name": "Precision Family Declaration Semantics",
+    "version_tag": "hala.numeric.float_model.foundation.v1",
+    "version_semantics": "field names and IEEE 754 meanings freeze in foundation_freeze; additive metadata requires keeping the object id stable until the version tag changes",
+    "parameter_contract": {
+      "name": "precision family id, one of float32, float64, float80, float128",
+      "total_bits": "declared storage width for the family envelope",
+      "mantissa_bits": "fraction-bit count excluding the hidden leading bit",
+      "exponent_bits": "biased exponent field width",
+      "exponent_bias": "IEEE 754 exponent bias used for interpretation",
+      "radix": "numeric radix and must remain 2 in the frozen model",
+      "epsilon": "machine epsilon bound used by precision policy confirmation",
+      "min_positive": "minimum positive subnormal represented by the family declaration",
+      "min_normal": "minimum positive normal represented by the family declaration",
+      "max_finite": "maximum finite magnitude or proxy sentinel during wide-precision bridging"
+    },
+    "interpretation_contract": "declares the precision envelope that drives precision policy confirmation and feeds downstream normalization and error-budget workflows without redefining runtime error semantics",
+    "shared_foundation_alignment": [
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "pack_carrier_routes": {
+      "float_model_result_object_pack": "数值内核结果对象包/precision_family_declaration",
+      "float_model_diagnostic_cache_pack": "误差与诊断缓存包/precision_family_declaration"
+    },
+    "workspace_entry_routes": {
+      "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/precision_family_declaration",
+      "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/precision_family_declaration",
+      "project_space": "hala://project/numeric/float-model-assets/precision_family_declaration"
+    }
+  },
+  "declared_families": [
+    {
+      "name": "float32",
+      "total_bits": 32,
+      "mantissa_bits": 23,
+      "exponent_bits": 8,
+      "exponent_bias": 127,
+      "radix": 2,
+      "epsilon": 1.1920928955078125e-07,
+      "min_positive": 1.401298464324817e-45,
+      "min_normal": 1.1754943508222875e-38,
+      "max_finite": 3.4028234663852886e+38,
+      "diagnostics": []
+    },
+    {
+      "name": "float64",
+      "total_bits": 64,
+      "mantissa_bits": 52,
+      "exponent_bits": 11,
+      "exponent_bias": 1023,
+      "radix": 2,
+      "epsilon": 2.220446049250313e-16,
+      "min_positive": 5e-324,
+      "min_normal": 2.2250738585072014e-308,
+      "max_finite": 1.7976931348623157e+308,
+      "diagnostics": []
+    },
+    {
+      "name": "float80",
+      "total_bits": 80,
+      "mantissa_bits": 63,
+      "exponent_bits": 15,
+      "exponent_bias": 16383,
+      "radix": 2,
+      "epsilon": 1.0842021724855044e-19,
+      "min_positive": 0.0,
+      "min_normal": 0.0,
+      "max_finite": Infinity,
+      "diagnostics": [
+        {
+          "code": "HALA_FLOAT_MODEL_NATIVE_WIDE_PRECISION",
+          "severity": "info",
+          "message": "float80 is backed by the native dd lane; declaration range fields stay proxy sentinels on the frozen f64 ABI surface",
+          "context": {
+            "backing_precision": "dd",
+            "surface_range_proxy": true,
+            "min_subnormal_exp2": -16445,
+            "min_normal_exp2": -16382,
+            "max_finite_exp2": 16383
+          }
+        }
+      ]
+    },
+    {
+      "name": "float128",
+      "total_bits": 128,
+      "mantissa_bits": 112,
+      "exponent_bits": 15,
+      "exponent_bias": 16383,
+      "radix": 2,
+      "epsilon": 1.925929944387236e-34,
+      "min_positive": 0.0,
+      "min_normal": 0.0,
+      "max_finite": Infinity,
+      "diagnostics": [
+        {
+          "code": "HALA_FLOAT_MODEL_NATIVE_WIDE_PRECISION_PENDING",
+          "severity": "warning",
+          "message": "float128 publishes native bridge metadata but the arithmetic round-trip lane is not ready yet",
+          "context": {
+            "backing_precision": "qd",
+            "surface_range_proxy": true
+          }
+        }
+      ]
+    }
+  ],
+  "result_object_route": "数值内核结果对象包/precision_family_declaration",
+  "diagnostic_cache_route": "误差与诊断缓存包/precision_family_declaration",
+  "workspace_entry_routes": {
+    "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/precision_family_declaration",
+    "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/precision_family_declaration",
+    "project_space": "hala://project/numeric/float-model-assets/precision_family_declaration"
+  }
+}

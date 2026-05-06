@@ -1,0 +1,14 @@
+{
+  "package_id": "project_package.random_foundation",
+  "formal_objects": [
+    "random_stream_object",
+    "sampling_plan_table",
+    "variance_convergence_curve",
+    "reproducibility_credential"
+  ],
+  "workflow_bindings": [
+    "algorithm_selection_error_budgeting",
+    "numeric_execution_batch_dispatch",
+    "result_interpretation_error_review"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "manifest_id": "distribution_manifest.units_foundation",
+  "required_formal_objects": [
+    "unit_system_registry",
+    "dimension_constraint_card",
+    "auto_conversion_record",
+    "violation_diagnostic_evidence"
+  ],
+  "delivery_routes": {
+    "publish_distribution": "hala://distribution/numeric/units",
+    "desktop_shell_workspace": "hala://desktop/numeric/units",
+    "task_scheduler": "hala://scheduler/numeric/units"
+  },
+  "template_bundle_id": "help_template.units_foundation",
+  "public_sample_ids": [
+    "float_model_units_teaching_sample",
+    "error_propagation_units_repro_sample"
+  ],
+  "summary": "freeze the offline distribution manifest so release artifacts always carry the formal unit objects, help templates, and public sample identifiers together"
+}

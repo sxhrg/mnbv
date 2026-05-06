@@ -1,0 +1,31 @@
+{
+  "packet_id": "P1-STATS-ESTIMATION-TEST-CACHE-PACKAGE-001",
+  "semantic_version": "1.0.0",
+  "workflow_stage": "foundation_freeze",
+  "quantiles": {
+    "25%": 10.75,
+    "50%": 12.0,
+    "75%": 13.25
+  },
+  "robust_location": 12.01127800367313,
+  "robust_scale": 1.5624550430706703,
+  "normality_consensus_05": false,
+  "primary_test_statistics": {
+    "ks": 0.3376092894281381,
+    "shapiro_wilk": 0.5295498242099543,
+    "anderson_darling": 2.295063259919011,
+    "jarque_bera": 32.055335234487735,
+    "lilliefors": 0.3376092894281381
+  },
+  "primary_test_pvalues": {
+    "ks": 0.10152726493615029,
+    "shapiro_wilk": 2.9427724222541585e-05,
+    "anderson_darling": 8.204366174869214e-06,
+    "jarque_bera": 1.0946427275726478e-07,
+    "lilliefors": 0.0004876041480913867
+  },
+  "diagnostics": [],
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "estimation_and_test_cache_package"
+}

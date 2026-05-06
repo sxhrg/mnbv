@@ -1,0 +1,6 @@
+{
+  "entry_id": "workspace_entry.memory_pool_foundation",
+  "packet": "P1-MEMPOOL-FOUNDATION-001",
+  "title": "Memory Pool Foundation",
+  "summary": "Shared Topic 03 diagnostics for page pools, object pools, leases, leaks, and fragmentation."
+}

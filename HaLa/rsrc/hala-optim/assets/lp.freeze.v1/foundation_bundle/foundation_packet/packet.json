@@ -1,0 +1,1165 @@
+{
+  "acceptance_gates": [
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "foundation_bundle/foundation_packet",
+        "foundation_bundle/asset_catalog"
+      ],
+      "gate_id": "lp_functional_completeness_gate",
+      "metric_id": "formal_object_coverage_ratio",
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "foundation_bundle/formal_objects",
+        "foundation_bundle/workflow_contracts"
+      ],
+      "gate_id": "lp_workflow_contract_gate",
+      "metric_id": "workflow_coverage_ratio",
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "foundation_bundle/workflow_contracts",
+        "optimization_result_object_pack/result_object_bundle",
+        "model_and_solve_log_cache_bundle/solve_log_cache_bundle"
+      ],
+      "gate_id": "lp_workflow_output_gate",
+      "metric_id": "workflow_output_coverage_ratio",
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "foundation_bundle/workspace_routes",
+        "desktop_shell.workspace/lp_foundation_workspace_entry"
+      ],
+      "gate_id": "lp_workspace_route_gate",
+      "metric_id": "workspace_route_coverage_ratio",
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": "<=",
+      "dimension": "numerical_stability",
+      "evidence_assets": [
+        "optimization_result_object_pack/optimality_report",
+        "industrial_case_and_regression_sample_bundle"
+      ],
+      "gate_id": "lp_numerical_stability_gate",
+      "metric_id": "max_primal_violation",
+      "threshold": 1e-07,
+      "unit": "residual"
+    },
+    {
+      "comparator": "<=",
+      "dimension": "performance_ceiling",
+      "evidence_assets": [
+        "model_and_solve_log_cache_bundle/solve_log_cache_bundle",
+        "industrial_case_and_regression_sample_bundle"
+      ],
+      "gate_id": "lp_performance_ceiling_gate",
+      "metric_id": "max_iterations",
+      "threshold": 2000.0,
+      "unit": "iterations"
+    }
+  ],
+  "acceptance_report_asset_path": "foundation_bundle/acceptance_report",
+  "acceptance_report_id": "acceptance_report.lp.foundation",
+  "asset_packets": [
+    "P1-LP-MODEL-001",
+    "P1-LP-RESULT-001",
+    "P1-LP-LOG-001",
+    "P1-LP-SAMPLE-001"
+  ],
+  "asset_path": "foundation_bundle/foundation_packet",
+  "asset_records": [
+    {
+      "asset_id": "foundation_packet",
+      "asset_kind": "foundation_packet",
+      "asset_path": "foundation_bundle/foundation_packet",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "formal_objects",
+      "asset_kind": "formal_object_catalog",
+      "asset_path": "foundation_bundle/formal_objects",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_model_object",
+      "asset_kind": "lp_model_object",
+      "asset_path": "optimization_result_object_pack/lp_model_object",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-MODEL-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "constraint_matrix_archive",
+      "asset_kind": "constraint_matrix_archive",
+      "asset_path": "model_and_solve_log_cache_bundle/constraint_matrix_archive",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-MODEL-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "basis_record",
+      "asset_kind": "basis_record",
+      "asset_path": "optimization_result_object_pack/basis_record",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-RESULT-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "optimality_report",
+      "asset_kind": "optimality_report",
+      "asset_path": "optimization_result_object_pack/optimality_report",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-RESULT-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "result_object_bundle",
+      "asset_kind": "result_object_bundle",
+      "asset_path": "optimization_result_object_pack/result_object_bundle",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-RESULT-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "solve_log_cache_bundle",
+      "asset_kind": "solve_log_cache_bundle",
+      "asset_path": "model_and_solve_log_cache_bundle/solve_log_cache_bundle",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-LOG-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "regression_sample_bundle",
+      "asset_kind": "regression_sample_bundle_root",
+      "asset_path": "industrial_case_and_regression_sample_bundle",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "workflow_contracts",
+      "asset_kind": "workflow_contract_catalog",
+      "asset_path": "foundation_bundle/workflow_contracts",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "acceptance_gates",
+      "asset_kind": "acceptance_gate_catalog",
+      "asset_path": "foundation_bundle/acceptance_gates",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "acceptance_report",
+      "asset_kind": "acceptance_report",
+      "asset_path": "foundation_bundle/acceptance_report",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "template_assets",
+      "asset_kind": "template_asset_catalog",
+      "asset_path": "foundation_bundle/template_assets",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "template_bundles",
+      "asset_kind": "template_bundle_catalog",
+      "asset_path": "foundation_bundle/template_bundles",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "stage_deliverables",
+      "asset_kind": "stage_deliverable_catalog",
+      "asset_path": "foundation_bundle/stage_deliverables",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "promotion_rules",
+      "asset_kind": "capability_promotion_catalog",
+      "asset_path": "foundation_bundle/promotion_rules",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "capability_contracts",
+      "asset_kind": "capability_contract_catalog",
+      "asset_path": "foundation_bundle/capability_contracts",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "external_bridge_plan",
+      "asset_kind": "external_bridge_plan",
+      "asset_path": "foundation_bundle/external_bridge_plan",
+      "commitment": "internal_validation",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "first_usable_readiness_report",
+      "asset_kind": "stage_readiness_report",
+      "asset_path": "foundation_bundle/first_usable_readiness_report",
+      "commitment": "internal_validation",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "workspace_routes",
+      "asset_kind": "workspace_route_catalog",
+      "asset_path": "foundation_bundle/workspace_routes",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "workspace_entry",
+      "asset_kind": "workspace_entry",
+      "asset_path": "desktop_shell.workspace/lp_foundation_workspace_entry",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "asset_catalog",
+      "asset_kind": "asset_catalog",
+      "asset_path": "foundation_bundle/asset_catalog",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "foundation_bundle",
+      "asset_kind": "foundation_bundle",
+      "asset_path": "foundation_bundle",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_teaching_template",
+      "asset_kind": "template_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/templates/lp_teaching_template",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "qp_research_reproduction_template",
+      "asset_kind": "template_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/templates/qp_research_reproduction_template",
+      "commitment": "internal_validation",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_teaching_sample",
+      "asset_kind": "regression_sample_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/lp_teaching_sample",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_dense_regression_sample",
+      "asset_kind": "regression_sample_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/lp_dense_regression_sample",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_sparse_load_regression_sample",
+      "asset_kind": "regression_sample_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/lp_sparse_load_regression_sample",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_factory_mix_regression_sample",
+      "asset_kind": "regression_sample_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/lp_factory_mix_regression_sample",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_teaching_sample_acceptance_case_bundle",
+      "asset_kind": "acceptance_case_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/acceptance_cases/lp_teaching_sample",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_dense_regression_sample_acceptance_case_bundle",
+      "asset_kind": "acceptance_case_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/acceptance_cases/lp_dense_regression_sample",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_sparse_load_regression_sample_acceptance_case_bundle",
+      "asset_kind": "acceptance_case_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/acceptance_cases/lp_sparse_load_regression_sample",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "asset_id": "lp_factory_mix_regression_sample_acceptance_case_bundle",
+      "asset_kind": "acceptance_case_bundle",
+      "asset_path": "industrial_case_and_regression_sample_bundle/acceptance_cases/lp_factory_mix_regression_sample",
+      "commitment": "public_mainline",
+      "packet": "P1-LP-SAMPLE-001",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "capability_contracts": [
+    {
+      "capability_id": "formal_lp_model_object",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "optimization_result_object_pack/lp_model_object",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "formal_constraint_matrix_archive",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "model_and_solve_log_cache_bundle/constraint_matrix_archive",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "formal_basis_record",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "optimization_result_object_pack/basis_record",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "formal_optimality_report",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "optimization_result_object_pack/optimality_report",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "workflow_optimization_object_modeling_and_constraint_boundary_confirmation",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/workflow_contracts",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "workflow_problem_data_preparation_and_model_loading",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/workflow_contracts",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "workflow_solver_selection_and_stopping_criteria_configuration",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/workflow_contracts",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "public_linear_programming_teaching_template",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/template_bundles",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "public_lp_regression_sample_bundle",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "industrial_case_and_regression_sample_bundle",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "lp_acceptance_report",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/acceptance_report",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "lp_workspace_entry",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "desktop_shell.workspace/lp_foundation_workspace_entry",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "foundation_stage_deliverables",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/stage_deliverables",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "lp_workspace_entry_routes",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/workspace_routes",
+      "promotion_condition": null,
+      "public": true,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "revised_simplex_profile",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/promotion_rules",
+      "promotion_condition": "the revised-simplex path uses the frozen LP objects, shared runtime diagnostics, and self-developed solver code while matching public acceptance samples and stopping-criteria contracts",
+      "public": false,
+      "target_commitment": "public_mainline",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "capability_id": "interior_point_profile",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/promotion_rules",
+      "promotion_condition": "the interior-point path completes LP and QP workflow handoff through frozen result objects, shared diagnostics, and self-developed solver assets without external bridge dependency",
+      "public": false,
+      "target_commitment": "public_mainline",
+      "target_stage": "cross_module_coordination"
+    },
+    {
+      "capability_id": "qp_research_reproduction_template",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/promotion_rules",
+      "promotion_condition": "the QP research reproduction template runs through frozen LP object carriers, formal stop-criteria configuration, and self-developed QP or LP result interpretation before public promotion",
+      "public": false,
+      "target_commitment": "public_mainline",
+      "target_stage": "cross_module_coordination"
+    },
+    {
+      "capability_id": "matlab_optimization_toolbox_workflow_reference",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/foundation_packet",
+      "promotion_condition": null,
+      "public": false,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "gurobi_capability_threshold",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/foundation_packet",
+      "promotion_condition": null,
+      "public": false,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "cplex_result_interpretation_threshold",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/foundation_packet",
+      "promotion_condition": null,
+      "public": false,
+      "target_commitment": null,
+      "target_stage": null
+    },
+    {
+      "capability_id": "avx2_small_lp_qp_batch_candidate",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/promotion_rules",
+      "promotion_condition": "avx2 small LP and QP batch routing shows user-visible end-to-end latency reduction while preserving frozen object semantics and shared error-model behavior",
+      "public": false,
+      "target_commitment": "performance_promoted",
+      "target_stage": "performance_closure"
+    },
+    {
+      "capability_id": "avx512_dense_constraint_gradient_candidate",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/promotion_rules",
+      "promotion_condition": "avx512 dense-constraint and gradient batches improve supported-hardware throughput without splitting diagnostics, result interpretation, or regression evidence assets",
+      "public": false,
+      "target_commitment": "performance_promoted",
+      "target_stage": "performance_closure"
+    },
+    {
+      "capability_id": "cuda_subproblem_parallel_candidate",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/promotion_rules",
+      "promotion_condition": "cuda subproblem parallelism and large-scale heuristics reduce user wait time while the public workflow continues to round-trip through frozen LP result and log bundles",
+      "public": false,
+      "target_commitment": "performance_promoted",
+      "target_stage": "performance_closure"
+    },
+    {
+      "capability_id": "external_bridge_exit_plan",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/external_bridge_plan",
+      "promotion_condition": "all_public_workflows_run_through_hala_lp_frozen_objects_and_self_developed_solver_paths; revised_simplex_profile_promoted_to_public_mainline; public_lp_workflows_no_longer_depend_on_shadow_validation_only_paths",
+      "public": false,
+      "target_commitment": "public_mainline",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "capability_id": "lp_frozen_objects",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/promotion_rules",
+      "promotion_condition": "lp_model_object, constraint_matrix_archive, basis_record, and optimality_report stay schema-stable and pass all three acceptance dimensions inside desktop shell workspace, task scheduler, and project space",
+      "public": true,
+      "target_commitment": "first_usable_mainline",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "capability_id": "result_and_log_asset_packs",
+      "current_commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "governance_asset_path": "foundation_bundle/promotion_rules",
+      "promotion_condition": "optimization_result_object_pack, model_and_solve_log_cache_bundle, and industrial_case_and_regression_sample_bundle are reused directly by public workflows without temporary scripts or private cache semantics",
+      "public": true,
+      "target_commitment": "first_usable_mainline",
+      "target_stage": "first_usable_capability"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_LP_INTERNAL_PATHS",
+      "context": {
+        "internal_only": [
+          "revised_simplex_profile",
+          "interior_point_profile",
+          "qp_research_reproduction_template",
+          "matlab_optimization_toolbox_workflow_reference",
+          "gurobi_capability_threshold",
+          "cplex_result_interpretation_threshold",
+          "avx2_small_lp_qp_batch_candidate",
+          "avx512_dense_constraint_gradient_candidate",
+          "cuda_subproblem_parallel_candidate",
+          "external_bridge_exit_plan"
+        ]
+      },
+      "message": "revised-simplex, interior-point, qp research template and hardware acceleration tracks stay in internal-validation mode during the foundation-frozen stage",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_RUNTIME_ALIGNMENT",
+      "context": {
+        "alignment": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ]
+      },
+      "message": "LP frozen objects align with the shared runtime error model, diagnostic tags, object pool, tensor-sparse containers and numeric core",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_STAGE_DELIVERABLES",
+      "context": {
+        "deliverable_count": 9,
+        "workspace_entry_id": "workspace_entry.lp.foundation"
+      },
+      "message": "LP foundation delivery covers function, performance, diagnostics, documentation, templates, public samples, and integration routes",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_ACCEPTANCE_REPORT_READY",
+      "context": {
+        "failed_case_count": 0,
+        "report_id": "acceptance_report.lp.foundation"
+      },
+      "message": "LP foundation acceptance report is frozen as a formal asset",
+      "severity": "info"
+    }
+  ],
+  "external_bridge_policy": {
+    "exit_condition": "all_public_workflows_run_through_hala_lp_frozen_objects_and_self_developed_solver_paths",
+    "external_bridge_scope": "internal_validation_only",
+    "replacement_plan": "replace_external_bridge_with_self_developed_lp_qp_assets_before_first_usable_capability"
+  },
+  "frozen_objects": [
+    "lp_model_object",
+    "constraint_matrix_archive",
+    "basis_record",
+    "optimality_report"
+  ],
+  "hardware_evaluation_lanes": [
+    "scalar_frozen_path",
+    "avx2_small_lp_qp_batch_candidate",
+    "avx512_dense_constraint_gradient_candidate",
+    "cuda_subproblem_parallel_candidate"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "internal_validation_capabilities": [
+    "revised_simplex_profile",
+    "interior_point_profile",
+    "qp_research_reproduction_template",
+    "matlab_optimization_toolbox_workflow_reference",
+    "gurobi_capability_threshold",
+    "cplex_result_interpretation_threshold",
+    "avx2_small_lp_qp_batch_candidate",
+    "avx512_dense_constraint_gradient_candidate",
+    "cuda_subproblem_parallel_candidate",
+    "external_bridge_exit_plan"
+  ],
+  "internal_validation_only": [
+    "revised_simplex_profile",
+    "interior_point_profile",
+    "qp_research_reproduction_template",
+    "avx2_small_lp_qp_batch_candidate",
+    "avx512_dense_constraint_gradient_candidate",
+    "cuda_subproblem_parallel_candidate",
+    "external_bridge_exit_plan"
+  ],
+  "packet": "P1-LP-001",
+  "promotion_rules": [
+    {
+      "capability_id": "lp_frozen_objects",
+      "condition": "lp_model_object, constraint_matrix_archive, basis_record, and optimality_report stay schema-stable and pass all three acceptance dimensions inside desktop shell workspace, task scheduler, and project space",
+      "current_commitment": "public_mainline",
+      "target_commitment": "first_usable_mainline",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "capability_id": "result_and_log_asset_packs",
+      "condition": "optimization_result_object_pack, model_and_solve_log_cache_bundle, and industrial_case_and_regression_sample_bundle are reused directly by public workflows without temporary scripts or private cache semantics",
+      "current_commitment": "public_mainline",
+      "target_commitment": "first_usable_mainline",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "capability_id": "revised_simplex_profile",
+      "condition": "the revised-simplex path uses the frozen LP objects, shared runtime diagnostics, and self-developed solver code while matching public acceptance samples and stopping-criteria contracts",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "capability_id": "interior_point_profile",
+      "condition": "the interior-point path completes LP and QP workflow handoff through frozen result objects, shared diagnostics, and self-developed solver assets without external bridge dependency",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "target_stage": "cross_module_coordination"
+    },
+    {
+      "capability_id": "qp_research_reproduction_template",
+      "condition": "the QP research reproduction template runs through frozen LP object carriers, formal stop-criteria configuration, and self-developed QP or LP result interpretation before public promotion",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "target_stage": "cross_module_coordination"
+    },
+    {
+      "capability_id": "avx2_small_lp_qp_batch_candidate",
+      "condition": "avx2 small LP and QP batch routing shows user-visible end-to-end latency reduction while preserving frozen object semantics and shared error-model behavior",
+      "current_commitment": "internal_validation",
+      "target_commitment": "performance_promoted",
+      "target_stage": "performance_closure"
+    },
+    {
+      "capability_id": "avx512_dense_constraint_gradient_candidate",
+      "condition": "avx512 dense-constraint and gradient batches improve supported-hardware throughput without splitting diagnostics, result interpretation, or regression evidence assets",
+      "current_commitment": "internal_validation",
+      "target_commitment": "performance_promoted",
+      "target_stage": "performance_closure"
+    },
+    {
+      "capability_id": "cuda_subproblem_parallel_candidate",
+      "condition": "cuda subproblem parallelism and large-scale heuristics reduce user wait time while the public workflow continues to round-trip through frozen LP result and log bundles",
+      "current_commitment": "internal_validation",
+      "target_commitment": "performance_promoted",
+      "target_stage": "performance_closure"
+    }
+  ],
+  "public_capabilities": [
+    "formal_lp_model_object",
+    "formal_constraint_matrix_archive",
+    "formal_basis_record",
+    "formal_optimality_report",
+    "workflow_optimization_object_modeling_and_constraint_boundary_confirmation",
+    "workflow_problem_data_preparation_and_model_loading",
+    "workflow_solver_selection_and_stopping_criteria_configuration",
+    "public_linear_programming_teaching_template",
+    "public_lp_regression_sample_bundle",
+    "lp_acceptance_report",
+    "lp_workspace_entry",
+    "foundation_stage_deliverables",
+    "lp_workspace_entry_routes"
+  ],
+  "public_commitments": [
+    "lp_model_object",
+    "constraint_matrix_archive",
+    "basis_record",
+    "optimality_report",
+    "result_object_bundle",
+    "solve_log_cache_bundle",
+    "regression_sample_bundle"
+  ],
+  "public_operations": [
+    "lp_model_object",
+    "constraint_matrix_archive",
+    "basis_record",
+    "optimality_report",
+    "result_object_bundle",
+    "solve_log_cache_bundle",
+    "regression_sample_bundle",
+    "acceptance_report",
+    "workspace_entry"
+  ],
+  "reference_alignment": {
+    "capability_thresholds": [
+      "Gurobi",
+      "CPLEX"
+    ],
+    "implementation_policy": "self_developed_primary",
+    "workflow_reference": "MATLAB Optimization Toolbox"
+  },
+  "reference_profiles": [
+    "matlab_optimization_toolbox_workflow_reference",
+    "gurobi_capability_threshold",
+    "cplex_result_interpretation_threshold"
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "sample_names": [
+    "lp_teaching_sample",
+    "lp_dense_regression_sample",
+    "lp_sparse_load_regression_sample",
+    "lp_factory_mix_regression_sample"
+  ],
+  "schema_version": "lp.freeze.v1",
+  "shared_foundation_alignment": {
+    "allocator_and_object_pool": "LP model objects, basis records, and solve-log caches stay on the shared allocator and object pool path",
+    "array_tensor_sparse_container": "constraint archives and solver staging buffers must reuse shared array, tensor, and sparse containers",
+    "numeric_special_core": "reduced-cost, feasibility, and report calculations must continue through the shared numeric and special-function core",
+    "runtime_error_model": "LP keeps the unified runtime error model and diagnostic tags as the only public failure semantics",
+    "task_scheduler_and_workspace": "result objects, log bundles, acceptance reports, and sample packs must enter desktop shell, task scheduler, and project space through one formal workspace entry and route set"
+  },
+  "stage": "foundation_frozen",
+  "stage_deliverables": [
+    {
+      "asset_path": "optimization_result_object_pack/result_object_bundle",
+      "audience": [
+        "optimization_solver_algorithm_engineer",
+        "optimization_solver_application_researcher"
+      ],
+      "category": "function",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_formal_lp_objects",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "foundation_bundle/acceptance_report",
+      "audience": [
+        "optimization_solver_algorithm_engineer",
+        "optimization_solver_application_researcher"
+      ],
+      "category": "acceptance",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_lp_acceptance_report",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "model_and_solve_log_cache_bundle/solve_log_cache_bundle",
+      "audience": [
+        "optimization_solver_algorithm_engineer",
+        "optimization_solver_application_researcher"
+      ],
+      "category": "diagnostics",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_lp_diagnostic_contract",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "foundation_bundle/workflow_contracts",
+      "audience": [
+        "optimization_solver_algorithm_engineer",
+        "optimization_solver_application_researcher"
+      ],
+      "category": "workflow_contracts",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_lp_workflow_contracts",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "foundation_bundle/foundation_packet",
+      "audience": [
+        "optimization_solver_algorithm_engineer",
+        "optimization_solver_application_researcher"
+      ],
+      "category": "documentation",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_lp_reference_documentation",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "foundation_bundle/template_bundles",
+      "audience": [
+        "optimization_solver_algorithm_engineer",
+        "optimization_solver_application_researcher"
+      ],
+      "category": "templates",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_lp_template_assets",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "industrial_case_and_regression_sample_bundle",
+      "audience": [
+        "optimization_solver_algorithm_engineer",
+        "optimization_solver_application_researcher"
+      ],
+      "category": "public_samples",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_lp_public_samples",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "foundation_bundle/workspace_routes",
+      "audience": [
+        "optimization_solver_algorithm_engineer",
+        "optimization_solver_application_researcher"
+      ],
+      "category": "integration",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_lp_workspace_routes",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "desktop_shell.workspace/lp_foundation_workspace_entry",
+      "audience": [
+        "optimization_solver_algorithm_engineer",
+        "optimization_solver_application_researcher"
+      ],
+      "category": "workspace_entry",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_lp_workspace_entry",
+      "stage": "foundation_frozen"
+    }
+  ],
+  "stage_exit_criteria": [
+    "lp_model_object, constraint_matrix_archive, basis_record, and optimality_report remain schema-stable across long-horizon regression",
+    "all three public workflows execute through shared runtime diagnostics and self-developed LP solver paths",
+    "result_object_bundle, solve_log_cache_bundle, regression_sample_bundle, acceptance_report, and workspace_entry enter desktop shell workspace, task scheduler, and project space through formal routes",
+    "internal-validation profiles and bridge policies remain scoped until their promotion rules are satisfied"
+  ],
+  "template_assets": [
+    {
+      "asset_path": "industrial_case_and_regression_sample_bundle/templates/lp_teaching_template",
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_optimization_toolbox_workflow_reference",
+      "scenario": "linear programming teaching sample",
+      "template_id": "lp_teaching_template",
+      "workflow_id": "optimization_object_modeling_and_constraint_boundary_confirmation"
+    },
+    {
+      "asset_path": "industrial_case_and_regression_sample_bundle/templates/qp_research_reproduction_template",
+      "commitment": "internal_validation",
+      "reference_profile": "gurobi_capability_threshold",
+      "scenario": "quadratic programming research reproduction experiment",
+      "template_id": "qp_research_reproduction_template",
+      "workflow_id": "solver_selection_and_stopping_criteria_configuration"
+    }
+  ],
+  "version_tag": "hala.optim.lp.freeze.v1",
+  "workflow_bindings": [
+    "optimization_object_modeling_and_constraint_boundary_confirmation",
+    "problem_data_preparation_and_model_loading",
+    "solver_selection_and_stopping_criteria_configuration"
+  ],
+  "workspace_entry_asset_path": "desktop_shell.workspace/lp_foundation_workspace_entry",
+  "workspace_entry_id": "workspace_entry.lp.foundation",
+  "workspace_routes": [
+    {
+      "commitment": "public_mainline",
+      "display_name": "LP Desktop Workspace Entry",
+      "package_kinds": [
+        "optimization_result_object_pack",
+        "model_and_solve_log_cache_bundle",
+        "industrial_case_and_regression_sample_bundle"
+      ],
+      "project_space_family": "hala_optim",
+      "public": true,
+      "required_objects": [
+        "lp_model_object",
+        "constraint_matrix_archive",
+        "basis_record",
+        "optimality_report",
+        "result_object_bundle",
+        "solve_log_cache_bundle",
+        "regression_sample_bundle"
+      ],
+      "route_id": "hala.optim.lp.desktop_workspace_entry",
+      "scheduler_lane": "hala.optim.lp.foundation",
+      "target": "desktop_shell.workspace"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "LP Task Scheduler Entry",
+      "package_kinds": [
+        "optimization_result_object_pack",
+        "model_and_solve_log_cache_bundle",
+        "industrial_case_and_regression_sample_bundle"
+      ],
+      "project_space_family": "hala_optim",
+      "public": true,
+      "required_objects": [
+        "lp_model_object",
+        "constraint_matrix_archive",
+        "basis_record",
+        "optimality_report",
+        "result_object_bundle",
+        "solve_log_cache_bundle",
+        "regression_sample_bundle"
+      ],
+      "route_id": "hala.optim.lp.task_scheduler_entry",
+      "scheduler_lane": "hala.optim.lp.foundation",
+      "target": "task_scheduler"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "LP Project Space Entry",
+      "package_kinds": [
+        "optimization_result_object_pack",
+        "model_and_solve_log_cache_bundle",
+        "industrial_case_and_regression_sample_bundle"
+      ],
+      "project_space_family": "hala_optim",
+      "public": true,
+      "required_objects": [
+        "lp_model_object",
+        "constraint_matrix_archive",
+        "basis_record",
+        "optimality_report",
+        "result_object_bundle",
+        "solve_log_cache_bundle",
+        "regression_sample_bundle"
+      ],
+      "route_id": "hala.optim.lp.project_space_entry",
+      "scheduler_lane": "hala.optim.lp.foundation",
+      "target": "project_space"
+    }
+  ]
+}

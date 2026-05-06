@@ -1,0 +1,12 @@
+{
+  "sample_id": "geometry_line_intersection_reference",
+  "line1": {
+    "point": [0.0, 0.0],
+    "direction": [2.0, 2.0]
+  },
+  "line2": {
+    "point": [0.0, 2.0],
+    "direction": [1.0, -1.0]
+  },
+  "expected_intersection": [1.0, 1.0]
+}

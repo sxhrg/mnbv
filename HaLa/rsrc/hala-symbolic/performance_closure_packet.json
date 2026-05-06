@@ -1,0 +1,213 @@
+{
+  "cross_module_ready": true,
+  "deferred_path_ids": [
+    "avx512-pattern-batch",
+    "cuda-hybrid-subtask"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_SYMBOLIC_PERFORMANCE_CLOSURE_PACKET_BUILT",
+      "context": {
+        "hardware_path_ids": [
+          "avx2-token-scan",
+          "avx512-pattern-batch",
+          "cuda-hybrid-subtask"
+        ],
+        "packet_asset_path": "performance_closure_packet.json",
+        "review_commitment_ids": [
+          "hardware-promotion-evaluation"
+        ]
+      },
+      "message": "performance-closure symbolic packet collects gated hardware-promotion state above the cross-module layer",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_PERFORMANCE_CLOSURE_REVIEW_READY",
+      "context": {
+        "cross_module_ready": true,
+        "evaluation_ready_path_count": 2,
+        "hardware_path_count": 3
+      },
+      "message": "performance-closure review can proceed because cross-module routing is stable and hardware-promotion inputs are present",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_PERFORMANCE_GAIN_EVIDENCE_PRESENT",
+      "context": {
+        "gain_evidence_path_ids": [
+          "avx2-token-scan"
+        ]
+      },
+      "message": "at least one hardware-path review track has recorded user-visible gain evidence",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_PERFORMANCE_REGRESSION_WINDOW_GREEN",
+      "context": {
+        "long_regression_window": 16,
+        "minimum_performance_score": 0.8111111111111112
+      },
+      "message": "formal symbolic regression windows remain green for the current performance-closure review state",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_PERFORMANCE_CLOSURE_PACKET_READY",
+      "context": {
+        "promotion_ready_path_ids": [
+          "avx2-token-scan"
+        ]
+      },
+      "message": "performance-closure symbolic packet is ready for end-to-end hardware-promotion review",
+      "severity": "info"
+    }
+  ],
+  "evaluation_ready_path_ids": [
+    "avx2-token-scan",
+    "avx512-pattern-batch"
+  ],
+  "first_usable_ready": true,
+  "foundation_ready": true,
+  "gain_evidence_path_ids": [
+    "avx2-token-scan"
+  ],
+  "hardware_path_count": 3,
+  "hardware_paths": [
+    {
+      "path_id": "avx2-token-scan",
+      "promoted_to_mainline": true,
+      "promotion_rule": "promote-only-when-parser-latency-and-user-visible-throughput-improve",
+      "scope_name": "symbolic-lexical-scan-and-token-batch",
+      "workflows": [
+        "input-parsing-and-formula-asset-loading"
+      ]
+    },
+    {
+      "path_id": "avx512-pattern-batch",
+      "promoted_to_mainline": false,
+      "promotion_rule": "promote-only-when-rule-selection-and-batch-rewrite-show-clear-mainline-benefit",
+      "scope_name": "large-expression-pattern-matching-and-batch-rewrite",
+      "workflows": [
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    },
+    {
+      "path_id": "cuda-hybrid-subtask",
+      "promoted_to_mainline": false,
+      "promotion_rule": "promote-only-when-mixed-symbolic-numeric-workflows-win-end-to-end",
+      "scope_name": "hybrid-symbolic-numeric-subtasks",
+      "workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    }
+  ],
+  "long_regression_window": 16,
+  "packet": "P1-SYMBOLIC-PERFORMANCE-CLOSURE-001",
+  "performance_closure_ready": true,
+  "performance_profile_asset": "performance_profiles/hardware_promotion_evaluation.json",
+  "promoted_path_ids": [
+    "avx2-token-scan"
+  ],
+  "promotion_ready_path_ids": [
+    "avx2-token-scan"
+  ],
+  "regression_window_green": true,
+  "review_commitment_count": 1,
+  "review_commitment_ids": [
+    "hardware-promotion-evaluation"
+  ],
+  "review_commitments": [
+    {
+      "capability_id": "hardware-promotion-evaluation",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "delivery_categories": [
+        "performance",
+        "diagnostics"
+      ],
+      "display_name": "Hardware Promotion Evaluation",
+      "frozen_objects": [
+        "expression-object",
+        "shared-subexpression-index"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "required_workflows": [
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "review_rule": "keep internal until AVX2, AVX-512 or CUDA paths improve end-to-end user-visible throughput without regressing stability or integration complexity",
+      "review_stage": "performance_closure",
+      "supporting_assets": [
+        "performance_profiles/hardware_promotion_evaluation.json",
+        "acceptance_reports/foundation_freeze_snapshot.json"
+      ],
+      "user_roles": [
+        "symbolic-computing-algorithm-engineer",
+        "symbolic-computing-application-researcher"
+      ]
+    }
+  ],
+  "review_ready": true,
+  "schema_version": 1,
+  "stage": "performance_closure",
+  "stage_milestone": {
+    "blocked_by": [
+      "no measurable end-to-end user-visible gain",
+      "numerical stability or integration regressions after hardware promotion"
+    ],
+    "exit_criteria": [
+      "hardware promotion improves user-visible latency or throughput in formal symbolic workflows",
+      "long regression windows remain green after any promoted hardware path lands on the mainline"
+    ],
+    "focus": "review AVX2, AVX-512 and CUDA promotions strictly by end-to-end user-visible benefit",
+    "promotion_targets": [
+      "frozen-mainline-performance-baseline"
+    ],
+    "stage": "performance_closure"
+  },
+  "supporting_asset_paths": [
+    "acceptance_reports/foundation_freeze_snapshot.json",
+    "cross_module_packet.json",
+    "performance_profiles/hardware_promotion_evaluation.json"
+  ],
+  "surface_packet": {
+    "available_backends": {
+      "c_ctypes": true,
+      "c_pybind": true,
+      "rust": false,
+      "zig": false
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_SYMBOLIC_CTYPES_ACTIVE",
+        "context": {
+          "backend": "c_ctypes"
+        },
+        "message": "symbolic surface is dispatching through the ctypes native bridge",
+        "severity": "info"
+      }
+    ],
+    "fallback_backend": "python",
+    "native_library_loaded": true,
+    "operations": [
+      "expression_modeling_and_domain_boundary_confirmation",
+      "input_parsing_and_formula_asset_loading",
+      "rule_selection_and_derivation_strategy_configuration",
+      "workspace_result_object_routing",
+      "desktop_scheduler_project_space_integration"
+    ],
+    "selected_backend": "c_ctypes",
+    "surface": "symbolic"
+  },
+  "user_visible_gain_evidence": true,
+  "version_tag": "hala.symbolic.foundation.v1",
+  "workflow_ids": [
+    "expression-modeling-and-domain-boundary-confirmation",
+    "input-parsing-and-formula-asset-loading",
+    "rule-selection-and-derivation-strategy-configuration"
+  ]
+}

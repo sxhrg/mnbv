@@ -1,0 +1,69 @@
+{
+  "asset_name": "image_pixel_colorspace_conversion_trajectory_record",
+  "kind": "image_conversion_trajectory_record",
+  "logical_asset_path": "image_video_processing_cache_pack/conversion_trajectory_record",
+  "payload": {
+    "source_colorspace": "srgb",
+    "destination_colorspace": "lab",
+    "path": [
+      "srgb",
+      "rgb",
+      "lab"
+    ],
+    "pixels_processed": 1,
+    "gamut_clipped": false,
+    "diagnostics": [
+      {
+        "code": "HALA_IMAGE_CONVERSION_TRACE_READY",
+        "severity": "info",
+        "message": "pixel conversion trace recorded through the frozen image workflow",
+        "context": {
+          "path": [
+            "srgb",
+            "rgb",
+            "lab"
+          ],
+          "backend": "c_ctypes",
+          "step_count": 2,
+          "final_step_max_error": 0.0,
+          "total_elapsed_us": 0.0
+        }
+      }
+    ],
+    "steps": [
+      {
+        "step_index": 0,
+        "source_colorspace": "srgb",
+        "destination_colorspace": "rgb",
+        "max_error": 0.0,
+        "elapsed_us": 0.0
+      },
+      {
+        "step_index": 1,
+        "source_colorspace": "rgb",
+        "destination_colorspace": "lab",
+        "max_error": 0.0,
+        "elapsed_us": 0.0
+      }
+    ],
+    "total_elapsed_us": 0.0,
+    "final_step_max_error": 0.0,
+    "backend": "c_ctypes",
+    "contract_id": "hala.image.conversion_trajectory_record.contract.v1",
+    "semantic_tags": [
+      "formal_object",
+      "cache_carrier",
+      "diagnostic_aligned",
+      "explainable_conversion_path"
+    ],
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+    "asset_path": "image_video_processing_cache_pack/conversion_trajectory_record"
+  },
+  "version_tag": "hala.image.pixel_colorspace.foundation.v1"
+}

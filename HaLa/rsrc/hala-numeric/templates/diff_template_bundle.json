@@ -1,0 +1,24 @@
+{
+  "template_bundle": "diff_template_bundle",
+  "stage": "foundation_freeze",
+  "templates": [
+    {
+      "asset_id": "diff_input_profile_template",
+      "workflow": "input_unit_normalization",
+      "summary": "template for recording normalized inputs before finite-difference execution",
+      "route": "hala://project/numeric/diff/input-profile-template"
+    },
+    {
+      "asset_id": "diff_error_budget_template",
+      "workflow": "algorithm_error_budgeting",
+      "summary": "template for reviewing finite-difference policy and amplification risk",
+      "route": "hala://project/numeric/diff/error-budget-template"
+    },
+    {
+      "asset_id": "diff_batch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "template for replaying derivative, Jacobian, Hessian, and step-selection batches",
+      "route": "hala://scheduler/numeric/diff/batch-template"
+    }
+  ]
+}

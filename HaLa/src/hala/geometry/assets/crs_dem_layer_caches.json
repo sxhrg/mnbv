@@ -1,0 +1,126 @@
+{
+  "object_type": "hala.gis.crs_dem_layer_caches",
+  "schema_version": 1,
+  "version_semantics": "hala.gis.crs.foundation.v1",
+  "caches": [
+    {
+      "cache_id": "dem_cache_national_survey",
+      "display_name": "National Survey DEM Layer Cache",
+      "owning_template_id": "national_land_survey_topographic_mapping",
+      "crs_id": "HALA:CGCS2000_GK_CM114E",
+      "asset_path": "terrain_assets/dem_layer_cache/national_survey",
+      "consumers": "desktop_shell.workspace;reporting.database;remote_sensing_preprocessing",
+      "storage_policy": "multilevel_pyramid_with_formal_workspace_archive",
+      "commitment": "public_mainline",
+      "min_elevation_m": 0.0,
+      "max_elevation_m": 8848.0,
+      "levels": [
+        {
+          "level_index": 0,
+          "cell_size_m": 0.5,
+          "tile_size": 512,
+          "resample_kernel": "bilinear",
+          "storage_tier": "nvme_hot"
+        },
+        {
+          "level_index": 1,
+          "cell_size_m": 1.0,
+          "tile_size": 512,
+          "resample_kernel": "bilinear",
+          "storage_tier": "nvme_warm"
+        },
+        {
+          "level_index": 2,
+          "cell_size_m": 2.0,
+          "tile_size": 512,
+          "resample_kernel": "cubic",
+          "storage_tier": "ssd_archive"
+        },
+        {
+          "level_index": 3,
+          "cell_size_m": 5.0,
+          "tile_size": 256,
+          "resample_kernel": "average",
+          "storage_tier": "hdd_archive"
+        }
+      ]
+    },
+    {
+      "cache_id": "dem_cache_urban_navigation",
+      "display_name": "Urban Navigation DEM Layer Cache",
+      "owning_template_id": "urban_road_network_navigation",
+      "crs_id": "EPSG:4490",
+      "asset_path": "terrain_assets/dem_layer_cache/urban_navigation",
+      "consumers": "desktop_shell.workspace;routing.database;vector_raster_import",
+      "storage_policy": "multilevel_pyramid_with_hot_route_tiles",
+      "commitment": "public_mainline",
+      "min_elevation_m": -30.0,
+      "max_elevation_m": 2600.0,
+      "levels": [
+        {
+          "level_index": 0,
+          "cell_size_m": 1.0,
+          "tile_size": 512,
+          "resample_kernel": "bilinear",
+          "storage_tier": "nvme_hot"
+        },
+        {
+          "level_index": 1,
+          "cell_size_m": 2.0,
+          "tile_size": 512,
+          "resample_kernel": "cubic",
+          "storage_tier": "ssd_archive"
+        },
+        {
+          "level_index": 2,
+          "cell_size_m": 4.0,
+          "tile_size": 256,
+          "resample_kernel": "average",
+          "storage_tier": "hdd_archive"
+        }
+      ]
+    },
+    {
+      "cache_id": "dem_cache_remote_sensing",
+      "display_name": "Remote Sensing DEM Layer Cache",
+      "owning_template_id": "remote_sensing_interpretation_block",
+      "crs_id": "EPSG:4490",
+      "asset_path": "terrain_assets/dem_layer_cache/remote_sensing",
+      "consumers": "desktop_shell.workspace;task_scheduler;reporting.database",
+      "storage_policy": "multilevel_pyramid_with_batch_prefetch",
+      "commitment": "public_mainline",
+      "min_elevation_m": -50.0,
+      "max_elevation_m": 8848.0,
+      "levels": [
+        {
+          "level_index": 0,
+          "cell_size_m": 2.0,
+          "tile_size": 512,
+          "resample_kernel": "bilinear",
+          "storage_tier": "nvme_hot"
+        },
+        {
+          "level_index": 1,
+          "cell_size_m": 4.0,
+          "tile_size": 512,
+          "resample_kernel": "cubic",
+          "storage_tier": "nvme_warm"
+        },
+        {
+          "level_index": 2,
+          "cell_size_m": 8.0,
+          "tile_size": 256,
+          "resample_kernel": "average",
+          "storage_tier": "ssd_archive"
+        },
+        {
+          "level_index": 3,
+          "cell_size_m": 16.0,
+          "tile_size": 256,
+          "resample_kernel": "average",
+          "storage_tier": "hdd_archive"
+        }
+      ]
+    }
+  ]
+}

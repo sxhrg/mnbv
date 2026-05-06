@@ -1,0 +1,14 @@
+{
+  "asset_path": "optimization_result_object_pack/optimality_report",
+  "basis_condition": 0.0,
+  "dual_objective": -10.0,
+  "duality_gap": 0.0,
+  "iterations": 1,
+  "max_dual_violation": 0.0,
+  "max_primal_violation": 0.0,
+  "n_primal_violations": 0,
+  "primal_objective": -10.0,
+  "relative_gap": 0.0,
+  "solve_time_sec": 0.0,
+  "sum_primal_violations": 0.0
+}

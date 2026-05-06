@@ -1,0 +1,58 @@
+{
+  "packet": "P1-GIS-CRS-FOUNDATION-001",
+  "stage": "foundation_frozen",
+  "version_semantics": "hala.gis.crs.foundation.v1",
+  "workspace_entry_id": "workspace_entry.geometry.coordinate_reference_system",
+  "public_capabilities": [
+    "crs_registry_asset",
+    "survey_area_template_asset",
+    "remote_sensing_task_sheet_asset",
+    "dem_layer_cache_asset",
+    "projection_pipeline_evaluation",
+    "temporal_reference_contracts"
+  ],
+  "internal_capabilities": [
+    "ellipsoid_geodesic_mainline",
+    "seven_parameter_chain",
+    "grid_correction_chain",
+    "hardware_promotion_evaluation"
+  ],
+  "frozen_asset_ids": [
+    "registry_catalog",
+    "registry_compare_pairs",
+    "survey_area_templates",
+    "remote_sensing_task_sheets",
+    "dem_layer_caches",
+    "execution_chains",
+    "bridge_plans",
+    "promotion_plans",
+    "workspace_assets",
+    "temporal_reference_contracts"
+  ],
+  "acceptance_gate_ids": [
+    "survey_horizontal_datum_consistency",
+    "survey_vertical_datum_consistency",
+    "vector_raster_overlay_correctness",
+    "large_imagery_throughput",
+    "large_imagery_peak_memory",
+    "diagnostic_trace_completeness",
+    "temporal_reference_trace_completeness"
+  ],
+  "public_sample_ids": [
+    "national_survey_control_pack",
+    "urban_navigation_change_pack",
+    "vector_raster_overlay_pack",
+    "filegdb_precision_boundary"
+  ],
+  "bridge_plan_ids": [
+    "bridge_epsg_seed_reference",
+    "bridge_filegdb_boundary_probe",
+    "bridge_grid_reference_sample"
+  ],
+  "promotion_plan_ids": [
+    "promote_ellipsoid_geodesic_mainline",
+    "promote_seven_parameter_chain",
+    "promote_grid_correction_chain",
+    "promote_hardware_paths"
+  ]
+}

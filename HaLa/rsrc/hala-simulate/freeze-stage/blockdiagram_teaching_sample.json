@@ -1,0 +1,315 @@
+{
+  "version": "HALA_BLOCK_DIAGRAM_PACKAGE_V1",
+  "block_diagram_object": {
+    "version": "HALA_BLOCK_DIAGRAM_OBJECT_V1",
+    "object_id": "BlockDiagramTeachingSample_object",
+    "diagram_name": "BlockDiagramTeachingSample",
+    "display_name": "BlockDiagramTeachingSample",
+    "schema_version": "hala.simulate.blockdiagram.object.v1",
+    "stage_name": "foundation_freeze",
+    "workspace_entry": "hala.workspace.blockdiagram",
+    "scheduler_entry": "hala.scheduler.blockdiagram",
+    "project_entry": "hala.project.blockdiagram",
+    "result_package": "model_and_simulation_result_object_package",
+    "cache_package": "component_and_solver_cache_package",
+    "regression_package": "industry_model_and_regression_sample_package",
+    "revision": 1,
+    "blocks": [
+      {
+        "block_name": "step",
+        "display_name": "step",
+        "block_kind": "Step",
+        "n_inputs": 0,
+        "n_outputs": 1,
+        "direct_feedthrough": false,
+        "parameters": {
+          "step_time": 0.5,
+          "initial_value": 0.0,
+          "final_value": 1.0
+        },
+        "parameter_units": {
+          "step_time": "s",
+          "initial_value": "",
+          "final_value": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "input",
+        "diagnostics": []
+      },
+      {
+        "block_name": "integrator",
+        "display_name": "integrator",
+        "block_kind": "Integrator",
+        "n_inputs": 1,
+        "n_outputs": 1,
+        "direct_feedthrough": false,
+        "parameters": {
+          "initial_value": 0.0
+        },
+        "parameter_units": {
+          "initial_value": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "output",
+        "diagnostics": []
+      },
+      {
+        "block_name": "gain",
+        "display_name": "gain",
+        "block_kind": "Gain",
+        "n_inputs": 1,
+        "n_outputs": 1,
+        "direct_feedthrough": true,
+        "parameters": {
+          "K": 2.0
+        },
+        "parameter_units": {
+          "K": ""
+        },
+        "parameter_schema_version": "hala.simulate.blockdiagram.parameters.v1",
+        "boundary_role": "internal",
+        "diagnostics": []
+      }
+    ],
+    "entry_blocks": [
+      "step"
+    ],
+    "exit_blocks": [
+      "integrator"
+    ],
+    "boundary_inputs": [],
+    "boundary_outputs": [
+      "integrator.out[0]"
+    ],
+    "execution_order": [
+      "step",
+      "integrator",
+      "gain"
+    ],
+    "diagnostics": []
+  },
+  "connection_topology_table": {
+    "version": "HALA_CONNECTION_TOPOLOGY_TABLE_V1",
+    "topology_id": "BlockDiagramTeachingSample_topology",
+    "diagram_name": "BlockDiagramTeachingSample",
+    "block_count": 3,
+    "connection_count": 2,
+    "connections": [
+      {
+        "source": {
+          "block_name": "step",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "step.out[0]"
+        },
+        "target": {
+          "block_name": "gain",
+          "port_index": 0,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "gain.in[0]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      },
+      {
+        "source": {
+          "block_name": "gain",
+          "port_index": 0,
+          "direction": "out",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "gain.out[0]"
+        },
+        "target": {
+          "block_name": "integrator",
+          "port_index": 0,
+          "direction": "in",
+          "label": "",
+          "unit": "",
+          "signal_kind": "scalar",
+          "key": "integrator.in[0]"
+        },
+        "gain": 1.0,
+        "delay": 0.0,
+        "label": "",
+        "metadata": {}
+      }
+    ],
+    "fan_in": {
+      "step": 0,
+      "gain": 1,
+      "integrator": 1
+    },
+    "fan_out": {
+      "step": 1,
+      "gain": 1,
+      "integrator": 0
+    },
+    "delayed_edges": 0,
+    "diagnostics": []
+  },
+  "layout_record": {
+    "version": "HALA_LAYOUT_RECORD_V1",
+    "layout_id": "BlockDiagramTeachingSample_layout",
+    "diagram_name": "BlockDiagramTeachingSample",
+    "canvas_name": "BlockDiagramTeachingSample_canvas",
+    "nodes": [
+      {
+        "block_name": "step",
+        "x": 40.0,
+        "y": 40.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 0
+      },
+      {
+        "block_name": "gain",
+        "x": 280.0,
+        "y": 40.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 1
+      },
+      {
+        "block_name": "integrator",
+        "x": 520.0,
+        "y": 40.0,
+        "width": 180.0,
+        "height": 88.0,
+        "layer": 2
+      }
+    ],
+    "wires": [
+      {
+        "source_key": "step.out[0]",
+        "target_key": "gain.in[0]",
+        "vertices": [
+          [
+            220.0,
+            84.0
+          ],
+          [
+            250.0,
+            84.0
+          ],
+          [
+            250.0,
+            84.0
+          ],
+          [
+            280.0,
+            84.0
+          ]
+        ]
+      },
+      {
+        "source_key": "gain.out[0]",
+        "target_key": "integrator.in[0]",
+        "vertices": [
+          [
+            460.0,
+            84.0
+          ],
+          [
+            490.0,
+            84.0
+          ],
+          [
+            490.0,
+            84.0
+          ],
+          [
+            520.0,
+            84.0
+          ]
+        ]
+      }
+    ],
+    "viewport": {
+      "width": 1280.0,
+      "height": 720.0,
+      "zoom": 1.0,
+      "center_x": 350.0,
+      "center_y": 64.0
+    },
+    "diagnostics": []
+  },
+  "semantic_card": {
+    "version": "HALA_SEMANTIC_CARD_V1",
+    "card_id": "BlockDiagramTeachingSample_semantic_card",
+    "diagram_name": "BlockDiagramTeachingSample",
+    "title": "BlockDiagramTeachingSample",
+    "summary": "Teaching sample for formal block-diagram modeling freeze.",
+    "notes": [
+      "aligned with hala_runtime error and diagnostic semantics",
+      "aligned with hala_memory pool-backed object and cache allocation",
+      "aligned with hala_container dense and sparse descriptor payloads",
+      "aligned with shared numeric special-function core",
+      "aligned with frozen parameter schema and boundary role semantics"
+    ],
+    "workflow_bindings": [
+      "model_object_modeling_and_system_boundary_confirmation",
+      "asset_loading_and_component_configuration",
+      "solver_strategy_and_experiment_configuration"
+    ],
+    "public_capabilities": [
+      "teaching_sample_freeze",
+      "builtin_block_package_loading",
+      "public_asset_package_export",
+      "acceptance_baseline_run"
+    ],
+    "internal_validation_capabilities": [
+      "sim_reference_migration_check"
+    ],
+    "promotion_path": [
+      "freeze_semantics",
+      "publish_sample",
+      "reuse_in_courseware_and_regression"
+    ],
+    "asset_paths": [
+      "model_and_simulation_result_object_package",
+      "component_and_solver_cache_package",
+      "industry_model_and_regression_sample_package"
+    ],
+    "reference_systems": [
+      "Simulink_workflow_reference",
+      "OpenModelica_capability_threshold_reference",
+      "Modelica_result_interpretation_reference"
+    ],
+    "integration_targets": [
+      "unified_desktop_shell_workspace",
+      "unified_task_scheduler",
+      "unified_project_engineering_space"
+    ],
+    "solver_profiles": [
+      "fixed_step_euler"
+    ],
+    "boundary_inputs": [],
+    "boundary_outputs": [
+      "integrator.out[0]"
+    ],
+    "external_bridge_scope": "",
+    "replacement_plan": "",
+    "exit_condition": "",
+    "acceptance_thresholds": {
+      "functional_completeness_min": 0.95,
+      "numerical_stability_min": 1.0,
+      "performance_ceiling_min": 1.0,
+      "min_samples_per_second": 1500.0,
+      "max_compile_seconds": 0.5,
+      "max_simulation_seconds": 1.0,
+      "max_nonfinite_signals": 0
+    },
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

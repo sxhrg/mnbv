@@ -1,0 +1,126 @@
+cmake_minimum_required(VERSION 3.15)
+project(HaLa_Advanced_Memory C CXX)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+
+# Compiler flags
+if(MSVC)
+    add_compile_options(/W4 /arch:AVX2)
+    add_definitions(-DHALA_MSVC -DHALA_WINDOWS)
+else()
+    add_compile_options(-Wall -Wextra -march=native)
+    if(WIN32)
+        add_definitions(-DHALA_WINDOWS)
+    endif()
+endif()
+
+# Optional features
+option(HALA_ENABLE_NUMA "Enable NUMA support" ON)
+option(HALA_ENABLE_CUDA "Enable CUDA support" OFF)
+option(HALA_MEM_DEBUG "Enable memory debugging" OFF)
+
+if(HALA_MEM_DEBUG)
+    add_definitions(-DHALA_MEM_DEBUG)
+endif()
+
+# Find dependencies
+if(HALA_ENABLE_NUMA AND UNIX AND NOT APPLE)
+    find_library(NUMA_LIBRARY numa)
+    if(NUMA_LIBRARY)
+        message(STATUS "Found libnuma: ${NUMA_LIBRARY}")
+        set(NUMA_FOUND TRUE)
+    else()
+        message(WARNING "libnuma not found, NUMA support disabled")
+        set(NUMA_FOUND FALSE)
+    endif()
+endif()
+
+if(HALA_ENABLE_CUDA)
+    find_package(CUDA)
+    if(CUDA_FOUND)
+        message(STATUS "Found CUDA: ${CUDA_VERSION}")
+        include_directories(${CUDA_INCLUDE_DIRS})
+    else()
+        message(WARNING "CUDA not found, GPU support disabled")
+    endif()
+endif()
+
+# Source files
+set(HALA_MEMORY_SOURCES
+    hala_memory.c
+    hala_mempool.c
+    hala_advanced_memory.c
+)
+
+set(HALA_MEMORY_HEADERS
+    hala_memory.h
+    hala_mempool.h
+    hala_advanced_memory.h
+)
+
+# Main library
+add_library(hala_memory STATIC ${HALA_MEMORY_SOURCES})
+
+if(NUMA_FOUND)
+    target_link_libraries(hala_memory ${NUMA_LIBRARY})
+endif()
+
+if(CUDA_FOUND)
+    target_link_libraries(hala_memory ${CUDA_LIBRARIES})
+endif()
+
+# Test executable
+add_executable(hala_memory_test hala_memory_test.c)
+target_link_libraries(hala_memory_test hala_memory)
+
+if(UNIX AND NOT APPLE)
+    target_link_libraries(hala_memory_test pthread)
+endif()
+
+# Benchmarks
+add_executable(hala_memory_bench
+    hala_memory_bench.c
+)
+target_link_libraries(hala_memory_bench hala_memory)
+
+# Install
+install(TARGETS hala_memory
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
+)
+
+install(FILES ${HALA_MEMORY_HEADERS}
+    DESTINATION include/hala
+)
+
+# Tests
+enable_testing()
+add_test(NAME memory_tests COMMAND hala_memory_test)
+
+# Documentation
+find_package(Doxygen)
+if(DOXYGEN_FOUND)
+    set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.in)
+    set(DOXYGEN_OUT ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
+
+    configure_file(${DOXYGEN_IN} ${DOXYGEN_OUT} @ONLY)
+
+    add_custom_target(doc
+        COMMAND ${DOXYGEN_EXECUTABLE} ${DOXYGEN_OUT}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+        COMMENT "Generating API documentation with Doxygen"
+        VERBATIM
+    )
+endif()
+
+# Print configuration summary
+message(STATUS "")
+message(STATUS "HaLa Advanced Memory Configuration:")
+message(STATUS "  C Compiler:        ${CMAKE_C_COMPILER}")
+message(STATUS "  C++ Compiler:      ${CMAKE_CXX_COMPILER}")
+message(STATUS "  Build Type:        ${CMAKE_BUILD_TYPE}")
+message(STATUS "  NUMA Support:      ${NUMA_FOUND}")
+message(STATUS "  CUDA Support:      ${CUDA_FOUND}")
+message(STATUS "  Memory Debugging:  ${HALA_MEM_DEBUG}")
+message(STATUS "")

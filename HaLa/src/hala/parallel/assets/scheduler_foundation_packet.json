@@ -1,0 +1,930 @@
+{
+  "object_type": "hala.scheduler_foundation_packet",
+  "version": "1.0.0-foundation-freeze",
+  "packet_id": "P1-SCHED-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "public_capabilities": [
+    "formal task graph definition spec with unified cpu gpu io and background semantics",
+    "formal task descriptors and topology chains carry numa and memory affinity hints for reproducible tuning",
+    "formal thread pool templates tied to desktop batch interactive analysis and gpu recovery workflows",
+    "formal device capability catalog with metadata diagnostics per device version traces and probe sources",
+    "formal device topology snapshot with metadata units encoding precision and version traces",
+    "formal gpu job ticket object carried through workflow bundles and workspace archives",
+    "formal operator promotion list binds cpu gpu io candidates to frozen workflows gpu ticket templates and thread pool templates",
+    "formal workspace entry freezes route names compare surfaces and archive surfaces for desktop shell unified scheduler and project space",
+    "stable topological execution chain with deterministic ordering diagnostic lanes and formal topology chain archives",
+    "formal acceptance profile and evidence archives with quantified correctness performance ceiling and degradation stability results",
+    "direct export path for task graph snapshots schedule logs topology chains and workflow bundles",
+    "workspace compare and archive support for all scheduler foundation assets"
+  ],
+  "internal_validation_capabilities": [
+    "victim selection heuristic experiments for work stealing",
+    "cross queue preemption experiments outside the frozen object surface",
+    "avx512 and multi gpu promotion lanes with explicit degradation paths",
+    "lock free queue and buffer pool microbenchmark lane",
+    "numa auto binding search lane before cross module coordination",
+    "external reference wording and threshold comparison only"
+  ],
+  "capability_commitments": [
+    {
+      "capability_id": "task_semantics_and_formal_exports",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "related_objects": [
+        "task_graph_definition_spec",
+        "task_graph_snapshot",
+        "schedule_log",
+        "scheduler_topology_chain"
+      ],
+      "related_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ]
+    },
+    {
+      "capability_id": "workflow_bound_thread_pool_templates",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "related_objects": [
+        "thread_pool_config_templates",
+        "thread_pool_template.desktop_research_batch",
+        "thread_pool_template.interactive_realtime_analysis",
+        "thread_pool_template.gpu_submission_recovery"
+      ],
+      "related_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ]
+    },
+    {
+      "capability_id": "device_catalog_and_gpu_ticket_assets",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "related_objects": [
+        "device_capability_catalog",
+        "device_topology_snapshot",
+        "gpu_job_ticket"
+      ],
+      "related_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ]
+    },
+    {
+      "capability_id": "operator_promotion_inventory",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "related_objects": [
+        "operator_promotion_list",
+        "gpu_job_ticket_template",
+        "thread_pool_config_templates"
+      ],
+      "related_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ]
+    },
+    {
+      "capability_id": "acceptance_profiles_and_workspace_ingestion",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "related_objects": [
+        "scheduler_workspace_entry",
+        "scheduler_acceptance_profile",
+        "scheduler_acceptance_evidence",
+        "scheduler_foundation_freeze_manifest",
+        "scheduler_foundation_packet"
+      ],
+      "related_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ]
+    },
+    {
+      "capability_id": "work_stealing_scheduler",
+      "commitment": "internal_validation",
+      "stage": "foundation_freeze",
+      "promotion_stage": "first_usable_capabilities",
+      "related_objects": [
+        "scheduler_topology_chain",
+        "thread_pool_config_templates",
+        "scheduler_acceptance_profile",
+        "scheduler_acceptance_evidence"
+      ],
+      "entry_criteria": [
+        "cpu heavy graph shows positive tail latency improvement",
+        "steal trace produces deterministic diagnostics on failure",
+        "degradation path remains stable on low core machines"
+      ]
+    },
+    {
+      "capability_id": "topological_sort_mainline",
+      "commitment": "internal_validation",
+      "stage": "foundation_freeze",
+      "promotion_stage": "first_usable_capabilities",
+      "related_objects": [
+        "task_graph_snapshot",
+        "schedule_log",
+        "scheduler_topology_chain",
+        "scheduler_acceptance_profile"
+      ],
+      "entry_criteria": [
+        "all formal acceptance samples replay with identical order",
+        "snapshot and schedule log remain schema compatible",
+        "critical path metrics are preserved across releases"
+      ]
+    }
+  ],
+  "coordination_contracts": [
+    {
+      "contract_id": "task_graph_execution_alignment",
+      "counterpart": "task graph modeling and execution",
+      "relationship": "formal task graph definition spec snapshots schedule logs and topology chains are the shared handoff objects",
+      "frozen_assets": [
+        "task_graph_definition_spec",
+        "scheduler_acceptance_samples",
+        "scheduler_acceptance_gates",
+        "scheduler_topology_chain"
+      ],
+      "exit_condition": "workflow bundles replay graph semantics without renaming or temporary post-processing scripts"
+    },
+    {
+      "contract_id": "thread_pool_work_stealing_alignment",
+      "counterpart": "thread pool and work stealing tuning",
+      "relationship": "workflow-bound thread pool templates and topology diagnostics define the tuning entry point before scheduler promotion",
+      "frozen_assets": [
+        "thread_pool_config_templates",
+        "operator_promotion_list",
+        "scheduler_acceptance_samples",
+        "scheduler_acceptance_profile",
+        "scheduler_acceptance_evidence"
+      ],
+      "exit_condition": "work stealing promotion consumes frozen template names diagnostics and degradation paths without redefining them"
+    },
+    {
+      "contract_id": "scheduler_baseline_pack_alignment",
+      "counterpart": "self owned scheduler baseline packs",
+      "relationship": "workflow bundles gpu job ticket schema and device capability floor baselines are frozen as self owned scheduler promotion inputs",
+      "frozen_assets": [
+        "scheduler_acceptance_samples",
+        "device_capability_catalog_template",
+        "gpu_job_ticket_template",
+        "operator_promotion_list",
+        "scheduler_foundation_freeze_manifest",
+        "scheduler_foundation_packet"
+      ],
+      "exit_condition": "workflow bundles gpu job tickets and capability floor evidence remain complete without external reference text"
+    },
+    {
+      "contract_id": "runtime_error_model_alignment",
+      "counterpart": "uniform runtime and error model",
+      "relationship": "all formal scheduler objects carry shared runtime and error contracts instead of a second scheduler-local exception model",
+      "frozen_assets": [
+        "task_graph_definition_spec",
+        "device_capability_catalog_template",
+        "device_topology_snapshot_template",
+        "scheduler_foundation_packet"
+      ],
+      "exit_condition": "scheduler object exports and diagnostics remain aligned to hala.runtime.v1 and hala.error.v1"
+    }
+  ],
+  "shared_foundation_recovery_points": [
+    {
+      "scheduler_surface": "runtime_and_error_model",
+      "shared_foundation": "hala.runtime.v1",
+      "freeze_rule": "reuse the shared runtime contract and diagnostic tags directly",
+      "exit_condition": "no scheduler-local exception taxonomy escapes the frozen object surface"
+    },
+    {
+      "scheduler_surface": "allocator_and_intermediate_buffers",
+      "shared_foundation": "shared allocator and object pool policy",
+      "freeze_rule": "reuse shared allocation semantics for task buffers scratch storage and intermediate caches",
+      "exit_condition": "buffer pool failures are reported through the shared failure language"
+    },
+    {
+      "scheduler_surface": "array_and_tensor_interop",
+      "shared_foundation": "shared array and tensor object conventions",
+      "freeze_rule": "freeze scheduler object metadata so task payloads can move through common containers without conversion folklore",
+      "exit_condition": "task graph snapshots and gpu job tickets remain consumable by shared runtime objects"
+    },
+    {
+      "scheduler_surface": "hardware_promotion_and_degradation",
+      "shared_foundation": "task scheduling work stealing simd cpu microkernels and gpu backend abstraction",
+      "freeze_rule": "describe avx2 avx512 gpu and numa promotion paths in shared-facing assets instead of topic-local notes",
+      "exit_condition": "promotion lanes and degradation paths stay traceable across modules and releases"
+    }
+  ],
+  "formal_objects": [
+    {
+      "object_name": "task_graph_definition_spec",
+      "object_type": "hala.task_graph_definition_spec",
+      "asset_name": "task_graph_definition_spec",
+      "asset_path": "assets/task_graph_definition_spec.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "thread_pool_config_templates",
+      "object_type": "hala.thread_pool_config_template_set",
+      "asset_name": "thread_pool_config_templates",
+      "asset_path": "assets/thread_pool_config_templates.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "thread_pool_template.desktop_research_batch",
+      "object_type": "hala.thread_pool_config_template",
+      "asset_name": "thread_pool_config_templates",
+      "asset_path": "assets/thread_pool_config_templates.json#/templates/desktop_research_batch",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "thread_pool_template.interactive_realtime_analysis",
+      "object_type": "hala.thread_pool_config_template",
+      "asset_name": "thread_pool_config_templates",
+      "asset_path": "assets/thread_pool_config_templates.json#/templates/interactive_realtime_analysis",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "interactive_realtime_analysis"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "thread_pool_template.gpu_submission_recovery",
+      "object_type": "hala.thread_pool_config_template",
+      "asset_name": "thread_pool_config_templates",
+      "asset_path": "assets/thread_pool_config_templates.json#/templates/gpu_submission_recovery",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "device_capability_catalog_template",
+      "object_type": "hala.device_capability_catalog",
+      "asset_name": "device_capability_catalog_template",
+      "asset_path": "assets/device_capability_catalog_template.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "device_topology_snapshot_template",
+      "object_type": "hala.device_topology_snapshot",
+      "asset_name": "device_topology_snapshot_template",
+      "asset_path": "assets/device_topology_snapshot_template.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "gpu_job_ticket_template",
+      "object_type": "hala.gpu_job_ticket",
+      "asset_name": "gpu_job_ticket_template",
+      "asset_path": "assets/gpu_job_ticket_template.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "operator_promotion_list",
+      "object_type": "hala.operator_promotion_list",
+      "asset_name": "operator_promotion_list",
+      "asset_path": "assets/operator_promotion_list.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "scheduler_workspace_entry",
+      "object_type": "hala.scheduler_workspace_entry",
+      "asset_name": "scheduler_workspace_entry",
+      "asset_path": "assets/scheduler_workspace_entry.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "scheduler_acceptance_gates",
+      "object_type": "hala.scheduler_acceptance_gates",
+      "asset_name": "scheduler_acceptance_gates",
+      "asset_path": "assets/scheduler_acceptance_gates.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "scheduler_acceptance_samples",
+      "object_type": "hala.scheduler_acceptance_sample_set",
+      "asset_name": "scheduler_acceptance_samples",
+      "asset_path": "assets/scheduler_acceptance_samples.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "scheduler_foundation_freeze_manifest",
+      "object_type": "hala.scheduler_foundation_freeze_manifest",
+      "asset_name": "scheduler_foundation_freeze_manifest",
+      "asset_path": "assets/scheduler_foundation_freeze_manifest.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "scheduler_foundation_packet",
+      "object_type": "hala.scheduler_foundation_packet",
+      "asset_name": "scheduler_foundation_packet",
+      "asset_path": "assets/scheduler_foundation_packet.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "task_graph_snapshot",
+      "object_type": "hala.task_graph_snapshot",
+      "asset_name": "generated.task_graph_snapshot",
+      "asset_path": "workflow_runtime/task_graph_snapshot.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "schedule_log",
+      "object_type": "hala.schedule_log",
+      "asset_name": "generated.schedule_log",
+      "asset_path": "workflow_runtime/schedule_log.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "scheduler_topology_chain",
+      "object_type": "hala.scheduler_topology_chain",
+      "asset_name": "generated.scheduler_topology_chain",
+      "asset_path": "workflow_runtime/scheduler_topology_chain.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "device_capability_catalog",
+      "object_type": "hala.device_capability_catalog",
+      "asset_name": "generated.device_capability_catalog",
+      "asset_path": "workflow_runtime/device_capability_catalog.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "device_topology_snapshot",
+      "object_type": "hala.device_topology_snapshot",
+      "asset_name": "generated.device_topology_snapshot",
+      "asset_path": "workflow_runtime/device_topology_snapshot.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "gpu_job_ticket",
+      "object_type": "hala.gpu_job_ticket",
+      "asset_name": "generated.gpu_job_ticket",
+      "asset_path": "workflow_runtime/gpu_job_ticket.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "scheduler_acceptance_profile",
+      "object_type": "hala.scheduler_acceptance_profile",
+      "asset_name": "generated.scheduler_acceptance_profile",
+      "asset_path": "workflow_runtime/scheduler_acceptance_profile.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_name": "scheduler_acceptance_evidence",
+      "object_type": "hala.scheduler_acceptance_evidence",
+      "asset_name": "generated.scheduler_acceptance_evidence",
+      "asset_path": "workflow_runtime/scheduler_acceptance_evidence.json",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "formal_asset_packs": [
+    {
+      "pack_id": "scheduler_asset_pack",
+      "asset_path": "assets",
+      "contained_assets": [
+        "assets/task_graph_definition_spec.json",
+        "assets/thread_pool_config_templates.json",
+        "assets/device_capability_catalog_template.json",
+        "assets/device_topology_snapshot_template.json",
+        "assets/gpu_job_ticket_template.json",
+        "assets/operator_promotion_list.json",
+        "assets/scheduler_workspace_entry.json",
+        "assets/scheduler_acceptance_gates.json",
+        "assets/scheduler_acceptance_samples.json",
+        "assets/scheduler_foundation_freeze_manifest.json",
+        "assets/scheduler_foundation_packet.json"
+      ],
+      "reuse_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "pack_id": "scheduler_workflow_runtime_pack",
+      "asset_path": "workflow_runtime",
+      "contained_assets": [
+        "workflow_runtime/task_graph_snapshot.json",
+        "workflow_runtime/schedule_log.json",
+        "workflow_runtime/scheduler_topology_chain.json",
+        "workflow_runtime/device_capability_catalog.json",
+        "workflow_runtime/device_topology_snapshot.json",
+        "workflow_runtime/gpu_job_ticket.json",
+        "workflow_runtime/scheduler_acceptance_profile.json",
+        "workflow_runtime/scheduler_acceptance_evidence.json"
+      ],
+      "reuse_workflows": [
+        "desktop_research_batch",
+        "interactive_realtime_analysis",
+        "gpu_submission_recovery"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "workflows": [
+    {
+      "workflow_id": "desktop_research_batch",
+      "display_name": "Desktop Research Batch",
+      "required_objects": [
+        "task_graph_definition_spec",
+        "thread_pool_config_templates",
+        "device_capability_catalog",
+        "gpu_job_ticket",
+        "operator_promotion_list",
+        "scheduler_workspace_entry"
+      ],
+      "outputs": [
+        "task_graph_snapshot",
+        "schedule_log",
+        "scheduler_topology_chain",
+        "device_capability_catalog",
+        "device_topology_snapshot",
+        "gpu_job_ticket",
+        "scheduler_workspace_entry",
+        "scheduler_acceptance_profile",
+        "scheduler_acceptance_evidence"
+      ],
+      "thread_pool_template": "desktop_research_batch",
+      "acceptance_sample": "desktop_research_batch",
+      "commitment": "public_mainline",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "workflow_id": "interactive_realtime_analysis",
+      "display_name": "Interactive Realtime Analysis",
+      "required_objects": [
+        "task_graph_definition_spec",
+        "thread_pool_config_templates",
+        "device_capability_catalog",
+        "gpu_job_ticket",
+        "operator_promotion_list",
+        "scheduler_workspace_entry"
+      ],
+      "outputs": [
+        "task_graph_snapshot",
+        "schedule_log",
+        "scheduler_topology_chain",
+        "device_capability_catalog",
+        "device_topology_snapshot",
+        "gpu_job_ticket",
+        "scheduler_workspace_entry",
+        "scheduler_acceptance_profile",
+        "scheduler_acceptance_evidence"
+      ],
+      "thread_pool_template": "interactive_realtime_analysis",
+      "acceptance_sample": "interactive_realtime_analysis",
+      "commitment": "public_mainline",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "workflow_id": "gpu_submission_recovery",
+      "display_name": "Gpu Submission Recovery",
+      "required_objects": [
+        "task_graph_definition_spec",
+        "thread_pool_config_templates",
+        "device_capability_catalog",
+        "gpu_job_ticket",
+        "operator_promotion_list",
+        "scheduler_workspace_entry"
+      ],
+      "outputs": [
+        "task_graph_snapshot",
+        "schedule_log",
+        "scheduler_topology_chain",
+        "device_capability_catalog",
+        "device_topology_snapshot",
+        "gpu_job_ticket",
+        "scheduler_workspace_entry",
+        "scheduler_acceptance_profile",
+        "scheduler_acceptance_evidence"
+      ],
+      "thread_pool_template": "gpu_submission_recovery",
+      "acceptance_sample": "gpu_submission_recovery",
+      "commitment": "public_mainline",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "stage_deliverables": [
+    {
+      "deliverable_id": "scheduler_formal_objects",
+      "category": "function",
+      "asset_path": "workflow_runtime",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_acceptance_suite",
+      "category": "diagnostic",
+      "asset_path": "assets/scheduler_acceptance_samples.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_performance_baseline",
+      "category": "performance",
+      "asset_path": "assets/scheduler_acceptance_gates.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_foundation_packet",
+      "category": "document",
+      "asset_path": "assets/scheduler_foundation_packet.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_foundation_manifest",
+      "category": "document",
+      "asset_path": "assets/scheduler_foundation_freeze_manifest.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_template_assets",
+      "category": "template",
+      "asset_path": "assets/thread_pool_config_templates.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_foundation_integrity_report",
+      "category": "diagnostic",
+      "asset_path": "foundation_integrity_report.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_first_usable_readiness_report",
+      "category": "diagnostic",
+      "asset_path": "first_usable_readiness_report.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_public_workflow_bundles",
+      "category": "public_sample",
+      "asset_path": "workflow_bundles",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_workspace_entry",
+      "category": "integration",
+      "asset_path": "assets/scheduler_workspace_entry.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "scheduler_operator_promotion_inventory",
+      "category": "document",
+      "asset_path": "assets/operator_promotion_list.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_mainline",
+      "audience": [
+        "runtime_and_performance_architect",
+        "parallel_algorithm_engineer"
+      ]
+    }
+  ],
+  "external_bridges": [],
+  "runtime_alignment": [
+    "hala.runtime.v1",
+    "hala.error.v1",
+    "diagnostic_tags.shared_runtime",
+    "benchmark_axes.correctness_performance_degradation"
+  ],
+  "shared_foundation_alignment": [
+    {
+      "scheduler_surface": "runtime_and_error_model",
+      "shared_foundation": "hala.runtime.v1"
+    },
+    {
+      "scheduler_surface": "allocator_and_intermediate_buffers",
+      "shared_foundation": "shared allocator and object pool policy"
+    },
+    {
+      "scheduler_surface": "array_and_tensor_interop",
+      "shared_foundation": "shared array and tensor object conventions"
+    },
+    {
+      "scheduler_surface": "hardware_promotion",
+      "shared_foundation": "simd cpu microkernels and gpu backend abstraction"
+    }
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "unified_task_scheduler",
+    "project_space"
+  ],
+  "role_targets": [
+    "runtime_and_performance_architect",
+    "parallel_algorithm_engineer"
+  ],
+  "reference_profiles": [
+    "scheduler_workflow_bundle_baseline",
+    "scheduler_gpu_job_ticket_schema_baseline",
+    "scheduler_device_capability_floor_baseline"
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_baseline",
+    "avx512_degradation_lane",
+    "gpu_submission_recovery_lane",
+    "numa_affinity_lane"
+  ],
+  "phase_progression": [
+    {
+      "stage": "foundation_freeze",
+      "focus": "freeze object semantics acceptance samples shared foundation recovery points and integration interfaces"
+    },
+    {
+      "stage": "first_usable_capabilities",
+      "focus": "promote work stealing scheduler and topology chain into the first public capability set"
+    },
+    {
+      "stage": "cross_module_coordination",
+      "focus": "close coupling with task graph modeling thread pool tuning gpu backend and workspace ingestion"
+    },
+    {
+      "stage": "performance_closure",
+      "focus": "finalize hardware promotion baseline degradation paths and benchmark closure"
+    }
+  ],
+  "asset_paths": [
+    "assets/task_graph_definition_spec.json",
+    "assets/thread_pool_config_templates.json",
+    "assets/device_capability_catalog_template.json",
+    "assets/device_topology_snapshot_template.json",
+    "assets/gpu_job_ticket_template.json",
+    "assets/operator_promotion_list.json",
+    "assets/scheduler_workspace_entry.json",
+    "assets/scheduler_acceptance_gates.json",
+    "assets/scheduler_acceptance_samples.json",
+    "assets/scheduler_foundation_freeze_manifest.json",
+    "assets/scheduler_foundation_packet.json"
+  ]
+}

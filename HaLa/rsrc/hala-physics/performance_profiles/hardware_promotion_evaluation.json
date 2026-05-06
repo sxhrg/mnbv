@@ -1,0 +1,52 @@
+{
+  "asset_path": "performance_profiles/hardware_promotion_evaluation",
+  "diagnostics": [
+    {
+      "code": "HALA_PHYSICS_FV_HARDWARE_EVALUATION_INTERNAL",
+      "context": {
+        "promotion_candidate_count": 3
+      },
+      "message": "finite-volume hardware promotion stays internal until the face-update lanes outperform the frozen baseline in user-visible workflows",
+      "severity": "info"
+    }
+  ],
+  "exit_rule": "promotion remains internal validation until face-update gains survive long-horizon regression, mesh-import workloads, and user-visible CAE workflow review",
+  "packet": "P1-PHYSICS-FV-HARDWARE-EVAL-001",
+  "promotion_candidates": [
+    {
+      "baseline_metric_id": "face_updates_per_second",
+      "baseline_value": 2400000.0,
+      "candidate_value": 3200000.0,
+      "lane": "avx2_flux_reconstruction_evaluation",
+      "promotion_condition": "candidate_value >= 1.25 * baseline_value",
+      "user_visible_gain_required": true,
+      "user_workflow": "mesh_asset_and_material_loading"
+    },
+    {
+      "baseline_metric_id": "boundary_reconstruction_per_second",
+      "baseline_value": 920000.0,
+      "candidate_value": 1240000.0,
+      "lane": "avx512_pressure_velocity_turbulence_evaluation",
+      "promotion_condition": "candidate_value >= 1.25 * baseline_value",
+      "user_visible_gain_required": true,
+      "user_workflow": "solver_strategy_and_turbulence_configuration"
+    },
+    {
+      "baseline_metric_id": "field_cache_pack_builds_per_second",
+      "baseline_value": 450.0,
+      "candidate_value": 1800.0,
+      "lane": "cuda_field_solve_postprocess_evaluation",
+      "promotion_condition": "candidate_value >= 3.00 * baseline_value",
+      "user_visible_gain_required": true,
+      "user_workflow": "solver_strategy_and_turbulence_configuration"
+    }
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "stage": "foundation_freeze"
+}

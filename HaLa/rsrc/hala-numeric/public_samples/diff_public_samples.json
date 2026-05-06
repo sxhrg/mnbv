@@ -1,0 +1,42 @@
+{
+  "sample_bundle": "diff_public_samples",
+  "stage": "foundation_freeze",
+  "samples": [
+    {
+      "sample_id": "diff_input_normalization_sample",
+      "user_role": "numerical_engineer",
+      "workflow": "input_unit_normalization",
+      "summary": "record normalized inputs and stencil choice before sensitivity execution",
+      "frozen_objects": [
+        "difference_template_archive",
+        "sensitivity_result_pack",
+        "noise_amplification_diagnostic",
+        "step_size_selection_record"
+      ]
+    },
+    {
+      "sample_id": "diff_scalar_policy_sample",
+      "user_role": "quality_owner",
+      "workflow": "algorithm_error_budgeting",
+      "summary": "review scalar derivative and amplification evidence for an exp(x) probe",
+      "frozen_objects": [
+        "difference_template_archive",
+        "sensitivity_result_pack",
+        "noise_amplification_diagnostic",
+        "step_size_selection_record"
+      ]
+    },
+    {
+      "sample_id": "diff_batch_sensitivity_sample",
+      "user_role": "platform_operator",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "replay gradient, Jacobian, Hessian, and step-selection records as a stable batch packet",
+      "frozen_objects": [
+        "difference_template_archive",
+        "sensitivity_result_pack",
+        "noise_amplification_diagnostic",
+        "step_size_selection_record"
+      ]
+    }
+  ]
+}

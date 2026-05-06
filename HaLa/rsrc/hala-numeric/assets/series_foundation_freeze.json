@@ -1,0 +1,472 @@
+{
+  "packet": "P1-SERIES-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "schema_version": 1,
+  "version_tag": "hala.numeric.series.foundation.v1",
+  "formal_objects": [
+    "series_term_cache",
+    "convergence_criterion_card",
+    "acceleration_strategy_record",
+    "truncation_error_description"
+  ],
+  "formal_object_catalog": [
+    {
+      "object_id": "series_term_cache",
+      "display_name": "Series Term Cache",
+      "public_object": "hala.numeric.SeriesTermCacheRecord",
+      "summary": "freeze the partial-sum cache and term statistics used by direct series evaluation",
+      "version_semantics": "term-cache field semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review",
+        "performance_diagnosis_tuning"
+      ],
+      "integration_targets": [
+        "unified_data_catalog",
+        "unified_visualization_report_system",
+        "unified_log_diagnostic_center"
+      ]
+    },
+    {
+      "object_id": "convergence_criterion_card",
+      "display_name": "Convergence Criterion Card",
+      "public_object": "hala.numeric.ConvergenceCriterionCard",
+      "summary": "freeze convergence thresholds and pass-count semantics for long-term replay",
+      "version_semantics": "criterion semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review",
+        "performance_diagnosis_tuning"
+      ],
+      "integration_targets": [
+        "unified_data_catalog",
+        "unified_visualization_report_system",
+        "unified_log_diagnostic_center"
+      ]
+    },
+    {
+      "object_id": "acceleration_strategy_record",
+      "display_name": "Acceleration Strategy Record",
+      "public_object": "hala.numeric.AccelerationStrategyRecord",
+      "summary": "freeze the baseline, accelerated value, and delta for series acceleration review",
+      "version_semantics": "acceleration-record semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review",
+        "performance_diagnosis_tuning"
+      ],
+      "integration_targets": [
+        "unified_data_catalog",
+        "unified_visualization_report_system",
+        "unified_log_diagnostic_center"
+      ]
+    },
+    {
+      "object_id": "truncation_error_description",
+      "display_name": "Truncation Error Description",
+      "public_object": "hala.numeric.TruncationErrorDescription",
+      "summary": "freeze tail model, bound, and certification evidence for convergence control",
+      "version_semantics": "truncation semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review",
+        "performance_diagnosis_tuning"
+      ],
+      "integration_targets": [
+        "unified_data_catalog",
+        "unified_visualization_report_system",
+        "unified_log_diagnostic_center"
+      ]
+    }
+  ],
+  "public_capabilities": [
+    "hala.numeric.SeriesTermCacheRecord",
+    "hala.numeric.ConvergenceCriterionCard",
+    "hala.numeric.AccelerationStrategyRecord",
+    "hala.numeric.TruncationErrorDescription",
+    "hala.numeric.series_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "hala_sr_sum_with_card",
+    "hala_sr_sum_alternating",
+    "hala_sr_accelerate_record",
+    "hala_sr_ratio_test",
+    "hala_sr_root_test"
+  ],
+  "workflow_bindings": [
+    "numeric_execution_batch_dispatch",
+    "result_interpretation_error_review",
+    "performance_diagnosis_tuning"
+  ],
+  "shared_foundation_dependencies": {
+    "runtime_error_model": "reuse the shared runtime error model for convergence, truncation, and acceleration diagnostics",
+    "object_pool": "reuse pooled allocations for convergence traces and replay evidence instead of local bespoke caches",
+    "tensor_container_surface": "series replay evidence must remain compatible with shared dense container conventions"
+  },
+  "integration_targets": [
+    "unified_data_catalog",
+    "unified_visualization_report_system",
+    "unified_log_diagnostic_center"
+  ],
+  "whole_machine_routes": {
+    "unified_data_catalog": "hala://data/numeric/series",
+    "unified_visualization_report_system": "hala://report/numeric/series",
+    "unified_log_diagnostic_center": "hala://diagnostic/numeric/series"
+  },
+  "acceptance_axes": [
+    {
+      "axis_id": "memory_envelope",
+      "summary": "term caches and parameter-scan evidence remain bounded and auditable",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "error_diagnostics",
+      "summary": "geometric and alternating probes keep stable convergence evidence",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "documentation_usability",
+      "summary": "templates and public samples remain concise and delivery-friendly",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    }
+  ],
+  "series_term_cache": {
+    "partial_sum": 1.999999999996362,
+    "abs_sum": 1.999999999996362,
+    "last_term": 3.637978807091713e-12,
+    "max_abs_term": 1.0,
+    "first_index": 0,
+    "terms_used": 39,
+    "status": "converged",
+    "route": "hala://data/numeric/series/series-term-cache"
+  },
+  "convergence_criterion_card": {
+    "kind": "mixed",
+    "tol_abs": 1e-12,
+    "tol_rel": 1e-12,
+    "min_terms": 4,
+    "consecutive_passes": 1,
+    "route": "hala://diagnostic/numeric/series/criterion-card"
+  },
+  "acceleration_strategy_record": {
+    "method": "euler",
+    "inputs_used": 12,
+    "baseline_value": 0.7646006914818333,
+    "accelerated_value": 0.7853396181300341,
+    "delta": 0.02073892664820076,
+    "route": "hala://report/numeric/series/acceleration-record"
+  },
+  "truncation_error_description": {
+    "model": "geometric",
+    "estimate": 3.637978807091713e-12,
+    "bound": 3.637978807091713e-12,
+    "ratio_hint": 0.5,
+    "certified": true,
+    "route": "hala://data/numeric/series/truncation-description"
+  },
+  "result_object_pack": {
+    "pack_id": "series_result_object_pack",
+    "formal_objects": [
+      "series_term_cache",
+      "convergence_criterion_card",
+      "acceleration_strategy_record",
+      "truncation_error_description"
+    ],
+    "carrier_routes": {
+      "series_term_cache": "hala://data/numeric/series/results/series_term_cache",
+      "convergence_criterion_card": "hala://data/numeric/series/results/convergence_criterion_card",
+      "acceleration_strategy_record": "hala://data/numeric/series/results/acceleration_strategy_record",
+      "truncation_error_description": "hala://data/numeric/series/results/truncation_error_description"
+    }
+  },
+  "project_engineering_package": {
+    "package_id": "project_package.series_foundation",
+    "formal_objects": [
+      "series_term_cache",
+      "convergence_criterion_card",
+      "acceleration_strategy_record",
+      "truncation_error_description"
+    ],
+    "workflow_bindings": [
+      "numeric_execution_batch_dispatch",
+      "result_interpretation_error_review",
+      "performance_diagnosis_tuning"
+    ]
+  },
+  "report_archive": {
+    "archive_id": "report_archive.series_foundation",
+    "acceptance_axes": [
+      "memory_envelope",
+      "error_diagnostics",
+      "documentation_usability"
+    ],
+    "route": "hala://report/numeric/series/archive"
+  },
+  "parameter_scan_snapshot": {
+    "snapshot_id": "scan_snapshot.series_foundation",
+    "partial_sums": [
+      1.0,
+      0.6666666666666667,
+      0.8666666666666667,
+      0.7238095238095239,
+      0.8349206349206351,
+      0.7440115440115441,
+      0.8209346209346211,
+      0.7542679542679545,
+      0.8130914836797192,
+      0.7604599047323508,
+      0.8080789523513985,
+      0.7646006914818333
+    ],
+    "accelerated_value": 0.7853396181300341,
+    "ratio_test": 1,
+    "root_test": 1,
+    "route": "hala://diagnostic/numeric/series/parameter-scan-snapshot"
+  },
+  "template_assets": [
+    {
+      "asset_id": "series_batch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "template for replaying sequence scans, convergence checks, and acceleration records",
+      "route": "hala://data/numeric/series/batch-template"
+    },
+    {
+      "asset_id": "series_report_template",
+      "workflow": "result_interpretation_error_review",
+      "summary": "template for documenting convergence control, truncation evidence, and acceleration choices",
+      "route": "hala://report/numeric/series/report-template"
+    }
+  ],
+  "workspace_entry": {
+    "entry_id": "workspace_entry.numeric_series_foundation",
+    "integration_targets": [
+      "unified_data_catalog",
+      "unified_visualization_report_system",
+      "unified_log_diagnostic_center"
+    ],
+    "formal_object_entry_routes": {
+      "unified_data_catalog": {
+        "series_term_cache": "hala://data/numeric/series/series_term_cache",
+        "convergence_criterion_card": "hala://data/numeric/series/convergence_criterion_card",
+        "acceleration_strategy_record": "hala://data/numeric/series/acceleration_strategy_record",
+        "truncation_error_description": "hala://data/numeric/series/truncation_error_description"
+      },
+      "unified_visualization_report_system": {
+        "series_term_cache": "hala://report/numeric/series/series_term_cache",
+        "convergence_criterion_card": "hala://report/numeric/series/convergence_criterion_card",
+        "acceleration_strategy_record": "hala://report/numeric/series/acceleration_strategy_record",
+        "truncation_error_description": "hala://report/numeric/series/truncation_error_description"
+      },
+      "unified_log_diagnostic_center": {
+        "series_term_cache": "hala://diagnostic/numeric/series/series_term_cache",
+        "convergence_criterion_card": "hala://diagnostic/numeric/series/convergence_criterion_card",
+        "acceleration_strategy_record": "hala://diagnostic/numeric/series/acceleration_strategy_record",
+        "truncation_error_description": "hala://diagnostic/numeric/series/truncation_error_description"
+      }
+    },
+    "template_assets": [
+      "series_batch_template",
+      "series_report_template"
+    ],
+    "public_sample_packages": [
+      "series_public_samples"
+    ]
+  },
+  "public_sample_packages": [
+    "series_public_samples"
+  ],
+  "public_samples": [
+    {
+      "sample_id": "series_delivery_sample",
+      "user_role": "product_delivery_owner",
+      "workflow": "result_interpretation_error_review",
+      "summary": "delivery-facing sample for convergence evidence, truncation explanation, and report generation",
+      "frozen_objects": [
+        "series_term_cache",
+        "convergence_criterion_card",
+        "acceleration_strategy_record",
+        "truncation_error_description"
+      ]
+    },
+    {
+      "sample_id": "series_algorithm_sample",
+      "user_role": "numeric_algorithm_engineer",
+      "workflow": "performance_diagnosis_tuning",
+      "summary": "algorithm-facing sample for acceleration replay and convergence-control diagnostics",
+      "frozen_objects": [
+        "series_term_cache",
+        "convergence_criterion_card",
+        "acceleration_strategy_record",
+        "truncation_error_description"
+      ]
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "series_memory_gate",
+      "dimension": "memory_envelope",
+      "threshold": {
+        "terms_used_max": 128,
+        "partial_window_max": 12
+      },
+      "summary": "term caches and scan snapshots remain bounded during the frozen series probe"
+    },
+    {
+      "gate_id": "series_diagnostics_gate",
+      "dimension": "error_diagnostics",
+      "threshold": {
+        "geometric_abs_error_max": 1e-10,
+        "alternating_abs_error_max": 8e-05,
+        "ratio_test_expected": 1,
+        "root_test_expected": 1
+      },
+      "summary": "geometric and alternating probes keep stable convergence evidence"
+    },
+    {
+      "gate_id": "series_documentation_gate",
+      "dimension": "documentation_usability",
+      "threshold": {
+        "template_count": 2,
+        "public_sample_count": 2
+      },
+      "summary": "templates and public samples remain concise enough for delivery and algorithm workflows"
+    }
+  ],
+  "acceptance_report": {
+    "passed": true,
+    "memory_pass": true,
+    "diagnostics_pass": true,
+    "documentation_pass": true,
+    "gate_results": [
+      {
+        "gate_id": "series_memory_gate",
+        "dimension": "memory_envelope",
+        "passed": true,
+        "measured": {
+          "terms_used": 39,
+          "partial_window": 12
+        },
+        "threshold": {
+          "terms_used_max": 128,
+          "partial_window_max": 12
+        },
+        "summary": "term caches and scan snapshots remain bounded during the frozen series probe"
+      },
+      {
+        "gate_id": "series_diagnostics_gate",
+        "dimension": "error_diagnostics",
+        "passed": true,
+        "measured": {
+          "geometric_abs_error": 3.637978807091713e-12,
+          "alternating_abs_error": 2.7852049828358538e-05,
+          "ratio_test": 1,
+          "root_test": 1
+        },
+        "threshold": {
+          "geometric_abs_error_max": 1e-10,
+          "alternating_abs_error_max": 8e-05,
+          "ratio_test_expected": 1,
+          "root_test_expected": 1
+        },
+        "summary": "geometric and alternating probes keep stable convergence evidence"
+      },
+      {
+        "gate_id": "series_documentation_gate",
+        "dimension": "documentation_usability",
+        "passed": true,
+        "measured": {
+          "template_count": 2,
+          "public_sample_count": 2
+        },
+        "threshold": {
+          "template_count": 2,
+          "public_sample_count": 2
+        },
+        "summary": "templates and public samples remain concise enough for delivery and algorithm workflows"
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_SERIES_FOUNDATION_FROZEN",
+        "severity": "info",
+        "message": "Topic 12 series foundation packet passed all frozen acceptance gates",
+        "context": {
+          "formal_objects": 4,
+          "workflows": 3
+        }
+      }
+    ]
+  },
+  "asset_paths": [
+    "rsrc/hala-numeric/assets/series_foundation_freeze.json",
+    "rsrc/hala-numeric/packages/series_result_object_pack.json",
+    "rsrc/hala-numeric/packages/series_project_engineering_package.json",
+    "rsrc/hala-numeric/reports/series_report_archive.json",
+    "rsrc/hala-numeric/scans/series_parameter_scan_snapshot.json",
+    "rsrc/hala-numeric/templates/series_template_bundle.json",
+    "rsrc/hala-numeric/documentation/series_foundation_contract.json",
+    "rsrc/hala-numeric/public_samples/series_public_samples.json",
+    "rsrc/hala-numeric/workspace_entry/series_workspace_entry.json",
+    "rsrc/hala-numeric/acceptance_reports/series_foundation_freeze_regression.json"
+  ],
+  "surface_packet": {
+    "surface": "numeric_series",
+    "selected_backend": "c_ctypes",
+    "fallback_backend": "python",
+    "native_library_loaded": true,
+    "available_backends": {
+      "c_ctypes": true,
+      "c_pybind": true,
+      "rust": false,
+      "zig": false
+    },
+    "operations": [
+      "convergence_control",
+      "series_acceleration",
+      "truncation_diagnostics"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_NUMERIC_SERIES_CTYPES_ACTIVE",
+        "severity": "info",
+        "message": "numeric_series surface is dispatching through the ctypes native bridge",
+        "context": {
+          "backend": "c_ctypes"
+        }
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_NUMERIC_SERIES_CTYPES_ACTIVE",
+      "severity": "info",
+      "message": "numeric_series surface is dispatching through the ctypes native bridge",
+      "context": {
+        "backend": "c_ctypes"
+      }
+    },
+    {
+      "code": "HALA_SERIES_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "series foundation runtime probe completed",
+      "context": {
+        "terms_used": 39,
+        "geometric_sum": 1.999999999996362,
+        "accelerated": 0.7853396181300341,
+        "elapsed_ns": 0
+      }
+    },
+    {
+      "code": "HALA_SERIES_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "Topic 12 series foundation packet passed all frozen acceptance gates",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3
+      }
+    }
+  ]
+}

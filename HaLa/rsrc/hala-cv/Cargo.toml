@@ -1,0 +1,13 @@
+[package]
+name = "hala-cv"
+version = "0.1.0"
+edition = "2021"
+description = "Feature detection, tracking, optical flow, stereo vision"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-image = { path = "../hala-image" }
+hala-linalg = { path = "../hala-linalg" }
+ndarray = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }

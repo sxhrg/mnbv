@@ -1,0 +1,24 @@
+{
+  "template_id": "descriptive_robust_teaching_template",
+  "workflow_id": "data_ingestion_and_cleaning_normalization",
+  "workflow_stage": "foundation_freeze",
+  "scenario": "Teaching template for descriptive and robust statistics",
+  "commitment": "public_mainline",
+  "reference_profile": "r_methodology_capability_threshold",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "required_objects": [
+    "statistical_summary_object",
+    "robust_metrics_table",
+    "outlier_sample_record"
+  ],
+  "outputs": [
+    "stats_result_object_package",
+    "stats_estimation_test_cache_package"
+  ],
+  "sample_asset": "public_samples/descriptive_teaching_case_v1.json",
+  "sample_package_asset": "public_samples/descriptive_teaching_case_package_v1.json"
+}

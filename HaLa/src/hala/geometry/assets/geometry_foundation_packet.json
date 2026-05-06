@@ -1,0 +1,34 @@
+{
+  "packet": "P1-GEOMETRY-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_semantics": "hala.geometry.foundation.v1",
+  "surface_packet": "geometry",
+  "workspace_entry_id": "workspace_entry.geometry.computational_geometry",
+  "public_capabilities": [
+    "geometry_surface_packet",
+    "geometry_backend_report",
+    "geometry_foundation_packet",
+    "geometry_workspace_entry",
+    "geometry_asset_manifest",
+    "convex_hull",
+    "point_in_polygon",
+    "line_intersection",
+    "segment_intersection",
+    "polygon_area",
+    "polygon_centroid",
+    "minimum_bounding_rectangle",
+    "kdtree"
+  ],
+  "acceptance_gate_ids": [
+    "geometry_convex_hull_area_error",
+    "geometry_point_in_polygon_classification",
+    "geometry_line_intersection_error",
+    "geometry_segment_intersection_regression"
+  ],
+  "public_sample_ids": [
+    "geometry_convex_hull_reference",
+    "geometry_point_in_polygon_reference",
+    "geometry_line_intersection_reference",
+    "geometry_segment_intersection_reference"
+  ]
+}

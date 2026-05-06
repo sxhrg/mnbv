@@ -1,0 +1,60 @@
+{
+  "object_type": "hala.visualization_2d_acceptance_samples",
+  "version_tag": "hala.visualization.2d.foundation.v1",
+  "samples": [
+    {
+      "sample_id": "vis2d_teaching_sample_case",
+      "stage": "foundation_frozen",
+      "scenario": "two_d_scientific_plot_teaching_sample",
+      "workflow_id": "render_strategy_and_graphic_configuration",
+      "sample_builder_id": "teaching_sample",
+      "asset_path": "visual_regression_gallery/vis2d_teaching_sample",
+      "render_strategy_id": "cpu_reference",
+      "peak_render_time_ms": 12.0,
+      "regression_pass_rate": 1.0,
+      "expected_diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "commitment": "public_mainline",
+      "public_example": true
+    },
+    {
+      "sample_id": "vis3d_reproduction_slice_case",
+      "stage": "foundation_frozen",
+      "scenario": "three_d_visualization_research_reproduction_experiment",
+      "workflow_id": "render_strategy_and_graphic_configuration",
+      "sample_builder_id": "reproduction_sample",
+      "asset_path": "visual_regression_gallery/vis3d_reproduction_slice_report",
+      "render_strategy_id": "cpu_reference",
+      "peak_render_time_ms": 18.0,
+      "regression_pass_rate": 1.0,
+      "expected_diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "commitment": "public_mainline",
+      "public_example": true
+    },
+    {
+      "sample_id": "vis2d_regression_gallery_case",
+      "stage": "foundation_frozen",
+      "scenario": "visual_regression_and_sample_gallery",
+      "workflow_id": "data_ingress_and_view_asset_loading",
+      "sample_builder_id": "regression_gallery",
+      "asset_path": "visual_regression_gallery/baseline_gallery",
+      "render_strategy_id": "cpu_reference",
+      "peak_render_time_ms": 20.0,
+      "regression_pass_rate": 1.0,
+      "expected_diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container"
+      ],
+      "commitment": "internal_validation",
+      "public_example": false
+    }
+  ]
+}

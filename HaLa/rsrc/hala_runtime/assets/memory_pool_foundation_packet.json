@@ -1,0 +1,21 @@
+{
+  "packet": "P1-MEMPOOL-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.core.memory_pool.foundation.v1",
+  "formal_objects": [
+    "hala.core.runtime.PagePoolConfig",
+    "hala.core.runtime.PagePoolStats",
+    "hala.core.runtime.ObjectPoolConfig",
+    "hala.core.runtime.ObjectPoolStats",
+    "hala.core.runtime.DeviceLeaseRecord",
+    "hala.core.runtime.LeakRecord",
+    "hala.core.runtime.FragmentationStats",
+    "hala_runtime::PagePoolConfig",
+    "hala_runtime::PagePoolStats",
+    "hala_runtime::ObjectPoolConfig",
+    "hala_runtime::ObjectPoolStats",
+    "hala_runtime::DeviceLeaseRecord",
+    "hala_runtime::LeakRecord",
+    "hala_runtime::FragmentationStats"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "acceptance_report_id": "acceptance_report.lp.foundation",
+  "asset_path": "desktop_shell.workspace/lp_foundation_workspace_entry",
+  "diagnostics": [
+    {
+      "code": "HALA_LP_WORKSPACE_ENTRY_READY",
+      "context": {
+        "entry_id": "workspace_entry.lp.foundation",
+        "route_ids": [
+          "hala.optim.lp.desktop_workspace_entry",
+          "hala.optim.lp.task_scheduler_entry",
+          "hala.optim.lp.project_space_entry"
+        ]
+      },
+      "message": "LP workspace entry is ready for desktop shell, task scheduler, and project-space integration",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_WORKSPACE_ENTRY_WORKFLOWS",
+      "context": {
+        "entrypoints": [
+          "hala_lp_model_object_create",
+          "hala_lp_run_workflow",
+          "hala_lp_run_workflow"
+        ],
+        "workflow_ids": [
+          "optimization_object_modeling_and_constraint_boundary_confirmation",
+          "problem_data_preparation_and_model_loading",
+          "solver_selection_and_stopping_criteria_configuration"
+        ]
+      },
+      "message": "LP workspace entry is bound to executable public workflow contracts and their frozen output projections",
+      "severity": "info"
+    }
+  ],
+  "display_name": "LP Foundation Workspace Entry",
+  "entry_id": "workspace_entry.lp.foundation",
+  "entry_tags": [
+    "workspace_entry_ready",
+    "foundation_frozen",
+    "lp"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "package_kinds": [
+    "optimization_result_object_pack",
+    "model_and_solve_log_cache_bundle",
+    "industrial_case_and_regression_sample_bundle"
+  ],
+  "packet": "P1-LP-001",
+  "public": true,
+  "public_sample_names": [
+    "lp_teaching_sample",
+    "lp_dense_regression_sample",
+    "lp_sparse_load_regression_sample",
+    "lp_factory_mix_regression_sample"
+  ],
+  "required_objects": [
+    "lp_model_object",
+    "constraint_matrix_archive",
+    "basis_record",
+    "optimality_report",
+    "result_object_bundle",
+    "solve_log_cache_bundle",
+    "regression_sample_bundle"
+  ],
+  "route_ids": [
+    "hala.optim.lp.desktop_workspace_entry",
+    "hala.optim.lp.task_scheduler_entry",
+    "hala.optim.lp.project_space_entry"
+  ],
+  "schema_version": "lp.freeze.v1",
+  "stage": "foundation_frozen",
+  "version_tag": "hala.optim.lp.freeze.v1",
+  "workflow_ids": [
+    "optimization_object_modeling_and_constraint_boundary_confirmation",
+    "problem_data_preparation_and_model_loading",
+    "solver_selection_and_stopping_criteria_configuration"
+  ]
+}

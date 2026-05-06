@@ -1,0 +1,269 @@
+{
+  "object_type": "hala.gis.crs_remote_sensing_task_sheets",
+  "schema_version": 1,
+  "version_semantics": "hala.gis.crs.foundation.v1",
+  "task_sheets": [
+    {
+      "task_sheet_id": "rs_orthorectify_national_survey_block",
+      "display_name": "National Survey Ortho Rectification Bundle",
+      "scenario": "Remote sensing preprocessing and thematic interpretation",
+      "workflow_id": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "source_crs_id": "EPSG:4326",
+      "target_crs_id": "HALA:CGCS2000_GK_CM114E",
+      "source_formats": "GeoTIFF;COG",
+      "target_products": "GeoTIFF;COG;GeoPackage_report",
+      "asset_path": "remote_sensing_assets/task_sheets/rs_orthorectify_national_survey_block",
+      "dem_cache_id": "dem_cache_national_survey",
+      "commitment": "public_mainline",
+      "target_gsd_m": 0.5,
+      "metadata_fields": [
+        {
+          "key": "scene_id",
+          "value": "GF7-20260315-114E-001"
+        },
+        {
+          "key": "sensor",
+          "value": "GF7_PMS"
+        },
+        {
+          "key": "acquisition_time",
+          "value": "2026-03-15T10:12:00Z"
+        },
+        {
+          "key": "declared_input_format",
+          "value": "GeoTIFF"
+        },
+        {
+          "key": "declared_output_products",
+          "value": "ortho_image;quality_report"
+        },
+        {
+          "key": "format_version_declaration",
+          "value": "GeoTIFF=TIFF_6.0;COG=COG_1.0"
+        },
+        {
+          "key": "unit_declaration",
+          "value": "metre"
+        },
+        {
+          "key": "encoding_declaration",
+          "value": "UTF-8 metadata"
+        },
+        {
+          "key": "precision_declaration",
+          "value": "coordinate_mm=0.001;pixel_uint16=1"
+        },
+        {
+          "key": "source_temporal_frame_id",
+          "value": "WGS84_ensemble_dynamic"
+        },
+        {
+          "key": "source_reference_epoch",
+          "value": "2026.203"
+        },
+        {
+          "key": "target_temporal_frame_id",
+          "value": "CGCS2000_epoch_2000.0"
+        },
+        {
+          "key": "target_reference_epoch",
+          "value": "2000.0"
+        },
+        {
+          "key": "temporal_reference_policy",
+          "value": "source_observation_epoch_to_target_reference_epoch"
+        },
+        {
+          "key": "baseline_reference",
+          "value": "acceptance_samples/national_survey_control_pack"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "CRS_INPUT_DECLARED",
+          "severity": "info",
+          "message": "Input scene CRS, unit, and source format are declared before execution.",
+          "diagnostic_tag": "crs.input.declared"
+        },
+        {
+          "code": "CRS_GRID_PENDING",
+          "severity": "warning",
+          "message": "Grid correction path is frozen as internal validation only during foundation freeze.",
+          "diagnostic_tag": "crs.grid.pending"
+        },
+        {
+          "code": "CRS_TEMPORAL_REFERENCE_LOCK",
+          "severity": "info",
+          "message": "Source observation epoch and target survey reference epoch are frozen before projection and resampling.",
+          "diagnostic_tag": "crs.temporal.reference_lock"
+        },
+        {
+          "code": "CRS_CHAIN_TRACE",
+          "severity": "info",
+          "message": "Execution chain records ellipsoid, seven-parameter comparison, projection, and resample steps.",
+          "diagnostic_tag": "crs.chain.trace"
+        }
+      ],
+      "version_traces": [
+        {
+          "version_tag": "hala.gis.crs.foundation.v1.0",
+          "change_note": "Foundation freeze baseline for ortho rectification task sheet.",
+          "evidence_asset": "coordinate_reference_assets/crs_registry/archive_digest_v1",
+          "recorded_at": "2026-03-18"
+        },
+        {
+          "version_tag": "hala.gis.crs.foundation.v1.1",
+          "change_note": "Aligned with survey area template and DEM layer cache naming.",
+          "evidence_asset": "survey_preparation_assets/templates/national_land_survey_topographic_mapping",
+          "recorded_at": "2026-03-19"
+        },
+        {
+          "version_tag": "hala.gis.crs.foundation.v1.2",
+          "change_note": "Diagnostic tags and baseline references frozen for cross-module tracing.",
+          "evidence_asset": "remote_sensing_assets/task_sheets/rs_orthorectify_national_survey_block",
+          "recorded_at": "2026-03-21"
+        },
+        {
+          "version_tag": "hala.gis.crs.foundation.v1.3",
+          "change_note": "Temporal frame identifiers, reference epochs, and policy lock were frozen for cross-module replay.",
+          "evidence_asset": "remote_sensing_assets/task_sheets/rs_orthorectify_national_survey_block",
+          "recorded_at": "2026-03-23"
+        }
+      ]
+    },
+    {
+      "task_sheet_id": "rs_urban_road_network_update",
+      "display_name": "Urban Road Network Change Update Bundle",
+      "scenario": "Remote sensing preprocessing and thematic interpretation",
+      "workflow_id": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "source_crs_id": "EPSG:4326",
+      "target_crs_id": "EPSG:4490",
+      "source_formats": "COG;GeoTIFF",
+      "target_products": "GeoPackage_change_set;COG;routing_report",
+      "asset_path": "remote_sensing_assets/task_sheets/rs_urban_road_network_update",
+      "dem_cache_id": "dem_cache_urban_navigation",
+      "commitment": "public_mainline",
+      "target_gsd_m": 0.2,
+      "metadata_fields": [
+        {
+          "key": "scene_id",
+          "value": "ZY3-20260316-CITY-021"
+        },
+        {
+          "key": "sensor",
+          "value": "ZY3_NADIR"
+        },
+        {
+          "key": "acquisition_time",
+          "value": "2026-03-16T03:08:00Z"
+        },
+        {
+          "key": "declared_input_format",
+          "value": "COG"
+        },
+        {
+          "key": "declared_output_products",
+          "value": "road_change_set;quality_report"
+        },
+        {
+          "key": "format_version_declaration",
+          "value": "COG=COG_1.0;GeoPackage=OGC_1.3"
+        },
+        {
+          "key": "unit_declaration",
+          "value": "metre"
+        },
+        {
+          "key": "encoding_declaration",
+          "value": "UTF-8 metadata"
+        },
+        {
+          "key": "precision_declaration",
+          "value": "coordinate_mm=0.001;route_attribute_decimal=3"
+        },
+        {
+          "key": "source_temporal_frame_id",
+          "value": "WGS84_ensemble_dynamic"
+        },
+        {
+          "key": "source_reference_epoch",
+          "value": "2026.205"
+        },
+        {
+          "key": "target_temporal_frame_id",
+          "value": "CGCS2000_epoch_2000.0"
+        },
+        {
+          "key": "target_reference_epoch",
+          "value": "2000.0"
+        },
+        {
+          "key": "temporal_reference_policy",
+          "value": "source_observation_epoch_to_target_reference_epoch"
+        },
+        {
+          "key": "baseline_reference",
+          "value": "acceptance_samples/urban_navigation_change_pack"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "CRS_ROUTE_ALIGNMENT",
+          "severity": "info",
+          "message": "Road network change extraction is pinned to the registry entry selected by the survey template.",
+          "diagnostic_tag": "crs.route.alignment"
+        },
+        {
+          "code": "CRS_PROJECTION_CHAIN",
+          "severity": "info",
+          "message": "Projection pipeline benchmark key is attached for batch import replay.",
+          "diagnostic_tag": "crs.projection.benchmark"
+        },
+        {
+          "code": "CRS_LOW_END_FALLBACK",
+          "severity": "warning",
+          "message": "High-end hardware acceleration remains optional and must preserve the low-end fallback result.",
+          "diagnostic_tag": "crs.hardware.fallback"
+        },
+        {
+          "code": "CRS_TEMPORAL_REFERENCE_LOCK",
+          "severity": "info",
+          "message": "Road network update products freeze source scene epoch and target reference epoch before delta extraction.",
+          "diagnostic_tag": "crs.temporal.reference_lock"
+        },
+        {
+          "code": "CRS_CHAIN_TRACE",
+          "severity": "info",
+          "message": "Execution chain records scene metadata, projection replay, and routing delta products for cross-module tracing.",
+          "diagnostic_tag": "crs.chain.trace"
+        }
+      ],
+      "version_traces": [
+        {
+          "version_tag": "hala.gis.crs.foundation.v1.0",
+          "change_note": "Foundation freeze baseline for urban road network update task sheet.",
+          "evidence_asset": "acceptance_samples/urban_navigation_change_pack",
+          "recorded_at": "2026-03-18"
+        },
+        {
+          "version_tag": "hala.gis.crs.foundation.v1.1",
+          "change_note": "Template, cache, and report routing aligned with import validation workflow.",
+          "evidence_asset": "survey_preparation_assets/templates/urban_road_network_navigation",
+          "recorded_at": "2026-03-20"
+        },
+        {
+          "version_tag": "hala.gis.crs.foundation.v1.2",
+          "change_note": "Task sheet evidence anchor frozen for replay, diagnostics, and archive tracing.",
+          "evidence_asset": "remote_sensing_assets/task_sheets/rs_urban_road_network_update",
+          "recorded_at": "2026-03-21"
+        },
+        {
+          "version_tag": "hala.gis.crs.foundation.v1.3",
+          "change_note": "Temporal frame identifiers, reference epochs, and policy lock were frozen for routing replay.",
+          "evidence_asset": "remote_sensing_assets/task_sheets/rs_urban_road_network_update",
+          "recorded_at": "2026-03-23"
+        }
+      ]
+    }
+  ]
+}

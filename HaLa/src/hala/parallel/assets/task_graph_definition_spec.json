@@ -1,0 +1,237 @@
+{
+  "object_type": "hala.task_graph_definition_spec",
+  "version": "1.0.0-foundation-freeze",
+  "stage": "foundation_freeze",
+  "runtime_contract": "hala.runtime.v1",
+  "error_contract": "hala.error.v1",
+  "formal_outputs": [
+    "task_graph_snapshot",
+    "schedule_log",
+    "scheduler_topology_chain",
+    "device_capability_catalog",
+    "device_topology_snapshot",
+    "gpu_job_ticket",
+    "scheduler_acceptance_profile",
+    "scheduler_acceptance_evidence"
+  ],
+  "public_promises": [
+    "unified task semantics across cpu, gpu, io, and background work",
+    "stable topological execution chain with reproducible ordering",
+    "numa and memory affinity hints are frozen in task semantics and topology diagnostics",
+    "direct export path for task graph snapshots schedule logs and topology chains",
+    "device topology snapshots carry explicit metadata units encoding and precision declarations",
+    "diagnostic tags aligned with the shared runtime and error model",
+    "quantified acceptance profile and evidence objects archived with runtime outputs"
+  ],
+  "internal_only": [
+    "victim selection heuristics for work stealing",
+    "cross-queue preemption experiments",
+    "hardware promotion rules beyond avx2 baseline"
+  ],
+  "promotion_rules": {
+    "work_stealing_scheduler": {
+      "promotion_stage": "first_usable_capabilities",
+      "entry_criteria": [
+        "cpu heavy graph shows positive tail latency improvement",
+        "steal trace produces deterministic diagnostics on failure",
+        "degradation path remains stable on low core machines"
+      ]
+    },
+    "topological_sort_mainline": {
+      "promotion_stage": "first_usable_capabilities",
+      "entry_criteria": [
+        "all formal acceptance samples replay with identical order",
+        "snapshot and schedule log remain schema compatible",
+        "critical path metrics are preserved across releases"
+      ]
+    }
+  },
+  "task_fields": [
+    {
+      "name": "task_id",
+      "type": "uint64",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "kind",
+      "type": "enum(cpu,gpu,io,background)",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "executor",
+      "type": "enum(inline,thread_pool,gpu_queue,io_queue,background)",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "priority",
+      "type": "uint32",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "flags",
+      "type": "bitset",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "retry_budget",
+      "type": "uint32",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "estimated_cost_us",
+      "type": "float64",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "memory_bytes_hint",
+      "type": "float64|null",
+      "required": false,
+      "diagnostic": true
+    },
+    {
+      "name": "queue_hint",
+      "type": "uint32|null",
+      "required": false,
+      "diagnostic": true
+    },
+    {
+      "name": "affinity_group",
+      "type": "uint32|null",
+      "required": false,
+      "diagnostic": true
+    },
+    {
+      "name": "preferred_numa_node",
+      "type": "int32|null",
+      "required": false,
+      "diagnostic": true
+    },
+    {
+      "name": "memory_affinity_policy",
+      "type": "enum(none,prefer_local,interleave,strict)",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "diagnostic_tag",
+      "type": "string",
+      "required": true,
+      "diagnostic": true
+    },
+    {
+      "name": "user_tag",
+      "type": "string|null",
+      "required": false,
+      "diagnostic": true
+    }
+  ],
+  "dependency_fields": [
+    {
+      "name": "from_task_id",
+      "type": "uint64",
+      "required": true
+    },
+    {
+      "name": "to_task_id",
+      "type": "uint64",
+      "required": true
+    },
+    {
+      "name": "kind",
+      "type": "enum(data,control,device_fence,retry_gate)",
+      "required": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "snapshot_fields": [
+    "graph_id",
+    "graph_name",
+    "task_count",
+    "dependency_count",
+    "cpu_task_count",
+    "gpu_task_count",
+    "io_task_count",
+    "background_task_count",
+    "max_layer_width",
+    "max_dependency_depth",
+    "critical_path_cost_us",
+    "diagnostic_flags",
+    "runtime_contract",
+    "error_contract",
+    "version_trace"
+  ],
+  "topology_chain_fields": [
+    "graph_id",
+    "graph_name",
+    "entry_count",
+    "entries",
+    "suggested_lane",
+    "steal_domain",
+    "preferred_numa_node",
+    "memory_affinity_policy",
+    "runtime_contract",
+    "error_contract",
+    "version_trace"
+  ],
+  "device_topology_snapshot_fields": [
+    "snapshot_revision",
+    "node_count",
+    "link_count",
+    "encoding",
+    "node_index_unit",
+    "bandwidth_unit",
+    "latency_unit",
+    "numeric_precision",
+    "nodes",
+    "links",
+    "version_trace"
+  ],
+  "schedule_log_fields": [
+    "sequence_id",
+    "task_id",
+    "related_ticket_id",
+    "event",
+    "status",
+    "worker_lane",
+    "device_slot",
+    "value",
+    "message"
+  ],
+  "acceptance_profile_fields": [
+    "stage_name",
+    "passes",
+    "gates",
+    "minimum_pass",
+    "stretch_goal",
+    "observed_value",
+    "unit"
+  ],
+  "acceptance_evidence_fields": [
+    "workflow_id",
+    "snapshot_matches",
+    "snapshot_passes",
+    "expected_topology_order",
+    "actual_topology_order",
+    "topology_passes",
+    "expected_trace_record_count",
+    "actual_trace_record_count",
+    "trace_passes"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "acceptance_dimensions": [
+    "functional_completeness",
+    "numerical_stability",
+    "performance_ceiling"
+  ],
+  "asset_path": "industrial_case_and_regression_sample_bundle/templates/qp_research_reproduction_template",
+  "audience": [
+    "optimization_solver_algorithm_engineer",
+    "optimization_solver_application_researcher"
+  ],
+  "commitment": "internal_validation",
+  "default_solver_profile": {
+    "commitment": "internal_validation",
+    "diagnostics": [
+      {
+        "code": "HALA_LP_PROFILE_INTERNAL_ONLY",
+        "context": {
+          "requested": "interior-point"
+        },
+        "message": "requested LP profile is retained for internal validation and is routed to the frozen simplex core",
+        "severity": "info"
+      }
+    ],
+    "hardware_track": [
+      "scalar_frozen_path",
+      "avx2_small_lp_qp_batch_candidate",
+      "avx512_dense_constraint_gradient_candidate",
+      "cuda_subproblem_parallel_candidate"
+    ],
+    "reason": "requested profile remains internal-validation only during the foundation-frozen stage",
+    "reference_profile": "gurobi_capability_threshold",
+    "requested": "interior-point",
+    "resolved": "interior-point",
+    "stopping_profile": "simplex_tolerances"
+  },
+  "default_stop_criteria": {
+    "dual_tol": 1e-08,
+    "max_iter": 4000,
+    "objective_tol": 1e-09,
+    "primal_tol": 1e-08,
+    "time_limit_sec": 120.0
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_LP_TEMPLATE_INTERNAL",
+      "context": {
+        "template_id": "qp_research_reproduction_template"
+      },
+      "message": "QP research reproduction template remains in internal-validation mode until the first usable capability stage",
+      "severity": "info"
+    }
+  ],
+  "frozen_object_bindings": [
+    "lp_model_object",
+    "constraint_matrix_archive",
+    "basis_record",
+    "optimality_report"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "model_blueprint": {
+    "external_bridge_policy": {
+      "exit_condition": "all_public_workflows_run_through_hala_lp_frozen_objects_and_self_developed_solver_paths",
+      "external_bridge_scope": "internal_validation_only",
+      "replacement_plan": "replace_external_bridge_with_self_developed_lp_qp_assets_before_first_usable_capability"
+    },
+    "linear_object_dependencies": [
+      "lp_model_object",
+      "constraint_matrix_archive"
+    ],
+    "problem_class": "quadratic_programming",
+    "research_payload": [
+      "quadratic_hessian",
+      "linear_constraints",
+      "stopping_criteria",
+      "result_interpretation"
+    ]
+  },
+  "packet": "P1-LP-SAMPLE-001",
+  "reference_profile": "gurobi_capability_threshold",
+  "scenario": "quadratic programming research reproduction experiment",
+  "schema_version": "lp.freeze.v1",
+  "stage": "foundation_frozen",
+  "template_id": "qp_research_reproduction_template",
+  "version_tag": "hala.optim.lp.freeze.v1",
+  "workflow_id": "solver_selection_and_stopping_criteria_configuration"
+}

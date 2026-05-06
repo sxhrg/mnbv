@@ -1,0 +1,127 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "stage": "base_freeze",
+  "bundle_id": "graph_public_samples_v1",
+  "deliverable_id": "graph_public_sample_bundle",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "samples": [
+    {
+      "sample_id": "knowledge_graph_public_sample",
+      "display_name": "Knowledge Graph Public Sample",
+      "asset_path": "rsrc/hala-graph/assets/knowledge_graph_warehouse.json",
+      "scenario": "knowledge_entity_relations",
+      "workflow_lanes": [
+        "graph_import_structure_cleaning"
+      ],
+      "object_ids": [
+        "graph-warehouse-knowledge-v1"
+      ],
+      "package_kinds": [
+        "graph_object_warehouse"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_PUBLIC_SAMPLE_READY",
+          "severity": "info",
+          "message": "knowledge graph warehouse sample is ready for direct workspace inspection",
+          "context": {
+            "sample_id": "knowledge_graph_public_sample"
+          }
+        }
+      ],
+      "public": true
+    },
+    {
+      "sample_id": "transport_replay_chain_public_sample",
+      "display_name": "Transport Replay Path And Flow Public Sample",
+      "asset_path": "rsrc/hala-graph/assets/transport_flow_benchmark.json",
+      "scenario": "transport_network",
+      "workflow_lanes": [
+        "dynamic_graph_modeling_and_replay",
+        "path_and_flow_problem_solving"
+      ],
+      "object_ids": [
+        "graph-warehouse-transport-base-v1",
+        "dynamic-replay-transport-v1",
+        "graph-warehouse-transport-replayed-v1",
+        "path-task-transport-replayed-v1",
+        "flow-benchmark-transport-replayed-v1"
+      ],
+      "package_kinds": [
+        "graph_object_warehouse",
+        "dynamic_replay_set",
+        "path_analysis_task_sheet",
+        "flow_benchmark_hook"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_PUBLIC_SAMPLE_READY",
+          "severity": "info",
+          "message": "transport replay path and flow chain sample is ready for formal workflow reuse",
+          "context": {
+            "sample_id": "transport_replay_chain_public_sample"
+          }
+        }
+      ],
+      "public": true
+    },
+    {
+      "sample_id": "community_report_public_sample",
+      "display_name": "Community Report Public Sample",
+      "asset_path": "rsrc/hala-graph/assets/community_report.json",
+      "scenario": "community_network_mining",
+      "workflow_lanes": [
+        "community_and_structure_diagnostics"
+      ],
+      "object_ids": [
+        "graph-warehouse-community-v1",
+        "community-report-network-v1"
+      ],
+      "package_kinds": [
+        "graph_object_warehouse",
+        "community_discovery_report"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_PUBLIC_SAMPLE_READY",
+          "severity": "info",
+          "message": "community report sample is ready for formal workspace routing",
+          "context": {
+            "sample_id": "community_report_public_sample"
+          }
+        }
+      ],
+      "public": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_PUBLIC_SAMPLE_BUNDLE_READY",
+      "severity": "info",
+      "message": "graph public sample bundle exposes formal workspace-facing sample packages",
+      "context": {
+        "bundle_id": "graph_public_samples_v1",
+        "sample_count": 3
+      }
+    }
+  ]
+}

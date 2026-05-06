@@ -1,0 +1,464 @@
+{
+  "object_type": "hala.bio_sequence_foundation_freeze_manifest",
+  "version": "1.0.0-foundation-freeze",
+  "packet": "P25-BIO-SEQUENCE-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_semantics": "bio.sequence.foundation.v1",
+  "frozen_objects": [
+    "sequence_batch",
+    "sample_metadata_directory",
+    "qc_report",
+    "sequence_index_repository",
+    "variant_result_package"
+  ],
+  "public_capabilities": [
+    "detect_input_route",
+    "read_fasta_fastq",
+    "write_fasta_fastq",
+    "build_sample_metadata_directory",
+    "reconcile_samples",
+    "build_qc_report",
+    "build_sequence_index_repository",
+    "archive_formal_asset_records",
+    "validate_formal_asset_archive",
+    "serialize_formal_assets",
+    "compare_formal_assets",
+    "ingest_formal_workspace_assets"
+  ],
+  "internal_validation_only_capabilities": [
+    "read_sam_bam_cram_headers",
+    "bridge_raw_vcf_bcf_into_variant_package",
+    "bridge_raw_fai_gzi_into_index_repository",
+    "anchor_extension_execution_chain",
+    "batch_effect_correction_planning"
+  ],
+  "formal_objects": [
+    {
+      "object_id": "sequence_batch",
+      "display_name": "Sequence Batch",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.sequence_batch.core",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "project_space",
+        "scheduler"
+      ]
+    },
+    {
+      "object_id": "sample_metadata_directory",
+      "display_name": "Sample Metadata Directory",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.sample_metadata_directory.core",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "project_space",
+        "database"
+      ]
+    },
+    {
+      "object_id": "qc_report",
+      "display_name": "QC Report",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.qc_report.core",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "integration_targets": [
+        "visualization",
+        "reporting",
+        "database"
+      ]
+    },
+    {
+      "object_id": "sequence_index_repository",
+      "display_name": "Sequence Index Repository",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.sequence_index_repository.core",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "integration_targets": [
+        "scheduler",
+        "project_space",
+        "desktop_workspace"
+      ]
+    },
+    {
+      "object_id": "variant_result_package",
+      "display_name": "Variant Result Package",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.variant_result_package.core",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "variation_and_expression_analysis"
+      ],
+      "integration_targets": [
+        "reporting",
+        "database",
+        "desktop_workspace"
+      ]
+    }
+  ],
+  "formal_asset_packs": [
+    {
+      "pack_id": "pack.sequence_intake_workspace",
+      "display_name": "Sequence Intake Workspace Pack",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sample_metadata_directory.genome_reads_fastq_public",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "sequence_and_omics_data_ingress"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "project_space"
+      ]
+    },
+    {
+      "pack_id": "pack.qc_and_index_workspace",
+      "display_name": "QC and Index Workspace Pack",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sequence_index_repository.genome_reads_fastq_public",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "quality_control_and_preprocessing"
+      ],
+      "integration_targets": [
+        "scheduler",
+        "reporting",
+        "desktop_workspace"
+      ]
+    },
+    {
+      "pack_id": "pack.variant_analysis_workspace",
+      "display_name": "Variant Analysis Workspace Pack",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.variant_result_package.raw_vcf_bridge_internal",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "variation_and_expression_analysis"
+      ],
+      "integration_targets": [
+        "reporting",
+        "database",
+        "desktop_workspace"
+      ]
+    },
+    {
+      "pack_id": "pack.reference_sequence_workspace",
+      "display_name": "Reference Sequence Workspace Pack",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sequence_index_repository.genome_reference_fasta_public",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "project_space",
+        "scheduler"
+      ]
+    },
+    {
+      "pack_id": "pack.proteome_reference_workspace",
+      "display_name": "Proteome Reference Workspace Pack",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sequence_index_repository.protein_reference_fasta_public",
+      "commitment": "public_freeze",
+      "required_by_workflows": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "project_space",
+        "scheduler"
+      ]
+    }
+  ],
+  "workflows_served": [
+    {
+      "workflow_id": "sequence_and_omics_data_ingress",
+      "display_name": "Sequence and Omics Data Ingress",
+      "required_objects": [
+        "sequence_batch",
+        "sample_metadata_directory"
+      ],
+      "outputs": [
+        "sequence_batch",
+        "sample_metadata_directory"
+      ],
+      "commitment": "public_freeze"
+    },
+    {
+      "workflow_id": "quality_control_and_preprocessing",
+      "display_name": "Quality Control and Preprocessing",
+      "required_objects": [
+        "sequence_batch",
+        "sample_metadata_directory"
+      ],
+      "outputs": [
+        "qc_report",
+        "sequence_index_repository"
+      ],
+      "commitment": "public_freeze"
+    },
+    {
+      "workflow_id": "variation_and_expression_analysis",
+      "display_name": "Variation and Expression Analysis",
+      "required_objects": [
+        "sequence_batch",
+        "qc_report",
+        "sequence_index_repository"
+      ],
+      "outputs": [
+        "variant_result_package"
+      ],
+      "commitment": "public_freeze"
+    }
+  ],
+  "shared_foundation_alignment": {
+    "\u7edf\u4e00\u8fd0\u884c\u65f6\u4e0e\u9519\u8bef\u6a21\u578b": "reuse hala_runtime status codes, diagnostic tags, and failure semantics",
+    "\u7edf\u4e00\u5185\u5b58\u5206\u914d\u4e0e\u5bf9\u8c61\u6c60": "reuse hala_alloc, hala_free, hala_pool, and zero-copy text spans",
+    "\u6570\u7ec4\u5f20\u91cf\u4e0e\u7a00\u758f\u5bb9\u5668": "do not define a second tensor or sparse object family inside the topic",
+    "\u6570\u503c\u4e0e\u7279\u6b8a\u51fd\u6570\u6838\u5fc3": "statistical estimation, calibration, and special-function-heavy steps must be written back to the shared numeric core",
+    "\u4f18\u5316\u4e0e\u81ea\u52a8\u5fae\u5206": "optimization or differentiable calibration paths must reuse the shared optimizer and autodiff surface",
+    "\u4efb\u52a1\u8c03\u5ea6\u4e0e\u5de5\u4f5c\u7a83\u53d6": "batch execution promotion remains under the shared scheduler only",
+    "SIMD \u4e0e CPU \u5fae\u5185\u6838": "avx2 promotion is gated by user-visible sequence scanning wins",
+    "GPU \u540e\u7aef\u4e0e\u8bbe\u5907\u62bd\u8c61": "cuda and avx512 remain documented paths with mandatory low-spec fallback"
+  },
+  "reference_alignment": {
+    "ITK": "workflow organization and migration checklist only",
+    "3D Slicer": "object model, template asset, and user prompt reference only",
+    "GATK": "compatibility floor, format coverage, and test-case scope reference"
+  },
+  "external_bridges": [
+    {
+      "bridge_id": "alignment_bridge_sam_bam_cram",
+      "upstream": "SAM/BAM/CRAM alignment inputs",
+      "scope": "header-level intake and metadata routing only",
+      "commitment": "internal_validation",
+      "replacement_plan": "replace bridge-only alignment intake with self-owned alignment object and anchor extension chain before public promotion",
+      "exit_condition": "alignment objects, diagnostics, and benchmark traces are emitted without relying on external parsing runtimes"
+    },
+    {
+      "bridge_id": "variant_bridge_vcf_bcf",
+      "upstream": "VCF/BCF raw variant inputs",
+      "scope": "bridge raw variant files into variant_result_package only",
+      "commitment": "internal_validation",
+      "replacement_plan": "promote raw variant intake into self-owned variant package generation with unified metadata and filter diagnostics",
+      "exit_condition": "variant_result_package is generated and compared entirely through HaLa-owned objects"
+    },
+    {
+      "bridge_id": "index_bridge_fai_gzi",
+      "upstream": "FAI/GZI raw index inputs",
+      "scope": "bridge raw index evidence into sequence_index_repository only",
+      "commitment": "internal_validation",
+      "replacement_plan": "replace raw external index dependence with self-owned k-mer and fast index objects as the first usable baseline",
+      "exit_condition": "sequence_index_repository builds and round-trips without any external index parser"
+    }
+  ],
+  "promotion_rules": [
+    {
+      "capability_id": "kmer_fast_index",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_freeze",
+      "target_stage": "first_usable_capabilities",
+      "condition": "self-owned k-mer counting and index repository round-trip pass all public acceptance samples with traceable metadata"
+    },
+    {
+      "capability_id": "anchor_extension_execution_chain",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_freeze",
+      "target_stage": "cross_module_coordination",
+      "condition": "alignment execution chain emits stable diagnostics, benchmark traces, and failure explanations under the unified runtime"
+    },
+    {
+      "capability_id": "variant_package_generation",
+      "current_commitment": "internal_validation",
+      "target_commitment": "mainline_ready",
+      "target_stage": "performance_closure",
+      "condition": "variant result packages meet metadata, version trace, and shared benchmark thresholds across workflows"
+    }
+  ],
+  "template_assets": [
+    {
+      "template_id": "template.sequence_batch.core",
+      "scenario": "shared",
+      "workflow_id": "sequence_and_omics_data_ingress",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.sequence_batch.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_self_owned_sequence_batch_v1"
+    },
+    {
+      "template_id": "template.sample_metadata_directory.core",
+      "scenario": "shared",
+      "workflow_id": "sequence_and_omics_data_ingress",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.sample_metadata_directory.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_formal_workspace_asset_v1"
+    },
+    {
+      "template_id": "template.qc_report.core",
+      "scenario": "shared",
+      "workflow_id": "quality_control_and_preprocessing",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.qc_report.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_qc_report_workflow_v1"
+    },
+    {
+      "template_id": "template.sequence_index_repository.core",
+      "scenario": "shared",
+      "workflow_id": "quality_control_and_preprocessing",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.sequence_index_repository.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_self_owned_kmer_index_v1"
+    },
+    {
+      "template_id": "template.variant_result_package.core",
+      "scenario": "shared",
+      "workflow_id": "variation_and_expression_analysis",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.variant_result_package.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_variant_package_schema_v1"
+    }
+  ],
+  "stage_deliverables": [
+    {
+      "deliverable_id": "deliverable.functional.surface",
+      "category": "functional",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_foundation_freeze_manifest.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "bioinformatics_algorithm_engineer",
+        "omics_data_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "deliverable.performance.gates",
+      "category": "performance",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_acceptance_gates.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "bioinformatics_algorithm_engineer",
+        "system_integrator"
+      ]
+    },
+    {
+      "deliverable_id": "deliverable.diagnostic.bridge_plan",
+      "category": "diagnostic",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_foundation_freeze_manifest.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "bioinformatics_algorithm_engineer",
+        "platform_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "deliverable.documentation.freeze_contract",
+      "category": "documentation",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_foundation_freeze_manifest.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "bioinformatics_algorithm_engineer",
+        "omics_data_researcher",
+        "platform_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "deliverable.templates.workspace",
+      "category": "template",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "omics_data_researcher",
+        "platform_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "deliverable.asset_archive.formal_outputs",
+      "category": "asset_archive",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "bioinformatics_algorithm_engineer",
+        "omics_data_researcher",
+        "platform_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "deliverable.public_samples",
+      "category": "public_sample",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json",
+      "stage": "foundation_freeze",
+      "commitment": "public_freeze",
+      "audience": [
+        "bioinformatics_algorithm_engineer",
+        "omics_data_researcher"
+      ]
+    }
+  ],
+  "asset_paths": [
+    "src/hala/bioinformatics/assets/bio_sequence_acceptance_gates.json",
+    "src/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json",
+    "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json",
+    "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json",
+    "src/hala/bioinformatics/assets/bio_sequence_foundation_freeze_manifest.json"
+  ],
+  "integration_targets": [
+    "desktop_workspace",
+    "scheduler",
+    "project_space",
+    "visualization",
+    "reporting",
+    "database"
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_sequence_scan",
+    "avx512_batch_normalization_fallback_plan",
+    "cuda_three_dimensional_reconstruction_fallback_plan"
+  ],
+  "handoff_contracts": {
+    "medical_image_precision": "ready",
+    "desktop_workspace": "ready",
+    "unified_reporting": "ready",
+    "unified_database": "ready"
+  },
+  "degradation_paths": {
+    "avx2_sequence_scan": "gated_by_acceptance_evidence",
+    "avx512_batch_normalization": "documented_low_spec_fallback",
+    "cuda_three_dimensional_reconstruction": "documented_low_spec_fallback"
+  },
+  "stage_exit_criteria": [
+    "formal object semantics frozen",
+    "acceptance samples archived as project assets for DNA, RNA, protein, SAM/BAM/CRAM alignment, VCF/BCF variant, and FAI/GZI raw index bridge routes",
+    "public intake samples cover sequence batch, sample metadata directory, qc report, sequence index repository, and variant result package",
+    "diagnostic and version trace fields present in every formal object",
+    "formal workflow output archive exists for sample metadata directory, qc report, sequence index repository, and variant result package",
+    "temporary bridge scope and replacement conditions documented",
+    "integration targets enumerated for desktop workspace, scheduler, project space, reporting, and database"
+  ],
+  "public_sample_ids": [
+    "genome_reference_fasta_public",
+    "genome_reads_fastq_public",
+    "transcriptome_reads_fastq_public",
+    "protein_reference_fasta_public",
+    "protein_metadata_directory_public",
+    "transcriptome_qc_report_public",
+    "sequence_index_repository_public",
+    "variant_result_package_public"
+  ],
+  "workspace_entry_id": "workspace_entry.bio_sequence_foundation"
+}

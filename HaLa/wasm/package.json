@@ -1,0 +1,58 @@
+{
+  "name": "@hala/wasm",
+  "version": "1.0.0",
+  "description": "HaLa WebAssembly - High-performance scientific computing in the browser",
+  "main": "dist/hala.js",
+  "types": "src/bindings/hala.d.ts",
+  "scripts": {
+    "build": "make release",
+    "build:debug": "make debug",
+    "build:simd": "make simd",
+    "build:worker": "make worker",
+    "build:all": "make release && make simd && make worker",
+    "test": "make test",
+    "clean": "make clean",
+    "examples": "make examples",
+    "serve": "python -m http.server 8080",
+    "serve:examples": "cd examples && python -m http.server 8080"
+  },
+  "keywords": [
+    "wasm",
+    "webassembly",
+    "scientific-computing",
+    "linear-algebra",
+    "statistics",
+    "signal-processing",
+    "image-processing",
+    "numerical-computing",
+    "blas",
+    "lapack"
+  ],
+  "author": "HaLa Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/HaLa.git",
+    "directory": "wasm"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/HaLa/issues"
+  },
+  "homepage": "https://github.com/yourusername/HaLa/tree/main/wasm#readme",
+  "files": [
+    "dist/",
+    "src/bindings/hala.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browser": {
+    "fs": false,
+    "path": false
+  }
+}

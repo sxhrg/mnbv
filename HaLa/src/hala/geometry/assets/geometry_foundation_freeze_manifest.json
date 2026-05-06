@@ -1,0 +1,14 @@
+{
+  "object_type": "hala.geometry_foundation_freeze_manifest",
+  "packet": "P1-GEOMETRY-FOUNDATION-001",
+  "version_semantics": "hala.geometry.foundation.v1",
+  "workspace_entry_id": "workspace_entry.geometry.computational_geometry",
+  "public_assets": {
+    "foundation_packet": "src/hala/geometry/assets/geometry_foundation_packet.json",
+    "workspace_entry": "src/hala/geometry/assets/geometry_workspace_entry.json",
+    "convex_hull_reference": "src/hala/geometry/assets/geometry_convex_hull_reference_sample.json",
+    "point_in_polygon_reference": "src/hala/geometry/assets/geometry_point_in_polygon_reference_sample.json",
+    "line_intersection_reference": "src/hala/geometry/assets/geometry_line_intersection_reference_sample.json",
+    "segment_intersection_reference": "src/hala/geometry/assets/geometry_segment_intersection_reference_sample.json"
+  }
+}

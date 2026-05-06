@@ -1,0 +1,173 @@
+[
+  {
+    "metadata": {
+      "asset_id": "noise.depolarizing.1q.v1",
+      "display_name": "single_qubit_depolarizing",
+      "workspace_path": "workspace/quantum/noise/depolarizing_1q.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "gate_noise_simulation",
+      "workflow_tag": "gate_noise_simulation",
+      "diagnostic_tag": "quantum.noise.template",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "probability",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 3
+        },
+        "created_at_us": 1763500000000000,
+        "updated_at_us": 1763500001000000,
+        "parent_asset_id": "",
+        "version_note": "foundation_freeze_template"
+      }
+    },
+    "channel": "depolarizing",
+    "qubit_arity": 1,
+    "parameters": [
+      {
+        "name": "probability",
+        "value": 0.0025,
+        "min_value": 0.0,
+        "max_value": 0.05
+      }
+    ],
+    "diagnostic_log": [
+      {
+        "code": "HALA_QUANTUM_NOISE_TEMPLATE_READY",
+        "status": "ok",
+        "severity": 0.0,
+        "message": "reference template validated for foundation_freeze"
+      }
+    ],
+    "bridge_policy": {
+      "bridge_scope": "reference_comparison_only",
+      "replacement_plan": "replace any external import shim with hala-native kraus and channel templates",
+      "exit_condition": "foundation_freeze_plus_one_batch_native_templates"
+    }
+  },
+  {
+    "metadata": {
+      "asset_id": "noise.amplitude_damping.1q.v1",
+      "display_name": "single_qubit_amplitude_damping",
+      "workspace_path": "workspace/quantum/noise/amplitude_damping_1q.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "gate_noise_simulation",
+      "workflow_tag": "gate_noise_simulation",
+      "diagnostic_tag": "quantum.noise.template",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "probability",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 1,
+          "patch": 0,
+          "revision": 1
+        },
+        "created_at_us": 1763500002000000,
+        "updated_at_us": 1763500003000000,
+        "parent_asset_id": "",
+        "version_note": "foundation_freeze_template"
+      }
+    },
+    "channel": "amplitude_damping",
+    "qubit_arity": 1,
+    "parameters": [
+      {
+        "name": "gamma",
+        "value": 0.006,
+        "min_value": 0.0,
+        "max_value": 0.1
+      }
+    ],
+    "diagnostic_log": [
+      {
+        "code": "HALA_QUANTUM_NOISE_TEMPLATE_READY",
+        "status": "ok",
+        "severity": 0.0,
+        "message": "template diagnostics captured with version trace"
+      }
+    ],
+    "bridge_policy": {
+      "bridge_scope": "crosscheck_against_reference_only",
+      "replacement_plan": "retain hala-owned channel metadata and numerical path",
+      "exit_condition": "no_runtime_dependency_on_external_noise_objects"
+    }
+  },
+  {
+    "metadata": {
+      "asset_id": "noise.readout.2q.v1",
+      "display_name": "two_qubit_readout_bias",
+      "workspace_path": "workspace/quantum/noise/readout_2q.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "measurement_sampling",
+      "workflow_tag": "gate_noise_simulation",
+      "diagnostic_tag": "quantum.noise.template",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "probability",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 1,
+          "revision": 0
+        },
+        "created_at_us": 1763500004000000,
+        "updated_at_us": 1763500005000000,
+        "parent_asset_id": "",
+        "version_note": "measurement_archive_ready"
+      }
+    },
+    "channel": "readout",
+    "qubit_arity": 2,
+    "parameters": [
+      {
+        "name": "p01",
+        "value": 0.01,
+        "min_value": 0.0,
+        "max_value": 0.1
+      },
+      {
+        "name": "p10",
+        "value": 0.015,
+        "min_value": 0.0,
+        "max_value": 0.1
+      }
+    ],
+    "diagnostic_log": [
+      {
+        "code": "HALA_QUANTUM_NOISE_TEMPLATE_AUDITED",
+        "status": "ok",
+        "severity": 0.0,
+        "message": "readout template includes diagnostic history and version trace"
+      }
+    ],
+    "bridge_policy": {
+      "bridge_scope": "none",
+      "replacement_plan": "native object already authoritative",
+      "exit_condition": "completed"
+    }
+  }
+]

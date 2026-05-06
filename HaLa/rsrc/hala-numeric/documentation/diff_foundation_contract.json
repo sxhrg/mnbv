@@ -1,0 +1,244 @@
+{
+  "document_id": "diff_foundation_contract",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.diff.foundation.v1",
+  "formal_objects": [
+    "difference_template_archive",
+    "sensitivity_result_pack",
+    "noise_amplification_diagnostic",
+    "step_size_selection_record"
+  ],
+  "workflow_bindings": [
+    "input_unit_normalization",
+    "algorithm_error_budgeting",
+    "numeric_execution_batch_dispatch"
+  ],
+  "integration_targets": [
+    "task_scheduler",
+    "project_space",
+    "data_catalog"
+  ],
+  "public_capabilities": [
+    "hala.numeric.DifferenceTemplateArchive",
+    "hala.numeric.SensitivityResultPack",
+    "hala.numeric.NoiseAmplificationDiagnostic",
+    "hala.numeric.StepSizeSelectionRecord",
+    "hala.numeric.diff_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "hala_df_adaptive",
+    "hala_df_optimal_step",
+    "hala_df_gradient",
+    "hala_df_jacobian",
+    "hala_df_hessian"
+  ],
+  "shared_foundation_dependencies": {
+    "task_scheduler_work_stealing": "batch differentiation runs stay aligned with the shared scheduler contract and retry semantics",
+    "simd_cpu_microkernel": "vectorized stencil and gradient lanes remain governed by quantified promotion gates",
+    "gpu_backend_device_abstraction": "large parameter scans stay behind shared device abstraction instead of private differentiation backends",
+    "runtime_error_model": "noise, error, and replay diagnostics reuse the shared runtime error vocabulary"
+  },
+  "whole_machine_routes": {
+    "task_scheduler": "hala://scheduler/numeric/diff",
+    "project_space": "hala://project/numeric/diff",
+    "data_catalog": "hala://data/numeric/diff",
+    "统一任务调度器": "hala://scheduler/numeric/diff",
+    "统一项目与工程空间": "hala://project/numeric/diff",
+    "统一数据目录与数据库": "hala://data/numeric/diff",
+    "unified_task_scheduler": "hala://scheduler/numeric/diff",
+    "unified_project_space": "hala://project/numeric/diff",
+    "unified_data_catalog": "hala://data/numeric/diff"
+  },
+  "formal_object_catalog": [
+    {
+      "object_id": "difference_template_archive",
+      "display_name": "Difference Template Archive",
+      "public_object": "hala.numeric.DifferenceTemplateArchive",
+      "summary": "freeze stencil family, derivative order, and step policy",
+      "version_semantics": "template semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "input_unit_normalization",
+        "algorithm_error_budgeting",
+        "numeric_execution_batch_dispatch"
+      ],
+      "integration_targets": [
+        "task_scheduler",
+        "project_space",
+        "data_catalog"
+      ]
+    },
+    {
+      "object_id": "sensitivity_result_pack",
+      "display_name": "Sensitivity Result Pack",
+      "public_object": "hala.numeric.SensitivityResultPack",
+      "summary": "freeze derivative, gradient, Jacobian, and Hessian payloads",
+      "version_semantics": "sensitivity payload semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "input_unit_normalization",
+        "algorithm_error_budgeting",
+        "numeric_execution_batch_dispatch"
+      ],
+      "integration_targets": [
+        "task_scheduler",
+        "project_space",
+        "data_catalog"
+      ]
+    },
+    {
+      "object_id": "noise_amplification_diagnostic",
+      "display_name": "Noise Amplification Diagnostic",
+      "public_object": "hala.numeric.NoiseAmplificationDiagnostic",
+      "summary": "freeze amplification ratio, step evidence, and stability labels",
+      "version_semantics": "amplification semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_error_budgeting",
+        "numeric_execution_batch_dispatch"
+      ],
+      "integration_targets": [
+        "task_scheduler",
+        "project_space",
+        "data_catalog"
+      ]
+    },
+    {
+      "object_id": "step_size_selection_record",
+      "display_name": "Step Size Selection Record",
+      "public_object": "hala.numeric.StepSizeSelectionRecord",
+      "summary": "freeze optimal step and truncation-roundoff split",
+      "version_semantics": "step-selection semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "input_unit_normalization",
+        "algorithm_error_budgeting"
+      ],
+      "integration_targets": [
+        "task_scheduler",
+        "project_space",
+        "data_catalog"
+      ]
+    }
+  ],
+  "acceptance_axes": [
+    {
+      "axis_id": "numerical_stability",
+      "summary": "differentiation stays close to analytic references",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "performance_ceiling",
+      "summary": "canonical replay stays inside a bounded execution envelope",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "memory_envelope",
+      "summary": "canonical sensitivity carriers remain compact and auditable",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "diff_numerical_stability_gate",
+      "dimension": "numerical_stability",
+      "threshold": {
+        "derivative_abs_error_max": 1e-08,
+        "gradient_abs_error_max": 1e-05,
+        "jacobian_abs_error_max": 1e-05,
+        "hessian_abs_error_max": 0.0001
+      },
+      "summary": "foundation_freeze requires derivative and sensitivity carriers to stay close to analytic references"
+    },
+    {
+      "gate_id": "diff_performance_gate",
+      "dimension": "performance_ceiling",
+      "threshold": {
+        "function_evals_max": 64,
+        "step_order": 2
+      },
+      "summary": "foundation_freeze keeps canonical differentiation replay within a bounded performance envelope"
+    },
+    {
+      "gate_id": "diff_memory_gate",
+      "dimension": "memory_envelope",
+      "threshold": {
+        "gradient_size": 2,
+        "jacobian_shape": [
+          2,
+          2
+        ],
+        "hessian_shape": [
+          2,
+          2
+        ]
+      },
+      "summary": "foundation_freeze keeps canonical sensitivity carriers compact, typed, and auditable"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_id": "diff_input_profile_template",
+      "workflow": "input_unit_normalization",
+      "summary": "template for recording normalized inputs before finite-difference execution",
+      "route": "hala://project/numeric/diff/input-profile-template"
+    },
+    {
+      "asset_id": "diff_error_budget_template",
+      "workflow": "algorithm_error_budgeting",
+      "summary": "template for reviewing finite-difference policy and amplification risk",
+      "route": "hala://project/numeric/diff/error-budget-template"
+    },
+    {
+      "asset_id": "diff_batch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "template for replaying derivative, Jacobian, Hessian, and step-selection batches",
+      "route": "hala://scheduler/numeric/diff/batch-template"
+    }
+  ],
+  "public_samples": [
+    {
+      "sample_id": "diff_input_normalization_sample",
+      "user_role": "numerical_engineer",
+      "workflow": "input_unit_normalization",
+      "summary": "record normalized inputs and stencil choice before sensitivity execution",
+      "frozen_objects": [
+        "difference_template_archive",
+        "sensitivity_result_pack",
+        "noise_amplification_diagnostic",
+        "step_size_selection_record"
+      ]
+    },
+    {
+      "sample_id": "diff_scalar_policy_sample",
+      "user_role": "quality_owner",
+      "workflow": "algorithm_error_budgeting",
+      "summary": "review scalar derivative and amplification evidence for an exp(x) probe",
+      "frozen_objects": [
+        "difference_template_archive",
+        "sensitivity_result_pack",
+        "noise_amplification_diagnostic",
+        "step_size_selection_record"
+      ]
+    },
+    {
+      "sample_id": "diff_batch_sensitivity_sample",
+      "user_role": "platform_operator",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "replay gradient, Jacobian, Hessian, and step-selection records as a stable batch packet",
+      "frozen_objects": [
+        "difference_template_archive",
+        "sensitivity_result_pack",
+        "noise_amplification_diagnostic",
+        "step_size_selection_record"
+      ]
+    }
+  ],
+  "formal_processes": [
+    {
+      "process_id": "diff_foundation_asset_writeback",
+      "entrypoint": "hala.numeric.diff_write_foundation_assets",
+      "summary": "write the Topic 10 differentiation foundation packet and frozen asset bundle into rsrc/hala-numeric",
+      "stage": "foundation_freeze"
+    }
+  ]
+}

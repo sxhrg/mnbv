@@ -1,0 +1,124 @@
+{
+  "workflow_id": "algorithm_error_budgeting",
+  "stage": "foundation_freeze",
+  "commitment_level": "public_mainline",
+  "required_objects": [
+    "precision_family_declaration",
+    "exception_flag_record",
+    "reference_comparison_archive"
+  ],
+  "precision_family": {
+    "name": "float64",
+    "total_bits": 64,
+    "mantissa_bits": 52,
+    "exponent_bits": 11,
+    "exponent_bias": 1023,
+    "radix": 2,
+    "epsilon": 2.220446049250313e-16,
+    "min_positive": 5e-324,
+    "min_normal": 2.2250738585072014e-308,
+    "max_finite": 1.7976931348623157e+308,
+    "diagnostics": []
+  },
+  "exception_record": {
+    "active_flags": [],
+    "invalid": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "division_by_zero": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "overflow": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "underflow": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "inexact": {
+      "trigger_count": 0,
+      "first_trigger_value": 0.0,
+      "last_trigger_value": 0.0,
+      "first_trigger_location": "",
+      "first_trigger_ns": 0,
+      "last_trigger_ns": 0
+    },
+    "diagnostic_tags": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "numeric.float_model"
+    ]
+  },
+  "reference_archive": {
+    "computed": 1.4142135623730951,
+    "reference": 1.4142135623730951,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "ulp_error": 0,
+    "tolerance_abs": 1e-15,
+    "tolerance_rel": 1e-15,
+    "tolerance_ulp": 4,
+    "within_abs_tol": true,
+    "within_rel_tol": true,
+    "within_ulp_tol": true,
+    "both_nan": false,
+    "both_inf": false,
+    "passed": true,
+    "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+  },
+  "diagnostic_tags": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "numeric.float_model"
+  ],
+  "shared_foundation_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "template_asset_path": "templates/algorithm_error_budget_alignment",
+  "diagnostic_cache_routes": {
+    "precision_family_declaration": "误差与诊断缓存包/precision_family_declaration",
+    "exception_flag_record": "误差与诊断缓存包/exception_flag_record",
+    "reference_comparison_archive": "误差与诊断缓存包/reference_comparison_archive"
+  },
+  "workspace_entry_routes": {
+    "desktop_shell.workspace": {
+      "precision_family_declaration": "hala://desktop/numeric/float-model/result-object/precision_family_declaration",
+      "exception_flag_record": "hala://desktop/numeric/float-model/result-object/exception_flag_record",
+      "reference_comparison_archive": "hala://desktop/numeric/float-model/result-object/reference_comparison_archive"
+    },
+    "task_scheduler": {
+      "precision_family_declaration": "hala://scheduler/numeric/float-model/diagnostic-batch/precision_family_declaration",
+      "exception_flag_record": "hala://scheduler/numeric/float-model/diagnostic-batch/exception_flag_record",
+      "reference_comparison_archive": "hala://scheduler/numeric/float-model/diagnostic-batch/reference_comparison_archive"
+    },
+    "project_space": {
+      "precision_family_declaration": "hala://project/numeric/float-model-assets/precision_family_declaration",
+      "exception_flag_record": "hala://project/numeric/float-model-assets/exception_flag_record",
+      "reference_comparison_archive": "hala://project/numeric/float-model-assets/reference_comparison_archive"
+    }
+  },
+  "runtime_probed": false
+}

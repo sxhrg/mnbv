@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "documentation_pass": true,
+  "integration_pass": true,
+  "maintainability_pass": true,
+  "gate_results": [
+    {
+      "gate_id": "matfunc_documentation_gate",
+      "dimension": "documentation_usability",
+      "passed": true,
+      "measured": {
+        "template_count": 2,
+        "public_sample_count": 2
+      },
+      "threshold": {
+        "template_count": 2,
+        "public_sample_count": 2
+      },
+      "summary": "help templates and public samples remain concise enough for real delivery workflows"
+    },
+    {
+      "gate_id": "matfunc_integration_gate",
+      "dimension": "integration_readiness",
+      "passed": true,
+      "measured": {
+        "scan_case_count": 3,
+        "benchmark_case_count": 3,
+        "integration_target_count": 3
+      },
+      "threshold": {
+        "scan_case_count": 3,
+        "benchmark_case_count": 3,
+        "integration_target_count": 3
+      },
+      "summary": "parameter scan and benchmark assets stay aligned with the whole-machine integration targets"
+    },
+    {
+      "gate_id": "matfunc_version_gate",
+      "dimension": "version_maintainability",
+      "passed": true,
+      "measured": {
+        "formal_object_count": 4,
+        "asset_path_count": 10,
+        "max_reference_residual": 2.220446049250313e-16
+      },
+      "threshold": {
+        "formal_object_count": 4,
+        "asset_path_count": 10,
+        "max_reference_residual_max": 1e-10
+      },
+      "summary": "frozen reference matrices remain numerically stable enough for long-term versioned replay"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_MATFUNC_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "matrix-function foundation runtime probe completed",
+      "context": {
+        "elapsed_ns": 0,
+        "max_residual": 2.220446049250313e-16,
+        "expm_residual": 0.0,
+        "logm_residual": 2.220446049250313e-16,
+        "sqrtm_residual": 0.0
+      }
+    },
+    {
+      "code": "HALA_MATFUNC_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "Topic 14 matrix-function foundation packet passed all frozen acceptance gates",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3
+      }
+    }
+  ]
+}

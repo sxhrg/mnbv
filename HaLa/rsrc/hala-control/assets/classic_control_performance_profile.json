@@ -1,0 +1,51 @@
+{
+  "profile_id": "classic_control_cpu_baseline",
+  "stage": "foundation_freeze",
+  "version": "1.0.0",
+  "measurement_policy": "stable-package-build baseline on shared CPU path; AVX2, AVX-512, and CUDA remain internal validation lanes only",
+  "acceptance_targets": {
+    "minimum_functional_completeness": 1.0,
+    "minimum_numeric_stability": 0.99,
+    "maximum_build_time_ms": 250.0,
+    "minimum_frequency_points": 512
+  },
+  "baseline_cases": [
+    {
+      "case_id": "classic_control_teaching_case_v1",
+      "package_id": "55b3731abcef3c3a",
+      "build_time_ms": 7.21489999887126,
+      "functional_completeness": 1.0,
+      "numeric_stability": 1.0,
+      "frequency_points": 2000
+    },
+    {
+      "case_id": "classic_control_frequency_research_case_v1",
+      "package_id": "d724d71f0f4d5686",
+      "build_time_ms": 2.091999998810934,
+      "functional_completeness": 1.0,
+      "numeric_stability": 1.0,
+      "frequency_points": 2000
+    },
+    {
+      "case_id": "classic_control_result_object_case_v1",
+      "package_id": "e5da5ac95ab95965",
+      "build_time_ms": 1.6952999999375606,
+      "functional_completeness": 1.0,
+      "numeric_stability": 1.0,
+      "frequency_points": 512
+    },
+    {
+      "case_id": "classic_control_tuning_cache_case_v1",
+      "package_id": "8de75556231782c7",
+      "build_time_ms": 1.6827999997985899,
+      "functional_completeness": 1.0,
+      "numeric_stability": 1.0,
+      "frequency_points": 512
+    }
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_frequency_discrete_batch_lane",
+    "avx512_state_update_mpc_batch_lane",
+    "cuda_identification_scan_lane"
+  ]
+}

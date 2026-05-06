@@ -1,0 +1,18 @@
+{
+  "template_bundle": "error_propagation_workflow_templates",
+  "packet": "P1-ERROR-PROPAGATION-FOUNDATION-001",
+  "templates": [
+    {
+      "asset_id": "error_budget_review_template",
+      "display_name": "Error budget review template",
+      "asset_path": "templates/error_budget_review",
+      "summary": "guides algorithm-error-budget confirmation and shared diagnostic write-back"
+    },
+    {
+      "asset_id": "stability_replay_template",
+      "display_name": "Stability replay template",
+      "asset_path": "templates/stability_replay",
+      "summary": "guides stability replay, distortion review, and acceptance interpretation for cancellation-sensitive runs"
+    }
+  ]
+}

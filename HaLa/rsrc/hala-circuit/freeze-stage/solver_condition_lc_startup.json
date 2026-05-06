@@ -1,0 +1,283 @@
+{
+  "schematic": {
+    "object_id": "solver_condition_lc_startup_schematic",
+    "display_name": "Solver Condition LC Startup",
+    "schema_version": "hala.circuit.schematic.v1",
+    "stage_name": "foundation_frozen",
+    "source_format": "hala.circuit.Circuit",
+    "workspace_entry": "hala.workspace.schematic",
+    "project_entry": "hala.project.circuit",
+    "solver_entry": "hala.circuit.solver.config",
+    "components": [
+      {
+        "identifier": "VSTEP",
+        "kind": "voltagesource",
+        "model": "pulse",
+        "nodes": [
+          "drive",
+          "0"
+        ],
+        "parameters": {
+          "voltage": 5.0,
+          "ac_magnitude": 1.0,
+          "frequency": 10000.0
+        },
+        "notes": []
+      },
+      {
+        "identifier": "L1",
+        "kind": "inductor",
+        "model": "builtin",
+        "nodes": [
+          "drive",
+          "sense"
+        ],
+        "parameters": {
+          "inductance": 0.002,
+          "initial_current": 0.15
+        },
+        "notes": []
+      },
+      {
+        "identifier": "C1",
+        "kind": "capacitor",
+        "model": "builtin",
+        "nodes": [
+          "sense",
+          "0"
+        ],
+        "parameters": {
+          "capacitance": 2e-06,
+          "initial_voltage": 1.2
+        },
+        "notes": []
+      }
+    ],
+    "nets": [
+      {
+        "name": "0",
+        "kind": "ground",
+        "boundary_role": "boundary"
+      },
+      {
+        "name": "drive",
+        "kind": "signal",
+        "boundary_role": "boundary"
+      },
+      {
+        "name": "sense",
+        "kind": "signal",
+        "boundary_role": "boundary"
+      }
+    ],
+    "boundary_ports": [
+      {
+        "name": "IN",
+        "net_name": "drive",
+        "role": "system_boundary",
+        "direction": "input"
+      },
+      {
+        "name": "OUT",
+        "net_name": "sense",
+        "role": "system_boundary",
+        "direction": "output"
+      },
+      {
+        "name": "GND",
+        "net_name": "0",
+        "role": "system_boundary",
+        "direction": "ground"
+      }
+    ],
+    "diagnostics": []
+  },
+  "topology": {
+    "schema_version": "hala.circuit.schematic.v1",
+    "node_names": [
+      "0",
+      "drive",
+      "sense"
+    ],
+    "branches": [
+      {
+        "branch_id": "VSTEP_0",
+        "component_id": "VSTEP",
+        "source_node": "drive",
+        "target_node": "0",
+        "nominal_weight": 5.0
+      },
+      {
+        "branch_id": "L1_0",
+        "component_id": "L1",
+        "source_node": "drive",
+        "target_node": "sense",
+        "nominal_weight": 0.002
+      },
+      {
+        "branch_id": "C1_0",
+        "component_id": "C1",
+        "source_node": "sense",
+        "target_node": "0",
+        "nominal_weight": 2e-06
+      }
+    ],
+    "adjacency": [
+      [
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "incidence": [
+      [
+        -1.0,
+        0.0,
+        -1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        1.0
+      ]
+    ],
+    "connected_group_count": 1,
+    "diagnostics": []
+  },
+  "layout": {
+    "layout_id": "solver_condition_lc_startup_layout",
+    "schema_version": "hala.circuit.schematic.v1",
+    "sheet_name": "sheet-1",
+    "sheet_size_mm": [
+      210.0,
+      148.0
+    ],
+    "grid_mm": [
+      2.5,
+      2.5
+    ],
+    "placements": [
+      {
+        "refdes": "VSTEP",
+        "symbol_name": "voltagesource",
+        "x_mm": 20.0,
+        "y_mm": 45.0,
+        "rotation_deg": 0.0,
+        "mirrored": false,
+        "sheet_name": "sheet-1"
+      },
+      {
+        "refdes": "L1",
+        "symbol_name": "inductor",
+        "x_mm": 55.0,
+        "y_mm": 45.0,
+        "rotation_deg": 0.0,
+        "mirrored": false,
+        "sheet_name": "sheet-1"
+      },
+      {
+        "refdes": "C1",
+        "symbol_name": "capacitor",
+        "x_mm": 90.0,
+        "y_mm": 55.0,
+        "rotation_deg": 90.0,
+        "mirrored": false,
+        "sheet_name": "sheet-1"
+      }
+    ],
+    "wires": [
+      {
+        "net_name": "drive",
+        "x0_mm": 20.0,
+        "y0_mm": 45.0,
+        "x1_mm": 55.0,
+        "y1_mm": 45.0,
+        "sheet_name": "sheet-1"
+      },
+      {
+        "net_name": "sense",
+        "x0_mm": 70.0,
+        "y0_mm": 45.0,
+        "x1_mm": 90.0,
+        "y1_mm": 45.0,
+        "sheet_name": "sheet-1"
+      },
+      {
+        "net_name": "0",
+        "x0_mm": 90.0,
+        "y0_mm": 55.0,
+        "x1_mm": 90.0,
+        "y1_mm": 80.0,
+        "sheet_name": "sheet-1"
+      }
+    ],
+    "annotations": [
+      {
+        "label": "solver operating-condition sample",
+        "x_mm": 10.0,
+        "y_mm": 10.0,
+        "sheet_name": "sheet-1"
+      }
+    ],
+    "diagnostics": []
+  },
+  "explanation": {
+    "card_id": "solver_condition_lc_startup_card",
+    "schema_version": "hala.circuit.schematic.v1",
+    "title": "Solver Condition LC Startup",
+    "summary": "Frozen operating-condition sample showing how the formal schematic object, topology table, layout record, and explanation card drive solver strategy configuration.",
+    "public_promises": [
+      "formal schematic object freezes source bias and initial state",
+      "formal topology table feeds solver preparation and scheduler reuse",
+      "formal layout and explanation keep solver interpretation stable"
+    ],
+    "internal_only": [
+      "hardware promotion lanes stay internal until clear user gains"
+    ],
+    "notes": [
+      "LTspice is used only as a workflow-organization migration reference",
+      "PSpice and MATLAB Simscape Electrical remain threshold references"
+    ],
+    "migration_reference": "LTspice",
+    "benchmark_references": [
+      "PSpice",
+      "MATLAB Simscape Electrical"
+    ],
+    "external_bridge_provider": "",
+    "replacement_phase": "",
+    "exit_condition": "",
+    "diagnostics": []
+  },
+  "acceptance": {
+    "functional_threshold": 0.9,
+    "numerical_threshold": 0.99,
+    "performance_threshold": 0.6,
+    "functional_score": 1.0,
+    "numerical_score": 1.0,
+    "performance_score": 0.9249999999999999,
+    "accepted": true,
+    "diagnostics": []
+  },
+  "result_object_package": "circuit_result_object_package",
+  "netlist_cache_package": "netlist_solver_cache_package",
+  "regression_sample_package": "industry_case_regression_sample_package",
+  "workspace_entry": "hala.workspace.schematic",
+  "scheduler_entry": "hala.scheduler.circuit",
+  "project_entry": "hala.project.circuit",
+  "diagnostics": []
+}

@@ -1,0 +1,81 @@
+{
+  "sample_bundle": "error_propagation_public_samples",
+  "packet": "P1-ERROR-PROPAGATION-FOUNDATION-001",
+  "samples": [
+    {
+      "name": "error_propagation_cancellation_sample",
+      "asset_route": "误差与诊断样例包/error_propagation/cancellation_sample",
+      "summary": "public cancellation sample freezes subtraction-cancellation evidence and tracker escalation",
+      "tracker_snapshot": {
+        "budget": {
+          "input_error": 1e-15,
+          "roundoff_error": 6.66133814775316e-16,
+          "truncation_error": 0.0,
+          "cancellation_error": 2.2204460492525337e-16,
+          "total_error": 1.8881784197005694e-15,
+          "relative_budget": 1e-12,
+          "budget_exceeded": false,
+          "operation_count": 3
+        },
+        "stability": {
+          "level": "catastrophic",
+          "forward_error": 1e+20,
+          "backward_error": 2.220446049250313e-16,
+          "growth_factor": 4.503599627370496e+35,
+          "significant_digits_lost": 35,
+          "worst_condition": 1000000000000000.0,
+          "total_operations": 3,
+          "cancellation_events": 1
+        },
+        "evidence": {
+          "count": 2,
+          "capacity": 64,
+          "items": [
+            {
+              "original_value": 1.000000000001,
+              "distorted_value": 1.000088900582341e-12,
+              "distortion_magnitude": 1.0,
+              "digits_lost": 12,
+              "original_class": "signaling_nan",
+              "distorted_class": "signaling_nan",
+              "cause": "subtraction_cancellation"
+            },
+            {
+              "original_value": 1e+20,
+              "distorted_value": 1e+20,
+              "distortion_magnitude": 0.0,
+              "digits_lost": 0,
+              "original_class": "signaling_nan",
+              "distorted_class": "signaling_nan",
+              "cause": "division_near_zero"
+            }
+          ]
+        },
+        "worst_condition": {
+          "condition_number": 1000000000000000.0,
+          "input_perturbation": 2.220446049250313e-16,
+          "output_perturbation": 1e+20,
+          "amplification": 1000000000000000.0,
+          "is_ill_conditioned": true,
+          "threshold": 100000000.0,
+          "operation_name": "div"
+        },
+        "tracking_enabled": true
+      }
+    },
+    {
+      "name": "error_propagation_jacobian_sample",
+      "asset_route": "误差与诊断样例包/error_propagation/jacobian_sample",
+      "summary": "public Jacobian sample freezes the ill-conditioned condition-number floor",
+      "condition_record": {
+        "condition_number": 1000000000.0000001,
+        "input_perturbation": 3.14018491736755e-16,
+        "output_perturbation": 3.14018491736755e-07,
+        "amplification": 1000000000.0000001,
+        "is_ill_conditioned": true,
+        "threshold": 100000000.0,
+        "operation_name": "jacobian"
+      }
+    }
+  ]
+}

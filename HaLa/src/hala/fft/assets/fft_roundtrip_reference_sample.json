@@ -1,0 +1,19 @@
+{
+  "reference_profile": "matlab_communications_toolbox_reference_only_lane",
+  "sample_id": "fft_roundtrip_reference",
+  "signal": [
+    0.0,
+    1.0,
+    0.5,
+    -0.5,
+    -1.0,
+    0.25,
+    0.75,
+    -0.25
+  ],
+  "title": "Roundtrip reconstruction reference",
+  "workflow_ids": [
+    "algorithm_selection_and_chain_configuration"
+  ],
+  "workflow_role": "algorithm_chain_regression"
+}

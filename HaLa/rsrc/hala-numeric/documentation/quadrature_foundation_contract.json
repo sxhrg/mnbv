@@ -1,0 +1,233 @@
+{
+  "document_id": "quadrature_foundation_contract",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.quadrature.foundation.v1",
+  "formal_objects": [
+    "integration_domain_object",
+    "subinterval_tree_record",
+    "error_accumulation_table",
+    "adaptive_trace_record"
+  ],
+  "workflow_bindings": [
+    "numeric_object_precision_confirmation",
+    "input_unit_normalization",
+    "algorithm_selection_error_budgeting"
+  ],
+  "integration_targets": [
+    "desktop_workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "public_capabilities": [
+    "hala.numeric.quadrature_foundation_packet",
+    "hala.numeric.QuadratureDomainObject",
+    "hala.numeric.SubintervalTreeRecord",
+    "hala.numeric.ErrorAccumulationTableRecord",
+    "hala.numeric.AdaptiveTraceRecord"
+  ],
+  "served_roles": [
+    "平台架构师",
+    "性能工程师"
+  ],
+  "whole_machine_routes": {
+    "desktop_workspace": "hala://desktop/numeric/quadrature",
+    "task_scheduler": "hala://scheduler/numeric/quadrature",
+    "project_space": "hala://project/numeric/quadrature"
+  },
+  "formal_object_catalog": [
+    {
+      "object_id": "integration_domain_object",
+      "display_name": "积分域对象",
+      "public_object": "hala.numeric.QuadratureDomainObject",
+      "summary": "freeze finite and transformed integration-domain semantics as a stable carrier for adaptive quadrature workflows",
+      "version_semantics": "domain kind, interval bounds, orientation, and transform usage are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_object_precision_confirmation",
+        "input_unit_normalization",
+        "algorithm_selection_error_budgeting"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_id": "subinterval_tree_record",
+      "display_name": "子区间树",
+      "public_object": "hala.numeric.SubintervalTreeRecord",
+      "summary": "freeze the adaptive subdivision tree used to explain interval splitting and replay convergence structure",
+      "version_semantics": "node boundaries, parent-child topology, and acceptance flags are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_id": "error_accumulation_table",
+      "display_name": "误差累计表",
+      "public_object": "hala.numeric.ErrorAccumulationTableRecord",
+      "summary": "freeze per-depth error buckets and aggregate error accounting as a reusable diagnostics carrier",
+      "version_semantics": "bucket visit counts and accumulated error semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting",
+        "numeric_object_precision_confirmation"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "object_id": "adaptive_trace_record",
+      "display_name": "自适应轨迹记录",
+      "public_object": "hala.numeric.AdaptiveTraceRecord",
+      "summary": "freeze the adaptive acceptance history so desktop workspace, scheduler, and project-space replay stay consistent",
+      "version_semantics": "trace-entry bounds, depth, tolerance, and accepted semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "input_unit_normalization",
+        "algorithm_selection_error_budgeting"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "formal_object_semantics": [
+    {
+      "object_id": "integration_domain_object",
+      "semantic_scope": "topic09.quadrature.foundation",
+      "result_route": "数值内核结果对象包/quadrature/integration_domain_object",
+      "diagnostic_route": "误差与诊断缓存包/quadrature/integration_domain_object",
+      "workspace_route": "hala://desktop/numeric/quadrature/integration_domain_object"
+    },
+    {
+      "object_id": "subinterval_tree_record",
+      "semantic_scope": "topic09.quadrature.foundation",
+      "result_route": "数值内核结果对象包/quadrature/subinterval_tree_record",
+      "diagnostic_route": "误差与诊断缓存包/quadrature/subinterval_tree_record",
+      "workspace_route": "hala://desktop/numeric/quadrature/subinterval_tree_record"
+    },
+    {
+      "object_id": "error_accumulation_table",
+      "semantic_scope": "topic09.quadrature.foundation",
+      "result_route": "数值内核结果对象包/quadrature/error_accumulation_table",
+      "diagnostic_route": "误差与诊断缓存包/quadrature/error_accumulation_table",
+      "workspace_route": "hala://desktop/numeric/quadrature/error_accumulation_table"
+    },
+    {
+      "object_id": "adaptive_trace_record",
+      "semantic_scope": "topic09.quadrature.foundation",
+      "result_route": "数值内核结果对象包/quadrature/adaptive_trace_record",
+      "diagnostic_route": "误差与诊断缓存包/quadrature/adaptive_trace_record",
+      "workspace_route": "hala://desktop/numeric/quadrature/adaptive_trace_record"
+    }
+  ],
+  "acceptance_axes": [
+    {
+      "axis_id": "functional_completeness",
+      "summary": "frozen domain, tree, error-table, and trace objects stay available together",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "numerical_stability",
+      "summary": "adaptive trace stays converged and error estimates stay bounded for the frozen sample",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "performance_ceiling",
+      "summary": "trace evidence remains finite and bounded without exploding subdivisions or evaluations",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "quadrature_functionality_gate",
+      "dimension": "functional_completeness",
+      "threshold": {
+        "trace_count_min": 1,
+        "tree_count_min": 1,
+        "error_bucket_count_min": 1
+      },
+      "summary": "foundation_freeze requires all four frozen objects to be populated by the native adaptive-trace sample"
+    },
+    {
+      "gate_id": "quadrature_numerical_stability_gate",
+      "dimension": "numerical_stability",
+      "threshold": {
+        "converged": true,
+        "value_abs_tol": 1e-12,
+        "error_estimate_max": 1e-10
+      },
+      "summary": "the frozen adaptive sample must converge to the known exp(-50x) integral with bounded error"
+    },
+    {
+      "gate_id": "quadrature_performance_gate",
+      "dimension": "performance_ceiling",
+      "threshold": {
+        "max_evals": 2048,
+        "max_subdivisions": 64,
+        "template_count": 2
+      },
+      "summary": "foundation_freeze requires bounded evaluation/subdivision cost and at least two frozen workflow templates"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_id": "quadrature_interactive_tuning_template",
+      "workflow": "algorithm_selection_error_budgeting",
+      "summary": "interactive tuning template for trace replay, tolerance changes, and subinterval-tree interpretation",
+      "route": "hala://desktop/numeric/quadrature/interactive-template"
+    },
+    {
+      "asset_id": "quadrature_regression_report_template",
+      "workflow": "numeric_object_precision_confirmation",
+      "summary": "long-term regression template for converged values, error buckets, and evaluation budgets",
+      "route": "hala://project/numeric/quadrature/regression-template"
+    }
+  ],
+  "public_samples": [
+    {
+      "sample_id": "quadrature_interactive_tuning_sample",
+      "user_role": "平台架构师",
+      "workflow": "algorithm_selection_error_budgeting",
+      "summary": "inspect integration-domain, subinterval-tree, and adaptive-trace evidence while tuning tolerances interactively",
+      "frozen_objects": [
+        "integration_domain_object",
+        "subinterval_tree_record",
+        "error_accumulation_table",
+        "adaptive_trace_record"
+      ]
+    },
+    {
+      "sample_id": "quadrature_regression_report_sample",
+      "user_role": "性能工程师",
+      "workflow": "numeric_object_precision_confirmation",
+      "summary": "replay error-table and trace evidence as a long-term regression and reporting sample",
+      "frozen_objects": [
+        "integration_domain_object",
+        "subinterval_tree_record",
+        "error_accumulation_table",
+        "adaptive_trace_record"
+      ]
+    }
+  ],
+  "formal_processes": [
+    {
+      "process_id": "quadrature_foundation_asset_writeback",
+      "entrypoint": "hala.numeric.quadrature_write_foundation_assets",
+      "summary": "write the quadrature foundation packet, result-object pack, diagnostic-cache pack, templates, public samples, workspace entry, and acceptance report back into rsrc/hala-numeric",
+      "stage": "foundation_freeze"
+    }
+  ]
+}

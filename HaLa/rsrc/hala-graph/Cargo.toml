@@ -1,0 +1,12 @@
+[package]
+name = "hala-graph"
+version = "0.1.0"
+edition = "2021"
+description = "Shortest path, flow, coloring, centrality, community detection"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+ndarray = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = { workspace = true }

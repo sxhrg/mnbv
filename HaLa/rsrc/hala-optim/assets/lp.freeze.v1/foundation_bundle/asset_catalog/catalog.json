@@ -1,0 +1,398 @@
+[
+  {
+    "asset_id": "foundation_packet",
+    "asset_kind": "foundation_packet",
+    "asset_path": "foundation_bundle/foundation_packet",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "formal_objects",
+    "asset_kind": "formal_object_catalog",
+    "asset_path": "foundation_bundle/formal_objects",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_model_object",
+    "asset_kind": "lp_model_object",
+    "asset_path": "optimization_result_object_pack/lp_model_object",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-MODEL-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "constraint_matrix_archive",
+    "asset_kind": "constraint_matrix_archive",
+    "asset_path": "model_and_solve_log_cache_bundle/constraint_matrix_archive",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-MODEL-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "basis_record",
+    "asset_kind": "basis_record",
+    "asset_path": "optimization_result_object_pack/basis_record",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-RESULT-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "optimality_report",
+    "asset_kind": "optimality_report",
+    "asset_path": "optimization_result_object_pack/optimality_report",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-RESULT-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "result_object_bundle",
+    "asset_kind": "result_object_bundle",
+    "asset_path": "optimization_result_object_pack/result_object_bundle",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-RESULT-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "solve_log_cache_bundle",
+    "asset_kind": "solve_log_cache_bundle",
+    "asset_path": "model_and_solve_log_cache_bundle/solve_log_cache_bundle",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-LOG-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "regression_sample_bundle",
+    "asset_kind": "regression_sample_bundle_root",
+    "asset_path": "industrial_case_and_regression_sample_bundle",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "workflow_contracts",
+    "asset_kind": "workflow_contract_catalog",
+    "asset_path": "foundation_bundle/workflow_contracts",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "acceptance_gates",
+    "asset_kind": "acceptance_gate_catalog",
+    "asset_path": "foundation_bundle/acceptance_gates",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "acceptance_report",
+    "asset_kind": "acceptance_report",
+    "asset_path": "foundation_bundle/acceptance_report",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "template_assets",
+    "asset_kind": "template_asset_catalog",
+    "asset_path": "foundation_bundle/template_assets",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "template_bundles",
+    "asset_kind": "template_bundle_catalog",
+    "asset_path": "foundation_bundle/template_bundles",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "stage_deliverables",
+    "asset_kind": "stage_deliverable_catalog",
+    "asset_path": "foundation_bundle/stage_deliverables",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "promotion_rules",
+    "asset_kind": "capability_promotion_catalog",
+    "asset_path": "foundation_bundle/promotion_rules",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "capability_contracts",
+    "asset_kind": "capability_contract_catalog",
+    "asset_path": "foundation_bundle/capability_contracts",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "external_bridge_plan",
+    "asset_kind": "external_bridge_plan",
+    "asset_path": "foundation_bundle/external_bridge_plan",
+    "commitment": "internal_validation",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "first_usable_readiness_report",
+    "asset_kind": "stage_readiness_report",
+    "asset_path": "foundation_bundle/first_usable_readiness_report",
+    "commitment": "internal_validation",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "workspace_routes",
+    "asset_kind": "workspace_route_catalog",
+    "asset_path": "foundation_bundle/workspace_routes",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "workspace_entry",
+    "asset_kind": "workspace_entry",
+    "asset_path": "desktop_shell.workspace/lp_foundation_workspace_entry",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "asset_catalog",
+    "asset_kind": "asset_catalog",
+    "asset_path": "foundation_bundle/asset_catalog",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "foundation_bundle",
+    "asset_kind": "foundation_bundle",
+    "asset_path": "foundation_bundle",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_teaching_template",
+    "asset_kind": "template_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/templates/lp_teaching_template",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "qp_research_reproduction_template",
+    "asset_kind": "template_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/templates/qp_research_reproduction_template",
+    "commitment": "internal_validation",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_teaching_sample",
+    "asset_kind": "regression_sample_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/lp_teaching_sample",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_dense_regression_sample",
+    "asset_kind": "regression_sample_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/lp_dense_regression_sample",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_sparse_load_regression_sample",
+    "asset_kind": "regression_sample_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/lp_sparse_load_regression_sample",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_factory_mix_regression_sample",
+    "asset_kind": "regression_sample_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/lp_factory_mix_regression_sample",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_teaching_sample_acceptance_case_bundle",
+    "asset_kind": "acceptance_case_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/acceptance_cases/lp_teaching_sample",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_dense_regression_sample_acceptance_case_bundle",
+    "asset_kind": "acceptance_case_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/acceptance_cases/lp_dense_regression_sample",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_sparse_load_regression_sample_acceptance_case_bundle",
+    "asset_kind": "acceptance_case_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/acceptance_cases/lp_sparse_load_regression_sample",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  {
+    "asset_id": "lp_factory_mix_regression_sample_acceptance_case_bundle",
+    "asset_kind": "acceptance_case_bundle",
+    "asset_path": "industrial_case_and_regression_sample_bundle/acceptance_cases/lp_factory_mix_regression_sample",
+    "commitment": "public_mainline",
+    "packet": "P1-LP-SAMPLE-001",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  }
+]

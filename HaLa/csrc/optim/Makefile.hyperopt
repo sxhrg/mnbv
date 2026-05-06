@@ -1,0 +1,105 @@
+# Makefile for HaLa Hyperparameter Optimization Module
+#
+# Usage:
+#   make              - Build all targets
+#   make example      - Build example program
+#   make test         - Run tests
+#   make clean        - Clean build artifacts
+#   make install      - Install headers and library
+
+CC = gcc
+CFLAGS = -std=c99 -Wall -Wextra -O3 -march=native -fPIC
+INCLUDES = -I../include
+LDFLAGS = -lm
+AR = ar
+ARFLAGS = rcs
+
+# Source files
+SOURCES = hyperparameter_optim.c optim_base.c
+OBJECTS = $(SOURCES:.c=.o)
+
+# Targets
+LIBRARY = libhala_hyperopt.a
+EXAMPLE = hyperparameter_example
+TEST = hyperparameter_test
+
+# Installation directories
+PREFIX ?= /usr/local
+INCLUDEDIR = $(PREFIX)/include/hala
+LIBDIR = $(PREFIX)/lib
+
+.PHONY: all clean install example test help
+
+all: $(LIBRARY) $(EXAMPLE)
+
+# Build static library
+$(LIBRARY): $(OBJECTS)
+	@echo "Creating static library: $@"
+	$(AR) $(ARFLAGS) $@ $^
+
+# Build example program
+$(EXAMPLE): hyperparameter_example.c $(LIBRARY)
+	@echo "Building example: $@"
+	$(CC) $(CFLAGS) $(INCLUDES) -o $@ $< $(LIBRARY) $(LDFLAGS)
+
+example: $(EXAMPLE)
+
+# Compile object files
+%.o: %.c
+	@echo "Compiling: $<"
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+# Run example
+run: $(EXAMPLE)
+	@echo "Running example..."
+	./$(EXAMPLE)
+
+# Clean build artifacts
+clean:
+	@echo "Cleaning..."
+	rm -f $(OBJECTS) $(LIBRARY) $(EXAMPLE) $(TEST)
+	rm -f *.o *.a
+
+# Install library and headers
+install: $(LIBRARY)
+	@echo "Installing to $(PREFIX)..."
+	install -d $(INCLUDEDIR)
+	install -d $(LIBDIR)
+	install -m 644 hyperparameter_optim.h $(INCLUDEDIR)/
+	install -m 644 $(LIBRARY) $(LIBDIR)/
+	@echo "Installation complete"
+
+# Uninstall
+uninstall:
+	@echo "Uninstalling..."
+	rm -f $(INCLUDEDIR)/hyperparameter_optim.h
+	rm -f $(LIBDIR)/$(LIBRARY)
+	@echo "Uninstall complete"
+
+# Help
+help:
+	@echo "HaLa Hyperparameter Optimization Module"
+	@echo ""
+	@echo "Available targets:"
+	@echo "  all       - Build library and example (default)"
+	@echo "  example   - Build example program only"
+	@echo "  run       - Build and run example"
+	@echo "  clean     - Remove build artifacts"
+	@echo "  install   - Install library and headers"
+	@echo "  uninstall - Remove installed files"
+	@echo "  help      - Show this help message"
+	@echo ""
+	@echo "Variables:"
+	@echo "  PREFIX    - Installation prefix (default: /usr/local)"
+	@echo "  CC        - C compiler (default: gcc)"
+	@echo "  CFLAGS    - Compiler flags"
+	@echo ""
+	@echo "Examples:"
+	@echo "  make"
+	@echo "  make run"
+	@echo "  make install PREFIX=/opt/hala"
+
+# Dependencies
+hyperparameter_optim.o: hyperparameter_optim.c hyperparameter_optim.h
+optim_base.o: optim_base.c ../include/hala_optim_base.h
+hyperparameter_example.o: hyperparameter_example.c hyperparameter_optim.h

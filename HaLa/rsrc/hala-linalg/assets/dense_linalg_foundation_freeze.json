@@ -1,0 +1,1164 @@
+{
+  "packet": "P1-LINALG-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_semantics": "dense-linalg.foundation.v1",
+  "frozen_objects": [
+    "matrix_property_archive",
+    "layout_descriptor",
+    "workspace_budget_table",
+    "result_validation_report"
+  ],
+  "public_capabilities": [
+    "lu",
+    "qr",
+    "cholesky",
+    "ldl",
+    "svd",
+    "solve",
+    "lstsq",
+    "det",
+    "trace",
+    "norm",
+    "rank",
+    "cond",
+    "eigh",
+    "matrix_property_archive",
+    "layout_descriptor",
+    "workspace_budget_table",
+    "result_validation_report",
+    "dense_linalg_formal_objects",
+    "dense_linalg_workflow_contracts",
+    "dense_linalg_acceptance_gates",
+    "dense_linalg_template_assets",
+    "dense_linalg_stage_deliverables",
+    "dense_linalg_capability_contracts",
+    "dense_linalg_shared_writeback_items",
+    "dense_linalg_task_sheet",
+    "dense_linalg_result_object_pack",
+    "dense_linalg_workflow_bundle",
+    "dense_linalg_modeling_workflow_bundle",
+    "dense_linalg_loading_workflow_bundle",
+    "dense_linalg_strategy_workflow_bundle",
+    "dense_linalg_workspace_cache_pack",
+    "dense_linalg_regression_sample_packs",
+    "dense_linalg_acceptance_report",
+    "dense_linalg_foundation_readiness",
+    "dense_linalg_foundation_packet",
+    "dense_linalg_workspace_entry"
+  ],
+  "internal_validation_only_capabilities": [
+    "native_general_eig_path",
+    "native_symmetric_eigh_path",
+    "avx2_small_matrix_lane",
+    "avx512_dense_factor_lane",
+    "cuda_tensor_contraction_lane",
+    "dense_linalg_external_bridge_plans"
+  ],
+  "capability_contracts": [
+    {
+      "capability_id": "matrix_property_archive",
+      "display_name": "Matrix Property Archive",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "status": "frozen_public_contract",
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "array.tensor_sparse_container"
+      ],
+      "whole_machine_entry_required": true,
+      "notes": "Freeze matrix semantics before expanding decomposition coverage."
+    },
+    {
+      "capability_id": "layout_descriptor",
+      "display_name": "Layout Descriptor",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "status": "frozen_public_contract",
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "array.tensor_sparse_container"
+      ],
+      "whole_machine_entry_required": true,
+      "notes": "Use one frozen layout contract for dense, tensor, and sparse-materialized loading routes."
+    },
+    {
+      "capability_id": "workspace_budget_table",
+      "display_name": "Workspace Budget Table",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "status": "frozen_public_contract",
+      "workflow_lanes": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "memory.object_pool"
+      ],
+      "whole_machine_entry_required": true,
+      "notes": "Budget semantics are frozen before any AVX2, AVX-512, or CUDA lane becomes a mainline promise."
+    },
+    {
+      "capability_id": "result_validation_report",
+      "display_name": "Result Validation Report",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "status": "frozen_public_contract",
+      "workflow_lanes": [
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "numeric.special_function_core"
+      ],
+      "whole_machine_entry_required": true,
+      "notes": "One validation vocabulary is reused for dense kernels, bridge checks, and formal acceptance."
+    },
+    {
+      "capability_id": "dense_linalg_workspace_entry",
+      "display_name": "Dense Linalg Workspace Entry",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "foundation_freeze",
+      "status": "frozen_public_contract",
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "memory.object_pool",
+        "array.tensor_sparse_container"
+      ],
+      "whole_machine_entry_required": true,
+      "notes": "Whole-machine entry must stay frozen so desktop, scheduler, and project routes do not drift."
+    },
+    {
+      "capability_id": "native_symmetric_eigh_path",
+      "display_name": "Native Symmetric Eigh Path",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "first_usable_capability",
+      "status": "internal_validation_only",
+      "workflow_lanes": [
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "numeric.special_function_core"
+      ],
+      "whole_machine_entry_required": false,
+      "notes": "Keep the symmetric-real native lane behind validation until it owns a frozen acceptance pack and result interpretation path."
+    },
+    {
+      "capability_id": "native_general_eig_path",
+      "display_name": "Native General Eig Path",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "cross_module_collaboration",
+      "status": "internal_validation_only",
+      "workflow_lanes": [
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "shared_foundation_dependencies": [
+        "runtime.error_model",
+        "numeric.special_function_core"
+      ],
+      "whole_machine_entry_required": false,
+      "notes": "Do not promote nonsymmetric eig until contracts, diagnostics, and migration semantics are aligned with the shared runtime."
+    },
+    {
+      "capability_id": "avx2_small_matrix_lane",
+      "display_name": "AVX2 Small Matrix Lane",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "status": "internal_validation_only",
+      "workflow_lanes": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "shared_foundation_dependencies": [
+        "memory.object_pool",
+        "runtime.error_model"
+      ],
+      "whole_machine_entry_required": false,
+      "notes": "Hardware lanes stay as evaluation assets until they beat the frozen user-facing budgets."
+    },
+    {
+      "capability_id": "avx512_dense_factor_lane",
+      "display_name": "AVX-512 Dense Factor Lane",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "status": "internal_validation_only",
+      "workflow_lanes": [
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "shared_foundation_dependencies": [
+        "memory.object_pool",
+        "runtime.error_model"
+      ],
+      "whole_machine_entry_required": false,
+      "notes": "AVX-512 promotion requires stable wins on decomposition throughput without changing frozen result semantics."
+    },
+    {
+      "capability_id": "cuda_tensor_contraction_lane",
+      "display_name": "CUDA Tensor Contraction Lane",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "status": "internal_validation_only",
+      "workflow_lanes": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "shared_foundation_dependencies": [
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "runtime.error_model"
+      ],
+      "whole_machine_entry_required": false,
+      "notes": "CUDA remains an evaluation lane until tensor contraction and sparse batch handling improve real workflow latency."
+    }
+  ],
+  "formal_objects": [
+    {
+      "object_id": "matrix_property_archive",
+      "display_name": "Matrix Property Archive",
+      "asset_path": "linear_algebra_result_object_package/matrix_property_archive",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ]
+    },
+    {
+      "object_id": "layout_descriptor",
+      "display_name": "Layout Descriptor",
+      "asset_path": "linear_algebra_result_object_package/layout_descriptor",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading"
+      ]
+    },
+    {
+      "object_id": "workspace_budget_table",
+      "display_name": "Workspace Budget Table",
+      "asset_path": "decomposition_workspace_cache_package/workspace_budget_table",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ]
+    },
+    {
+      "object_id": "result_validation_report",
+      "display_name": "Result Validation Report",
+      "asset_path": "linear_algebra_result_object_package/result_validation_report",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "decomposition_and_solver_strategy_configuration"
+      ]
+    }
+  ],
+  "workflows_served": [
+    {
+      "id": "matrix_tensor_object_modeling",
+      "display_name": "Matrix And Tensor Object Modeling",
+      "status": "public",
+      "required_objects": [
+        "matrix_property_archive",
+        "layout_descriptor"
+      ],
+      "outputs": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "linear_algebra_result_object_package/result_object_pack"
+      ],
+      "entrypoints": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "dense_linalg_result_object_pack"
+      ],
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_linear_algebra_workflow_reference"
+    },
+    {
+      "id": "dense_sparse_preparation_loading",
+      "display_name": "Dense And Sparse Preparation Loading",
+      "status": "public",
+      "required_objects": [
+        "layout_descriptor",
+        "workspace_budget_table"
+      ],
+      "outputs": [
+        "layout_descriptor",
+        "workspace_budget_table",
+        "decomposition_workspace_cache_package/workspace_cache_pack"
+      ],
+      "entrypoints": [
+        "layout_descriptor",
+        "workspace_budget_table",
+        "dense_linalg_workspace_cache_pack"
+      ],
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_linear_algebra_workflow_reference"
+    },
+    {
+      "id": "decomposition_and_solver_strategy_configuration",
+      "display_name": "Decomposition And Solver Strategy Configuration",
+      "status": "public",
+      "required_objects": [
+        "matrix_property_archive",
+        "workspace_budget_table",
+        "result_validation_report"
+      ],
+      "outputs": [
+        "linear_algebra_result_object_package/result_object_pack",
+        "decomposition_workspace_cache_package/workspace_cache_pack",
+        "sparse_tensor_regression_example_package/dense_linalg_sample_pack"
+      ],
+      "entrypoints": [
+        "workspace_budget_table",
+        "result_validation_report",
+        "dense_linalg_acceptance_report",
+        "dense_linalg_workspace_entry"
+      ],
+      "commitment": "public_mainline",
+      "reference_profile": "eigen_blas_lapack_capability_threshold"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "public_entrypoint_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "public_entrypoint_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "dense_linalg_formal_objects",
+        "dense_linalg_workflow_contracts",
+        "dense_linalg_foundation_readiness",
+        "desktop_shell.workspace/dense_linalg_workspace_entry"
+      ]
+    },
+    {
+      "gate_id": "formal_object_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "formal_object_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "linear_algebra_result_object_package/matrix_property_archive",
+        "linear_algebra_result_object_package/layout_descriptor",
+        "decomposition_workspace_cache_package/workspace_budget_table",
+        "linear_algebra_result_object_package/result_validation_report"
+      ]
+    },
+    {
+      "gate_id": "workflow_contract_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "required_workflow_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ]
+    },
+    {
+      "gate_id": "public_template_and_task_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "public_template_example_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "teaching_samples/dense_linalg_foundation_sample",
+        "research_samples/decomposition_system_reproduction",
+        "public_samples/loading_and_strategy_sample",
+        "rsrc/hala-linalg/assets/dense_linalg_task_sheet.jsonl"
+      ]
+    },
+    {
+      "gate_id": "public_task_sheet_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "public_task_sheet_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-linalg/assets/dense_linalg_task_sheet.jsonl"
+      ]
+    },
+    {
+      "gate_id": "public_acceptance_case_pass",
+      "dimension": "numerical_stability",
+      "metric_id": "public_acceptance_case_pass_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "sparse_tensor_regression_example_package/acceptance_report"
+      ]
+    },
+    {
+      "gate_id": "validation_metric_ceiling",
+      "dimension": "numerical_stability",
+      "metric_id": "max_public_validation_ratio",
+      "comparator": "<=",
+      "threshold": 1.0,
+      "unit": "threshold_ratio",
+      "evidence_assets": [
+        "linear_algebra_result_object_package/result_validation_report"
+      ]
+    },
+    {
+      "gate_id": "workspace_budget_peak_bound",
+      "dimension": "performance_ceiling",
+      "metric_id": "max_public_peak_workspace_bytes",
+      "comparator": "<=",
+      "threshold": 262144.0,
+      "unit": "bytes",
+      "evidence_assets": [
+        "decomposition_workspace_cache_package/workspace_cache_pack",
+        "performance_profiles/hardware_promotion_evaluation"
+      ]
+    },
+    {
+      "gate_id": "workspace_budget_recommended_bound",
+      "dimension": "performance_ceiling",
+      "metric_id": "max_public_recommended_workspace_bytes",
+      "comparator": "<=",
+      "threshold": 131072.0,
+      "unit": "bytes",
+      "evidence_assets": [
+        "decomposition_workspace_cache_package/workspace_cache_pack",
+        "performance_profiles/hardware_promotion_evaluation",
+        "foundation_readiness/dense_linalg_foundation_readiness"
+      ]
+    }
+  ],
+  "template_assets": [
+    {
+      "template_id": "dense_linalg_teaching_sample",
+      "scenario": "Dense linalg teaching sample",
+      "workflow_id": "matrix_tensor_object_modeling",
+      "asset_path": "teaching_samples/dense_linalg_foundation_sample",
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_linear_algebra_workflow_reference",
+      "public_example": true
+    },
+    {
+      "template_id": "dense_linalg_decomposition_research_reproduction",
+      "scenario": "QR Cholesky LDL SVD Eigh research reproduction",
+      "workflow_id": "decomposition_and_solver_strategy_configuration",
+      "asset_path": "research_samples/decomposition_system_reproduction",
+      "commitment": "public_mainline",
+      "reference_profile": "eigen_blas_lapack_capability_threshold",
+      "public_example": true
+    },
+    {
+      "template_id": "dense_linalg_loading_strategy_sample",
+      "scenario": "Dense and sparse loading strategy sample",
+      "workflow_id": "dense_sparse_preparation_loading",
+      "asset_path": "public_samples/loading_and_strategy_sample",
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_linear_algebra_workflow_reference",
+      "public_example": true
+    },
+    {
+      "template_id": "dense_linalg_hardware_promotion_evaluation",
+      "scenario": "AVX2 AVX512 CUDA promotion evaluation",
+      "workflow_id": "decomposition_and_solver_strategy_configuration",
+      "asset_path": "performance_profiles/hardware_promotion_evaluation",
+      "commitment": "internal_validation",
+      "reference_profile": "eigen_blas_lapack_capability_threshold",
+      "public_example": false
+    }
+  ],
+  "stage_deliverables": [
+    {
+      "deliverable_id": "foundation_freeze_manifest",
+      "deliverable_kind": "documentation",
+      "asset_path": "rsrc/hala-linalg/assets/dense_linalg_foundation_freeze.json",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "summary": "Freeze formal objects, workflow contracts, acceptance gates, template assets, and bridge boundaries.",
+      "workflow_bindings": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "evidence_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ]
+    },
+    {
+      "deliverable_id": "task_sheet_bundle",
+      "deliverable_kind": "public_example",
+      "asset_path": "rsrc/hala-linalg/assets/dense_linalg_task_sheet.jsonl",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "summary": "Freeze teaching, loading, and research task sheets for the two target user roles.",
+      "workflow_bindings": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "evidence_objects": [
+        "matrix_property_archive",
+        "workspace_budget_table",
+        "result_validation_report"
+      ]
+    },
+    {
+      "deliverable_id": "result_object_package",
+      "deliverable_kind": "result_package",
+      "asset_path": "linear_algebra_result_object_package/result_object_pack",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "summary": "Freeze the formal result package that carries the four dense-linalg foundation objects.",
+      "workflow_bindings": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "evidence_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ]
+    },
+    {
+      "deliverable_id": "workflow_bundle_package",
+      "deliverable_kind": "workflow_bundle",
+      "asset_path": "linear_algebra_result_object_package/workflow_bundle",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "summary": "Freeze the formal workflow bundle routes that connect frozen dense-linalg objects to modeling, loading, and strategy execution.",
+      "workflow_bindings": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "evidence_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ]
+    },
+    {
+      "deliverable_id": "workspace_cache_package",
+      "deliverable_kind": "cache_package",
+      "asset_path": "decomposition_workspace_cache_package/workspace_cache_pack",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "summary": "Freeze the decomposition workspace cache package aligned to the shared allocator and object pool.",
+      "workflow_bindings": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "evidence_objects": [
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ]
+    },
+    {
+      "deliverable_id": "acceptance_report_bundle",
+      "deliverable_kind": "acceptance",
+      "asset_path": "sparse_tensor_regression_example_package/acceptance_report",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "summary": "Freeze acceptance evidence spanning functionality, numerical stability, and performance ceilings.",
+      "workflow_bindings": [
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "evidence_objects": [
+        "workspace_budget_table",
+        "result_validation_report"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_readiness_bundle",
+      "deliverable_kind": "stage_readiness",
+      "asset_path": "foundation_readiness/dense_linalg_foundation_readiness",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "summary": "Freeze the promotion-readiness checklist that measures public entrypoints, bridge exit plans, and workspace budget ceilings before first usable capability promotion.",
+      "workflow_bindings": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "evidence_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ]
+    },
+    {
+      "deliverable_id": "workspace_entry_bundle",
+      "deliverable_kind": "integration",
+      "asset_path": "desktop_shell.workspace/dense_linalg_workspace_entry",
+      "commitment": "public_mainline",
+      "stage": "foundation_freeze",
+      "summary": "Freeze the whole-machine workspace entry that carries regression samples into desktop, scheduler, and project integration routes.",
+      "workflow_bindings": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "evidence_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ]
+    }
+  ],
+  "workspace_entry_id": "workspace_entry.dense_linalg_core",
+  "workspace_entry_asset": "rsrc/hala-linalg/workspace-entry/dense_linalg_workspace_entry.json",
+  "workspace_entry_routes": [
+    {
+      "route_id": "dense_linalg.desktop_workspace_entry",
+      "target": "unified_desktop_shell_workspace",
+      "entry_target": "hala.workspace.dense_linalg",
+      "package_id": "linear_algebra_result_object_package/result_object_pack",
+      "required_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ],
+      "diagnostic_tags": [
+        "workspace_entry_ready",
+        "formal_objects_frozen",
+        "public_mainline"
+      ]
+    },
+    {
+      "route_id": "dense_linalg.task_scheduler_entry",
+      "target": "unified_task_scheduler",
+      "entry_target": "hala.scheduler.dense_linalg",
+      "package_id": "decomposition_workspace_cache_package/workspace_cache_pack",
+      "required_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ],
+      "diagnostic_tags": [
+        "scheduler_entry_ready",
+        "formal_objects_frozen",
+        "public_mainline"
+      ]
+    },
+    {
+      "route_id": "dense_linalg.project_space_entry",
+      "target": "unified_project_engineering_space",
+      "entry_target": "hala.project.dense_linalg",
+      "package_id": "sparse_tensor_regression_example_package/dense_linalg_sample_pack",
+      "required_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ],
+      "diagnostic_tags": [
+        "project_entry_ready",
+        "public_sample_ready",
+        "public_mainline"
+      ]
+    }
+  ],
+  "shared_foundation_alignment": {
+    "runtime_error_model": "hala.core.foundation.DiagnosticRecord",
+    "allocator_and_object_pool": "dense_linalg_workspace reusable buffer group",
+    "array_tensor_sparse_container": "dense descriptors plus sparse materialization diagnostics",
+    "numeric_special_core": "numpy-backed reference metrics without private exception semantics"
+  },
+  "shared_writeback_items": [
+    {
+      "item_id": "writeback.matrix_property_archive_contract",
+      "item_kind": "formal_object_contract",
+      "destination_asset": "02_shared_foundation/frozen_dense_matrix_contracts",
+      "shared_foundation_area": "array.tensor_sparse_container",
+      "source_assets": [
+        "linear_algebra_result_object_package/matrix_property_archive",
+        "rsrc/hala-linalg/assets/dense_linalg_foundation_freeze.json"
+      ],
+      "reused_by_workflows": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "freeze_requirement": "Any matrix property or tag reused across dense, sparse-materialized, and tensor modeling routes must be written back to 02 before capability expansion."
+    },
+    {
+      "item_id": "writeback.layout_descriptor_and_sparse_materialization_diagnostics",
+      "item_kind": "diagnostic_contract",
+      "destination_asset": "02_shared_foundation/layout_and_loading_diagnostics",
+      "shared_foundation_area": "runtime.error_model",
+      "source_assets": [
+        "linear_algebra_result_object_package/layout_descriptor",
+        "public_samples/loading_and_strategy_sample"
+      ],
+      "reused_by_workflows": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading"
+      ],
+      "freeze_requirement": "Sparse-to-dense loading diagnostics and layout descriptors must stay on the unified error model and cannot fork private dense-only tags."
+    },
+    {
+      "item_id": "writeback.workspace_allocator_budget_templates",
+      "item_kind": "workspace_template",
+      "destination_asset": "02_shared_foundation/workspace_allocator_budget_templates",
+      "shared_foundation_area": "memory.object_pool",
+      "source_assets": [
+        "decomposition_workspace_cache_package/workspace_budget_table",
+        "decomposition_workspace_cache_package/workspace_cache_pack"
+      ],
+      "reused_by_workflows": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "freeze_requirement": "Reusable workspace groups and budget vocabulary must be shared with the allocator/object-pool baseline instead of staying private to dense linalg."
+    },
+    {
+      "item_id": "writeback.validation_threshold_templates",
+      "item_kind": "acceptance_template",
+      "destination_asset": "02_shared_foundation/result_validation_threshold_templates",
+      "shared_foundation_area": "runtime.error_model",
+      "source_assets": [
+        "linear_algebra_result_object_package/result_validation_report",
+        "sparse_tensor_regression_example_package/acceptance_report"
+      ],
+      "reused_by_workflows": [
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "freeze_requirement": "Validation thresholds and diagnostic payloads that survive long-term regression must be promoted to the shared foundation template set."
+    }
+  ],
+  "acceptance_thresholds": {
+    "functionality_completeness": {
+      "required_public_entrypoints": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report",
+        "dense_linalg_formal_objects",
+        "dense_linalg_workflow_contracts",
+        "dense_linalg_acceptance_gates",
+        "dense_linalg_template_assets",
+        "dense_linalg_stage_deliverables",
+        "dense_linalg_capability_contracts",
+        "dense_linalg_shared_writeback_items",
+        "dense_linalg_task_sheet",
+        "dense_linalg_result_object_pack",
+        "dense_linalg_workflow_bundle",
+        "dense_linalg_modeling_workflow_bundle",
+        "dense_linalg_loading_workflow_bundle",
+        "dense_linalg_strategy_workflow_bundle",
+        "dense_linalg_workspace_cache_pack",
+        "dense_linalg_regression_sample_packs",
+        "dense_linalg_acceptance_report",
+        "dense_linalg_foundation_readiness",
+        "dense_linalg_foundation_packet",
+        "dense_linalg_workspace_entry"
+      ],
+      "required_frozen_objects": [
+        "matrix_property_archive",
+        "layout_descriptor",
+        "workspace_budget_table",
+        "result_validation_report"
+      ],
+      "required_workflow_contracts": [
+        "matrix_tensor_object_modeling",
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "required_public_template_assets": 3,
+      "required_public_task_entries": 3
+    },
+    "numerical_stability": {
+      "global_relative_tolerance": 1e-08,
+      "global_absolute_tolerance": 1e-10,
+      "operation_thresholds": {
+        "lu": {
+          "reconstruction_error": 1e-08,
+          "lower_unit_diagonal_error": 1e-10,
+          "upper_triangle_error": 1e-10
+        },
+        "qr": {
+          "reconstruction_error": 1e-08,
+          "orthogonality_error": 1e-08
+        },
+        "cholesky": {
+          "reconstruction_error": 1e-08,
+          "triangular_error": 1e-10
+        },
+        "ldl": {
+          "reconstruction_error": 1e-08,
+          "lower_unit_diagonal_error": 1e-10,
+          "triangular_error": 1e-10
+        },
+        "svd": {
+          "reconstruction_error": 1e-08,
+          "left_orthogonality_error": 1e-08,
+          "right_orthogonality_error": 1e-08
+        },
+        "eig": {
+          "eigen_residual": 1e-08
+        },
+        "eigh": {
+          "eigen_residual": 1e-08,
+          "vector_orthogonality_error": 1e-08
+        },
+        "solve": {
+          "residual_norm": 1e-08
+        },
+        "lstsq": {
+          "residual_norm": 1e-08
+        }
+      }
+    },
+    "performance_ceiling": {
+      "workspace_budget_table_required": true,
+      "native_budget_symbol_required_when_library_loaded": true,
+      "hardware_evaluation_lanes": [
+        "avx2_small_matrix_lane",
+        "avx512_dense_factor_lane",
+        "cuda_tensor_contraction_lane"
+      ],
+      "max_public_peak_workspace_bytes": 262144,
+      "max_public_recommended_workspace_bytes": 131072
+    }
+  },
+  "acceptance_cases": [
+    {
+      "case_id": "dense_teaching_lu_3x3",
+      "stage": "foundation_freeze",
+      "scenario": "dense teaching sample for LU factorization",
+      "operation": "lu",
+      "matrix": [
+        [2.0, 1.0, 1.0],
+        [4.0, -6.0, 0.0],
+        [-2.0, 7.0, 2.0]
+      ],
+      "rhs": null,
+      "expected_tags": [
+        "square"
+      ],
+      "thresholds": {
+        "reconstruction_error": 1e-08
+      },
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "public": true,
+      "reference_profile": "matlab_linear_algebra_workflow_reference"
+    },
+    {
+      "case_id": "dense_research_qr_hilbert_4",
+      "stage": "foundation_freeze",
+      "scenario": "Hilbert QR stability regression for research reproduction",
+      "operation": "qr",
+      "matrix": [
+        [1.0, 0.5, 0.3333333333333333, 0.25],
+        [0.5, 0.3333333333333333, 0.25, 0.2],
+        [0.3333333333333333, 0.25, 0.2, 0.1666666666666667],
+        [0.25, 0.2, 0.1666666666666667, 0.1428571428571429]
+      ],
+      "rhs": null,
+      "expected_tags": [
+        "square",
+        "symmetric"
+      ],
+      "thresholds": {
+        "reconstruction_error": 1e-08,
+        "orthogonality_error": 1e-08
+      },
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "public": true,
+      "reference_profile": "eigen_blas_lapack_capability_threshold"
+    },
+    {
+      "case_id": "dense_research_cholesky_spd_4",
+      "stage": "foundation_freeze",
+      "scenario": "SPD factorization baseline for Cholesky workflow",
+      "operation": "cholesky",
+      "matrix": [
+        [4.0, 1.0, 0.0, 0.0],
+        [1.0, 4.0, 1.0, 0.0],
+        [0.0, 1.0, 4.0, 1.0],
+        [0.0, 0.0, 1.0, 3.0]
+      ],
+      "rhs": null,
+      "expected_tags": [
+        "square",
+        "symmetric",
+        "positive_definite"
+      ],
+      "thresholds": {
+        "reconstruction_error": 1e-08
+      },
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "public": true,
+      "reference_profile": "eigen_blas_lapack_capability_threshold"
+    },
+    {
+      "case_id": "dense_research_ldl_indefinite_3",
+      "stage": "foundation_freeze",
+      "scenario": "symmetric-indefinite LDL regression sample for the promoted dense decomposition surface",
+      "operation": "ldl",
+      "matrix": [
+        [2.0, 1.0, 0.0],
+        [1.0, 0.0, 1.0],
+        [0.0, 1.0, 2.0]
+      ],
+      "rhs": null,
+      "expected_tags": [
+        "square",
+        "symmetric"
+      ],
+      "thresholds": {
+        "reconstruction_error": 1e-08,
+        "lower_unit_diagonal_error": 1e-10,
+        "triangular_error": 1e-10
+      },
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "public": true,
+      "reference_profile": "eigen_blas_lapack_capability_threshold"
+    },
+    {
+      "case_id": "dense_research_svd_rank_drop_4x3",
+      "stage": "foundation_freeze",
+      "scenario": "rank-deficient SVD regression sample",
+      "operation": "svd",
+      "matrix": [
+        [1.0, 2.0, 3.0],
+        [2.0, 4.0, 6.0],
+        [1.0, 1.0, 1.0],
+        [0.0, 1.0, 2.0]
+      ],
+      "rhs": null,
+      "expected_tags": [
+        "tall",
+        "singular_or_rank_deficient"
+      ],
+      "thresholds": {
+        "reconstruction_error": 1e-08
+      },
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "public": true,
+      "reference_profile": "eigen_blas_lapack_capability_threshold"
+    },
+    {
+      "case_id": "dense_research_eigh_symmetric_3",
+      "stage": "foundation_freeze",
+      "scenario": "symmetric-real eigh regression sample for the promoted dense decomposition surface",
+      "operation": "eigh",
+      "matrix": [
+        [4.0, 1.0, 0.5],
+        [1.0, 3.0, 0.25],
+        [0.5, 0.25, 2.0]
+      ],
+      "rhs": null,
+      "expected_tags": [
+        "square",
+        "symmetric",
+        "positive_definite"
+      ],
+      "thresholds": {
+        "eigen_residual": 1e-08,
+        "vector_orthogonality_error": 1e-08
+      },
+      "workflow_lanes": [
+        "matrix_tensor_object_modeling",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "public": true,
+      "reference_profile": "eigen_blas_lapack_capability_threshold"
+    },
+    {
+      "case_id": "dense_loading_solve_rhs_bundle",
+      "stage": "foundation_freeze",
+      "scenario": "dense solve sample shared with loading and strategy workflows",
+      "operation": "solve",
+      "matrix": [
+        [3.0, 1.0],
+        [1.0, 2.0]
+      ],
+      "rhs": [
+        9.0,
+        8.0
+      ],
+      "expected_tags": [
+        "square"
+      ],
+      "thresholds": {
+        "residual_norm": 1e-08
+      },
+      "workflow_lanes": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "public": true,
+      "reference_profile": "matlab_linear_algebra_workflow_reference"
+    },
+    {
+      "case_id": "dense_loading_lstsq_tall_bundle",
+      "stage": "foundation_freeze",
+      "scenario": "sparse-materialized least-squares sample shared with loading and strategy workflows",
+      "operation": "lstsq",
+      "matrix": [
+        [1.0, 0.0],
+        [1.0, 1.0],
+        [1.0, 2.0],
+        [1.0, 3.0]
+      ],
+      "rhs": [
+        1.0,
+        3.0,
+        5.0,
+        7.0
+      ],
+      "matrix_input_kind": "sparse_csr_materialized",
+      "expected_tags": [
+        "tall"
+      ],
+      "thresholds": {
+        "residual_norm": 1e-08
+      },
+      "workflow_lanes": [
+        "dense_sparse_preparation_loading",
+        "decomposition_and_solver_strategy_configuration"
+      ],
+      "public": true,
+      "reference_profile": "matlab_linear_algebra_workflow_reference"
+    }
+  ],
+  "asset_paths": [
+    "rsrc/hala-linalg/assets/dense_linalg_foundation_freeze.json",
+    "rsrc/hala-linalg/assets/dense_linalg_task_sheet.jsonl",
+    "rsrc/hala-linalg/assets/dense_linalg_acceptance_report.json",
+    "rsrc/hala-linalg/assets/dense_linalg_foundation_readiness.json",
+    "rsrc/hala-linalg/workspace-entry/dense_linalg_workspace_entry.json"
+  ],
+  "integration_targets": [
+    "unified_desktop_shell_workspace",
+    "unified_task_scheduler",
+    "unified_project_engineering_space"
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_small_matrix_lane",
+    "avx512_dense_factor_lane",
+    "cuda_tensor_contraction_lane"
+  ],
+  "external_bridges": [
+    {
+      "bridge_id": "matlab_linear_algebra_workflow_reference",
+      "reference_project": "MATLAB Linear Algebra",
+      "scope": [
+        "workflow organization",
+        "acceptance threshold comparison",
+        "migration explanation"
+      ],
+      "active_stage": "foundation_freeze",
+      "replacement_stage": "first_usable_capability",
+      "replacement_plan": "retain MATLAB only as workflow-organization and migration reference while teaching, loading, and strategy workflows move to self-owned result packs, workspace cache packs, and workspace entry routes",
+      "exit_condition": "teaching sample, loading sample, and QR Cholesky LDL SVD Eigh research reproduction all run end-to-end with self-owned result packs and workspace entry",
+      "commitment": "public_mainline"
+    },
+    {
+      "bridge_id": "eigen_template_reference",
+      "reference_project": "Eigen",
+      "scope": [
+        "capability bar",
+        "template reference",
+        "result interpretation threshold"
+      ],
+      "active_stage": "foundation_freeze",
+      "replacement_stage": "cross_module_collaboration",
+      "replacement_plan": "internalize kernel templates, decomposition object semantics, and validation interpretation until Eigen notes are no longer required outside capability benchmarking",
+      "exit_condition": "dense-linalg kernel templates, object semantics, and validation reports no longer depend on transient Eigen comparison notes",
+      "commitment": "internal_validation"
+    },
+    {
+      "bridge_id": "blas_lapack_result_interpretation_reference",
+      "reference_project": "BLAS LAPACK",
+      "scope": [
+        "capability bar",
+        "result interpretation threshold",
+        "workspace budgeting comparison"
+      ],
+      "active_stage": "foundation_freeze",
+      "replacement_stage": "performance_closure",
+      "replacement_plan": "convert BLAS and LAPACK comparisons into self-owned workspace budget baselines and result-interpretation thresholds before closing the performance lane",
+      "exit_condition": "workspace budgets, validation metrics, and hardware promotion decisions are frozen with self-owned baselines and no temporary bridge clauses remain",
+      "commitment": "internal_validation"
+    },
+    {
+      "bridge_id": "numpy_runtime_fallback_bridge",
+      "reference_project": "NumPy Linear Algebra",
+      "scope": [
+        "temporary dense runtime fallback",
+        "direct reference validation",
+        "disabled native path continuity"
+      ],
+      "active_stage": "foundation_freeze",
+      "replacement_stage": "cross_module_collaboration",
+      "replacement_plan": "restrict NumPy to parity validation and non-promoted fallback lanes while self-owned dense kernels take over the public mainline entrypoints and whole-machine workspace route",
+      "exit_condition": "public dense-linalg mainline entrypoints resolve through self-owned kernels or frozen internal reference wrappers and NumPy no longer owns the default control flow of the promoted runtime path",
+      "commitment": "internal_validation"
+    }
+  ],
+  "external_bridge_policy": {
+    "matlab_linear_algebra": "workflow_reference_only",
+    "eigen": "capability_bar_and_template_reference_only",
+    "numpy": "temporary_runtime_fallback_and_validation_only",
+    "blas": "capability_bar_and_result_interpretation_reference_only",
+    "lapack": "capability_bar_and_result_interpretation_reference_only"
+  }
+}

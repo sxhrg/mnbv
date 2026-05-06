@@ -1,0 +1,73 @@
+{
+  "package_id": "package.enterprise.units_foundation",
+  "entry_id": "workspace_entry.numeric.units_foundation",
+  "channel": "enterprise_offline",
+  "version_line": "2026.03",
+  "help_bundle_id": "help_template.units_foundation",
+  "public_sample_ids": [
+    "float_model_units_teaching_sample",
+    "error_propagation_units_repro_sample"
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "units_installer_image",
+      "kind": "installation_image",
+      "logical_asset": "delivery.offline_distribution/installation_image/units_foundation",
+      "source_path": "ops/scripts/run_phase1_installed_package_smoke.ps1",
+      "version_tag": "freeze.1",
+      "checksum": "sha256:phase1-installed-package-smoke",
+      "size_bytes": 1024,
+      "required": true
+    },
+    {
+      "artifact_id": "units_component_manifest",
+      "kind": "component_manifest",
+      "logical_asset": "delivery.offline_distribution/component_manifest/units_foundation",
+      "source_path": "rsrc/hala-numeric/distribution/units_offline_distribution_manifest.json",
+      "version_tag": "freeze.1",
+      "checksum": "sha256:units-offline-distribution-manifest",
+      "size_bytes": 799,
+      "required": true
+    },
+    {
+      "artifact_id": "lane06_windows_loader_probe",
+      "kind": "driver_check_result",
+      "logical_asset": "diagnostic_center/driver_check_result/lane06_windows_loader_probe",
+      "source_path": "ops/scripts/run_phase1_windows_loader_probe.ps1",
+      "version_tag": "freeze.1",
+      "checksum": "sha256:phase1-windows-loader-probe",
+      "size_bytes": 2048,
+      "required": true
+    },
+    {
+      "artifact_id": "incremental_patch.core",
+      "kind": "incremental_patch",
+      "logical_asset": "delivery/incremental_patch.msp",
+      "source_path": "docs/phase1/windows_loader_packaging_evidence.md",
+      "version_tag": "freeze.1",
+      "checksum": "sha256:test",
+      "size_bytes": 1024,
+      "required": true
+    },
+    {
+      "artifact_id": "rollback_image.core",
+      "kind": "rollback_image",
+      "logical_asset": "delivery/rollback_image.zip",
+      "source_path": "docs/phase1/windows_loader_packaging_evidence.md",
+      "version_tag": "freeze.1",
+      "checksum": "sha256:test",
+      "size_bytes": 1024,
+      "required": true
+    },
+    {
+      "artifact_id": "units_offline_package_index",
+      "kind": "offline_package_index",
+      "logical_asset": "delivery.offline_distribution/offline_package_index/units_foundation",
+      "source_path": "rsrc/hala-numeric/distribution/units_offline_package_index.json",
+      "version_tag": "freeze.1",
+      "checksum": "sha256:units-offline-package-index",
+      "size_bytes": 3072,
+      "required": true
+    }
+  ]
+}

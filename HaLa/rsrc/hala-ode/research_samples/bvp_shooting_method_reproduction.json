@@ -1,0 +1,338 @@
+{
+  "asset_path": "research_samples/bvp_shooting_method_reproduction",
+  "diagnostics": [
+    {
+      "code": "HALA_ODE_SAMPLE_READY",
+      "context": {
+        "sample_id": "bvp_shooting_method_reproduction"
+      },
+      "message": "bvp shooting-method reproduction assets are ready for frozen-stage validation",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_REFERENCE_SCOPE",
+      "context": {
+        "reference_profile": "sundials_result_interpretation_threshold"
+      },
+      "message": "research reproduction uses sundials only as an interpretation threshold reference",
+      "severity": "info"
+    }
+  ],
+  "expected_diagnostic_tags": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "ode.system_definition_object",
+    "ode.initial_value_specification",
+    "ode.step_trace_record",
+    "ode.result_archive"
+  ],
+  "initial_values": {
+    "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+    "consistent": true,
+    "project_entry": "hala.project.ode_ivp",
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "source_tag": "research_reproduction",
+    "state_labels": [
+      "y",
+      "dy_dt"
+    ],
+    "system_id": "research.bvp.shooting_harmonic",
+    "t0": 0.0,
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp",
+    "y0": [
+      0.0,
+      1.0
+    ]
+  },
+  "pack_id": "ode_shooting_method_research_pack",
+  "project_entry": "hala.project.ode_ivp",
+  "public": true,
+  "reference_profile": "sundials_result_interpretation_threshold",
+  "required_gate_ids": [
+    "functional_object_coverage",
+    "workflow_coverage",
+    "teaching_and_reproduction_error"
+  ],
+  "result_archive": {
+    "asset_path": "dynamics_result_object_pack/result_archive",
+    "diagnostics": [
+      {
+        "code": "HALA_ODE_SAMPLE_READY",
+        "context": {
+          "sample_id": "bvp_shooting_method_reproduction"
+        },
+        "message": "bvp shooting-method reproduction assets are ready for frozen-stage validation",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ODE_REFERENCE_SCOPE",
+        "context": {
+          "reference_profile": "sundials_result_interpretation_threshold"
+        },
+        "message": "research reproduction uses sundials only as an interpretation threshold reference",
+        "severity": "info"
+      }
+    ],
+    "initial_values": {
+      "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+      "consistent": true,
+      "project_entry": "hala.project.ode_ivp",
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "source_tag": "research_reproduction",
+      "state_labels": [
+        "y",
+        "dy_dt"
+      ],
+      "system_id": "research.bvp.shooting_harmonic",
+      "t0": 0.0,
+      "version_tag": "hala.ode.foundation.v1",
+      "workspace_entry": "hala.workspace.ode_ivp",
+      "y0": [
+        0.0,
+        1.0
+      ]
+    },
+    "message": "shooting-method reproduction keeps the ivp trace and result packaging in the self-hosted hala object path",
+    "project_entry": "hala.project.ode_ivp",
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "status": "success",
+    "step_trace": {
+      "accepted_steps": 4,
+      "asset_path": "time_advance_event_cache_pack/step_trace_record",
+      "error_control_profile": {
+        "adaptive": true,
+        "atol": 1e-09,
+        "dense_output": true,
+        "error_norm_kind": "weighted_rms",
+        "initial_step": 0.05,
+        "max_step": 0.5,
+        "max_steps": 256,
+        "method_family": "implicit_runge_kutta",
+        "min_step": 0.0,
+        "rtol": 1e-07,
+        "solver_name": "radau",
+        "step_controller": "newton_embedded",
+        "tolerance_mode": "scalar"
+      },
+      "event_hits": 0,
+      "project_entry": "hala.project.ode_ivp",
+      "rejected_steps": 1,
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "solver_name": "radau",
+      "state_preview": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.3826834324,
+          0.9238795325
+        ],
+        [
+          0.7071067812,
+          0.7071067812
+        ],
+        [
+          0.9238795325,
+          0.3826834324
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "system_id": "research.bvp.shooting_harmonic",
+      "time_grid": [
+        0.0,
+        0.3926990817,
+        0.7853981634,
+        1.1780972451,
+        1.5707963268
+      ],
+      "version_tag": "hala.ode.foundation.v1",
+      "workspace_entry": "hala.workspace.ode_ivp"
+    },
+    "system_definition": {
+      "asset_path": "dynamics_result_object_pack/system_definition_object",
+      "event_rule_contracts": [
+        {
+          "direction": "any",
+          "enabled": true,
+          "rule_name": "target_mismatch_checkpoint",
+          "source_tag": "research_reproduction",
+          "terminal": false
+        }
+      ],
+      "event_rule_names": [
+        "target_mismatch_checkpoint"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "n_vars": 2,
+      "parameter_bindings": [
+        {
+          "parameter_name": "initial_slope",
+          "parameter_value": 1.0,
+          "role": "model_parameter",
+          "source_tag": "research_reproduction"
+        },
+        {
+          "parameter_name": "angular_frequency",
+          "parameter_value": 1.0,
+          "role": "model_parameter",
+          "source_tag": "research_reproduction"
+        },
+        {
+          "parameter_name": "target_boundary",
+          "parameter_value": 1.0,
+          "role": "model_parameter",
+          "source_tag": "research_reproduction"
+        }
+      ],
+      "parameter_names": [
+        "initial_slope",
+        "angular_frequency",
+        "target_boundary"
+      ],
+      "project_entry": "hala.project.ode_ivp",
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "system_id": "research.bvp.shooting_harmonic",
+      "system_type": "shooting_ivp_proxy",
+      "version_tag": "hala.ode.foundation.v1",
+      "workspace_entry": "hala.workspace.ode_ivp"
+    },
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "sample_id": "bvp_shooting_method_reproduction",
+  "scenario": "BVP and shooting method research reproduction",
+  "scheduler_entry": "hala.scheduler.ode_ivp",
+  "schema_version": 1,
+  "step_trace": {
+    "accepted_steps": 4,
+    "asset_path": "time_advance_event_cache_pack/step_trace_record",
+    "error_control_profile": {
+      "adaptive": true,
+      "atol": 1e-09,
+      "dense_output": true,
+      "error_norm_kind": "weighted_rms",
+      "initial_step": 0.05,
+      "max_step": 0.5,
+      "max_steps": 256,
+      "method_family": "implicit_runge_kutta",
+      "min_step": 0.0,
+      "rtol": 1e-07,
+      "solver_name": "radau",
+      "step_controller": "newton_embedded",
+      "tolerance_mode": "scalar"
+    },
+    "event_hits": 0,
+    "project_entry": "hala.project.ode_ivp",
+    "rejected_steps": 1,
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "solver_name": "radau",
+    "state_preview": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.3826834324,
+        0.9238795325
+      ],
+      [
+        0.7071067812,
+        0.7071067812
+      ],
+      [
+        0.9238795325,
+        0.3826834324
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "system_id": "research.bvp.shooting_harmonic",
+    "time_grid": [
+      0.0,
+      0.3926990817,
+      0.7853981634,
+      1.1780972451,
+      1.5707963268
+    ],
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp"
+  },
+  "system_definition": {
+    "asset_path": "dynamics_result_object_pack/system_definition_object",
+    "event_rule_contracts": [
+      {
+        "direction": "any",
+        "enabled": true,
+        "rule_name": "target_mismatch_checkpoint",
+        "source_tag": "research_reproduction",
+        "terminal": false
+      }
+    ],
+    "event_rule_names": [
+      "target_mismatch_checkpoint"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "n_vars": 2,
+    "parameter_bindings": [
+      {
+        "parameter_name": "initial_slope",
+        "parameter_value": 1.0,
+        "role": "model_parameter",
+        "source_tag": "research_reproduction"
+      },
+      {
+        "parameter_name": "angular_frequency",
+        "parameter_value": 1.0,
+        "role": "model_parameter",
+        "source_tag": "research_reproduction"
+      },
+      {
+        "parameter_name": "target_boundary",
+        "parameter_value": 1.0,
+        "role": "model_parameter",
+        "source_tag": "research_reproduction"
+      }
+    ],
+    "parameter_names": [
+      "initial_slope",
+      "angular_frequency",
+      "target_boundary"
+    ],
+    "project_entry": "hala.project.ode_ivp",
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "system_id": "research.bvp.shooting_harmonic",
+    "system_type": "shooting_ivp_proxy",
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp"
+  },
+  "version_tag": "hala.ode.foundation.v1",
+  "workflow_id": "shooting_method_reproduction",
+  "workspace_entry": "hala.workspace.ode_ivp"
+}

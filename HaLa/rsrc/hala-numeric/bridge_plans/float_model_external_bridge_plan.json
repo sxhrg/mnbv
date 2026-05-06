@@ -1,0 +1,22 @@
+{
+  "bridge_catalog": "float_model_external_bridge_plan",
+  "stage": "foundation_freeze",
+  "bridges": [
+    {
+      "bridge_id": "wide_precision_proxy_bridge",
+      "bridge_name": "Wide-precision proxy declaration bridge",
+      "scope": "float80 and float128 declarations currently use Python-surface proxy envelopes during foundation freeze",
+      "replacement_plan": "replace proxy declarations with native wide-precision objects backed by the multiprecision CPU extension lane",
+      "exit_condition": "precision family, rounding snapshot, exception record, and reference archive all round-trip through native wide-precision workflows and pass long-term regression",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "bridge_id": "python_surface_backend_bridge",
+      "bridge_name": "Python surface backend bridge",
+      "scope": "workspace and scheduler entry points may temporarily rely on the Python surface when the shared native bridge is unavailable",
+      "replacement_plan": "promote the unified native runtime route as the default whole-machine entry once desktop shell, scheduler, and project space all resolve the same float-model packet",
+      "exit_condition": "whole-machine routes load the float-model foundation packet without Python fallback and retain the shared runtime diagnostic tags",
+      "target_stage": "cross_module_coordination"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "packet_id": "P1-STATS-ACCEPTANCE-SUITE-001",
+  "semantic_version": "1.0.0",
+  "workflow_stage": "foundation_freeze",
+  "functionality_score": 1.0,
+  "numerical_stability_drift": 9.531246139657343e-09,
+  "performance_observations_per_second": 2000.0,
+  "functionality_pass": true,
+  "numerical_stability_pass": true,
+  "performance_pass": true,
+  "sample_ids": [
+    "descriptive_teaching_case_v1",
+    "distribution_family_replication_case_v1"
+  ],
+  "diagnostics": [],
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "acceptance_reports/stats_foundation_freeze_regression"
+}

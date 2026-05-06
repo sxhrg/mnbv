@@ -1,0 +1,22 @@
+{
+  "asset_path": "optimization_result_object_pack/basis_record",
+  "basic_columns": [
+    1,
+    0
+  ],
+  "constraint_status": [
+    "at_upper",
+    "at_upper",
+    "free"
+  ],
+  "raw_basic_columns": [
+    1,
+    0,
+    4
+  ],
+  "valid": true,
+  "variable_status": [
+    "basic",
+    "basic"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "snapshot_id": "scan_snapshot.series_foundation",
+  "partial_sums": [
+    1.0,
+    0.6666666666666667,
+    0.8666666666666667,
+    0.7238095238095239,
+    0.8349206349206351,
+    0.7440115440115441,
+    0.8209346209346211,
+    0.7542679542679545,
+    0.8130914836797192,
+    0.7604599047323508,
+    0.8080789523513985,
+    0.7646006914818333
+  ],
+  "accelerated_value": 0.7853396181300341,
+  "ratio_test": 1,
+  "root_test": 1,
+  "route": "hala://diagnostic/numeric/series/parameter-scan-snapshot"
+}

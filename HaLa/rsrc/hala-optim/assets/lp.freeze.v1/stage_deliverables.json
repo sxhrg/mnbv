@@ -1,0 +1,101 @@
+[
+  {
+    "asset_path": "optimization_result_object_pack/result_object_bundle",
+    "audience": [
+      "optimization_solver_algorithm_engineer",
+      "optimization_solver_application_researcher"
+    ],
+    "category": "function",
+    "commitment": "public_mainline",
+    "deliverable_id": "foundation_formal_lp_objects",
+    "stage": "foundation_frozen"
+  },
+  {
+    "asset_path": "foundation_bundle/acceptance_report",
+    "audience": [
+      "optimization_solver_algorithm_engineer",
+      "optimization_solver_application_researcher"
+    ],
+    "category": "acceptance",
+    "commitment": "public_mainline",
+    "deliverable_id": "foundation_lp_acceptance_report",
+    "stage": "foundation_frozen"
+  },
+  {
+    "asset_path": "model_and_solve_log_cache_bundle/solve_log_cache_bundle",
+    "audience": [
+      "optimization_solver_algorithm_engineer",
+      "optimization_solver_application_researcher"
+    ],
+    "category": "diagnostics",
+    "commitment": "public_mainline",
+    "deliverable_id": "foundation_lp_diagnostic_contract",
+    "stage": "foundation_frozen"
+  },
+  {
+    "asset_path": "foundation_bundle/workflow_contracts",
+    "audience": [
+      "optimization_solver_algorithm_engineer",
+      "optimization_solver_application_researcher"
+    ],
+    "category": "workflow_contracts",
+    "commitment": "public_mainline",
+    "deliverable_id": "foundation_lp_workflow_contracts",
+    "stage": "foundation_frozen"
+  },
+  {
+    "asset_path": "foundation_bundle/foundation_packet",
+    "audience": [
+      "optimization_solver_algorithm_engineer",
+      "optimization_solver_application_researcher"
+    ],
+    "category": "documentation",
+    "commitment": "public_mainline",
+    "deliverable_id": "foundation_lp_reference_documentation",
+    "stage": "foundation_frozen"
+  },
+  {
+    "asset_path": "foundation_bundle/template_bundles",
+    "audience": [
+      "optimization_solver_algorithm_engineer",
+      "optimization_solver_application_researcher"
+    ],
+    "category": "templates",
+    "commitment": "public_mainline",
+    "deliverable_id": "foundation_lp_template_assets",
+    "stage": "foundation_frozen"
+  },
+  {
+    "asset_path": "industrial_case_and_regression_sample_bundle",
+    "audience": [
+      "optimization_solver_algorithm_engineer",
+      "optimization_solver_application_researcher"
+    ],
+    "category": "public_samples",
+    "commitment": "public_mainline",
+    "deliverable_id": "foundation_lp_public_samples",
+    "stage": "foundation_frozen"
+  },
+  {
+    "asset_path": "foundation_bundle/workspace_routes",
+    "audience": [
+      "optimization_solver_algorithm_engineer",
+      "optimization_solver_application_researcher"
+    ],
+    "category": "integration",
+    "commitment": "public_mainline",
+    "deliverable_id": "foundation_lp_workspace_routes",
+    "stage": "foundation_frozen"
+  },
+  {
+    "asset_path": "desktop_shell.workspace/lp_foundation_workspace_entry",
+    "audience": [
+      "optimization_solver_algorithm_engineer",
+      "optimization_solver_application_researcher"
+    ],
+    "category": "workspace_entry",
+    "commitment": "public_mainline",
+    "deliverable_id": "foundation_lp_workspace_entry",
+    "stage": "foundation_frozen"
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "ui": {
+    "button": {
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "delete": "Eliminar",
+      "edit": "Editar",
+      "close": "Cerrar",
+      "back": "Volver",
+      "next": "Siguiente",
+      "previous": "Anterior",
+      "confirm": "Confirmar",
+      "reset": "Restablecer",
+      "search": "Buscar",
+      "filter": "Filtrar",
+      "export": "Exportar",
+      "import": "Importar",
+      "upload": "Subir",
+      "download": "Descargar"
+    },
+    "label": {
+      "name": "Nombre",
+      "description": "Descripción",
+      "status": "Estado",
+      "type": "Tipo",
+      "date": "Fecha",
+      "time": "Hora",
+      "user": "Usuario",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "language": "Idioma",
+      "settings": "Configuración"
+    },
+    "message": {
+      "success": "Operación completada con éxito",
+      "error": "Ha ocurrido un error",
+      "warning": "Advertencia",
+      "info": "Información",
+      "loading": "Cargando...",
+      "saving": "Guardando...",
+      "deleting": "Eliminando...",
+      "processing": "Procesando...",
+      "no_data": "No hay datos disponibles",
+      "confirm_delete": "¿Está seguro de que desea eliminar este elemento?"
+    },
+    "navigation": {
+      "home": "Inicio",
+      "dashboard": "Panel de control",
+      "projects": "Proyectos",
+      "tasks": "Tareas",
+      "reports": "Informes",
+      "settings": "Configuración",
+      "help": "Ayuda",
+      "logout": "Cerrar sesión"
+    }
+  },
+  "error": {
+    "network": "Error de red. Por favor, verifique su conexión.",
+    "server": "Error del servidor. Por favor, inténtelo más tarde.",
+    "validation": "Error de validación. Por favor, verifique su entrada.",
+    "unauthorized": "No autorizado. Por favor, inicie sesión.",
+    "forbidden": "Acceso prohibido.",
+    "not_found": "Recurso no encontrado.",
+    "timeout": "Tiempo de espera agotado. Por favor, inténtelo de nuevo.",
+    "unknown": "Ha ocurrido un error desconocido."
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "email": "Por favor, introduzca una dirección de correo electrónico válida",
+    "min_length": "La longitud mínima es de {min} caracteres",
+    "max_length": "La longitud máxima es de {max} caracteres",
+    "numeric": "Por favor, introduzca un número válido",
+    "positive": "El valor debe ser positivo",
+    "integer": "Por favor, introduzca un número entero",
+    "url": "Por favor, introduzca una URL válida",
+    "date": "Por favor, introduzca una fecha válida",
+    "password_strength": "La contraseña debe contener al menos 8 caracteres, incluyendo mayúsculas, minúsculas y números"
+  },
+  "time": {
+    "just_now": "Justo ahora",
+    "minutes_ago": "hace {count} minuto",
+    "minutes_ago_plural": "hace {count} minutos",
+    "hours_ago": "hace {count} hora",
+    "hours_ago_plural": "hace {count} horas",
+    "days_ago": "hace {count} día",
+    "days_ago_plural": "hace {count} días",
+    "weeks_ago": "hace {count} semana",
+    "weeks_ago_plural": "hace {count} semanas",
+    "months_ago": "hace {count} mes",
+    "months_ago_plural": "hace {count} meses",
+    "years_ago": "hace {count} año",
+    "years_ago_plural": "hace {count} años"
+  },
+  "units": {
+    "bytes": "Bytes",
+    "kilobytes": "KB",
+    "megabytes": "MB",
+    "gigabytes": "GB",
+    "terabytes": "TB",
+    "meters": "m",
+    "kilometers": "km",
+    "feet": "pies",
+    "miles": "millas"
+  },
+  "api": {
+    "computing": "Calculando...",
+    "analyzing": "Analizando...",
+    "optimizing": "Optimizando...",
+    "training": "Entrenando modelo...",
+    "predicting": "Prediciendo...",
+    "visualizing": "Generando visualización...",
+    "exporting": "Exportando resultados..."
+  },
+  "tutorial": {
+    "welcome": "Bienvenido a HaLa",
+    "getting_started": "Primeros pasos",
+    "basic_usage": "Uso básico",
+    "advanced_features": "Funciones avanzadas",
+    "examples": "Ejemplos",
+    "documentation": "Documentación"
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "packet": "P1-RANDOM-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "schema_version": 1,
+  "version_tag": "hala.numeric.random.foundation.v1",
+  "formal_objects": [
+    "random_stream_object",
+    "sampling_plan_table",
+    "variance_convergence_curve",
+    "reproducibility_credential"
+  ],
+  "formal_object_catalog": [
+    {
+      "object_id": "random_stream_object",
+      "display_name": "随机流对象",
+      "public_object": "hala.numeric.RandomStream",
+      "summary": "freeze generator family, seed material, and replay identity",
+      "version_semantics": "stream identity semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting",
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "统一项目与工程空间",
+        "统一数据目录与数据库",
+        "统一可视化与报告系统"
+      ]
+    },
+    {
+      "object_id": "sampling_plan_table",
+      "display_name": "采样计划表",
+      "public_object": "sampling_plan_table",
+      "summary": "freeze sample counts, low-discrepancy strategy, and execution plan",
+      "version_semantics": "sampling-plan semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting",
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "统一项目与工程空间",
+        "统一数据目录与数据库",
+        "统一可视化与报告系统"
+      ]
+    },
+    {
+      "object_id": "variance_convergence_curve",
+      "display_name": "方差收敛曲线",
+      "public_object": "variance_convergence_curve",
+      "summary": "freeze convergence checkpoints and standard-error traces",
+      "version_semantics": "convergence semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting",
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "统一项目与工程空间",
+        "统一数据目录与数据库",
+        "统一可视化与报告系统"
+      ]
+    },
+    {
+      "object_id": "reproducibility_credential",
+      "display_name": "复现实验凭证",
+      "public_object": "reproducibility_credential",
+      "summary": "freeze seed, anchor samples, and replay signature",
+      "version_semantics": "reproducibility semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting",
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "统一项目与工程空间",
+        "统一数据目录与数据库",
+        "统一可视化与报告系统"
+      ]
+    }
+  ],
+  "public_capabilities": [
+    "hala.numeric.RandomStream",
+    "hala.numeric.QuasiSequence",
+    "hala.numeric.MonteCarloResult",
+    "hala.numeric.random_foundation_packet",
+    "random_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "hala_rng_seed",
+    "hala_rng_monte_carlo",
+    "hala_rng_quasi_next"
+  ],
+  "workflow_bindings": [
+    "algorithm_selection_error_budgeting",
+    "numeric_execution_batch_dispatch",
+    "result_interpretation_error_review"
+  ],
+  "integration_targets": [
+    "统一项目与工程空间",
+    "统一数据目录与数据库",
+    "统一可视化与报告系统"
+  ],
+  "whole_machine_routes": {
+    "统一项目与工程空间": "hala://project/numeric/random",
+    "统一数据目录与数据库": "hala://data/numeric/random",
+    "统一可视化与报告系统": "hala://report/numeric/random"
+  },
+  "acceptance_axes": [
+    {
+      "axis_id": "performance_ceiling",
+      "summary": "canonical sampling replay stays within a bounded latency envelope",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "memory_envelope",
+      "summary": "canonical convergence assets remain compact and auditable",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "error_diagnostics",
+      "summary": "Monte Carlo probes remain explainable and reproducible",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    }
+  ],
+  "random_stream_object": {
+    "generator": "xoshiro256**",
+    "seed": 123456789,
+    "first_u64": 15127205273500847298,
+    "first_f64": 0.8817690596997072,
+    "route": "hala://project/numeric/random/random-stream"
+  },
+  "sampling_plan_table": {
+    "dimension": 1,
+    "sample_counts": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "quasi_sequence": "halton",
+    "route": "hala://project/numeric/random/sampling-plan"
+  },
+  "variance_convergence_curve": {
+    "sample_counts": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "mean_estimates": [
+      0.4767600138149727,
+      0.48014070495856814,
+      0.4963619208314126,
+      0.4957873142627751,
+      0.5076449596472432
+    ],
+    "std_errors": [
+      0.01767538360390928,
+      0.012369816168592519,
+      0.00893566605482141,
+      0.006340926626148968,
+      0.004504818847755181
+    ],
+    "route": "hala://report/numeric/random/variance-curve"
+  },
+  "reproducibility_credential": {
+    "seed": 123456789,
+    "halton_anchor": [
+      0.5,
+      0.3333333333333333
+    ],
+    "replay_signature": "123456789:15127205273500847298:0.8817690596997072:0.5:0.50764495964724321",
+    "route": "hala://data/numeric/random/reproducibility-credential"
+  },
+  "result_object_pack": {
+    "pack_id": "random_result_object_pack",
+    "formal_objects": [
+      "random_stream_object",
+      "sampling_plan_table",
+      "variance_convergence_curve",
+      "reproducibility_credential"
+    ],
+    "carrier_routes": {
+      "random_stream_object": "hala://data/numeric/random/results/random_stream_object",
+      "sampling_plan_table": "hala://data/numeric/random/results/sampling_plan_table",
+      "variance_convergence_curve": "hala://data/numeric/random/results/variance_convergence_curve",
+      "reproducibility_credential": "hala://data/numeric/random/results/reproducibility_credential"
+    }
+  },
+  "project_engineering_package": {
+    "package_id": "project_package.random_foundation",
+    "formal_objects": [
+      "random_stream_object",
+      "sampling_plan_table",
+      "variance_convergence_curve",
+      "reproducibility_credential"
+    ],
+    "workflow_bindings": [
+      "algorithm_selection_error_budgeting",
+      "numeric_execution_batch_dispatch",
+      "result_interpretation_error_review"
+    ]
+  },
+  "report_archive": {
+    "archive_id": "report_archive.random_foundation",
+    "acceptance_axes": [
+      "performance_ceiling",
+      "memory_envelope",
+      "error_diagnostics"
+    ],
+    "route": "hala://report/numeric/random/archive"
+  },
+  "template_assets": [
+    {
+      "asset_id": "random_batch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "template for replaying Monte Carlo batches and convergence traces",
+      "route": "hala://project/numeric/random/batch-template"
+    },
+    {
+      "asset_id": "random_report_template",
+      "workflow": "result_interpretation_error_review",
+      "summary": "template for reviewing sampling diagnostics and reproducibility evidence",
+      "route": "hala://report/numeric/random/report-template"
+    }
+  ],
+  "workspace_entry": {
+    "entry_id": "workspace_entry.numeric_random_foundation",
+    "integration_targets": [
+      "统一项目与工程空间",
+      "统一数据目录与数据库",
+      "统一可视化与报告系统"
+    ],
+    "formal_object_entry_routes": {
+      "统一项目与工程空间": {
+        "random_stream_object": "hala://project/numeric/random/random_stream_object",
+        "sampling_plan_table": "hala://project/numeric/random/sampling_plan_table",
+        "variance_convergence_curve": "hala://project/numeric/random/variance_convergence_curve",
+        "reproducibility_credential": "hala://project/numeric/random/reproducibility_credential"
+      },
+      "统一数据目录与数据库": {
+        "random_stream_object": "hala://data/numeric/random/random_stream_object",
+        "sampling_plan_table": "hala://data/numeric/random/sampling_plan_table",
+        "variance_convergence_curve": "hala://data/numeric/random/variance_convergence_curve",
+        "reproducibility_credential": "hala://data/numeric/random/reproducibility_credential"
+      },
+      "统一可视化与报告系统": {
+        "random_stream_object": "hala://report/numeric/random/random_stream_object",
+        "sampling_plan_table": "hala://report/numeric/random/sampling_plan_table",
+        "variance_convergence_curve": "hala://report/numeric/random/variance_convergence_curve",
+        "reproducibility_credential": "hala://report/numeric/random/reproducibility_credential"
+      }
+    },
+    "template_assets": [
+      "random_batch_template",
+      "random_report_template"
+    ],
+    "public_sample_packages": [
+      "random_public_samples"
+    ]
+  },
+  "public_sample_packages": [
+    "random_public_samples"
+  ],
+  "public_samples": [
+    {
+      "sample_id": "random_teaching_sample",
+      "user_role": "产品与交付负责人",
+      "workflow": "result_interpretation_error_review",
+      "summary": "teaching sample for float-model and rounding behavior via reproducible Monte Carlo traces",
+      "frozen_objects": [
+        "random_stream_object",
+        "sampling_plan_table",
+        "variance_convergence_curve",
+        "reproducibility_credential"
+      ]
+    },
+    {
+      "sample_id": "random_regression_sample",
+      "user_role": "质量与验收负责人",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "research reproduction sample for error propagation and stability diagnostics",
+      "frozen_objects": [
+        "random_stream_object",
+        "sampling_plan_table",
+        "variance_convergence_curve",
+        "reproducibility_credential"
+      ]
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "random_performance_gate",
+      "dimension": "performance_ceiling",
+      "threshold": {
+        "elapsed_ns_max": 100000000
+      },
+      "summary": "canonical sampling replay stays within the frozen latency envelope"
+    },
+    {
+      "gate_id": "random_memory_gate",
+      "dimension": "memory_envelope",
+      "threshold": {
+        "curve_points_max": 5,
+        "halton_dimension_max": 2
+      },
+      "summary": "canonical convergence assets stay compact"
+    },
+    {
+      "gate_id": "random_diagnostics_gate",
+      "dimension": "error_diagnostics",
+      "threshold": {
+        "mean_abs_error_max": 0.05,
+        "std_error_max": 0.02
+      },
+      "summary": "Monte Carlo replay must remain explainable and reproducible"
+    }
+  ],
+  "acceptance_report": {
+    "passed": true,
+    "performance_pass": true,
+    "memory_pass": true,
+    "diagnostics_pass": true,
+    "gate_results": [
+      {
+        "gate_id": "random_performance_gate",
+        "dimension": "performance_ceiling",
+        "passed": true,
+        "measured": {
+          "elapsed_ns": 0
+        },
+        "threshold": {
+          "elapsed_ns_max": 100000000
+        },
+        "summary": "canonical sampling replay stays within the frozen latency envelope"
+      },
+      {
+        "gate_id": "random_memory_gate",
+        "dimension": "memory_envelope",
+        "passed": true,
+        "measured": {
+          "curve_points": 5,
+          "halton_dimension": 2
+        },
+        "threshold": {
+          "curve_points_max": 5,
+          "halton_dimension_max": 2
+        },
+        "summary": "canonical convergence assets stay compact"
+      },
+      {
+        "gate_id": "random_diagnostics_gate",
+        "dimension": "error_diagnostics",
+        "passed": true,
+        "measured": {
+          "mean_abs_error": 0.00764495964724321,
+          "std_error": 0.004504818847755181
+        },
+        "threshold": {
+          "mean_abs_error_max": 0.05,
+          "std_error_max": 0.02
+        },
+        "summary": "Monte Carlo replay must remain explainable and reproducible"
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_RANDOM_PROBE_COMPLETE",
+        "severity": "info",
+        "message": "random foundation runtime probe completed",
+        "context": {
+          "elapsed_ns": 0,
+          "final_mean": 0.5076449596472432,
+          "final_std_error": 0.004504818847755181
+        }
+      },
+      {
+        "code": "HALA_RANDOM_FOUNDATION_FROZEN",
+        "severity": "info",
+        "message": "Topic 11 random foundation packet passed all frozen acceptance gates",
+        "context": {
+          "formal_objects": 4,
+          "workflows": 3
+        }
+      }
+    ]
+  },
+  "asset_paths": [
+    "rsrc/hala-numeric/assets/random_foundation_freeze.json",
+    "rsrc/hala-numeric/packages/random_result_object_pack.json",
+    "rsrc/hala-numeric/packages/random_project_engineering_package.json",
+    "rsrc/hala-numeric/reports/random_report_archive.json",
+    "rsrc/hala-numeric/templates/random_template_bundle.json",
+    "rsrc/hala-numeric/documentation/random_foundation_contract.json",
+    "rsrc/hala-numeric/public_samples/random_public_samples.json",
+    "rsrc/hala-numeric/workspace_entry/random_workspace_entry.json",
+    "rsrc/hala-numeric/acceptance_reports/random_foundation_freeze_regression.json"
+  ],
+  "surface_packet": {
+    "surface": "numeric_random",
+    "selected_backend": "c_ctypes",
+    "fallback_backend": "python",
+    "native_library_loaded": true,
+    "available_backends": {
+      "c_ctypes": true,
+      "c_pybind": true,
+      "rust": false,
+      "zig": false
+    },
+    "operations": [
+      "random_stream",
+      "quasi_sequence",
+      "monte_carlo"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_NUMERIC_RANDOM_CTYPES_ACTIVE",
+        "severity": "info",
+        "message": "numeric_random surface is dispatching through the ctypes native bridge",
+        "context": {
+          "backend": "c_ctypes"
+        }
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_NUMERIC_RANDOM_CTYPES_ACTIVE",
+      "severity": "info",
+      "message": "numeric_random surface is dispatching through the ctypes native bridge",
+      "context": {
+        "backend": "c_ctypes"
+      }
+    },
+    {
+      "code": "HALA_RANDOM_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "random foundation runtime probe completed",
+      "context": {
+        "elapsed_ns": 0,
+        "final_mean": 0.5076449596472432,
+        "final_std_error": 0.004504818847755181
+      }
+    },
+    {
+      "code": "HALA_RANDOM_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "random foundation runtime probe completed",
+      "context": {
+        "elapsed_ns": 0,
+        "final_mean": 0.5076449596472432,
+        "final_std_error": 0.004504818847755181
+      }
+    },
+    {
+      "code": "HALA_RANDOM_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "Topic 11 random foundation packet passed all frozen acceptance gates",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3
+      }
+    }
+  ]
+}

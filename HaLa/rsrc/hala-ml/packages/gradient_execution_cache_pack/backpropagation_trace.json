@@ -1,0 +1,165 @@
+{
+  "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+  "formal_object": {
+    "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+    "commitment": "public_mainline",
+    "display_name": "Backpropagation Trace",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "backpropagation_trace",
+    "required_by_workflows": [
+      "data_ingress_and_sample_asset_loading",
+      "model_selection_and_training_configuration"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1"
+  },
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "sample_bindings": [
+    {
+      "payload": {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "gradient_norm_preview": [
+          1.0,
+          1.0,
+          0.0,
+          0.5,
+          0.353553390593,
+          0.0
+        ],
+        "graph_id": "autodiff_experiment_boundary_confirmation",
+        "max_depth": 4,
+        "operations": [
+          "sum",
+          "add",
+          "leaf",
+          "matmul",
+          "leaf",
+          "leaf"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "visit_count": 6,
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_experiment_boundary_confirmation"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "gradient_norm_preview": [
+          1.0,
+          0.5,
+          0.5,
+          0.0,
+          0.353553390593,
+          0.488140604744,
+          0.0
+        ],
+        "graph_id": "autodiff_data_ingress_sample_loading",
+        "max_depth": 5,
+        "operations": [
+          "mean",
+          "sigmoid",
+          "add",
+          "leaf",
+          "matmul",
+          "leaf",
+          "leaf"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "visit_count": 7,
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_data_ingress_sample_loading"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "gradient_norm_preview": [
+          1.0,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          0.625,
+          0.0
+        ],
+        "graph_id": "autodiff_teaching_sample",
+        "max_depth": 4,
+        "operations": [
+          "mean",
+          "relu",
+          "add",
+          "leaf",
+          "matmul",
+          "leaf",
+          "leaf"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "visit_count": 7,
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_teaching_sample"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+        "gradient_norm_preview": [
+          1.0,
+          0.5,
+          0.443567506323,
+          0.323887186736,
+          0.0,
+          0.323887186736,
+          0.216694461725,
+          0.200030609229,
+          0.0
+        ],
+        "graph_id": "computation_graph_execution_graph_reproduction",
+        "max_depth": 6,
+        "operations": [
+          "mean",
+          "tanh",
+          "log",
+          "add",
+          "leaf",
+          "pow_scalar",
+          "matmul",
+          "leaf",
+          "leaf"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "visit_count": 9,
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "computation_graph_execution_graph_reproduction"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "active_bridge": "internal_validation_only",
+  "bridge_id": "external_bridge_exit_plan",
+  "commitment": "internal_validation",
+  "diagnostics": [
+    {
+      "code": "HALA_LP_EXTERNAL_BRIDGE_SCOPE",
+      "context": {
+        "active_bridge": "internal_validation_only",
+        "scope": [
+          "internal_validation_only",
+          "matlab_optimization_toolbox_workflow_reference",
+          "gurobi_capability_threshold",
+          "cplex_result_interpretation_threshold",
+          "native_shadow_validation"
+        ]
+      },
+      "message": "LP first-usable promotion still carries internal-validation bridge scope for reference-profile alignment and native shadow validation",
+      "severity": "warning"
+    },
+    {
+      "code": "HALA_LP_EXTERNAL_BRIDGE_REPLACEMENT",
+      "context": {
+        "replacement_plan": "replace_external_bridge_with_self_developed_lp_qp_assets_before_first_usable_capability"
+      },
+      "message": "LP first-usable promotion requires replacing the remaining bridge scope with self-developed public solver assets",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_LP_EXTERNAL_BRIDGE_EXIT",
+      "context": {
+        "exit_condition": "all_public_workflows_run_through_hala_lp_frozen_objects_and_self_developed_solver_paths"
+      },
+      "message": "LP external bridge scope must exit before first usable capability promotion completes",
+      "severity": "info"
+    }
+  ],
+  "exit_conditions": [
+    "all_public_workflows_run_through_hala_lp_frozen_objects_and_self_developed_solver_paths",
+    "revised_simplex_profile_promoted_to_public_mainline",
+    "public_lp_workflows_no_longer_depend_on_shadow_validation_only_paths"
+  ],
+  "replacement_plan": "replace_external_bridge_with_self_developed_lp_qp_assets_before_first_usable_capability",
+  "replacement_stage": "first_usable_capability",
+  "scope": [
+    "internal_validation_only",
+    "matlab_optimization_toolbox_workflow_reference",
+    "gurobi_capability_threshold",
+    "cplex_result_interpretation_threshold",
+    "native_shadow_validation"
+  ],
+  "version_tag": "hala.optim.lp.freeze.v1"
+}

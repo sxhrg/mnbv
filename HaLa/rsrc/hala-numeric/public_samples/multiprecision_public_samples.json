@@ -1,0 +1,45 @@
+{
+  "sample_bundle": "multiprecision_public_samples",
+  "stage": "foundation_freeze",
+  "samples": [
+    {
+      "sample_id": "enterprise_batch_precision_promotion",
+      "user_role": "性能工程师",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "promote a batch execution from f64 through dd/qd/arb only when the promotion card and session trace justify the extra cost",
+      "frozen_objects": [
+        "multiprecision_session_summary",
+        "precision_switch_trace_archive",
+        "promotion_strategy_card_record",
+        "trusted_result_archive"
+      ],
+      "expected_precision_path": [
+        "f64",
+        "dd",
+        "qd",
+        "arb"
+      ],
+      "project_package_id": "project_package.multiprecision_foundation",
+      "report_archive_id": "report_archive.multiprecision_foundation"
+    },
+    {
+      "sample_id": "interactive_precision_review",
+      "user_role": "平台架构师",
+      "workflow": "result_interpretation_error_review",
+      "summary": "inspect the trusted-result archive and the replayable precision-switch trace while tuning the promotion strategy card for a sensitive workflow",
+      "frozen_objects": [
+        "multiprecision_session_summary",
+        "precision_switch_trace_archive",
+        "promotion_strategy_card_record",
+        "trusted_result_archive"
+      ],
+      "expected_precision_path": [
+        "f64",
+        "dd",
+        "f64"
+      ],
+      "project_package_id": "project_package.multiprecision_foundation",
+      "report_archive_id": "report_archive.multiprecision_foundation"
+    }
+  ]
+}

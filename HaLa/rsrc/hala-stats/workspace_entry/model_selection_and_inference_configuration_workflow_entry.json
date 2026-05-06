@@ -1,0 +1,210 @@
+{
+  "packet_id": "P1-STATS-WORKFLOW-ENTRY-001",
+  "semantic_version": "1.0.0",
+  "workflow_stage": "foundation_freeze",
+  "workflow_id": "model_selection_and_inference_configuration",
+  "display_name": "Model Selection And Inference Configuration",
+  "commitment": "public_mainline",
+  "relationship_note": "Direct public-mainline workflow; uses summary, robust, distribution, and outlier carriers to stabilize downstream inference configuration.",
+  "required_objects": [
+    "statistical_summary_object",
+    "robust_metrics_table",
+    "distribution_compare_card",
+    "outlier_sample_record"
+  ],
+  "outputs": [
+    "stats_result_object_package",
+    "stats_estimation_test_cache_package"
+  ],
+  "template_assets": [
+    "templates/distribution_family_replication_template.json"
+  ],
+  "sample_case_assets": [
+    "public_samples/distribution_family_replication_case_v1.json"
+  ],
+  "sample_package_assets": [
+    "public_samples/distribution_family_replication_case_package_v1.json"
+  ],
+  "output_assets": {
+    "stats_result_object_package": "stats_result_object_package/result_object_package.json",
+    "stats_estimation_test_cache_package": "estimation_and_test_cache_package/cache_package.json"
+  },
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "result_package": {
+    "packet_id": "P1-STATS-RESULT-OBJECT-PACKAGE-001",
+    "semantic_version": "1.0.0",
+    "workflow_stage": "foundation_freeze",
+    "topic": "descriptive_and_robust_statistics",
+    "summary": {
+      "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+      "semantic_version": "1.0.0",
+      "workflow_stage": "foundation_freeze",
+      "sample_count": 32,
+      "effective_count": 32,
+      "missing_count": 0,
+      "nonfinite_count": 0,
+      "weighted": false,
+      "weight_sum": null,
+      "mean": 0.80625,
+      "variance": 10.925766129032258,
+      "std_dev": 3.305414668242437,
+      "std_err": 0.5843202816369273,
+      "minimum": -5.8,
+      "maximum": 8.8,
+      "data_range": 14.600000000000001,
+      "median": 0.4,
+      "q1": -1.2000000000000002,
+      "q3": 2.525,
+      "iqr": 3.725,
+      "skewness": 0.4378508168276589,
+      "kurtosis": 0.02540102750417539,
+      "cv": 4.099739123401472,
+      "geometric_mean": null,
+      "harmonic_mean": 0.0,
+      "trimmed_mean_05": 0.76,
+      "winsorized_mean_05": 0.8125,
+      "mad": 1.95,
+      "aad": 2.5257812499999996,
+      "percentiles": {
+        "5%": -3.87,
+        "10%": -2.85,
+        "25%": -1.2000000000000002,
+        "50%": 0.4,
+        "75%": 2.525,
+        "90%": 5.130000000000002,
+        "95%": 6.684999999999999
+      },
+      "diagnostics": [],
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1",
+      "asset_path": "stats_result_object_package/statistical_summary_object"
+    },
+    "robust_metrics": {
+      "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+      "semantic_version": "1.0.0",
+      "workflow_stage": "foundation_freeze",
+      "sample_count": 32,
+      "effective_count": 32,
+      "median": 0.4,
+      "mad": 1.95,
+      "normalized_mad": 2.8910699999999996,
+      "biweight_midvariance": 10.553521641852582,
+      "qn_scale": 3.640506580263211,
+      "sn_scale": 3.022646345853835,
+      "huber_location": 0.5425129613856134,
+      "huber_scale": 1.9388448075221152,
+      "trimmed_mean_10": 0.6576923076923076,
+      "trimmed_mean_20": 0.55,
+      "winsorized_variance_20": 3.8006451612903223,
+      "hodges_lehmann": 0.6499999999999999,
+      "tau_scale": 3.2631497558535454,
+      "iqr": 3.725,
+      "tukey_lower_fence": -6.7875000000000005,
+      "tukey_upper_fence": 8.1125,
+      "diagnostics": [],
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1",
+      "asset_path": "stats_result_object_package/robust_metrics_table"
+    },
+    "distribution_compare": {
+      "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+      "semantic_version": "1.0.0",
+      "workflow_stage": "foundation_freeze",
+      "sample_count": 32,
+      "effective_count": 32,
+      "reference_distribution": "normal",
+      "ks_statistic": 0.08497171997734643,
+      "ks_pvalue": 0.9685276647424914,
+      "shapiro_wilk_statistic": 0.9816214931957243,
+      "shapiro_wilk_pvalue": 0.8451273007249159,
+      "anderson_darling_statistic": 0.23907825336805907,
+      "anderson_darling_pvalue": 0.7796125006611885,
+      "jarque_bera_statistic": 1.0233314178464803,
+      "jarque_bera_pvalue": 0.5994961605692954,
+      "lilliefors_statistic": 0.08497171997734643,
+      "lilliefors_pvalue": 0.8546699364780743,
+      "normality_consensus_05": true,
+      "diagnostics": [],
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1",
+      "asset_path": "stats_result_object_package/distribution_compare_card"
+    },
+    "outlier_record": {
+      "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+      "semantic_version": "1.0.0",
+      "workflow_stage": "foundation_freeze",
+      "sample_count": 32,
+      "effective_count": 32,
+      "method": "modified_zscore",
+      "threshold_lower": -9.718606375092662,
+      "threshold_upper": 10.518606375092663,
+      "outlier_count": 0,
+      "outlier_fraction": 0.0,
+      "samples": [],
+      "diagnostics": [],
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1",
+      "asset_path": "stats_result_object_package/outlier_sample_record"
+    },
+    "cache_package": {
+      "packet_id": "P1-STATS-ESTIMATION-TEST-CACHE-PACKAGE-001",
+      "semantic_version": "1.0.0",
+      "workflow_stage": "foundation_freeze",
+      "quantiles": {
+        "25%": -1.2000000000000002,
+        "50%": 0.4,
+        "75%": 2.525
+      },
+      "robust_location": 0.5425129613856134,
+      "robust_scale": 1.9388448075221152,
+      "normality_consensus_05": true,
+      "primary_test_statistics": {
+        "ks": 0.08497171997734643,
+        "shapiro_wilk": 0.9816214931957243,
+        "anderson_darling": 0.23907825336805907,
+        "jarque_bera": 1.0233314178464803,
+        "lilliefors": 0.08497171997734643
+      },
+      "primary_test_pvalues": {
+        "ks": 0.9685276647424914,
+        "shapiro_wilk": 0.8451273007249159,
+        "anderson_darling": 0.7796125006611885,
+        "jarque_bera": 0.5994961605692954,
+        "lilliefors": 0.8546699364780743
+      },
+      "diagnostics": [],
+      "schema_version": 1,
+      "version_tag": "hala.stats.descriptive_robust.v1",
+      "asset_path": "estimation_and_test_cache_package"
+    },
+    "diagnostics": [],
+    "schema_version": 1,
+    "version_tag": "hala.stats.descriptive_robust.v1",
+    "asset_path": "stats_result_object_package",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_STATS_WORKFLOW_ENTRY_RESOLVED",
+      "severity": "info",
+      "message": "frozen descriptive and robust statistics workflow entry resolved against the canonical result package and asset routes",
+      "context": {
+        "workflow_id": "model_selection_and_inference_configuration",
+        "template_assets": 1,
+        "supporting_cases": 1,
+        "outputs": 2
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "workspace_entry/model_selection_and_inference_configuration_workflow_entry"
+}

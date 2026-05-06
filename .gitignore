@@ -1,0 +1,36 @@
+﻿# Build outputs
+build*/
+tmp*/
+.tmp*/
+dist/
+target/
+node_modules/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.o
+*.obj
+*.exe
+*.dll
+*.pyd
+*.pdb
+*.lib
+*.exp
+*.a
+*.so
+*.pyc
+*.pyo
+*.log
+*.zip
+*.7z
+*.rar
+*.whl
+.coverage
+
+# Tool/runtime state
+.omx/
+.codex-tmp/
+.claude/
+.vscode/
+.idea/

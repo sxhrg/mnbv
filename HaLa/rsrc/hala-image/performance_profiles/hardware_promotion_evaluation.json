@@ -1,0 +1,32 @@
+{
+  "asset_name": "image_pixel_colorspace_hardware_promotion_evaluation",
+  "kind": "image_hardware_promotion_evaluation",
+  "logical_asset_path": "performance_profiles/hardware_promotion_evaluation",
+  "payload": {
+    "evaluation_id": "hala.image.hardware_promotion_evaluation.v1",
+    "stage": "foundation_frozen",
+    "baseline_profile_path": "performance_profiles/foundation_frozen_scalar_baseline",
+    "candidate_lanes": [
+      "avx2_pixel_transform_and_convolution",
+      "avx512_feature_detection_and_morphology",
+      "cuda_image_video_operator_and_batch_inference"
+    ],
+    "promotion_policy": "promote_only_when_user_visible_latency_or_throughput_improves_without_breaking_formal_object_paths",
+    "evidence_requirements": [
+      "public_acceptance_gates_remain_green",
+      "workspace_entry_and_processing_cache_paths_remain_stable",
+      "teaching_sample_and_io_metadata_sample_replay_without_bridge_regression"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_IMAGE_HARDWARE_PROMOTION_EVALUATION_READY",
+        "severity": "info",
+        "message": "hardware promotion evaluation is frozen behind the scalar baseline and public workflow evidence",
+        "context": {
+          "candidate_lane_count": 3
+        }
+      }
+    ]
+  },
+  "version_tag": "hala.image.pixel_colorspace.foundation.v1"
+}

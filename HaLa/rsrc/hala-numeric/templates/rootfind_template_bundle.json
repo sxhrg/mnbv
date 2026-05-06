@@ -1,0 +1,18 @@
+{
+  "template_bundle": "rootfind_template_bundle",
+  "stage": "foundation_freeze",
+  "templates": [
+    {
+      "asset_id": "rootfind_teaching_template",
+      "workflow": "report_template_delivery",
+      "summary": "teaching template for bracket search, convergence replay, and multiplicity interpretation",
+      "route": "hala://help/numeric/rootfind/teaching-template"
+    },
+    {
+      "asset_id": "rootfind_benchmark_template",
+      "workflow": "benchmark_regression",
+      "summary": "benchmark replay template for comparing bracket quality, iteration histories, and convergence-rate summaries",
+      "route": "hala://help/numeric/rootfind/benchmark-template"
+    }
+  ]
+}

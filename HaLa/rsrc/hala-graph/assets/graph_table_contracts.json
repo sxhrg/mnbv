@@ -1,0 +1,324 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "stage": "base_freeze",
+  "bundle_id": "graph_table_contracts_v1",
+  "contracts": [
+    {
+      "contract_id": "knowledge_graph_node_table_parquet",
+      "display_name": "Knowledge Graph Node Table Contract",
+      "scenario": "knowledge_entity_relations",
+      "table_role": "node_table",
+      "storage_format": "parquet",
+      "schema_version": 1,
+      "metadata_version": 1,
+      "object_ids": [
+        "graph-warehouse-knowledge-v1"
+      ],
+      "key_columns": [
+        "node_id"
+      ],
+      "required_consumers": [
+        "unified_visualization",
+        "unified_report",
+        "unified_database"
+      ],
+      "fields": [
+        {
+          "name": "label",
+          "kind": "text_utf8",
+          "unit": "",
+          "encoding": "utf-8",
+          "precision": "text"
+        },
+        {
+          "name": "entity_type",
+          "kind": "text_utf8",
+          "unit": "",
+          "encoding": "utf-8",
+          "precision": "text"
+        },
+        {
+          "name": "importance",
+          "kind": "float64",
+          "unit": "score",
+          "encoding": "ieee754",
+          "precision": "f64"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_TABLE_CONTRACT_READY",
+          "severity": "info",
+          "message": "knowledge graph node table contract is frozen for formal Parquet interchange",
+          "context": {
+            "contract_id": "knowledge_graph_node_table_parquet"
+          }
+        }
+      ]
+    },
+    {
+      "contract_id": "knowledge_graph_edge_table_parquet",
+      "display_name": "Knowledge Graph Edge Table Contract",
+      "scenario": "knowledge_entity_relations",
+      "table_role": "edge_table",
+      "storage_format": "parquet",
+      "schema_version": 1,
+      "metadata_version": 1,
+      "object_ids": [
+        "graph-warehouse-knowledge-v1"
+      ],
+      "key_columns": [
+        "src",
+        "dst"
+      ],
+      "required_consumers": [
+        "unified_visualization",
+        "unified_report",
+        "unified_database"
+      ],
+      "fields": [
+        {
+          "name": "relation",
+          "kind": "text_utf8",
+          "unit": "",
+          "encoding": "utf-8",
+          "precision": "text"
+        },
+        {
+          "name": "confidence",
+          "kind": "float64",
+          "unit": "ratio",
+          "encoding": "ieee754",
+          "precision": "f64"
+        },
+        {
+          "name": "strength",
+          "kind": "float64",
+          "unit": "score",
+          "encoding": "ieee754",
+          "precision": "f64"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_TABLE_CONTRACT_READY",
+          "severity": "info",
+          "message": "knowledge graph edge table contract is frozen for formal Parquet interchange",
+          "context": {
+            "contract_id": "knowledge_graph_edge_table_parquet"
+          }
+        }
+      ]
+    },
+    {
+      "contract_id": "transport_graph_node_table_parquet",
+      "display_name": "Transport Graph Node Table Contract",
+      "scenario": "transport_network",
+      "table_role": "node_table",
+      "storage_format": "parquet",
+      "schema_version": 1,
+      "metadata_version": 1,
+      "object_ids": [
+        "graph-warehouse-transport-base-v1",
+        "graph-warehouse-transport-replayed-v1"
+      ],
+      "key_columns": [
+        "node_id"
+      ],
+      "required_consumers": [
+        "unified_visualization",
+        "unified_report",
+        "unified_database"
+      ],
+      "fields": [
+        {
+          "name": "label",
+          "kind": "text_utf8",
+          "unit": "",
+          "encoding": "utf-8",
+          "precision": "text"
+        },
+        {
+          "name": "zone",
+          "kind": "text_utf8",
+          "unit": "",
+          "encoding": "utf-8",
+          "precision": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_TABLE_CONTRACT_READY",
+          "severity": "info",
+          "message": "transport graph node table contract is frozen for formal Parquet interchange",
+          "context": {
+            "contract_id": "transport_graph_node_table_parquet"
+          }
+        }
+      ]
+    },
+    {
+      "contract_id": "transport_graph_edge_table_parquet",
+      "display_name": "Transport Graph Edge Table Contract",
+      "scenario": "transport_network",
+      "table_role": "edge_table",
+      "storage_format": "parquet",
+      "schema_version": 1,
+      "metadata_version": 1,
+      "object_ids": [
+        "graph-warehouse-transport-base-v1",
+        "graph-warehouse-transport-replayed-v1"
+      ],
+      "key_columns": [
+        "src",
+        "dst",
+        "time_begin"
+      ],
+      "required_consumers": [
+        "unified_visualization",
+        "unified_report",
+        "unified_database"
+      ],
+      "fields": [
+        {
+          "name": "road_type",
+          "kind": "text_utf8",
+          "unit": "",
+          "encoding": "utf-8",
+          "precision": "text"
+        },
+        {
+          "name": "speed_limit",
+          "kind": "float64",
+          "unit": "kmh",
+          "encoding": "ieee754",
+          "precision": "f64"
+        },
+        {
+          "name": "travel_time",
+          "kind": "float64",
+          "unit": "minute",
+          "encoding": "ieee754",
+          "precision": "f64"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_TABLE_CONTRACT_READY",
+          "severity": "info",
+          "message": "transport graph edge table contract is frozen for formal Parquet interchange",
+          "context": {
+            "contract_id": "transport_graph_edge_table_parquet"
+          }
+        }
+      ]
+    },
+    {
+      "contract_id": "community_network_node_table_parquet",
+      "display_name": "Community Network Node Table Contract",
+      "scenario": "community_network_mining",
+      "table_role": "node_table",
+      "storage_format": "parquet",
+      "schema_version": 1,
+      "metadata_version": 1,
+      "object_ids": [
+        "graph-warehouse-community-v1"
+      ],
+      "key_columns": [
+        "node_id"
+      ],
+      "required_consumers": [
+        "unified_visualization",
+        "unified_report",
+        "unified_database"
+      ],
+      "fields": [
+        {
+          "name": "label",
+          "kind": "text_utf8",
+          "unit": "",
+          "encoding": "utf-8",
+          "precision": "text"
+        },
+        {
+          "name": "role",
+          "kind": "text_utf8",
+          "unit": "",
+          "encoding": "utf-8",
+          "precision": "text"
+        },
+        {
+          "name": "importance",
+          "kind": "float64",
+          "unit": "score",
+          "encoding": "ieee754",
+          "precision": "f64"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_TABLE_CONTRACT_READY",
+          "severity": "info",
+          "message": "community network node table contract is frozen for formal Parquet interchange",
+          "context": {
+            "contract_id": "community_network_node_table_parquet"
+          }
+        }
+      ]
+    },
+    {
+      "contract_id": "community_network_edge_table_parquet",
+      "display_name": "Community Network Edge Table Contract",
+      "scenario": "community_network_mining",
+      "table_role": "edge_table",
+      "storage_format": "parquet",
+      "schema_version": 1,
+      "metadata_version": 1,
+      "object_ids": [
+        "graph-warehouse-community-v1"
+      ],
+      "key_columns": [
+        "src",
+        "dst"
+      ],
+      "required_consumers": [
+        "unified_visualization",
+        "unified_report",
+        "unified_database"
+      ],
+      "fields": [
+        {
+          "name": "tie_type",
+          "kind": "text_utf8",
+          "unit": "",
+          "encoding": "utf-8",
+          "precision": "text"
+        },
+        {
+          "name": "confidence",
+          "kind": "float64",
+          "unit": "ratio",
+          "encoding": "ieee754",
+          "precision": "f64"
+        },
+        {
+          "name": "strength",
+          "kind": "float64",
+          "unit": "score",
+          "encoding": "ieee754",
+          "precision": "f64"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_TABLE_CONTRACT_READY",
+          "severity": "info",
+          "message": "community network edge table contract is frozen for formal Parquet interchange",
+          "context": {
+            "contract_id": "community_network_edge_table_parquet"
+          }
+        }
+      ]
+    }
+  ]
+}

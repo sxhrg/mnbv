@@ -1,0 +1,42 @@
+{
+  "object_type": "hala.visualization_2d_acceptance_gates",
+  "version_tag": "hala.visualization.2d.foundation.v1",
+  "gates": [
+    {
+      "gate_id": "vis2d_functional_completeness_gate",
+      "dimension": "functional_completeness",
+      "metric_id": "functional_completeness_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "visualization_result_object_pack/plot_result_package",
+        "visualization_2d_capability_commitments"
+      ]
+    },
+    {
+      "gate_id": "vis2d_numerical_stability_gate",
+      "dimension": "numerical_stability",
+      "metric_id": "finite_value_ratio",
+      "comparator": ">=",
+      "threshold": 0.999999,
+      "unit": "ratio",
+      "evidence_assets": [
+        "visualization_result_object_pack/chart_object",
+        "visualization_2d_diagnostic_contracts"
+      ]
+    },
+    {
+      "gate_id": "vis2d_performance_ceiling_gate",
+      "dimension": "performance_ceiling",
+      "metric_id": "peak_render_time_ms",
+      "comparator": "<=",
+      "threshold": 33.0,
+      "unit": "ms",
+      "evidence_assets": [
+        "render_scene_cache_pack/plot_scene_cache",
+        "visualization_2d_performance_baseline"
+      ]
+    }
+  ]
+}

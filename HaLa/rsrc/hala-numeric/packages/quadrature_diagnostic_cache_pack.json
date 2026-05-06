@@ -1,0 +1,15 @@
+{
+  "pack_id": "quadrature_diagnostic_cache_pack",
+  "formal_objects": [
+    "integration_domain_object",
+    "subinterval_tree_record",
+    "error_accumulation_table",
+    "adaptive_trace_record"
+  ],
+  "carrier_routes": {
+    "integration_domain_object": "误差与诊断缓存包/quadrature/integration_domain_object",
+    "subinterval_tree_record": "误差与诊断缓存包/quadrature/subinterval_tree_record",
+    "error_accumulation_table": "误差与诊断缓存包/quadrature/error_accumulation_table",
+    "adaptive_trace_record": "误差与诊断缓存包/quadrature/adaptive_trace_record"
+  }
+}

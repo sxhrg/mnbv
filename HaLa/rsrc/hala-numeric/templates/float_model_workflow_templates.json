@@ -1,0 +1,54 @@
+{
+  "template_bundle": "float_model_workflow_templates",
+  "stage": "foundation_freeze",
+  "templates": [
+    {
+      "asset_id": "float_model_foundation_contract",
+      "display_name": "Float model foundation contract",
+      "workflow_id": "precision_policy_confirmation",
+      "asset_path": "documentation/float_model_foundation_contract",
+      "commitment_level": "public_mainline",
+      "reference_profile": "matlab_basic_math_toolbox_workflow_reference"
+    },
+    {
+      "asset_id": "precision_policy_confirmation_template",
+      "display_name": "Precision policy confirmation template",
+      "workflow_id": "precision_policy_confirmation",
+      "asset_path": "templates/precision_policy_confirmation",
+      "commitment_level": "public_mainline",
+      "reference_profile": "matlab_basic_math_toolbox_workflow_reference"
+    },
+    {
+      "asset_id": "input_unit_rounding_normalization_template",
+      "display_name": "Input and unit normalization template",
+      "workflow_id": "input_unit_normalization",
+      "asset_path": "templates/input_unit_rounding_normalization",
+      "commitment_level": "public_mainline",
+      "reference_profile": "scipy_result_explanation_reference"
+    },
+    {
+      "asset_id": "algorithm_error_budget_alignment_template",
+      "display_name": "Algorithm error-budget alignment template",
+      "workflow_id": "algorithm_error_budgeting",
+      "asset_path": "templates/algorithm_error_budget_alignment",
+      "commitment_level": "public_mainline",
+      "reference_profile": "wolfram_function_interpretation_reference"
+    },
+    {
+      "asset_id": "exception_diagnostic_archive_template",
+      "display_name": "Exception diagnostic archive template",
+      "workflow_id": "algorithm_error_budgeting",
+      "asset_path": "templates/exception_diagnostic_archive",
+      "commitment_level": "public_mainline",
+      "reference_profile": "scipy_result_explanation_reference"
+    },
+    {
+      "asset_id": "reference_compare_batch_validation_template",
+      "display_name": "Reference compare batch validation template",
+      "workflow_id": "algorithm_error_budgeting",
+      "asset_path": "templates/reference_compare_batch_validation",
+      "commitment_level": "internal_validation",
+      "reference_profile": "wolfram_function_interpretation_reference"
+    }
+  ]
+}

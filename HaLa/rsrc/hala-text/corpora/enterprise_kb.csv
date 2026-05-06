@@ -1,0 +1,4 @@
+doc_id,title,term,alias,department
+kb-001,Search Governance,BM25,Okapi BM25™,platform
+kb-002,Métadata Normalization,JATS,Journal Article Tag Suite,research
+kb-003,Alias Tracking,Entity Relation Sample Set,relation seed set,knowledge

@@ -1,0 +1,24 @@
+{
+  "packet_id": "P1-STATS-RESULT-INTERPRETATION-001",
+  "semantic_version": "1.0.0",
+  "workflow_stage": "foundation_freeze",
+  "topic": "descriptive_and_robust_statistics",
+  "weighted": false,
+  "location_method": "huber_location",
+  "scale_method": "huber_scale",
+  "normality_status": "deviates_from_normal_reference",
+  "outlier_status": "limited_flagged_outliers",
+  "center_value": 12.01127800367313,
+  "spread_value": 1.5624550430706703,
+  "anomaly_fraction": 0.08333333333333333,
+  "summary_text": "robust center=12.0113, robust scale=1.56246, normality=deviates_from_normal_reference, outliers=1/12",
+  "workflow_hints": [
+    "review_outlier_sample_record",
+    "use_robust_or_nonparametric_routes",
+    "unweighted_summary_semantics_are_stable"
+  ],
+  "diagnostics": [],
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "stats_result_object_package/result_interpretation"
+}

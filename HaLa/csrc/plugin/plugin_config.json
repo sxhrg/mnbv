@@ -1,0 +1,74 @@
+{
+  "plugin_system": {
+    "version": "1.0.0",
+    "config_version": 1
+  },
+  "paths": {
+    "plugin_directory": "./plugins",
+    "cache_directory": "./cache/plugins",
+    "config_directory": "./config/plugins"
+  },
+  "discovery": {
+    "auto_discover": true,
+    "recursive_scan": false,
+    "scan_interval_seconds": 300
+  },
+  "loading": {
+    "auto_resolve_dependencies": true,
+    "allow_unsafe_plugins": false,
+    "max_plugins": 1000,
+    "lazy_loading": false
+  },
+  "security": {
+    "sandbox_enabled": true,
+    "default_permissions": [],
+    "plugin_permissions": {
+      "example_plugin": [
+        "MULTITHREADED",
+        "FILE_ACCESS"
+      ]
+    },
+    "validate_checksums": true,
+    "require_signatures": false
+  },
+  "marketplace": {
+    "enabled": true,
+    "url": "https://plugins.hala.org",
+    "auto_update": false,
+    "check_interval_hours": 24,
+    "download_timeout_seconds": 300
+  },
+  "logging": {
+    "level": "info",
+    "log_file": "./logs/plugin_system.log",
+    "log_plugin_events": true
+  },
+  "extensions": {
+    "algorithm": {
+      "enabled": true,
+      "max_extensions": 100
+    },
+    "data_format": {
+      "enabled": true,
+      "max_extensions": 50
+    },
+    "visualization": {
+      "enabled": true,
+      "max_extensions": 50
+    },
+    "ui": {
+      "enabled": true,
+      "max_extensions": 100
+    }
+  },
+  "plugins": {
+    "example_plugin": {
+      "enabled": true,
+      "auto_load": true,
+      "config": {
+        "config_value": "default",
+        "state": "0"
+      }
+    }
+  }
+}

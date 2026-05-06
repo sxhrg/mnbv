@@ -1,0 +1,151 @@
+{
+  "object_type": "hala.gis.crs_workspace_assets",
+  "schema_version": 1,
+  "version_semantics": "hala.gis.crs.foundation.v1",
+  "assets": [
+    {
+      "object_type": "crs_registry",
+      "object_id": "EPSG:4490",
+      "display_name": "CGCS2000 Geographic 2D",
+      "asset_path": "coordinate_reference_assets/crs_registry/cgcs2000_geographic",
+      "commitment": "public_mainline",
+      "reuse_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "china_surveying",
+      "archive_scope": "china_surveying",
+      "trace_anchor": "geodetic_identity;ellipsoid_forward_inverse"
+    },
+    {
+      "object_type": "crs_registry",
+      "object_id": "HALA:CGCS2000_GK_CM114E",
+      "display_name": "CGCS2000 / Gauss-Kruger 3 Degree CM 114E",
+      "asset_path": "coordinate_reference_assets/crs_registry/cgcs2000_gk_cm114e",
+      "commitment": "public_mainline",
+      "reuse_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "china_surveying",
+      "archive_scope": "china_surveying",
+      "trace_anchor": "gauss_kruger_3deg_cm114e"
+    },
+    {
+      "object_type": "crs_registry",
+      "object_id": "EPSG:4326",
+      "display_name": "WGS 84 Geographic 2D",
+      "asset_path": "coordinate_reference_assets/crs_registry/wgs84_geographic",
+      "commitment": "public_mainline",
+      "reuse_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "global_interop",
+      "archive_scope": "global_interop",
+      "trace_anchor": "geodetic_identity;ellipsoid_forward_inverse"
+    },
+    {
+      "object_type": "crs_registry",
+      "object_id": "EPSG:3857",
+      "display_name": "WGS 84 / Pseudo-Mercator",
+      "asset_path": "coordinate_reference_assets/crs_registry/web_mercator",
+      "commitment": "public_mainline",
+      "reuse_workflows": "coordinate_system_repository_and_survey_area_preparation;vector_raster_import_and_quality_validation;remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "global_interop",
+      "archive_scope": "global_interop",
+      "trace_anchor": "web_mercator_spherical"
+    },
+    {
+      "object_type": "survey_area_template",
+      "object_id": "national_land_survey_topographic_mapping",
+      "display_name": "National Land Survey And Topographic Mapping",
+      "asset_path": "survey_preparation_assets/templates/national_land_survey_topographic_mapping",
+      "commitment": "public_mainline",
+      "reuse_workflows": "coordinate_system_repository_and_survey_area_preparation",
+      "integration_targets": "desktop_shell.workspace;project_space",
+      "compare_anchor": "HALA:CGCS2000_GK_CM114E",
+      "archive_scope": "National land survey and topographic mapping",
+      "trace_anchor": "Freeze survey zone, datum, epoch, and import declarations before analysis begins."
+    },
+    {
+      "object_type": "survey_area_template",
+      "object_id": "urban_road_network_navigation",
+      "display_name": "Urban Road Network And Traffic Navigation",
+      "asset_path": "survey_preparation_assets/templates/urban_road_network_navigation",
+      "commitment": "public_mainline",
+      "reuse_workflows": "vector_raster_import_and_quality_validation",
+      "integration_targets": "desktop_shell.workspace;project_space",
+      "compare_anchor": "EPSG:4490",
+      "archive_scope": "Urban road network and traffic navigation",
+      "trace_anchor": "Keep road geometry, imagery tiles, and route products traceable to the same CRS registry entry."
+    },
+    {
+      "object_type": "survey_area_template",
+      "object_id": "remote_sensing_interpretation_block",
+      "display_name": "Remote Sensing Interpretation Block",
+      "asset_path": "survey_preparation_assets/templates/remote_sensing_interpretation_block",
+      "commitment": "public_mainline",
+      "reuse_workflows": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "EPSG:4490",
+      "archive_scope": "Remote sensing preprocessing and thematic interpretation",
+      "trace_anchor": "Preserve source scene metadata, diagnostic chain, and version trace for every processing batch."
+    },
+    {
+      "object_type": "remote_sensing_task_sheet",
+      "object_id": "rs_orthorectify_national_survey_block",
+      "display_name": "National Survey Ortho Rectification Bundle",
+      "asset_path": "remote_sensing_assets/task_sheets/rs_orthorectify_national_survey_block",
+      "commitment": "public_mainline",
+      "reuse_workflows": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "HALA:CGCS2000_GK_CM114E",
+      "archive_scope": "Remote sensing preprocessing and thematic interpretation",
+      "trace_anchor": "remote_sensing_assets/task_sheets/rs_orthorectify_national_survey_block"
+    },
+    {
+      "object_type": "remote_sensing_task_sheet",
+      "object_id": "rs_urban_road_network_update",
+      "display_name": "Urban Road Network Change Update Bundle",
+      "asset_path": "remote_sensing_assets/task_sheets/rs_urban_road_network_update",
+      "commitment": "public_mainline",
+      "reuse_workflows": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "EPSG:4490",
+      "archive_scope": "Remote sensing preprocessing and thematic interpretation",
+      "trace_anchor": "remote_sensing_assets/task_sheets/rs_urban_road_network_update"
+    },
+    {
+      "object_type": "dem_layer_cache",
+      "object_id": "dem_cache_national_survey",
+      "display_name": "National Survey DEM Layer Cache",
+      "asset_path": "terrain_assets/dem_layer_cache/national_survey",
+      "commitment": "public_mainline",
+      "reuse_workflows": "coordinate_system_repository_and_survey_area_preparation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "HALA:CGCS2000_GK_CM114E",
+      "archive_scope": "multilevel_pyramid_with_formal_workspace_archive",
+      "trace_anchor": "desktop_shell.workspace;reporting.database;remote_sensing_preprocessing"
+    },
+    {
+      "object_type": "dem_layer_cache",
+      "object_id": "dem_cache_urban_navigation",
+      "display_name": "Urban Navigation DEM Layer Cache",
+      "asset_path": "terrain_assets/dem_layer_cache/urban_navigation",
+      "commitment": "public_mainline",
+      "reuse_workflows": "vector_raster_import_and_quality_validation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "EPSG:4490",
+      "archive_scope": "multilevel_pyramid_with_hot_route_tiles",
+      "trace_anchor": "desktop_shell.workspace;routing.database;vector_raster_import"
+    },
+    {
+      "object_type": "dem_layer_cache",
+      "object_id": "dem_cache_remote_sensing",
+      "display_name": "Remote Sensing DEM Layer Cache",
+      "asset_path": "terrain_assets/dem_layer_cache/remote_sensing",
+      "commitment": "public_mainline",
+      "reuse_workflows": "remote_sensing_preprocessing_and_thematic_interpretation",
+      "integration_targets": "desktop_shell.workspace;task_scheduler;project_space",
+      "compare_anchor": "EPSG:4490",
+      "archive_scope": "multilevel_pyramid_with_batch_prefetch",
+      "trace_anchor": "desktop_shell.workspace;task_scheduler;reporting.database"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "document_id": "rounding_mode_snapshot",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.float_model.foundation.v1",
+  "formal_object": {
+    "object_id": "rounding_mode_snapshot",
+    "display_name": "Rounding Mode Snapshot",
+    "asset_path": "数值内核结果对象包/rounding_mode_snapshot",
+    "object_kind": "snapshot",
+    "commitment_level": "public_mainline",
+    "primary_workflow": "input_unit_normalization",
+    "integration_target": "task_scheduler"
+  },
+  "semantics": {
+    "object_id": "rounding_mode_snapshot",
+    "display_name": "Rounding Mode Snapshot Semantics",
+    "version_tag": "hala.numeric.float_model.foundation.v1",
+    "version_semantics": "mode names, switch counters, and thread-local snapshot behavior are frozen during foundation_freeze; new rounding metadata requires a version-tag promotion review",
+    "parameter_contract": {
+      "current_mode": "active rounding mode at snapshot capture time",
+      "previous_mode": "last active rounding mode before the current one",
+      "timestamp_ns": "monotonic timestamp used for scheduler and workspace replay ordering",
+      "switch_count": "thread-local mode-switch count retained for regression checks",
+      "thread_local": "must remain true while the frozen contract is tied to per-thread runtime state"
+    },
+    "interpretation_contract": "captures the thread-local rounding state used by input normalization and scheduler replay, and must round-trip through the shared runtime error-model boundary without private exception semantics",
+    "shared_foundation_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags"
+    ],
+    "pack_carrier_routes": {
+      "float_model_result_object_pack": "数值内核结果对象包/rounding_mode_snapshot",
+      "float_model_diagnostic_cache_pack": "误差与诊断缓存包/rounding_mode_snapshot"
+    },
+    "workspace_entry_routes": {
+      "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/rounding_mode_snapshot",
+      "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/rounding_mode_snapshot",
+      "project_space": "hala://project/numeric/float-model-assets/rounding_mode_snapshot"
+    }
+  },
+  "frozen_default_snapshot": {
+    "current_mode": "nearest_even",
+    "previous_mode": "nearest_even",
+    "timestamp_ns": 0,
+    "switch_count": 0,
+    "thread_local": true
+  },
+  "result_object_route": "数值内核结果对象包/rounding_mode_snapshot",
+  "diagnostic_cache_route": "误差与诊断缓存包/rounding_mode_snapshot",
+  "workspace_entry_routes": {
+    "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/rounding_mode_snapshot",
+    "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/rounding_mode_snapshot",
+    "project_space": "hala://project/numeric/float-model-assets/rounding_mode_snapshot"
+  }
+}

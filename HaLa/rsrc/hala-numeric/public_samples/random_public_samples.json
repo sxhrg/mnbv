@@ -1,0 +1,30 @@
+{
+  "sample_bundle": "random_public_samples",
+  "stage": "foundation_freeze",
+  "samples": [
+    {
+      "sample_id": "random_teaching_sample",
+      "user_role": "产品与交付负责人",
+      "workflow": "result_interpretation_error_review",
+      "summary": "teaching sample for float-model and rounding behavior via reproducible Monte Carlo traces",
+      "frozen_objects": [
+        "random_stream_object",
+        "sampling_plan_table",
+        "variance_convergence_curve",
+        "reproducibility_credential"
+      ]
+    },
+    {
+      "sample_id": "random_regression_sample",
+      "user_role": "质量与验收负责人",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "research reproduction sample for error propagation and stability diagnostics",
+      "frozen_objects": [
+        "random_stream_object",
+        "sampling_plan_table",
+        "variance_convergence_curve",
+        "reproducibility_credential"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "asset_id": "market_data_directory_refresh_bundle",
+  "asset_path": "market_data_directory/market_data_directory_refresh_bundle",
+  "return_path": {
+    "asset_id": "market_data_directory_refresh_bundle",
+    "return_target": "market_data_catalog",
+    "source_workflows": [
+      "market_data_access_and_permission_management",
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "required_stage": "foundation_frozen",
+    "archived_formats": [
+      "json",
+      "csv",
+      "parquet"
+    ],
+    "diagnostic_code": "HALA_FINANCE_MARKET_DATA_RETURN_DIRECTORY_READY"
+  },
+  "market_data_catalog": {
+    "asset_id": "market_data_catalog",
+    "display_name": "Market Data Catalog",
+    "entries": [
+      {
+        "entry_id": "historical_equity_1d_bars_cn_a",
+        "data_kind": "historical_bars",
+        "provider": "self_owned_csv_import",
+        "permission_scope": "research_public",
+        "formats": [
+          "csv",
+          "tsv",
+          "parquet",
+          "arrow"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a",
+        "latest_version_tag": "bars.cn_a.2026q1.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/historical_equity_1d_bars_cn_a/lineage"
+      },
+      {
+        "entry_id": "futures_tick_trades_cffex_if",
+        "data_kind": "tick_trades",
+        "provider": "vendor_snapshot_gateway",
+        "permission_scope": "research_restricted",
+        "formats": [
+          "csv",
+          "parquet",
+          "vendor_snapshot"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if",
+        "latest_version_tag": "ticks.cffex_if.202603.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/futures_tick_trades_cffex_if/lineage"
+      },
+      {
+        "entry_id": "options_l2_order_book_sse50etf",
+        "data_kind": "order_book",
+        "provider": "vendor_snapshot_gateway",
+        "permission_scope": "desk_restricted",
+        "formats": [
+          "parquet",
+          "arrow",
+          "vendor_snapshot"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf",
+        "latest_version_tag": "orderbook.sse50etf.202603.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/options_l2_order_book_sse50etf/lineage"
+      },
+      {
+        "entry_id": "macro_indicator_monthly_cn_cpi",
+        "data_kind": "macro_indicator",
+        "provider": "self_owned_tsv_import",
+        "permission_scope": "research_public",
+        "formats": [
+          "csv",
+          "tsv",
+          "hdf5"
+        ],
+        "asset_path": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi",
+        "latest_version_tag": "macro.cn_cpi.2026m02.v1",
+        "diagnostic_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/diagnostics",
+        "lineage_asset": "market_data_directory/catalog_asset/macro_indicator_monthly_cn_cpi/lineage"
+      },
+      {
+        "entry_id": "cny_irs_yield_curve_panel",
+        "data_kind": "yield_curve_panel",
+        "provider": "self_owned_curve_builder",
+        "permission_scope": "desk_restricted",
+        "formats": [
+          "parquet",
+          "arrow",
+          "hdf5"
+        ],
+        "asset_path": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel",
+        "latest_version_tag": "curve.cny_irs.20260320.v3",
+        "diagnostic_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/diagnostics",
+        "lineage_asset": "fixed_income/yield_curve_panel_warehouse/cny_irs_yield_curve_panel/lineage"
+      },
+      {
+        "entry_id": "cn_equity_style_factor_pack",
+        "data_kind": "custom_factor",
+        "provider": "self_owned_factor_pipeline",
+        "permission_scope": "research_restricted",
+        "formats": [
+          "csv",
+          "parquet",
+          "arrow",
+          "hdf5"
+        ],
+        "asset_path": "factor_research/factor_library/cn_equity_style_factor_pack",
+        "latest_version_tag": "factors.cn_style.20260320.v2",
+        "diagnostic_asset": "factor_research/factor_library/cn_equity_style_factor_pack/diagnostics",
+        "lineage_asset": "factor_research/factor_library/cn_equity_style_factor_pack/lineage"
+      }
+    ],
+    "comparison_keys": [
+      "data_kind",
+      "provider",
+      "permission_scope",
+      "formats",
+      "latest_version_tag"
+    ],
+    "archive_formats": [
+      "json",
+      "csv",
+      "parquet"
+    ],
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_DIRECTORY_READY",
+        "severity": "info",
+        "message": "market data catalog is a formal project asset and can be compared and archived",
+        "context": {
+          "entries": 6
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "market_data_directory/catalog_asset"
+  },
+  "directory_archive_manifest": {
+    "asset_id": "market_data_directory",
+    "asset_path": "market_data_directory",
+    "catalog_asset_path": "market_data_directory/catalog_asset",
+    "comparison_keys": [
+      "data_kind",
+      "provider",
+      "permission_scope",
+      "formats",
+      "latest_version_tag"
+    ],
+    "archive_formats": [
+      "json",
+      "csv",
+      "parquet"
+    ],
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "entry_count": 6,
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_DIRECTORY_ARCHIVE_READY",
+        "severity": "info",
+        "message": "market data directory archive manifest is frozen for compare and archive workflows",
+        "context": {
+          "entry_count": 6
+        }
+      }
+    ]
+  },
+  "dataset_access_registry": {
+    "asset_id": "dataset_access_grant",
+    "grants": [
+      {
+        "grant_id": "grant_hist_bars_quant_research",
+        "entry_id": "historical_equity_1d_bars_cn_a",
+        "role_id": "quant_researcher",
+        "purpose": "research",
+        "permission_scope": "research_public",
+        "workflow_id": "market_data_access_and_permission_management",
+        "valid_from": "2026-03-01",
+        "valid_until": "2026-12-31",
+        "workspace_target": "desktop_shell.workspace",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_hist_bars_quant_research/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_hist_bars_quant_research/lineage"
+      },
+      {
+        "grant_id": "grant_macro_quant_research",
+        "entry_id": "macro_indicator_monthly_cn_cpi",
+        "role_id": "quant_researcher",
+        "purpose": "research",
+        "permission_scope": "research_public",
+        "workflow_id": "market_data_access_and_permission_management",
+        "valid_from": "2026-03-01",
+        "valid_until": "2026-12-31",
+        "workspace_target": "desktop_shell.workspace",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_macro_quant_research/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_macro_quant_research/lineage"
+      },
+      {
+        "grant_id": "grant_tick_feature_quant_research",
+        "entry_id": "futures_tick_trades_cffex_if",
+        "role_id": "quant_researcher",
+        "purpose": "feature_engineering",
+        "permission_scope": "research_restricted",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "valid_from": "2026-03-16",
+        "valid_until": "2026-12-31",
+        "workspace_target": "project_space",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_tick_feature_quant_research/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_tick_feature_quant_research/lineage"
+      },
+      {
+        "grant_id": "grant_order_book_derivatives_engineer",
+        "entry_id": "options_l2_order_book_sse50etf",
+        "role_id": "financial_engineering_algorithm_engineer",
+        "purpose": "pricing_research",
+        "permission_scope": "desk_restricted",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "valid_from": "2026-03-16",
+        "valid_until": "2026-12-31",
+        "workspace_target": "project_space",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_order_book_derivatives_engineer/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_order_book_derivatives_engineer/lineage"
+      },
+      {
+        "grant_id": "grant_curve_panel_rates_engineer",
+        "entry_id": "cny_irs_yield_curve_panel",
+        "role_id": "financial_engineering_algorithm_engineer",
+        "purpose": "curve_calibration",
+        "permission_scope": "desk_restricted",
+        "workflow_id": "pricing_and_calibration_experiments",
+        "valid_from": "2026-03-16",
+        "valid_until": "2026-12-31",
+        "workspace_target": "project_space",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_curve_panel_rates_engineer/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_curve_panel_rates_engineer/lineage"
+      },
+      {
+        "grant_id": "grant_factor_pack_quant_research",
+        "entry_id": "cn_equity_style_factor_pack",
+        "role_id": "quant_researcher",
+        "purpose": "factor_research",
+        "permission_scope": "research_restricted",
+        "workflow_id": "sequence_cleaning_and_feature_construction",
+        "valid_from": "2026-03-16",
+        "valid_until": "2026-12-31",
+        "workspace_target": "desktop_shell.workspace",
+        "diagnostic_asset": "market_data_directory/dataset_access_grant_registry/grant_factor_pack_quant_research/diagnostics",
+        "lineage_asset": "market_data_directory/dataset_access_grant_registry/grant_factor_pack_quant_research/lineage"
+      }
+    ],
+    "workflow_bindings": [
+      "market_data_access_and_permission_management",
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "covered_entries": [
+      "historical_equity_1d_bars_cn_a",
+      "futures_tick_trades_cffex_if",
+      "options_l2_order_book_sse50etf",
+      "macro_indicator_monthly_cn_cpi",
+      "cny_irs_yield_curve_panel",
+      "cn_equity_style_factor_pack"
+    ],
+    "uncovered_entries": [],
+    "roles": [
+      "quant_researcher",
+      "financial_engineering_algorithm_engineer"
+    ],
+    "permission_scopes": [
+      "research_public",
+      "research_restricted",
+      "desk_restricted"
+    ],
+    "catalog_entry_coverage_ratio": 1.0,
+    "audit_asset": "market_data_directory/dataset_access_grant_registry/audit_log",
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_MARKET_DATA_PERMISSION_GOVERNANCE_READY",
+        "severity": "info",
+        "message": "dataset access grant registry is frozen as a formal permission-governance object with catalog coverage and role scope traceability",
+        "context": {
+          "grant_count": 6,
+          "covered_entry_count": 6,
+          "uncovered_entry_count": 0,
+          "role_count": 2,
+          "permission_scope_count": 3,
+          "coverage_ratio": 1.0
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "market_data_directory/dataset_access_grant_registry"
+  },
+  "refreshed_entry_ids": [
+    "historical_equity_1d_bars_cn_a",
+    "futures_tick_trades_cffex_if",
+    "options_l2_order_book_sse50etf",
+    "macro_indicator_monthly_cn_cpi",
+    "cny_irs_yield_curve_panel",
+    "cn_equity_style_factor_pack"
+  ],
+  "covered_workflows": [
+    "market_data_access_and_permission_management",
+    "sequence_cleaning_and_feature_construction",
+    "pricing_and_calibration_experiments"
+  ],
+  "workspace_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_MARKET_DATA_DIRECTORY_REFRESH_BUNDLE_READY",
+      "severity": "info",
+      "message": "the market data directory refresh bundle freezes catalog, archive manifest, and access grants as a single return asset",
+      "context": {
+        "refreshed_entry_count": 6,
+        "workflow_count": 3,
+        "workspace_target_count": 3
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1"
+}

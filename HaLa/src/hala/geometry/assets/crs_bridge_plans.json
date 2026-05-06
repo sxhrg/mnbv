@@ -1,0 +1,31 @@
+{
+  "object_type": "hala.gis.crs_bridge_plans",
+  "schema_version": 1,
+  "version_semantics": "hala.gis.crs.foundation.v1",
+  "bridge_plans": [
+    {
+      "bridge_id": "bridge_epsg_seed_reference",
+      "bridge_scope": "Registry seed verification against external CRS definitions",
+      "allowed_stage": "foundation_frozen",
+      "replacement_plan": "Replace with a self-developed CRS seed compiler and archived compare digest pipeline.",
+      "exit_condition": "All public registry entries reproduce archived compare digests without external tables.",
+      "validation_reference": "coordinate_reference_assets/crs_registry/archive_digest_v1"
+    },
+    {
+      "bridge_id": "bridge_filegdb_boundary_probe",
+      "bridge_scope": "FileGDB metadata boundary sampling for import diagnostics",
+      "allowed_stage": "foundation_frozen",
+      "replacement_plan": "Replace with a self-developed FileGDB boundary reader for version, unit, encoding, and precision declarations.",
+      "exit_condition": "Formal import boundary assets capture version, unit, encoding, and precision in public samples.",
+      "validation_reference": "import_boundary_samples/filegdb_precision_boundary"
+    },
+    {
+      "bridge_id": "bridge_grid_reference_sample",
+      "bridge_scope": "Grid correction sample generation for internal validation",
+      "allowed_stage": "first_usable",
+      "replacement_plan": "Replace with a self-developed grid correction executor and archived correction grids.",
+      "exit_condition": "Grid correction chain passes acceptance gates and exposes unified diagnostics.",
+      "validation_reference": "acceptance_samples/grid_correction_comparison_pack"
+    }
+  ]
+}

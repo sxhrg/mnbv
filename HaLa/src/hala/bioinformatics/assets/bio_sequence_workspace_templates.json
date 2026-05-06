@@ -1,0 +1,211 @@
+{
+  "object_type": "hala.bio_sequence_workspace_templates",
+  "version": "1.0.0-foundation-freeze",
+  "template_assets": [
+    {
+      "template_id": "template.sequence_batch.core",
+      "display_name": "Sequence Batch",
+      "scenario": "shared",
+      "workflow_id": "sequence_and_omics_data_ingress",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.sequence_batch.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_self_owned_sequence_batch_v1",
+      "workspace_object_kind": "sequence_batch",
+      "required_fields": [
+        "asset_id",
+        "asset_version",
+        "source_uri",
+        "source_format",
+        "records",
+        "metadata",
+        "diagnostics"
+      ],
+      "required_metadata": [
+        "sample_id",
+        "record_id",
+        "record_count",
+        "sample_count",
+        "input_format",
+        "source_uri",
+        "molecule",
+        "dominant_molecule",
+        "total_bases",
+        "ambiguous_bases",
+        "length",
+        "gc_fraction",
+        "mean_quality"
+      ],
+      "version_trace_fields": [
+        "asset_version",
+        "source_uri",
+        "metadata.lane",
+        "metadata.run_id",
+        "diagnostics.timestamp_us"
+      ]
+    },
+    {
+      "template_id": "template.sample_metadata_directory.core",
+      "display_name": "Sample Metadata Directory",
+      "scenario": "shared",
+      "workflow_id": "sequence_and_omics_data_ingress",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.sample_metadata_directory.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_formal_workspace_asset_v1",
+      "workspace_object_kind": "sample_metadata_directory",
+      "required_fields": [
+        "asset_id",
+        "asset_version",
+        "workspace_path",
+        "records",
+        "diagnostics"
+      ],
+      "required_metadata": [
+        "sample_id",
+        "subject_id",
+        "specimen_id",
+        "library_id",
+        "assay_name",
+        "platform_name",
+        "run_id",
+        "source_uri",
+        "example_record_id",
+        "record_count",
+        "total_bases",
+        "ambiguous_bases",
+        "source_format",
+        "molecule_scope"
+      ],
+      "version_trace_fields": [
+        "asset_version",
+        "workspace_path",
+        "records.entries.key",
+        "records.entries.value",
+        "diagnostics.timestamp_us"
+      ]
+    },
+    {
+      "template_id": "template.qc_report.core",
+      "display_name": "QC Report",
+      "scenario": "shared",
+      "workflow_id": "quality_control_and_preprocessing",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.qc_report.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_qc_report_workflow_v1",
+      "workspace_object_kind": "qc_report",
+      "required_fields": [
+        "asset_id",
+        "asset_version",
+        "source_asset_id",
+        "source_asset_version",
+        "source_format",
+        "dominant_molecule",
+        "total_records",
+        "total_bases",
+        "mean_quality",
+        "diagnostics"
+      ],
+      "required_metadata": [
+        "workflow_lane",
+        "source_format",
+        "source_uri",
+        "gc_fraction",
+        "q20_bases",
+        "q30_bases",
+        "ambiguous_bases"
+      ],
+      "version_trace_fields": [
+        "asset_version",
+        "source_asset_id",
+        "source_asset_version",
+        "metadata.workflow_lane",
+        "diagnostics.timestamp_us"
+      ]
+    },
+    {
+      "template_id": "template.sequence_index_repository.core",
+      "display_name": "Sequence Index Repository",
+      "scenario": "shared",
+      "workflow_id": "quality_control_and_preprocessing",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.sequence_index_repository.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_self_owned_kmer_index_v1",
+      "workspace_object_kind": "sequence_index_repository",
+      "required_fields": [
+        "asset_id",
+        "asset_version",
+        "source_asset_id",
+        "source_asset_version",
+        "build_trace",
+        "built_at_us",
+        "molecule",
+        "kmer_length",
+        "sequence_count",
+        "total_bases",
+        "distinct_kmers",
+        "diagnostics"
+      ],
+      "required_metadata": [
+        "workflow_lane",
+        "source_format",
+        "source_uri",
+        "slot_count",
+        "bucket_count",
+        "hit_count",
+        "total_kmers",
+        "distinct_kmers",
+        "skipped_kmers",
+        "build_trace",
+        "built_at_us"
+      ],
+      "version_trace_fields": [
+        "asset_version",
+        "source_asset_id",
+        "source_asset_version",
+        "build_trace",
+        "built_at_us",
+        "diagnostics.timestamp_us"
+      ]
+    },
+    {
+      "template_id": "template.variant_result_package.core",
+      "display_name": "Variant Result Package",
+      "scenario": "shared",
+      "workflow_id": "variation_and_expression_analysis",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_workspace_templates.json#template.variant_result_package.core",
+      "commitment": "public_freeze",
+      "reference_profile": "hala_variant_package_schema_v1",
+      "workspace_object_kind": "variant_result_package",
+      "required_fields": [
+        "asset_id",
+        "asset_version",
+        "source_format",
+        "package_name",
+        "reference_name",
+        "schema_version",
+        "unit_name",
+        "encoding_name",
+        "precision_name",
+        "metadata",
+        "diagnostics"
+      ],
+      "required_metadata": [
+        "calling_pipeline",
+        "filter_profile",
+        "sample_scope",
+        "reference_build",
+        "source_format",
+        "schema_version",
+        "unit_name",
+        "encoding_name",
+        "precision_name"
+      ],
+      "version_trace_fields": [
+        "asset_version",
+        "schema_version",
+        "metadata.calling_pipeline",
+        "metadata.filter_profile",
+        "diagnostics.timestamp_us"
+      ]
+    }
+  ]
+}

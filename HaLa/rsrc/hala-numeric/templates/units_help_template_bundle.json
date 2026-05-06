@@ -1,0 +1,17 @@
+{
+  "bundle_id": "help_template.units_foundation",
+  "template_assets": [
+    "units_float_model_teaching_template",
+    "units_error_propagation_repro_template"
+  ],
+  "supported_workflows": [
+    "baseline_regression_evolution",
+    "numeric_object_precision_confirmation",
+    "input_unit_normalization"
+  ],
+  "served_roles": [
+    "性能工程师",
+    "质量与验收负责人"
+  ],
+  "summary": "freeze the help/template assets that make unit normalization, regression, and audit flows usable without memorizing internal semantics"
+}

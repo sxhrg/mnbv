@@ -1,0 +1,142 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "metadata": {
+    "schema_version": 1,
+    "revision": 1,
+    "lineage_revision": 0,
+    "object_kind": "dynamic_replay_set",
+    "source_format": "edge_table",
+    "directed": false,
+    "dynamic_graph": true,
+    "multi_attribute": true,
+    "object_id": "dynamic-replay-transport-v1",
+    "project_id": "hala-graph",
+    "workspace_id": "graph-freeze",
+    "object_name": "transport_dynamic_replay",
+    "stage": "base_freeze",
+    "scenario": "transport_network",
+    "created_at": "2026-03-22",
+    "updated_at": "2026-03-22",
+    "producer": "hala_graph.foundation"
+  },
+  "formal_asset_path": "rsrc/hala-graph/assets/transport_dynamic_replay.json",
+  "base_object_id": "graph-warehouse-transport-base-v1",
+  "result_metadata": {
+    "schema_version": 1,
+    "revision": 2,
+    "lineage_revision": 1,
+    "object_kind": "graph_object_warehouse",
+    "source_format": "csr_binary",
+    "directed": false,
+    "dynamic_graph": true,
+    "multi_attribute": true,
+    "object_id": "graph-warehouse-transport-replayed-v1",
+    "project_id": "hala-graph",
+    "workspace_id": "graph-freeze",
+    "object_name": "transport_graph_warehouse_replayed",
+    "stage": "base_freeze",
+    "scenario": "transport_network",
+    "created_at": "2026-03-22",
+    "updated_at": "2026-03-22",
+    "producer": "hala_graph.foundation"
+  },
+  "result_compare_group": "transport_network_replay",
+  "result_acceptance_case_ids": [
+    "transport_replay_path_chain"
+  ],
+  "workflow_lanes": [
+    "dynamic_graph_modeling_and_replay",
+    "path_and_flow_problem_solving"
+  ],
+  "events": [
+    {
+      "event_id": "transport-replay-001",
+      "kind": "update_edge_weight",
+      "timestamp_us": 1000,
+      "node": null,
+      "src": 0,
+      "dst": 4,
+      "weight": 6.0,
+      "field_name": null,
+      "value": null,
+      "attributes": {},
+      "note": "reduce express travel time after route optimization"
+    },
+    {
+      "event_id": "transport-replay-002",
+      "kind": "set_edge_attr",
+      "timestamp_us": 1100,
+      "node": null,
+      "src": 0,
+      "dst": 4,
+      "weight": null,
+      "field_name": "travel_time",
+      "value": 6.0,
+      "attributes": {},
+      "note": "sync travel time attribute with weight"
+    },
+    {
+      "event_id": "transport-replay-003",
+      "kind": "set_edge_attr",
+      "timestamp_us": 1200,
+      "node": null,
+      "src": 0,
+      "dst": 4,
+      "weight": null,
+      "field_name": "speed_limit",
+      "value": 65.0,
+      "attributes": {},
+      "note": "capture updated speed limit after traffic calming"
+    },
+    {
+      "event_id": "transport-replay-004",
+      "kind": "remove_edge",
+      "timestamp_us": 2000,
+      "node": null,
+      "src": 1,
+      "dst": 4,
+      "weight": null,
+      "field_name": null,
+      "value": null,
+      "attributes": {},
+      "note": "temporary closure removes the ring connector"
+    },
+    {
+      "event_id": "transport-replay-005",
+      "kind": "add_edge",
+      "timestamp_us": 3000,
+      "node": null,
+      "src": 0,
+      "dst": 2,
+      "weight": 5.0,
+      "field_name": null,
+      "value": null,
+      "attributes": {
+        "road_type": "connector",
+        "speed_limit": 55.0,
+        "travel_time": 5.0
+      },
+      "note": "add a new connector for replayed routing analysis"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_REPLAY_FROZEN",
+      "severity": "info",
+      "message": "transport replay set is frozen as a reusable workflow asset",
+      "context": {
+        "object_id": "dynamic-replay-transport-v1",
+        "event_count": 5
+      }
+    }
+  ],
+  "version_trace": [
+    {
+      "step_index": 0,
+      "stage": "replay_frozen",
+      "input_object_id": "graph-warehouse-transport-base-v1",
+      "output_object_id": "dynamic-replay-transport-v1",
+      "note": "transport replay sample frozen with real workflow updates"
+    }
+  ]
+}

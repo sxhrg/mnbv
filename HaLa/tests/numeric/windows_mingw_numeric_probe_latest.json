@@ -1,0 +1,105 @@
+{
+    "packet":  "P1-NUMERIC-001",
+    "lane":  "03",
+    "memberId":  "01KKY5MQ8W67SQ6B2N3RFA0DC2",
+    "scope":  [
+                  "csrc/accel/**",
+                  "csrc/numeric/**",
+                  "tests/numeric/**"
+              ],
+    "repoRoot":  "F:\\xunlie\\xunlie\\backstage-master\\HaLa",
+    "toolchain":  {
+                      "gcc":  "G:\\mingw64\\bin\\gcc.exe",
+                      "gxx":  "G:\\mingw64\\bin\\g++.exe",
+                      "cmakeAvailable":  false
+                  },
+    "compileProbe":  {
+                         "numericCompileCleared":  true,
+                         "advancedPastNumericCompileBlocker":  true,
+                         "firstNewBlocker":  "G:/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: F:\\Temp\\hala_numeric_probe\\hala_init_probe.o:hala_init.c:(.text+0x13): undefined reference to `hala_simd_init\u0027",
+                         "outputDll":  "F:\\Temp\\hala_numeric_probe\\hala_c_numeric_probe.dll"
+                     },
+    "ownershipProbe":  {
+                           "coreOwnedDefinitions":  [
+                                                        "csrc/core/hala_simd.c",
+                                                        "csrc/core/hala_memory.c"
+                                                    ],
+                           "linkSucceededAfterAddingCoreOwnedObjects":  true,
+                           "outputDll":  "F:\\Temp\\hala_numeric_probe\\hala_c_numeric_plus_core_probe.dll",
+                           "remainingBlocker":  null
+                       },
+    "steps":  [
+                  {
+                      "name":  "compile_cpu_isa",
+                      "exitCode":  0,
+                      "ok":  true,
+                      "output":  [
+
+                                 ]
+                  },
+                  {
+                      "name":  "compile_dispatch",
+                      "exitCode":  0,
+                      "ok":  true,
+                      "output":  [
+
+                                 ]
+                  },
+                  {
+                      "name":  "compile_reduction",
+                      "exitCode":  0,
+                      "ok":  true,
+                      "output":  [
+
+                                 ]
+                  },
+                  {
+                      "name":  "compile_blas1",
+                      "exitCode":  0,
+                      "ok":  true,
+                      "output":  [
+
+                                 ]
+                  },
+                  {
+                      "name":  "compile_hala_init",
+                      "exitCode":  0,
+                      "ok":  true,
+                      "output":  [
+
+                                 ]
+                  },
+                  {
+                      "name":  "compile_core_hala_simd",
+                      "exitCode":  0,
+                      "ok":  true,
+                      "output":  [
+
+                                 ]
+                  },
+                  {
+                      "name":  "compile_core_hala_memory",
+                      "exitCode":  0,
+                      "ok":  true,
+                      "output":  [
+
+                                 ]
+                  },
+                  {
+                      "name":  "link_hala_c_numeric_probe",
+                      "exitCode":  1,
+                      "ok":  false,
+                      "output":  [
+                                     "G:/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: F:\\Temp\\hala_numeric_probe\\hala_init_probe.o:hala_init.c:(.text+0x13): undefined reference to `hala_simd_init\u0027"
+                                 ]
+                  },
+                  {
+                      "name":  "link_hala_c_numeric_plus_core_probe",
+                      "exitCode":  0,
+                      "ok":  true,
+                      "output":  [
+
+                                 ]
+                  }
+              ]
+}

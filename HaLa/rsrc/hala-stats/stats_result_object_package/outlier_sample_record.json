@@ -1,0 +1,24 @@
+{
+  "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+  "semantic_version": "1.0.0",
+  "workflow_stage": "foundation_freeze",
+  "sample_count": 12,
+  "effective_count": 12,
+  "method": "iqr",
+  "threshold_lower": 7.0,
+  "threshold_upper": 17.0,
+  "outlier_count": 1,
+  "outlier_fraction": 0.08333333333333333,
+  "samples": [
+    {
+      "index": 11,
+      "value": 38.0,
+      "score": 3.0761916129831337,
+      "side": "high"
+    }
+  ],
+  "diagnostics": [],
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "stats_result_object_package/outlier_sample_record"
+}

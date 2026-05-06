@@ -1,0 +1,10 @@
+[package]
+name = "hala-text"
+version = "0.1.0"
+edition = "2021"
+description = "NLP, tokenization, TF-IDF, sentiment analysis"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+ndarray = { workspace = true }
+thiserror = { workspace = true }

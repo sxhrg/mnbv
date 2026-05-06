@@ -1,0 +1,22 @@
+{
+  "report_id": "market_data_first_usable_readiness",
+  "asset_path": "first_usable_readiness/market_data_first_usable_readiness",
+  "packet": "P1-FIN-MARKET-DATA-001",
+  "current_stage": "foundation_frozen",
+  "target_stage": "first_usable_capability",
+  "status": "ready",
+  "ready": true,
+  "foundation_ready": true,
+  "public_capability_count": 12,
+  "internal_validation_capability_count": 12,
+  "workflow_count": 3,
+  "integration_target_count": 3,
+  "first_usable_promotion_lane_count": 2,
+  "ready_first_usable_promotion_lane_count": 2,
+  "pending_first_usable_promotion_lane_ids": [],
+  "first_usable_bridge_plan_ids": [
+    "quantlib_reference"
+  ],
+  "blocking_items": [],
+  "diagnostic_code": "HALA_FINANCE_MARKET_DATA_FIRST_USABLE_READY"
+}

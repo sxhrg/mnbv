@@ -1,0 +1,123 @@
+{
+  "ui": {
+    "button": {
+      "submit": "Soumettre",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "delete": "Supprimer",
+      "edit": "Modifier",
+      "close": "Fermer",
+      "back": "Retour",
+      "next": "Suivant",
+      "previous": "Précédent",
+      "confirm": "Confirmer",
+      "reset": "Réinitialiser",
+      "search": "Rechercher",
+      "filter": "Filtrer",
+      "export": "Exporter",
+      "import": "Importer",
+      "upload": "Télécharger",
+      "download": "Télécharger"
+    },
+    "label": {
+      "name": "Nom",
+      "description": "Description",
+      "status": "Statut",
+      "type": "Type",
+      "date": "Date",
+      "time": "Heure",
+      "user": "Utilisateur",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "language": "Langue",
+      "settings": "Paramètres"
+    },
+    "message": {
+      "success": "Opération réussie",
+      "error": "Une erreur s'est produite",
+      "warning": "Avertissement",
+      "info": "Information",
+      "loading": "Chargement...",
+      "saving": "Enregistrement...",
+      "deleting": "Suppression...",
+      "processing": "Traitement...",
+      "no_data": "Aucune donnée disponible",
+      "confirm_delete": "Êtes-vous sûr de vouloir supprimer cet élément ?"
+    },
+    "navigation": {
+      "home": "Accueil",
+      "dashboard": "Tableau de bord",
+      "projects": "Projets",
+      "tasks": "Tâches",
+      "reports": "Rapports",
+      "settings": "Paramètres",
+      "help": "Aide",
+      "logout": "Déconnexion"
+    }
+  },
+  "error": {
+    "network": "Erreur réseau. Veuillez vérifier votre connexion.",
+    "server": "Erreur serveur. Veuillez réessayer plus tard.",
+    "validation": "Erreur de validation. Veuillez vérifier votre saisie.",
+    "unauthorized": "Non autorisé. Veuillez vous connecter.",
+    "forbidden": "Accès interdit.",
+    "not_found": "Ressource introuvable.",
+    "timeout": "Délai d'attente dépassé. Veuillez réessayer.",
+    "unknown": "Une erreur inconnue s'est produite."
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire",
+    "email": "Veuillez entrer une adresse e-mail valide",
+    "min_length": "La longueur minimale est de {min} caractères",
+    "max_length": "La longueur maximale est de {max} caractères",
+    "numeric": "Veuillez entrer un nombre valide",
+    "positive": "La valeur doit être positive",
+    "integer": "Veuillez entrer un nombre entier",
+    "url": "Veuillez entrer une URL valide",
+    "date": "Veuillez entrer une date valide",
+    "password_strength": "Le mot de passe doit contenir au moins 8 caractères, incluant des majuscules, des minuscules et des chiffres"
+  },
+  "time": {
+    "just_now": "À l'instant",
+    "minutes_ago": "il y a {count} minute",
+    "minutes_ago_plural": "il y a {count} minutes",
+    "hours_ago": "il y a {count} heure",
+    "hours_ago_plural": "il y a {count} heures",
+    "days_ago": "il y a {count} jour",
+    "days_ago_plural": "il y a {count} jours",
+    "weeks_ago": "il y a {count} semaine",
+    "weeks_ago_plural": "il y a {count} semaines",
+    "months_ago": "il y a {count} mois",
+    "months_ago_plural": "il y a {count} mois",
+    "years_ago": "il y a {count} an",
+    "years_ago_plural": "il y a {count} ans"
+  },
+  "units": {
+    "bytes": "Octets",
+    "kilobytes": "Ko",
+    "megabytes": "Mo",
+    "gigabytes": "Go",
+    "terabytes": "To",
+    "meters": "m",
+    "kilometers": "km",
+    "feet": "pieds",
+    "miles": "miles"
+  },
+  "api": {
+    "computing": "Calcul en cours...",
+    "analyzing": "Analyse en cours...",
+    "optimizing": "Optimisation en cours...",
+    "training": "Entraînement du modèle...",
+    "predicting": "Prédiction en cours...",
+    "visualizing": "Génération de la visualisation...",
+    "exporting": "Export des résultats..."
+  },
+  "tutorial": {
+    "welcome": "Bienvenue sur HaLa",
+    "getting_started": "Démarrage",
+    "basic_usage": "Utilisation de base",
+    "advanced_features": "Fonctionnalités avancées",
+    "examples": "Exemples",
+    "documentation": "Documentation"
+  }
+}

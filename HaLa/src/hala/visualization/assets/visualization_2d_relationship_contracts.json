@@ -1,0 +1,186 @@
+{
+  "object_type": "hala.visualization_2d_relationship_contracts",
+  "version_tag": "hala.visualization.2d.foundation.v1",
+  "stage": "foundation_frozen",
+  "workflow_relationships": [
+    {
+      "workflow_id": "result_object_modeling_and_expression_boundary_confirmation",
+      "relationship_type": "direct_workflow_service",
+      "frozen_objects": [
+        "chart_object",
+        "result_description_card"
+      ],
+      "outputs": [
+        "visualization_result_object_pack/chart_object",
+        "visualization_result_object_pack/result_description_card"
+      ],
+      "reference_profile": "matlab_graphics_workflow_reference",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "project_space"
+      ],
+      "notes": "Object semantics are frozen here before any first usable capability expansion."
+    },
+    {
+      "workflow_id": "data_ingress_and_view_asset_loading",
+      "relationship_type": "direct_workflow_service",
+      "frozen_objects": [
+        "chart_object",
+        "axis_config_table"
+      ],
+      "outputs": [
+        "render_scene_cache_pack/axis_config_table",
+        "render_scene_cache_pack/plot_scene_cache"
+      ],
+      "reference_profile": "matlab_graphics_workflow_reference",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "notes": "Historical samples may be ingested through temporary bridges, but accepted assets must be rewritten into HaLa-owned packs."
+    },
+    {
+      "workflow_id": "render_strategy_and_graphic_configuration",
+      "relationship_type": "direct_workflow_service",
+      "frozen_objects": [
+        "chart_object",
+        "axis_config_table",
+        "series_style_archive",
+        "result_description_card"
+      ],
+      "outputs": [
+        "visualization_result_object_pack/plot_result_package",
+        "render_scene_cache_pack/plot_scene_cache",
+        "visual_regression_gallery"
+      ],
+      "reference_profile": "vtk_visual_result_interpretation_threshold",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "notes": "The render workflow is the point where acceptance gates, scene cache, and whole-machine routing are frozen together."
+    },
+    {
+      "workflow_id": "workspace_entry.visualization_2d_foundation",
+      "relationship_type": "whole_machine_integration",
+      "frozen_objects": [
+        "chart_object",
+        "axis_config_table",
+        "series_style_archive",
+        "result_description_card"
+      ],
+      "outputs": [
+        "workspace_entry.visualization_2d_foundation",
+        "visualization_result_object_pack/workflow_bundle",
+        "visual_regression_gallery/regression_sample_pack"
+      ],
+      "reference_profile": "matlab_graphics_workflow_reference",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "notes": "The workspace entry freezes desktop shell, scheduler, and project-space routing together with public sample packs and document-02 writeback targets."
+    }
+  ],
+  "reference_relationships": [
+    {
+      "reference_profile": "matlab_graphics_workflow_reference",
+      "relationship_type": "workflow_reference_only",
+      "allowed_scope": [
+        "workflow ordering",
+        "figure-axes-series decomposition",
+        "sample review vocabulary"
+      ],
+      "prohibited_scope": [
+        "default implementation dependency",
+        "runtime ownership",
+        "formal asset generation"
+      ]
+    },
+    {
+      "reference_profile": "mathematica_notebook_visual_explanation_threshold",
+      "relationship_type": "explanation_threshold_only",
+      "allowed_scope": [
+        "result explanation depth",
+        "teaching sample readability"
+      ],
+      "prohibited_scope": [
+        "notebook runtime dependency",
+        "default object model"
+      ]
+    },
+    {
+      "reference_profile": "vtk_visual_result_interpretation_threshold",
+      "relationship_type": "interpretation_threshold_only",
+      "allowed_scope": [
+        "slice report interpretation",
+        "template review standard"
+      ],
+      "prohibited_scope": [
+        "default render backend",
+        "formal asset ownership"
+      ]
+    }
+  ],
+  "shared_foundation_relationships": [
+    {
+      "foundation_id": "runtime.error_model_and_diagnostic_tags",
+      "reused_contracts": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "prohibited_forks": [
+        "private exception semantics",
+        "private diagnostic labels"
+      ],
+      "rationale": "All formal objects, acceptance samples, and whole-machine entries inherit the unified runtime error model."
+    },
+    {
+      "foundation_id": "memory.object_pool",
+      "reused_contracts": [
+        "memory.object_pool"
+      ],
+      "prohibited_forks": [
+        "private cache allocators",
+        "untracked scene pools"
+      ],
+      "rationale": "Scene cache packages must stay compatible with shared allocator groups and object pools."
+    },
+    {
+      "foundation_id": "array.tensor_sparse_container",
+      "reused_contracts": [
+        "array.tensor_sparse_container"
+      ],
+      "prohibited_forks": [
+        "private tensor exchange format",
+        "private sparse operator path"
+      ],
+      "rationale": "Series binding and regression samples keep array exchange on the shared container path."
+    },
+    {
+      "foundation_id": "numeric.special_function_core",
+      "reused_contracts": [
+        "numeric.special_function_core"
+      ],
+      "prohibited_forks": [
+        "private analytical helper stack"
+      ],
+      "rationale": "Analytical teaching and reproduction samples may call numeric kernels but must not fork them."
+    },
+    {
+      "foundation_id": "document_02_backflow_targets",
+      "reused_contracts": [
+        "visualization_2d_backflow_contract"
+      ],
+      "prohibited_forks": [
+        "topic-private reusable templates",
+        "topic-private benchmark baselines",
+        "topic-private formal object writeback"
+      ],
+      "rationale": "Reusable visualization contracts must write back to document 02 before the topic expands beyond the foundation-freeze stage."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "contract_id": "classic_control_diagnostic_tags",
+  "stage": "foundation_freeze",
+  "version": "1.0.0",
+  "shared_foundation_tags": [
+    "runtime_error_model_aligned",
+    "diagnostic_labels_aligned",
+    "allocator_object_pool_aligned",
+    "array_container_reuse_target",
+    "numeric_core_reuse_target"
+  ],
+  "formal_object_tags": {
+    "control_object": [
+      "continuous_model",
+      "discrete_model",
+      "open_loop_stable",
+      "open_loop_unstable"
+    ],
+    "frequency_response_record": [
+      "finite_frequency_grid",
+      "non_finite_frequency_grid",
+      "strictly_increasing_frequency_grid",
+      "non_monotonic_frequency_grid",
+      "finite_frequency_response",
+      "non_finite_frequency_response"
+    ],
+    "stability_margin_archive": [
+      "phase_crossing_detected",
+      "gain_crossing_detected",
+      "robust_margin_available",
+      "phase_crossing_missing",
+      "gain_crossing_missing",
+      "robust_margin_missing"
+    ],
+    "explanation_report": [
+      "dual_role_ready",
+      "workflow_linked",
+      "acceptance_pending",
+      "acceptance_summarized"
+    ]
+  },
+  "acceptance_notes": [
+    "frequency_grid_below_minimum_points",
+    "formal_object_linkage_incomplete",
+    "numeric_stability_gate_failed",
+    "build_time_exceeds_budget",
+    "phase_margin_below_target",
+    "gain_margin_below_target"
+  ],
+  "workspace_entry_id": "workspace_entry.classic_control_foundation",
+  "workspace_entry_tags": [
+    "workspace_entry_ready",
+    "scheduler_entry_ready",
+    "project_entry_ready"
+  ],
+  "workspace_route_tags": [
+    "desktop_workspace_route_ready",
+    "task_scheduler_route_ready",
+    "project_space_route_ready",
+    "frozen_package_route_bound"
+  ],
+  "whole_machine_entry_targets": [
+    "desktop_workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "workspace_entry_routes": [
+    {
+      "route_id": "control.classic.desktop_workspace_entry",
+      "target": "desktop_workspace"
+    },
+    {
+      "route_id": "control.classic.task_scheduler_entry",
+      "target": "task_scheduler"
+    },
+    {
+      "route_id": "control.classic.project_space_entry",
+      "target": "project_space"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Title: Retrieval Baselines For Structured Literature Parsing
+Corpus-ID: corpus.research.review.v1
+Stage: foundation_freeze
+
+BM25 remains the lexical baseline for citation candidate retrieval in many review pipelines.
+JATS metadata normalization and term alias governance must run before relation extraction enters the shared workspace.
+The project freezes TXT, CSV, and JSONL intake so that downstream terminology and knowledge workflows reuse the same object semantics for curated naïve baselines.

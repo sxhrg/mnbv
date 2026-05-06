@@ -1,0 +1,158 @@
+{
+  "asset_id": "factor_library_exposure_bundle",
+  "display_name": "Factor Library Exposure Bundle",
+  "workflow_id": "sequence_cleaning_and_feature_construction",
+  "factor_library": {
+    "asset_id": "factor_library",
+    "factor_set_id": "cn_equity_style_factor_pack",
+    "factors": [
+      {
+        "factor_id": "value_book_to_price",
+        "display_name": "Book To Price",
+        "category": "value",
+        "frequency": "daily",
+        "owner_role": "quant_researcher",
+        "methodology_asset": "factor_research/factor_library/value_book_to_price/methodology",
+        "metadata_asset": "factor_research/factor_library/value_book_to_price/metadata",
+        "exposure_report_asset": "factor_research/exposure_reports/latest"
+      },
+      {
+        "factor_id": "quality_return_on_equity",
+        "display_name": "Return On Equity",
+        "category": "quality",
+        "frequency": "daily",
+        "owner_role": "quant_researcher",
+        "methodology_asset": "factor_research/factor_library/quality_return_on_equity/methodology",
+        "metadata_asset": "factor_research/factor_library/quality_return_on_equity/metadata",
+        "exposure_report_asset": "factor_research/exposure_reports/latest"
+      },
+      {
+        "factor_id": "low_volatility_63d",
+        "display_name": "Low Volatility 63d",
+        "category": "low_volatility",
+        "frequency": "daily",
+        "owner_role": "quant_researcher",
+        "methodology_asset": "factor_research/factor_library/low_volatility_63d/methodology",
+        "metadata_asset": "factor_research/factor_library/low_volatility_63d/metadata",
+        "exposure_report_asset": "factor_research/exposure_reports/latest"
+      },
+      {
+        "factor_id": "liquidity_turnover_21d",
+        "display_name": "Turnover 21d",
+        "category": "liquidity",
+        "frequency": "daily",
+        "owner_role": "quant_researcher",
+        "methodology_asset": "factor_research/factor_library/liquidity_turnover_21d/methodology",
+        "metadata_asset": "factor_research/factor_library/liquidity_turnover_21d/metadata",
+        "exposure_report_asset": "factor_research/exposure_reports/latest"
+      }
+    ],
+    "supported_workflows": [
+      "sequence_cleaning_and_feature_construction",
+      "pricing_and_calibration_experiments"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_FACTOR_LIBRARY_OBJECT_FROZEN",
+        "severity": "info",
+        "message": "factor library and exposure report are formal object types",
+        "context": {
+          "factor_count": 4
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "factor_research/factor_library"
+  },
+  "factor_exposure_report": {
+    "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+    "factor_set_id": "cn_equity_style_factor_pack",
+    "universe_id": "cn_a_large_cap",
+    "asof_date": "2026-03-20",
+    "methodology_version": "hala.factor.exposure.v1",
+    "exposures": [
+      {
+        "factor_id": "value_book_to_price",
+        "net_exposure": 0.84,
+        "gross_exposure": 0.91,
+        "diagnostic_tag": "stable"
+      },
+      {
+        "factor_id": "quality_return_on_equity",
+        "net_exposure": 0.37,
+        "gross_exposure": 0.44,
+        "diagnostic_tag": "stable"
+      },
+      {
+        "factor_id": "low_volatility_63d",
+        "net_exposure": -0.29,
+        "gross_exposure": 0.35,
+        "diagnostic_tag": "stable"
+      },
+      {
+        "factor_id": "liquidity_turnover_21d",
+        "net_exposure": 0.18,
+        "gross_exposure": 0.27,
+        "diagnostic_tag": "watch"
+      }
+    ],
+    "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+    "lineage_asset": "factor_research/exposure_reports/latest/lineage",
+    "diagnostics": [
+      {
+        "code": "HALA_FINANCE_FACTOR_EXPOSURE_DIAGNOSTICS_READY",
+        "severity": "info",
+        "message": "exposure report carries diagnostics and lineage references",
+        "context": {
+          "factor_count": 4
+        }
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.finance.market_data.foundation.v1",
+    "asset_path": "factor_research/exposure_reports/latest"
+  },
+  "factor_exposure_report_summary": {
+    "report_id": "factor_exposure.cn_a.large_cap.2026-03-20",
+    "factor_set_id": "cn_equity_style_factor_pack",
+    "universe_id": "cn_a_large_cap",
+    "factor_count": 4,
+    "watch_factor_count": 1,
+    "largest_abs_exposure": 0.84,
+    "diagnostics_asset": "factor_research/exposure_reports/latest/diagnostics",
+    "lineage_asset": "factor_research/exposure_reports/latest/lineage"
+  },
+  "frozen_formal_objects": [
+    "factor_library",
+    "factor_exposure_report"
+  ],
+  "factor_ids": [
+    "value_book_to_price",
+    "quality_return_on_equity",
+    "low_volatility_63d",
+    "liquidity_turnover_21d"
+  ],
+  "watch_factor_ids": [
+    "liquidity_turnover_21d"
+  ],
+  "template_consumers": [
+    "desktop_shell.workspace",
+    "project_space"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_FINANCE_FACTOR_LIBRARY_EXPOSURE_BUNDLE_READY",
+      "severity": "info",
+      "message": "factor library and exposure report are frozen as a reusable template bundle",
+      "context": {
+        "factor_count": 4,
+        "watch_factor_count": 1,
+        "workflow_id": "sequence_cleaning_and_feature_construction"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1",
+  "asset_path": "templates/factor_library_exposure_bundle"
+}

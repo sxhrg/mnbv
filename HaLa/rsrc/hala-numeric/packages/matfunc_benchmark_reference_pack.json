@@ -1,0 +1,10 @@
+{
+  "pack_id": "benchmark_pack.matfunc_foundation",
+  "case_ids": [
+    "rotation_generator_expm",
+    "diagonal_logm",
+    "diagonal_sqrtm"
+  ],
+  "max_residual": 2.220446049250313e-16,
+  "route": "hala://release/numeric/matfunc/benchmark-reference-pack"
+}

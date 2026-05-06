@@ -1,0 +1,228 @@
+{
+  "asset_path": "rsrc/hala-fem/assets/variational_performance_baseline.json",
+  "category": "performance_baseline",
+  "commitment": "public_mainline",
+  "diagnostics": [
+    {
+      "code": "HALA_FEM_FOUNDATION_DOCUMENT_FROZEN",
+      "context": {
+        "asset_path": "rsrc/hala-fem/assets/variational_performance_baseline.json",
+        "category": "performance_baseline",
+        "document_id": "performance_baseline.weak_form_variational_framework"
+      },
+      "message": "foundation-freeze document asset has been formalized for stable reuse",
+      "severity": "info"
+    }
+  ],
+  "display_name": "Weak Form Performance Baseline",
+  "document_id": "performance_baseline.weak_form_variational_framework",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [
+    "ansys_mechanical_capability_threshold"
+  ],
+  "related_capabilities": [
+    "foundation_acceptance_report",
+    "avx2_element_integration_batch_evaluation",
+    "avx512_assembly_and_sparse_solver_evaluation",
+    "cuda_element_integration_and_postprocess_evaluation"
+  ],
+  "required_assets": [
+    "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+    "multiphysics_regression_sample_pack/acceptance_report",
+    "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json"
+  ],
+  "schema_version": 1,
+  "sections": {
+    "acceptance_gates": [
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/weak_form_object",
+          "assembly_and_solver_cache_pack/variational_formulation_archive",
+          "pde_fem_result_object_pack/constraint_record",
+          "pde_fem_result_object_pack/interpretation_report"
+        ],
+        "gate_id": "formal_object_coverage",
+        "metric_id": "formal_object_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "pde_modeling_and_weak_boundary_confirmation",
+          "geometry_mesh_and_material_asset_loading",
+          "discretization_strategy_and_solver_configuration"
+        ],
+        "gate_id": "workflow_coverage",
+        "metric_id": "workflow_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_task_sheet.jsonl"
+        ],
+        "gate_id": "public_task_sheet_coverage",
+        "metric_id": "public_task_sheet_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "gate_id": "public_acceptance_case_pass",
+        "metric_id": "public_acceptance_case_pass_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack"
+        ],
+        "gate_id": "solver_residual",
+        "metric_id": "solver_residual_ratio",
+        "threshold": 1e-09,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report"
+        ],
+        "gate_id": "reference_error",
+        "metric_id": "reference_error_ratio",
+        "threshold": 1e-10,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "pde_fem_result_object_pack/interpretation_report"
+        ],
+        "gate_id": "condition_estimate",
+        "metric_id": "condition_estimate",
+        "threshold": 10000000000.0,
+        "unit": "condition_number"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "performance_ceiling",
+        "evidence_assets": [
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack"
+        ],
+        "gate_id": "peak_storage_bytes_per_dof",
+        "metric_id": "peak_storage_bytes_per_dof",
+        "threshold": 32768.0,
+        "unit": "bytes_per_dof"
+      }
+    ],
+    "acceptance_snapshot": {
+      "metrics": {
+        "condition_estimate": 15.292525833950934,
+        "formal_object_coverage_ratio": 1.0,
+        "peak_storage_bytes_per_dof": 292.8,
+        "public_acceptance_case_pass_ratio": 1.0,
+        "public_task_sheet_ratio": 1.0,
+        "reference_error_ratio": 2.214887977831648e-16,
+        "solver_residual_ratio": 4.1287047790892745e-16,
+        "workflow_coverage_ratio": 1.0
+      },
+      "passed": true,
+      "report_id": "acceptance_report.weak_form_variational_framework"
+    },
+    "hardware_candidate_lanes": [
+      "avx2_element_integration_batch",
+      "avx512_assembly_sparse_batch",
+      "cuda_element_integration_postprocess"
+    ],
+    "promotion_rules": [
+      {
+        "capability_id": "avx2_element_integration_batch_evaluation",
+        "condition": "the AVX2 lane demonstrates a user-visible throughput improvement on public regression samples without regressing solver_residual_ratio, reference_error_ratio, or diagnostic reuse",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "promote_public_mainline",
+        "target_stage": "performance_closure"
+      },
+      {
+        "capability_id": "avx512_assembly_and_sparse_solver_evaluation",
+        "condition": "the AVX-512 lane improves end-to-end assembly and sparse solve latency on public workflows while preserving shared runtime diagnostics and peak_storage_bytes_per_dof gates",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "assembly_and_solver_cache_pack/assembly_solve_cache_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "promote_public_mainline",
+        "target_stage": "performance_closure"
+      },
+      {
+        "capability_id": "cuda_element_integration_and_postprocess_evaluation",
+        "condition": "the CUDA lane improves public element-integration or postprocess workloads enough to change user-facing turnaround time and its outputs remain numerically aligned with the Python reference lane",
+        "current_commitment": "internal_validation",
+        "evidence_assets": [
+          "rsrc/hala-fem/assets/variational_hardware_promotion_plan.json",
+          "pde_fem_result_object_pack/result_object_pack",
+          "multiphysics_regression_sample_pack/acceptance_report"
+        ],
+        "target_outcome": "promote_public_mainline",
+        "target_stage": "performance_closure"
+      }
+    ],
+    "public_reference_lane": "python_dense_reference",
+    "sample_baselines": [
+      {
+        "assembly_route": "python_dense_reference",
+        "condition_estimate": 15.292525833950934,
+        "hardware_lane": "python_dense_reference",
+        "nnz_estimate": 105,
+        "peak_storage_bytes_per_dof": 292.8,
+        "reference_error_ratio": 2.214887977831648e-16,
+        "sample_id": "fem_variational_teaching_example",
+        "scenario": "weak_form_and_variational_framework_teaching_example",
+        "solver_name": "numpy.linalg.solve",
+        "solver_residual_ratio": 3.199209588347123e-16,
+        "total_dof": 25
+      },
+      {
+        "assembly_route": "python_dense_reference",
+        "condition_estimate": 3.8909927946789438,
+        "hardware_lane": "python_dense_reference",
+        "nnz_estimate": 264,
+        "peak_storage_bytes_per_dof": 267.2,
+        "reference_error_ratio": 6.363442363847994e-17,
+        "sample_id": "fem_variational_research_patch_test",
+        "scenario": "mesh_and_element_management_research_reproduction",
+        "solver_name": "numpy.linalg.solve",
+        "solver_residual_ratio": 4.1287047790892745e-16,
+        "total_dof": 30
+      }
+    ]
+  },
+  "stage": "foundation_freeze",
+  "summary": "Freezes the Python reference-lane performance baseline, current public sample metrics, and the no-regression gates that future hardware promotion work must satisfy.",
+  "version_tag": "hala.fem.variational.v1",
+  "workflow_lanes": [
+    "discretization_strategy_and_solver_configuration"
+  ]
+}

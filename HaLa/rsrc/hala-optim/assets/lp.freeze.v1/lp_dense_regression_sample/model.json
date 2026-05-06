@@ -1,0 +1,88 @@
+{
+  "asset_path": "optimization_result_object_pack/lp_model_object",
+  "constraint_archive": {
+    "asset_path": "model_and_solve_log_cache_bundle/constraint_matrix_archive",
+    "col_idx": [],
+    "column_names": [
+      "x0",
+      "x1",
+      "x2"
+    ],
+    "density": 0.8333333333333334,
+    "n_cols": 3,
+    "n_rows": 2,
+    "nnz": 5,
+    "nonzero_values": [],
+    "packet": "P1-LP-MODEL-001",
+    "row_names": [
+      "mass_balance",
+      "coverage"
+    ],
+    "row_ptr": [],
+    "schema_version": "lp.freeze.v1",
+    "storage_kind": "dense_row_major",
+    "values": [
+      [
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "version_tag": "hala.optim.lp.freeze.v1"
+  },
+  "constraint_lower": [
+    4.0,
+    2.0
+  ],
+  "constraint_types": [
+    "eq",
+    "ge"
+  ],
+  "constraint_upper": [
+    4.0,
+    Infinity
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_LP_ARCHIVE_DENSE",
+      "context": {
+        "nnz": 5,
+        "storage_kind": "dense_row_major"
+      },
+      "message": "constraint matrix archive is frozen in dense row-major form",
+      "severity": "info"
+    }
+  ],
+  "lower_bounds": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "model_name": "lp_dense_regression_sample",
+  "objective": [
+    2.0,
+    1.0,
+    3.0
+  ],
+  "objective_offset": 0.0,
+  "objective_sense": "min",
+  "packet": "P1-LP-MODEL-001",
+  "schema_version": "lp.freeze.v1",
+  "stage": "foundation_frozen",
+  "upper_bounds": [
+    Infinity,
+    Infinity,
+    Infinity
+  ],
+  "variable_names": [
+    "x0",
+    "x1",
+    "x2"
+  ],
+  "version_tag": "hala.optim.lp.freeze.v1"
+}

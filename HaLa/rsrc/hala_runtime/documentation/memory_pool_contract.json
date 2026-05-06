@@ -1,0 +1,14 @@
+{
+  "packet": "P1-MEMPOOL-FOUNDATION-001",
+  "summary": "Phase 1 formal contracts for page pools, object pools, device leases, leak tracking, and fragmentation statistics.",
+  "native_surface": [
+    "csrc/include/hala_memory.h",
+    "csrc/include/hala_mempool.h",
+    "csrc/core/hala_memory.c",
+    "csrc/core/hala_mempool.c"
+  ],
+  "rust_surface": [
+    "rsrc/hala_runtime/src/lib.rs",
+    "rsrc/hala_runtime/src/memory.rs"
+  ]
+}

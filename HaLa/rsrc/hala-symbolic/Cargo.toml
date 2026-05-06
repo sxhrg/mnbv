@@ -1,0 +1,11 @@
+[package]
+name = "hala-symbolic"
+version = "0.1.0"
+edition = "2021"
+description = "Expression trees, symbolic differentiation, simplification"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-numeric = { path = "../hala-numeric" }
+ndarray = { workspace = true }
+thiserror = { workspace = true }

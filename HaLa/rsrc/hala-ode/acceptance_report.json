@@ -1,0 +1,189 @@
+{
+  "asset_path": "desktop_shell.workspace/ode_ivp_acceptance_report",
+  "gate_results": [
+    {
+      "comparator": ">=",
+      "diagnostics": [
+        {
+          "code": "HALA_ODE_ACCEPTANCE_FUNCTIONAL_OBJECTS",
+          "context": {
+            "covered_objects": [
+              "initial_value_specification",
+              "result_archive",
+              "step_trace_record",
+              "system_definition_object"
+            ],
+            "error_control_profile_count": 3,
+            "event_rule_contract_count": 4,
+            "parameter_binding_count": 7,
+            "required_objects": [
+              "system_definition_object",
+              "initial_value_specification",
+              "step_trace_record",
+              "result_archive"
+            ]
+          },
+          "message": "formal frozen objects cover the full ODE IVP foundation object set",
+          "severity": "info"
+        }
+      ],
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "dynamics_result_object_pack/system_definition_object",
+        "time_advance_event_cache_pack/initial_value_specification",
+        "time_advance_event_cache_pack/step_trace_record",
+        "dynamics_result_object_pack/result_archive"
+      ],
+      "gate_id": "functional_object_coverage",
+      "metric_id": "formal_object_coverage_ratio",
+      "observed_value": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": ">=",
+      "diagnostics": [
+        {
+          "code": "HALA_ODE_ACCEPTANCE_WORKFLOWS",
+          "context": {
+            "solver_error_control_workflows": [
+              "teaching_example_delivery",
+              "shooting_method_reproduction",
+              "event_rule_loading"
+            ],
+            "workflow_ids": [
+              "event_rule_loading",
+              "shooting_method_reproduction",
+              "solver_selection_and_error_control",
+              "system_modeling_and_initial_value_confirmation",
+              "teaching_example_delivery"
+            ]
+          },
+          "message": "system modeling, event loading, and solver selection workflows are all frozen",
+          "severity": "info"
+        }
+      ],
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "system_modeling_and_initial_value_confirmation",
+        "event_rule_loading",
+        "solver_selection_and_error_control"
+      ],
+      "gate_id": "workflow_coverage",
+      "metric_id": "required_workflow_coverage_ratio",
+      "observed_value": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": ">=",
+      "diagnostics": [
+        {
+          "code": "HALA_ODE_ACCEPTANCE_BACKFLOW",
+          "context": {
+            "backflow_contract_asset": "documentation/foundation_backflow_contract.json",
+            "backflow_targets": [
+              "document_02.shared_dynamics_object_contracts",
+              "document_02.shared_runtime_diagnostic_contracts",
+              "document_02.shared_workflow_templates",
+              "document_02.shared_benchmark_profiles"
+            ],
+            "ready_reuse_point_ids": [
+              "shared_ode_system_definition_contract",
+              "shared_ode_runtime_diagnostic_contract",
+              "shared_ode_workflow_template_pack",
+              "shared_ode_foundation_baseline_profile"
+            ],
+            "reuse_point_ids": [
+              "shared_ode_system_definition_contract",
+              "shared_ode_runtime_diagnostic_contract",
+              "shared_ode_workflow_template_pack",
+              "shared_ode_foundation_baseline_profile"
+            ]
+          },
+          "message": "shared reuse points and document-02 backflow targets are closed for formal ODE objects, diagnostics, templates, and baselines",
+          "severity": "info"
+        }
+      ],
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "documentation/foundation_backflow_contract",
+        "foundation_packet.json"
+      ],
+      "gate_id": "shared_foundation_backflow_closure",
+      "metric_id": "shared_reuse_backflow_coverage_ratio",
+      "observed_value": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": "<=",
+      "diagnostics": [
+        {
+          "code": "HALA_ODE_ACCEPTANCE_NUMERICS",
+          "context": {
+            "shooting_error": 3.844646823125686e-11,
+            "teaching_error": 4.842981571329119e-11
+          },
+          "message": "teaching and shooting-method samples satisfy the frozen numerical-stability threshold",
+          "severity": "info"
+        }
+      ],
+      "dimension": "numerical_stability",
+      "evidence_assets": [
+        "teaching_samples/ivp_teaching_sample",
+        "research_samples/bvp_shooting_method_reproduction"
+      ],
+      "gate_id": "teaching_and_reproduction_error",
+      "metric_id": "max_relative_error",
+      "observed_value": 4.842981571329119e-11,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative_error"
+    },
+    {
+      "comparator": ">=",
+      "diagnostics": [
+        {
+          "code": "HALA_ODE_ACCEPTANCE_PERFORMANCE",
+          "context": {
+            "baseline_metric_ids": [
+              "parameter_scan_cases_per_second",
+              "state_steps_per_second",
+              "stiff_step_updates_per_second"
+            ]
+          },
+          "message": "foundation-frozen cpu baseline metrics are present and ready for long-horizon regression",
+          "severity": "info"
+        }
+      ],
+      "dimension": "performance_ceiling",
+      "evidence_assets": [
+        "regression_samples/industrial_operating_condition_regression_pack",
+        "performance_profiles/foundation_frozen_cpu_baseline"
+      ],
+      "gate_id": "frozen_baseline_throughput",
+      "metric_id": "normalized_throughput_to_frozen_baseline",
+      "observed_value": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "baseline_ratio"
+    }
+  ],
+  "overall_passed": true,
+  "project_entry": "hala.project.ode_ivp",
+  "public_sample_ids": [
+    "ivp_teaching_sample",
+    "bvp_shooting_method_reproduction",
+    "industrial_operating_condition_regression_pack"
+  ],
+  "report_id": "ode_ivp_foundation_acceptance_report",
+  "scheduler_entry": "hala.scheduler.ode_ivp",
+  "schema_version": 1,
+  "stage": "foundation_frozen",
+  "version_tag": "hala.ode.foundation.v1",
+  "workspace_entry": "hala.workspace.ode_ivp"
+}

@@ -1,0 +1,34 @@
+{
+  "template_name": "classic_control_teaching_template",
+  "template_category": "classic_control_teaching_example",
+  "object_name": "teaching_second_order_servo",
+  "primary_workflow": "control_object_model_boundary_confirm",
+  "boundary_tags": [
+    "teaching",
+    "continuous",
+    "siso",
+    "servo"
+  ],
+  "system": {
+    "representation": "transfer_function",
+    "num": [
+      25.0
+    ],
+    "den": [
+      1.0,
+      4.0,
+      25.0
+    ],
+    "dt": null
+  },
+  "regression_assets": {
+    "scenario": "classic_control_teaching_example",
+    "sample_family": "second_order_reference",
+    "expected_focus": [
+      "boundary_confirmation",
+      "frequency_response_interpretation",
+      "margin_readout"
+    ]
+  },
+  "acceptance_profile": "classic_control_default_acceptance"
+}

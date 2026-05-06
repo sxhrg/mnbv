@@ -1,0 +1,16 @@
+{
+  "pack_id": "units_result_object_pack",
+  "formal_objects": [
+    "unit_system_registry",
+    "dimension_constraint_card",
+    "auto_conversion_record",
+    "violation_diagnostic_evidence"
+  ],
+  "carrier_routes": {
+    "unit_system_registry": "hala://desktop/numeric/units/result-pack/unit_system_registry",
+    "dimension_constraint_card": "hala://desktop/numeric/units/result-pack/dimension_constraint_card",
+    "auto_conversion_record": "hala://desktop/numeric/units/result-pack/auto_conversion_record",
+    "violation_diagnostic_evidence": "hala://desktop/numeric/units/result-pack/violation_diagnostic_evidence"
+  },
+  "asset_bundle": "numeric_result_pack.units_foundation"
+}

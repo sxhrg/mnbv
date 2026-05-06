@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article article-type="research-article" dtd-version="1.3" xml:lang="en">
+  <front>
+    <journal-meta>
+      <journal-title-group>
+        <journal-title>HaLa Structured Parsing Notes</journal-title>
+      </journal-title-group>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">paper-001</article-id>
+      <title-group>
+        <article-title>Structured Parsing For Shared Literature Workspaces</article-title>
+      </title-group>
+      <custom-meta-group>
+        <custom-meta>
+          <meta-name>unit-declaration</meta-name>
+          <meta-value>citation_count=documents; confidence=ratio</meta-value>
+        </custom-meta>
+        <custom-meta>
+          <meta-name>precision-declaration</meta-name>
+          <meta-value>bm25=1e-6; confidence=1e-4</meta-value>
+        </custom-meta>
+      </custom-meta-group>
+      <abstract>
+        <p>JATS metadata normalization is frozen as an internal validation bridge during foundation freeze for résumé-scale probes.</p>
+      </abstract>
+    </article-meta>
+  </front>
+</article>

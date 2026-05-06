@@ -1,0 +1,25 @@
+# HaLa Benchmark Suite Requirements
+
+# Core dependencies
+numpy>=1.20.0
+scipy>=1.7.0
+psutil>=5.8.0
+
+# Optional dependencies for extended functionality
+
+# CUDA support
+# torch>=1.9.0
+
+# MATLAB support
+# matlabengine>=9.11.0
+
+# Visualization (for advanced plotting)
+# matplotlib>=3.4.0
+# seaborn>=0.11.0
+
+# Parallel computing
+# mpi4py>=3.1.0
+
+# Additional scientific libraries for comparison
+# cupy>=9.0.0
+# jax>=0.2.0

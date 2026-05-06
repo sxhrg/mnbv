@@ -1,0 +1,12 @@
+[package]
+name = "hala-dl"
+version = "0.1.0"
+edition = "2021"
+description = "Autograd engine, neural network layers, optimizers, training"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-linalg = { path = "../hala-linalg" }
+ndarray = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }

@@ -1,0 +1,33 @@
+{
+  "pack_id": "float_model_result_object_pack",
+  "asset_path": "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+  "formal_objects": [
+    "precision_family_declaration",
+    "rounding_mode_snapshot",
+    "exception_flag_record",
+    "reference_comparison_archive"
+  ],
+  "object_routes": {
+    "precision_family_declaration": "数值内核结果对象包/precision_family_declaration",
+    "rounding_mode_snapshot": "数值内核结果对象包/rounding_mode_snapshot",
+    "exception_flag_record": "数值内核结果对象包/exception_flag_record",
+    "reference_comparison_archive": "数值内核结果对象包/reference_comparison_archive"
+  },
+  "carrier_routes": {
+    "precision_family_declaration": "数值内核结果对象包/precision_family_declaration",
+    "rounding_mode_snapshot": "数值内核结果对象包/rounding_mode_snapshot",
+    "exception_flag_record": "数值内核结果对象包/exception_flag_record",
+    "reference_comparison_archive": "数值内核结果对象包/reference_comparison_archive"
+  },
+  "commitment_level": "public_mainline",
+  "workflow_bindings": [
+    "precision_policy_confirmation",
+    "input_unit_normalization",
+    "algorithm_error_budgeting"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ]
+}

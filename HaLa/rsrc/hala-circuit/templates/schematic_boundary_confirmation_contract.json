@@ -1,0 +1,27 @@
+{
+  "template_id": "schematic_boundary_confirmation_contract",
+  "stage": "foundation_frozen",
+  "workflow_id": "circuit_object_modeling_and_system_boundary_confirmation",
+  "scenario": "formal boundary confirmation for schematic object modeling",
+  "required_objects": [
+    "schematic_object",
+    "connection_topology_table",
+    "layout_record",
+    "explanation_card"
+  ],
+  "required_entries": {
+    "workspace_entry": "hala.workspace.schematic",
+    "project_entry": "hala.project.circuit",
+    "scheduler_entry": "hala.scheduler.circuit",
+    "solver_entry": "hala.circuit.solver.config"
+  },
+  "boundary_rules": [
+    "every boundary port must bind to an existing net",
+    "every net must have a stable boundary role",
+    "every component refdes must be unique"
+  ],
+  "acceptance_evidence": [
+    "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json"
+  ],
+  "reference_profile": "ltspice_workflow_reference"
+}

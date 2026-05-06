@@ -1,0 +1,66 @@
+{
+  "name": "reference_compare_batch_validation",
+  "scenario": "batched reference comparison validation",
+  "workflow_binding": "algorithm_error_budgeting",
+  "asset_route": "误差与诊断缓存包/reference_compare_batch_validation",
+  "summary": "retains the internal validation lane for native batch reference-comparison promotion checks",
+  "snapshot": {
+    "current_mode": "nearest_even",
+    "previous_mode": "nearest_even",
+    "timestamp_ns": 0,
+    "switch_count": 0,
+    "thread_local": true
+  },
+  "reference_archive": {
+    "computed": 1.414213562373095,
+    "reference": 1.4142135623730951,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 1.570092458683775e-16,
+    "ulp_error": 1,
+    "tolerance_abs": 1e-15,
+    "tolerance_rel": 1e-15,
+    "tolerance_ulp": 4,
+    "within_abs_tol": true,
+    "within_rel_tol": true,
+    "within_ulp_tol": true,
+    "both_nan": false,
+    "both_inf": false,
+    "passed": true,
+    "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FLOAT_MODEL_BATCH_VALIDATION_SAMPLE",
+      "severity": "info",
+      "message": "internal validation freezes the native reference-comparison batch path for throughput promotion checks and object-batch reuse",
+      "context": {
+        "batch_size": 1024,
+        "formal_object_batch_size": 256,
+        "native_probe_source": "frozen_baseline",
+        "native_probe_batch_size": 1024,
+        "native_probe_formal_object_batch_size": 256,
+        "native_probe_passed_count": 1024,
+        "native_probe_failed_count": 0,
+        "native_probe_worst_ulp_error": 1,
+        "required_objects": [
+          "precision_family_declaration",
+          "rounding_mode_snapshot",
+          "exception_flag_record",
+          "reference_comparison_archive"
+        ],
+        "evidence_request_count": 4,
+        "evidence_passed_count": 4,
+        "evidence_failed_count": 0,
+        "evidence_worst_case_label": "sqrt2_reference",
+        "evidence_worst_ulp_error": 1,
+        "evidence_precision_family": "float64"
+      }
+    }
+  ],
+  "commitment_level": "internal_validation",
+  "workspace_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ]
+}

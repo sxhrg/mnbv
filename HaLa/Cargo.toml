@@ -1,0 +1,43 @@
+[workspace]
+members = [
+    "rsrc/hala-common",
+    "rsrc/hala_runtime",
+    "rsrc/hala_containers",
+    "rsrc/hala-csrc-ffi",
+    "rsrc/hala-linalg",
+    "rsrc/hala-optim",
+    "rsrc/hala-stats",
+    "rsrc/hala-ml",
+    "rsrc/hala-dl",
+    "rsrc/hala-signal",
+    "rsrc/hala-image",
+    "rsrc/hala-graph",
+    "rsrc/hala-geometry",
+    "rsrc/hala-finance",
+    "rsrc/hala-control",
+    "rsrc/hala-robotics",
+    "rsrc/hala-physics",
+    "rsrc/hala-fem",
+    "rsrc/hala-simulate",
+    "rsrc/hala-comm",
+    "rsrc/hala-circuit",
+    "rsrc/hala-cv",
+    "rsrc/hala-text",
+    "rsrc/hala-symbolic",
+    "rsrc/hala-ode",
+    "rsrc/hala-sparse",
+    "rsrc/hala-numeric",
+    "rsrc/hala-py",
+    "rsrc/hala-notebook",
+]
+resolver = "2"
+
+[workspace.dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+numpy = "0.22"
+ndarray = "0.16"
+num-complex = "0.4"
+num-traits = "0.2"
+rayon = "1.10"
+thiserror = "2"
+libc = "0.2"

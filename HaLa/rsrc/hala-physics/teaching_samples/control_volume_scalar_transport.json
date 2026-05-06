@@ -1,0 +1,288 @@
+{
+  "asset_path": "industrial_case_and_public_regression_package/finite_volume_sample_pack/teaching_scalar_transport_1d",
+  "diagnostics": [
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+      "context": {
+        "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+      },
+      "message": "formal finite-volume objects cover the required workflow lane",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+      "context": {
+        "throughput_ratio": 1.0
+      },
+      "message": "finite-volume face updates satisfy the frozen baseline ratio",
+      "severity": "info"
+    }
+  ],
+  "field_cache_pack": {
+    "asset_path": "solver_and_field_cache_package/field_cache_pack/teaching_scalar_transport_1d",
+    "baseline_face_updates": 5,
+    "diagnostics": [
+      {
+        "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+        "context": {
+          "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+        },
+        "message": "formal finite-volume objects cover the required workflow lane",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+        "context": {
+          "throughput_ratio": 1.0
+        },
+        "message": "finite-volume face updates satisfy the frozen baseline ratio",
+        "severity": "info"
+      }
+    ],
+    "discretization_record": {
+      "asset_path": "solver_and_field_cache_package/discretization_record/teaching_scalar_transport_1d",
+      "balance_error": 1.2335811384723962e-16,
+      "cfl": 0.025,
+      "control_volume_id": "teaching_scalar_transport_1d",
+      "convection_scheme": "upwind",
+      "diagnostics": [],
+      "diffusion_scheme": "two_point_flux",
+      "dt": 0.1,
+      "equation_name": "scalar_transport_1d",
+      "old_field": [
+        1.0,
+        0.6,
+        0.2,
+        0.0
+      ],
+      "pressure_velocity_coupling": "segregated_reference",
+      "residual_l1": 0.014100000000000003,
+      "schema_version": 1,
+      "source_term": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_integration": "explicit_euler",
+      "turbulence_model": "laminar_reference",
+      "updated_field": [
+        0.9718,
+        0.61,
+        0.2116,
+        0.006600000000000001
+      ],
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+    },
+    "equation_name": "scalar_transport_1d",
+    "face_update_count": 5,
+    "flux_table": {
+      "asset_path": "solver_and_field_cache_package/flux_table/teaching_scalar_transport_1d",
+      "control_volume_id": "teaching_scalar_transport_1d",
+      "convective_flux": [
+        0.0,
+        0.25,
+        0.15,
+        0.05,
+        0.0
+      ],
+      "diagnostics": [],
+      "diffusive_flux": [
+        -0.0,
+        0.032,
+        0.032,
+        0.016,
+        -0.0
+      ],
+      "face_diffusivity": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "face_velocity": [
+        0.0,
+        0.25,
+        0.25,
+        0.25,
+        0.0
+      ],
+      "reconstruction_scheme": "upwind_two_point_flux",
+      "schema_version": 1,
+      "total_flux": [
+        0.0,
+        0.28200000000000003,
+        0.182,
+        0.066,
+        0.0
+      ],
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+    },
+    "hardware_lane": "c_reference",
+    "pack_id": "field_cache_pack.teaching_scalar_transport_1d",
+    "sample_id": "teaching_scalar_transport_1d",
+    "schema_version": 1,
+    "throughput_ratio": 1.0,
+    "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+  },
+  "pack_id": "finite_volume_sample_pack.teaching_scalar_transport_1d",
+  "public": true,
+  "reference_profile": "ansys_fluent_workflow_reference",
+  "result_object_pack": {
+    "asset_path": "fluid_thermal_result_object_package/result_object_pack/teaching_scalar_transport_1d",
+    "control_volume_object": {
+      "asset_path": "fluid_thermal_result_object_package/control_volume_object/teaching_scalar_transport_1d",
+      "cell_centers": [
+        0.5,
+        1.5,
+        2.5,
+        3.5
+      ],
+      "cell_volumes": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cell_widths": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "control_volume_id": "teaching_scalar_transport_1d",
+      "diagnostics": [],
+      "face_areas": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "integration_targets": [
+        "fluid_thermal_result_object_package",
+        "solver_and_field_cache_package",
+        "industrial_case_and_public_regression_package",
+        "unified_desktop_shell_workspace",
+        "unified_task_scheduler",
+        "unified_project_engineering_space"
+      ],
+      "left_boundary": {
+        "kind": "dirichlet",
+        "value": 1.0
+      },
+      "material_asset_id": "scalar_transport_1d",
+      "mesh_asset_id": "teaching_scalar_transport_1d",
+      "right_boundary": {
+        "kind": "dirichlet",
+        "value": 0.0
+      },
+      "schema_version": 1,
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1"
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+        "context": {
+          "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+        },
+        "message": "formal finite-volume objects cover the required workflow lane",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+        "context": {
+          "throughput_ratio": 1.0
+        },
+        "message": "finite-volume face updates satisfy the frozen baseline ratio",
+        "severity": "info"
+      }
+    ],
+    "interpretation_report": {
+      "asset_path": "fluid_thermal_result_object_package/interpretation_report/teaching_scalar_transport_1d",
+      "control_volume_id": "teaching_scalar_transport_1d",
+      "diagnostics": [
+        {
+          "code": "HALA_PHYSICS_FV_FUNCTIONAL_GATE_PASS",
+          "context": {
+            "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+          },
+          "message": "formal finite-volume objects cover the required workflow lane",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_PHYSICS_FV_PERFORMANCE_GATE_PASS",
+          "context": {
+            "throughput_ratio": 1.0
+          },
+          "message": "finite-volume face updates satisfy the frozen baseline ratio",
+          "severity": "info"
+        }
+      ],
+      "gates": {
+        "functional_completeness": true,
+        "numerical_stability": true,
+        "performance_ceiling": true
+      },
+      "schema_version": 1,
+      "summary_metrics": {
+        "balance_error": 1.2335811384723962e-16,
+        "cfl": 0.025,
+        "max_field": 0.9718,
+        "min_field": 0.006600000000000001,
+        "overshoot": 0.0,
+        "residual_l1": 0.014100000000000003,
+        "throughput_ratio": 1.0,
+        "undershoot": 0.0
+      },
+      "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+      "workflow_lane": "fluid_object_modeling_and_boundary_confirmation"
+    },
+    "pack_id": "result_object_pack.teaching_scalar_transport_1d",
+    "primary_result_name": "scalar_field",
+    "result_cell_count": 4,
+    "result_preview": [
+      0.9718,
+      0.61,
+      0.2116,
+      0.006600000000000001
+    ],
+    "sample_id": "teaching_scalar_transport_1d",
+    "schema_version": 1,
+    "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+    "workflow_lanes": [
+      "fluid_object_modeling_and_boundary_confirmation",
+      "solver_strategy_and_turbulence_configuration"
+    ],
+    "workspace_targets": [
+      "fluid_thermal_result_object_package",
+      "solver_and_field_cache_package",
+      "industrial_case_and_public_regression_package",
+      "unified_desktop_shell_workspace",
+      "unified_task_scheduler",
+      "unified_project_engineering_space"
+    ]
+  },
+  "sample_id": "teaching_scalar_transport_1d",
+  "scenario": "Control volume and finite volume teaching sample",
+  "schema_version": 1,
+  "version_tag": "hala.physics.control_volume_fv.foundation.v1",
+  "workflow_id": "fluid_object_modeling_and_boundary_confirmation"
+}

@@ -1,0 +1,3389 @@
+{
+  "acceptance_sample": {
+    "asset_path": "teaching_samples/expression_tree_ir_teaching_sample.json",
+    "expected_interpretation": "the shared-subexpression index should report one repeated power subtree and a stable public expression object",
+    "expression_text": "((x + 1)^2) + ((x + 1)^2)",
+    "minimum_functionality_score": 0.85,
+    "minimum_node_count": 7,
+    "minimum_performance_score": 0.7,
+    "minimum_shared_subexpression_count": 1,
+    "minimum_stability_score": 0.9,
+    "required_workflows": [
+      "expression-modeling-and-domain-boundary-confirmation"
+    ],
+    "sample_id": "teaching-shared-binomial",
+    "scenario_name": "expression-tree-and-ir-teaching-sample"
+  },
+  "asset_path": "capabilities/formal_modeling_domain_capability.json",
+  "capability_id": "formal-modeling-domain-capability",
+  "diagnostics": [
+    {
+      "code": "HALA_SYMBOLIC_FIRST_USABLE_CAPABILITY_BUILT",
+      "context": {
+        "capability_id": "formal-modeling-domain-capability",
+        "primary_asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+        "workflow_id": "expression-modeling-and-domain-boundary-confirmation"
+      },
+      "message": "first-usable symbolic workflow capability reuses frozen asset carriers directly",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_FIRST_USABLE_CAPABILITY_READY",
+      "context": {
+        "acceptance_sample_id": "teaching-shared-binomial",
+        "capability_id": "formal-modeling-domain-capability"
+      },
+      "message": "first-usable symbolic workflow capability is ready for direct public reuse",
+      "severity": "info"
+    }
+  ],
+  "display_name": "Formal Modeling Domain Capability",
+  "primary_asset_kind": "symbolic-result-object-package",
+  "primary_asset_pack": {
+    "asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+    "commitment": "public_mainline",
+    "display_name": "Symbolic Result Object Package",
+    "included_objects": [
+      "expression-object",
+      "node-tag-table",
+      "shared-subexpression-index",
+      "ir-version-descriptor"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "pack_id": "symbolic-result-object-package",
+    "schema_version": 1,
+    "version_tag": "hala.symbolic.foundation.v1",
+    "workflow_mask": [
+      "expression-modeling-and-domain-boundary-confirmation",
+      "rule-selection-and-derivation-strategy-configuration"
+    ]
+  },
+  "primary_asset_payload": {
+    "asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+    "diagnostics": [],
+    "expression_object": {
+      "accumulated_flags": [
+        "foundation-frozen",
+        "shared-subexpression-present",
+        "validated"
+      ],
+      "edge_count": 10,
+      "expression_text": "((x + 1)^2) + ((x + 1)^2)",
+      "function_node_count": 0,
+      "ir_version": 1,
+      "ir_version_name": "ir-version-descriptor",
+      "max_depth": 4,
+      "node_count": 11,
+      "node_tag_table_name": "node-tag-table",
+      "nonfinite_numeric_count": 0,
+      "normalized_expression_text": "(x + 1)^2 + (x + 1)^2",
+      "numeric_leaf_count": 4,
+      "object_name": "expression-object",
+      "repeated_occurrence_count": 5,
+      "repeated_subexpression_count": 5,
+      "root_tag": "ADD",
+      "shared_subexpression_index_name": "shared-subexpression-index",
+      "status": "ok",
+      "structural_hash": 378760719,
+      "symbol_node_count": 2,
+      "undefined_node_count": 0,
+      "validation_issue_count": 0
+    },
+    "frozen_objects": [
+      "expression-object",
+      "node-tag-table",
+      "shared-subexpression-index",
+      "ir-version-descriptor"
+    ],
+    "ir_version_descriptor": {
+      "abi_revision": 1,
+      "api_version": 1,
+      "major": 1,
+      "minor": 0,
+      "object_name": "ir-version-descriptor",
+      "patch": 0,
+      "stage_name": "foundation-freeze",
+      "version_semantics": "semantic-versioning-with-frozen-tag-table-and-object-carriers",
+      "version_string": "1.0.0"
+    },
+    "node_tag_table": [
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "numeric",
+          "public"
+        ],
+        "tag_id": 0,
+        "tag_name": "INTEGER"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "numeric",
+          "public"
+        ],
+        "tag_id": 1,
+        "tag_name": "RATIONAL"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "numeric",
+          "public"
+        ],
+        "tag_id": 2,
+        "tag_name": "FLOAT"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "numeric",
+          "public"
+        ],
+        "tag_id": 3,
+        "tag_name": "COMPLEX"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "public"
+        ],
+        "tag_id": 4,
+        "tag_name": "SYMBOL"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "public"
+        ],
+        "tag_id": 5,
+        "tag_name": "STRING"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "public"
+        ],
+        "tag_id": 6,
+        "tag_name": "BOOLEAN"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "public"
+        ],
+        "tag_id": 7,
+        "tag_name": "UNDEFINED"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 8,
+        "tag_name": "RESERVED_008"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 9,
+        "tag_name": "RESERVED_009"
+      },
+      {
+        "family_name": "arithmetic",
+        "max_arity": -1,
+        "min_arity": 2,
+        "property_flags": [
+          "commutative",
+          "associative",
+          "public"
+        ],
+        "tag_id": 10,
+        "tag_name": "ADD"
+      },
+      {
+        "family_name": "arithmetic",
+        "max_arity": -1,
+        "min_arity": 2,
+        "property_flags": [
+          "commutative",
+          "associative",
+          "public"
+        ],
+        "tag_id": 11,
+        "tag_name": "MUL"
+      },
+      {
+        "family_name": "arithmetic",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 12,
+        "tag_name": "POW"
+      },
+      {
+        "family_name": "arithmetic",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 13,
+        "tag_name": "NEG"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 14,
+        "tag_name": "RESERVED_014"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 15,
+        "tag_name": "RESERVED_015"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 16,
+        "tag_name": "RESERVED_016"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 17,
+        "tag_name": "RESERVED_017"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 18,
+        "tag_name": "RESERVED_018"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 19,
+        "tag_name": "RESERVED_019"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 20,
+        "tag_name": "EQ"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 21,
+        "tag_name": "NE"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 22,
+        "tag_name": "LT"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 23,
+        "tag_name": "LE"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 24,
+        "tag_name": "GT"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 25,
+        "tag_name": "GE"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 26,
+        "tag_name": "RESERVED_026"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 27,
+        "tag_name": "RESERVED_027"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 28,
+        "tag_name": "RESERVED_028"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 29,
+        "tag_name": "RESERVED_029"
+      },
+      {
+        "family_name": "logic",
+        "max_arity": -1,
+        "min_arity": 2,
+        "property_flags": [
+          "logic",
+          "public"
+        ],
+        "tag_id": 30,
+        "tag_name": "AND"
+      },
+      {
+        "family_name": "logic",
+        "max_arity": -1,
+        "min_arity": 2,
+        "property_flags": [
+          "logic",
+          "public"
+        ],
+        "tag_id": 31,
+        "tag_name": "OR"
+      },
+      {
+        "family_name": "logic",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "logic",
+          "public"
+        ],
+        "tag_id": 32,
+        "tag_name": "NOT"
+      },
+      {
+        "family_name": "logic",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "logic",
+          "public"
+        ],
+        "tag_id": 33,
+        "tag_name": "IMPLIES"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 34,
+        "tag_name": "RESERVED_034"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 35,
+        "tag_name": "RESERVED_035"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 36,
+        "tag_name": "RESERVED_036"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 37,
+        "tag_name": "RESERVED_037"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 38,
+        "tag_name": "RESERVED_038"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 39,
+        "tag_name": "RESERVED_039"
+      },
+      {
+        "family_name": "function",
+        "max_arity": -1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 40,
+        "tag_name": "FUNC_CALL"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 41,
+        "tag_name": "RESERVED_041"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 42,
+        "tag_name": "RESERVED_042"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 43,
+        "tag_name": "RESERVED_043"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 44,
+        "tag_name": "RESERVED_044"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 45,
+        "tag_name": "RESERVED_045"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 46,
+        "tag_name": "RESERVED_046"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 47,
+        "tag_name": "RESERVED_047"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 48,
+        "tag_name": "RESERVED_048"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 49,
+        "tag_name": "RESERVED_049"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 50,
+        "tag_name": "SIN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 51,
+        "tag_name": "COS"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 52,
+        "tag_name": "TAN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 53,
+        "tag_name": "ASIN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 54,
+        "tag_name": "ACOS"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 55,
+        "tag_name": "ATAN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 56,
+        "tag_name": "SINH"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 57,
+        "tag_name": "COSH"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 58,
+        "tag_name": "TANH"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 59,
+        "tag_name": "EXP"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 60,
+        "tag_name": "LOG"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 61,
+        "tag_name": "LOG2"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 62,
+        "tag_name": "LOG10"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 63,
+        "tag_name": "SQRT"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 64,
+        "tag_name": "CBRT"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 65,
+        "tag_name": "ABS"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 66,
+        "tag_name": "SIGN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 67,
+        "tag_name": "FLOOR"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 68,
+        "tag_name": "CEIL"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 69,
+        "tag_name": "ROUND"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 3,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 70,
+        "tag_name": "DERIVATIVE"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 4,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 71,
+        "tag_name": "INTEGRAL"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 3,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 72,
+        "tag_name": "LIMIT"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 4,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 73,
+        "tag_name": "SUM"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 4,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 74,
+        "tag_name": "PRODUCT"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 75,
+        "tag_name": "RESERVED_075"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 76,
+        "tag_name": "RESERVED_076"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 77,
+        "tag_name": "RESERVED_077"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 78,
+        "tag_name": "RESERVED_078"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 79,
+        "tag_name": "RESERVED_079"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 80,
+        "tag_name": "LIST"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 81,
+        "tag_name": "SET"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 82,
+        "tag_name": "TUPLE"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 83,
+        "tag_name": "RANGE"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 84,
+        "tag_name": "RESERVED_084"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 85,
+        "tag_name": "RESERVED_085"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 86,
+        "tag_name": "RESERVED_086"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 87,
+        "tag_name": "RESERVED_087"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 88,
+        "tag_name": "RESERVED_088"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 89,
+        "tag_name": "RESERVED_089"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 1,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 90,
+        "tag_name": "MATRIX"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 1,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 91,
+        "tag_name": "VECTOR"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 92,
+        "tag_name": "RESERVED_092"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 93,
+        "tag_name": "RESERVED_093"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 94,
+        "tag_name": "RESERVED_094"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 95,
+        "tag_name": "RESERVED_095"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 96,
+        "tag_name": "RESERVED_096"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 97,
+        "tag_name": "RESERVED_097"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 98,
+        "tag_name": "RESERVED_098"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 99,
+        "tag_name": "RESERVED_099"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 100,
+        "tag_name": "EQUATION"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 101,
+        "tag_name": "INEQUALITY"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 102,
+        "tag_name": "RESERVED_102"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 103,
+        "tag_name": "RESERVED_103"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 104,
+        "tag_name": "RESERVED_104"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 105,
+        "tag_name": "RESERVED_105"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 106,
+        "tag_name": "RESERVED_106"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 107,
+        "tag_name": "RESERVED_107"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 108,
+        "tag_name": "RESERVED_108"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 109,
+        "tag_name": "RESERVED_109"
+      },
+      {
+        "family_name": "rewrite",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "rewrite",
+          "public"
+        ],
+        "tag_id": 110,
+        "tag_name": "ASSIGN"
+      },
+      {
+        "family_name": "rewrite",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "rewrite",
+          "public"
+        ],
+        "tag_id": 111,
+        "tag_name": "RULE"
+      },
+      {
+        "family_name": "rewrite",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "rewrite",
+          "public"
+        ],
+        "tag_id": 112,
+        "tag_name": "RULE_DELAYED"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 113,
+        "tag_name": "RESERVED_113"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 114,
+        "tag_name": "RESERVED_114"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 115,
+        "tag_name": "RESERVED_115"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 116,
+        "tag_name": "RESERVED_116"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 117,
+        "tag_name": "RESERVED_117"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 118,
+        "tag_name": "RESERVED_118"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 119,
+        "tag_name": "RESERVED_119"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 120,
+        "tag_name": "SEQUENCE"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 121,
+        "tag_name": "COMPOUND"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 122,
+        "tag_name": "RESERVED_122"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 123,
+        "tag_name": "RESERVED_123"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 124,
+        "tag_name": "RESERVED_124"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 125,
+        "tag_name": "RESERVED_125"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 126,
+        "tag_name": "RESERVED_126"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 127,
+        "tag_name": "RESERVED_127"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 128,
+        "tag_name": "RESERVED_128"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 129,
+        "tag_name": "RESERVED_129"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 130,
+        "tag_name": "PATTERN"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 131,
+        "tag_name": "PATTERN_TEST"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 132,
+        "tag_name": "BLANK"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 133,
+        "tag_name": "BLANK_SEQ"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 134,
+        "tag_name": "BLANK_NULL_SEQ"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 135,
+        "tag_name": "RESERVED_135"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 136,
+        "tag_name": "RESERVED_136"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 137,
+        "tag_name": "RESERVED_137"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 138,
+        "tag_name": "RESERVED_138"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 139,
+        "tag_name": "RESERVED_139"
+      },
+      {
+        "family_name": "control",
+        "max_arity": -1,
+        "min_arity": 1,
+        "property_flags": [
+          "control",
+          "public"
+        ],
+        "tag_id": 140,
+        "tag_name": "PIECEWISE"
+      },
+      {
+        "family_name": "control",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "control",
+          "public"
+        ],
+        "tag_id": 141,
+        "tag_name": "CONDITIONAL"
+      },
+      {
+        "family_name": "control",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "control",
+          "public"
+        ],
+        "tag_id": 142,
+        "tag_name": "LAMBDA"
+      }
+    ],
+    "package_id": "symbolic-result-object-package",
+    "shared_subexpression_index": {
+      "entries": [
+        {
+          "expression_text": "x",
+          "first_postorder_index": 0,
+          "occurrence_count": 2,
+          "structural_hash": 1873598273,
+          "subtree_node_count": 1
+        },
+        {
+          "expression_text": "1",
+          "first_postorder_index": 1,
+          "occurrence_count": 2,
+          "structural_hash": 263572257,
+          "subtree_node_count": 1
+        },
+        {
+          "expression_text": "x + 1",
+          "first_postorder_index": 2,
+          "occurrence_count": 2,
+          "structural_hash": 4265633960,
+          "subtree_node_count": 3
+        },
+        {
+          "expression_text": "2",
+          "first_postorder_index": 3,
+          "occurrence_count": 2,
+          "structural_hash": 263572322,
+          "subtree_node_count": 1
+        },
+        {
+          "expression_text": "(x + 1)^2",
+          "first_postorder_index": 4,
+          "occurrence_count": 2,
+          "structural_hash": 1821921140,
+          "subtree_node_count": 5
+        },
+        {
+          "expression_text": "(x + 1)^2 + (x + 1)^2",
+          "first_postorder_index": 10,
+          "occurrence_count": 1,
+          "structural_hash": 378760719,
+          "subtree_node_count": 11
+        }
+      ],
+      "entry_count": 6,
+      "max_probe_distance": 1,
+      "shared_entry_count": 5,
+      "status": "ok",
+      "total_occurrences": 11
+    },
+    "workspace_targets": [
+      "hala://desktop/symbolic-workspace/expression-object",
+      "hala://scheduler/symbolic-ir",
+      "hala://project/symbolic-assets"
+    ]
+  },
+  "ready_for_public_reuse": true,
+  "reusable_asset_paths": [
+    "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+    "workspace_entry.json"
+  ],
+  "review_rule": "promote when algorithm engineers complete modeling and domain-boundary tasks directly from the frozen result object package and workspace routing",
+  "stage": "first_usable_capability",
+  "supporting_asset_paths": [
+    "foundation_packet.json",
+    "acceptance_reports/foundation_freeze_snapshot.json",
+    "teaching_samples/expression_tree_ir_teaching_sample.json"
+  ],
+  "workflow_id": "expression-modeling-and-domain-boundary-confirmation",
+  "workspace_entry": {
+    "acceptance_gate": {
+      "functionality_floor": 0.85,
+      "gate_id": "foundation-freeze-gate",
+      "long_regression_window": 16,
+      "performance_floor": 0.7,
+      "requires_engineer_workflow": true,
+      "requires_researcher_workflow": true,
+      "stability_floor": 0.9
+    },
+    "acceptance_report": {
+      "diagnostics": [
+        {
+          "code": "HALA_SYMBOLIC_ACCEPTANCE_GATE_PASSED",
+          "context": {
+            "gate_id": "foundation-freeze-gate",
+            "sample_id": "teaching-shared-binomial"
+          },
+          "message": "symbolic foundation acceptance gate passed",
+          "severity": "info"
+        }
+      ],
+      "failing_dimensions": [],
+      "functionality_pass": true,
+      "functionality_score": 1.0,
+      "passed": true,
+      "performance_pass": true,
+      "performance_score": 1.0,
+      "stability_pass": true,
+      "stability_score": 1.0
+    },
+    "acceptance_sample_id": "teaching-shared-binomial",
+    "desktop_shell_entry": "hala://desktop/symbolic-workspace/expression-object",
+    "diagnostics": [
+      {
+        "code": "HALA_SYMBOLIC_WORKSPACE_SAMPLE_BOUND",
+        "context": {
+          "asset_pack_id": "symbolic-result-object-package",
+          "sample_id": "teaching-shared-binomial",
+          "workflow_id": "expression-modeling-and-domain-boundary-confirmation"
+        },
+        "message": "workspace entry is bound to a frozen symbolic acceptance sample",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_SYMBOLIC_WORKSPACE_READY",
+        "context": {
+          "asset_pack_id": "symbolic-result-object-package",
+          "sample_id": "teaching-shared-binomial",
+          "workflow_id": "expression-modeling-and-domain-boundary-confirmation"
+        },
+        "message": "workspace entry is ready for desktop shell, scheduler and project-space routing",
+        "severity": "info"
+      }
+    ],
+    "expression_object": {
+      "accumulated_flags": [
+        "foundation-frozen",
+        "shared-subexpression-present",
+        "validated"
+      ],
+      "edge_count": 10,
+      "expression_text": "((x + 1)^2) + ((x + 1)^2)",
+      "function_node_count": 0,
+      "ir_version": 1,
+      "ir_version_name": "ir-version-descriptor",
+      "max_depth": 4,
+      "node_count": 11,
+      "node_tag_table_name": "node-tag-table",
+      "nonfinite_numeric_count": 0,
+      "normalized_expression_text": "(x + 1)^2 + (x + 1)^2",
+      "numeric_leaf_count": 4,
+      "object_name": "expression-object",
+      "repeated_occurrence_count": 5,
+      "repeated_subexpression_count": 5,
+      "root_tag": "ADD",
+      "shared_subexpression_index_name": "shared-subexpression-index",
+      "status": "ok",
+      "structural_hash": 378760719,
+      "symbol_node_count": 2,
+      "undefined_node_count": 0,
+      "validation_issue_count": 0
+    },
+    "frozen_objects": [
+      "expression-object",
+      "node-tag-table",
+      "shared-subexpression-index",
+      "ir-version-descriptor"
+    ],
+    "ir_version_descriptor": {
+      "abi_revision": 1,
+      "api_version": 1,
+      "major": 1,
+      "minor": 0,
+      "object_name": "ir-version-descriptor",
+      "patch": 0,
+      "stage_name": "foundation-freeze",
+      "version_semantics": "semantic-versioning-with-frozen-tag-table-and-object-carriers",
+      "version_string": "1.0.0"
+    },
+    "node_tag_table": [
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "numeric",
+          "public"
+        ],
+        "tag_id": 0,
+        "tag_name": "INTEGER"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "numeric",
+          "public"
+        ],
+        "tag_id": 1,
+        "tag_name": "RATIONAL"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "numeric",
+          "public"
+        ],
+        "tag_id": 2,
+        "tag_name": "FLOAT"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "numeric",
+          "public"
+        ],
+        "tag_id": 3,
+        "tag_name": "COMPLEX"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "public"
+        ],
+        "tag_id": 4,
+        "tag_name": "SYMBOL"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "public"
+        ],
+        "tag_id": 5,
+        "tag_name": "STRING"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "public"
+        ],
+        "tag_id": 6,
+        "tag_name": "BOOLEAN"
+      },
+      {
+        "family_name": "atom",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "atom",
+          "public"
+        ],
+        "tag_id": 7,
+        "tag_name": "UNDEFINED"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 8,
+        "tag_name": "RESERVED_008"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 9,
+        "tag_name": "RESERVED_009"
+      },
+      {
+        "family_name": "arithmetic",
+        "max_arity": -1,
+        "min_arity": 2,
+        "property_flags": [
+          "commutative",
+          "associative",
+          "public"
+        ],
+        "tag_id": 10,
+        "tag_name": "ADD"
+      },
+      {
+        "family_name": "arithmetic",
+        "max_arity": -1,
+        "min_arity": 2,
+        "property_flags": [
+          "commutative",
+          "associative",
+          "public"
+        ],
+        "tag_id": 11,
+        "tag_name": "MUL"
+      },
+      {
+        "family_name": "arithmetic",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 12,
+        "tag_name": "POW"
+      },
+      {
+        "family_name": "arithmetic",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 13,
+        "tag_name": "NEG"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 14,
+        "tag_name": "RESERVED_014"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 15,
+        "tag_name": "RESERVED_015"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 16,
+        "tag_name": "RESERVED_016"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 17,
+        "tag_name": "RESERVED_017"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 18,
+        "tag_name": "RESERVED_018"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 19,
+        "tag_name": "RESERVED_019"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 20,
+        "tag_name": "EQ"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 21,
+        "tag_name": "NE"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 22,
+        "tag_name": "LT"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 23,
+        "tag_name": "LE"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 24,
+        "tag_name": "GT"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 25,
+        "tag_name": "GE"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 26,
+        "tag_name": "RESERVED_026"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 27,
+        "tag_name": "RESERVED_027"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 28,
+        "tag_name": "RESERVED_028"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 29,
+        "tag_name": "RESERVED_029"
+      },
+      {
+        "family_name": "logic",
+        "max_arity": -1,
+        "min_arity": 2,
+        "property_flags": [
+          "logic",
+          "public"
+        ],
+        "tag_id": 30,
+        "tag_name": "AND"
+      },
+      {
+        "family_name": "logic",
+        "max_arity": -1,
+        "min_arity": 2,
+        "property_flags": [
+          "logic",
+          "public"
+        ],
+        "tag_id": 31,
+        "tag_name": "OR"
+      },
+      {
+        "family_name": "logic",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "logic",
+          "public"
+        ],
+        "tag_id": 32,
+        "tag_name": "NOT"
+      },
+      {
+        "family_name": "logic",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "logic",
+          "public"
+        ],
+        "tag_id": 33,
+        "tag_name": "IMPLIES"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 34,
+        "tag_name": "RESERVED_034"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 35,
+        "tag_name": "RESERVED_035"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 36,
+        "tag_name": "RESERVED_036"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 37,
+        "tag_name": "RESERVED_037"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 38,
+        "tag_name": "RESERVED_038"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 39,
+        "tag_name": "RESERVED_039"
+      },
+      {
+        "family_name": "function",
+        "max_arity": -1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 40,
+        "tag_name": "FUNC_CALL"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 41,
+        "tag_name": "RESERVED_041"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 42,
+        "tag_name": "RESERVED_042"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 43,
+        "tag_name": "RESERVED_043"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 44,
+        "tag_name": "RESERVED_044"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 45,
+        "tag_name": "RESERVED_045"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 46,
+        "tag_name": "RESERVED_046"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 47,
+        "tag_name": "RESERVED_047"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 48,
+        "tag_name": "RESERVED_048"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 49,
+        "tag_name": "RESERVED_049"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 50,
+        "tag_name": "SIN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 51,
+        "tag_name": "COS"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 52,
+        "tag_name": "TAN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 53,
+        "tag_name": "ASIN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 54,
+        "tag_name": "ACOS"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 55,
+        "tag_name": "ATAN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 56,
+        "tag_name": "SINH"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 57,
+        "tag_name": "COSH"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 58,
+        "tag_name": "TANH"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 59,
+        "tag_name": "EXP"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 60,
+        "tag_name": "LOG"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 61,
+        "tag_name": "LOG2"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 62,
+        "tag_name": "LOG10"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 63,
+        "tag_name": "SQRT"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 64,
+        "tag_name": "CBRT"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 65,
+        "tag_name": "ABS"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 66,
+        "tag_name": "SIGN"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 67,
+        "tag_name": "FLOOR"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 68,
+        "tag_name": "CEIL"
+      },
+      {
+        "family_name": "function",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "callable",
+          "public"
+        ],
+        "tag_id": 69,
+        "tag_name": "ROUND"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 3,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 70,
+        "tag_name": "DERIVATIVE"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 4,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 71,
+        "tag_name": "INTEGRAL"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 3,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 72,
+        "tag_name": "LIMIT"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 4,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 73,
+        "tag_name": "SUM"
+      },
+      {
+        "family_name": "calculus",
+        "max_arity": 4,
+        "min_arity": 2,
+        "property_flags": [
+          "calculus",
+          "public"
+        ],
+        "tag_id": 74,
+        "tag_name": "PRODUCT"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 75,
+        "tag_name": "RESERVED_075"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 76,
+        "tag_name": "RESERVED_076"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 77,
+        "tag_name": "RESERVED_077"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 78,
+        "tag_name": "RESERVED_078"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 79,
+        "tag_name": "RESERVED_079"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 80,
+        "tag_name": "LIST"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 81,
+        "tag_name": "SET"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 82,
+        "tag_name": "TUPLE"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 83,
+        "tag_name": "RANGE"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 84,
+        "tag_name": "RESERVED_084"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 85,
+        "tag_name": "RESERVED_085"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 86,
+        "tag_name": "RESERVED_086"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 87,
+        "tag_name": "RESERVED_087"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 88,
+        "tag_name": "RESERVED_088"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 89,
+        "tag_name": "RESERVED_089"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 1,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 90,
+        "tag_name": "MATRIX"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 1,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 91,
+        "tag_name": "VECTOR"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 92,
+        "tag_name": "RESERVED_092"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 93,
+        "tag_name": "RESERVED_093"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 94,
+        "tag_name": "RESERVED_094"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 95,
+        "tag_name": "RESERVED_095"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 96,
+        "tag_name": "RESERVED_096"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 97,
+        "tag_name": "RESERVED_097"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 98,
+        "tag_name": "RESERVED_098"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 99,
+        "tag_name": "RESERVED_099"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 100,
+        "tag_name": "EQUATION"
+      },
+      {
+        "family_name": "relation",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "relation",
+          "public"
+        ],
+        "tag_id": 101,
+        "tag_name": "INEQUALITY"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 102,
+        "tag_name": "RESERVED_102"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 103,
+        "tag_name": "RESERVED_103"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 104,
+        "tag_name": "RESERVED_104"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 105,
+        "tag_name": "RESERVED_105"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 106,
+        "tag_name": "RESERVED_106"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 107,
+        "tag_name": "RESERVED_107"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 108,
+        "tag_name": "RESERVED_108"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 109,
+        "tag_name": "RESERVED_109"
+      },
+      {
+        "family_name": "rewrite",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "rewrite",
+          "public"
+        ],
+        "tag_id": 110,
+        "tag_name": "ASSIGN"
+      },
+      {
+        "family_name": "rewrite",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "rewrite",
+          "public"
+        ],
+        "tag_id": 111,
+        "tag_name": "RULE"
+      },
+      {
+        "family_name": "rewrite",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "rewrite",
+          "public"
+        ],
+        "tag_id": 112,
+        "tag_name": "RULE_DELAYED"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 113,
+        "tag_name": "RESERVED_113"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 114,
+        "tag_name": "RESERVED_114"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 115,
+        "tag_name": "RESERVED_115"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 116,
+        "tag_name": "RESERVED_116"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 117,
+        "tag_name": "RESERVED_117"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 118,
+        "tag_name": "RESERVED_118"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 119,
+        "tag_name": "RESERVED_119"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 120,
+        "tag_name": "SEQUENCE"
+      },
+      {
+        "family_name": "collection",
+        "max_arity": -1,
+        "min_arity": 0,
+        "property_flags": [
+          "collection",
+          "public"
+        ],
+        "tag_id": 121,
+        "tag_name": "COMPOUND"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 122,
+        "tag_name": "RESERVED_122"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 123,
+        "tag_name": "RESERVED_123"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 124,
+        "tag_name": "RESERVED_124"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 125,
+        "tag_name": "RESERVED_125"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 126,
+        "tag_name": "RESERVED_126"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 127,
+        "tag_name": "RESERVED_127"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 128,
+        "tag_name": "RESERVED_128"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 129,
+        "tag_name": "RESERVED_129"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 130,
+        "tag_name": "PATTERN"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 131,
+        "tag_name": "PATTERN_TEST"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 132,
+        "tag_name": "BLANK"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 133,
+        "tag_name": "BLANK_SEQ"
+      },
+      {
+        "family_name": "pattern",
+        "max_arity": 1,
+        "min_arity": 1,
+        "property_flags": [
+          "pattern",
+          "public"
+        ],
+        "tag_id": 134,
+        "tag_name": "BLANK_NULL_SEQ"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 135,
+        "tag_name": "RESERVED_135"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 136,
+        "tag_name": "RESERVED_136"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 137,
+        "tag_name": "RESERVED_137"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 138,
+        "tag_name": "RESERVED_138"
+      },
+      {
+        "family_name": "reserved",
+        "max_arity": 0,
+        "min_arity": 0,
+        "property_flags": [
+          "public"
+        ],
+        "tag_id": 139,
+        "tag_name": "RESERVED_139"
+      },
+      {
+        "family_name": "control",
+        "max_arity": -1,
+        "min_arity": 1,
+        "property_flags": [
+          "control",
+          "public"
+        ],
+        "tag_id": 140,
+        "tag_name": "PIECEWISE"
+      },
+      {
+        "family_name": "control",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "control",
+          "public"
+        ],
+        "tag_id": 141,
+        "tag_name": "CONDITIONAL"
+      },
+      {
+        "family_name": "control",
+        "max_arity": 2,
+        "min_arity": 2,
+        "property_flags": [
+          "control",
+          "public"
+        ],
+        "tag_id": 142,
+        "tag_name": "LAMBDA"
+      }
+    ],
+    "primary_asset_pack": {
+      "asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+      "commitment": "public_mainline",
+      "display_name": "Symbolic Result Object Package",
+      "included_objects": [
+        "expression-object",
+        "node-tag-table",
+        "shared-subexpression-index",
+        "ir-version-descriptor"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "pack_id": "symbolic-result-object-package",
+      "schema_version": 1,
+      "version_tag": "hala.symbolic.foundation.v1",
+      "workflow_mask": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    },
+    "project_space_entry": "hala://project/symbolic-assets",
+    "scheduler_entry": "hala://scheduler/symbolic-ir",
+    "shared_subexpression_index": {
+      "entries": [
+        {
+          "expression_text": "x",
+          "first_postorder_index": 0,
+          "occurrence_count": 2,
+          "structural_hash": 1873598273,
+          "subtree_node_count": 1
+        },
+        {
+          "expression_text": "1",
+          "first_postorder_index": 1,
+          "occurrence_count": 2,
+          "structural_hash": 263572257,
+          "subtree_node_count": 1
+        },
+        {
+          "expression_text": "x + 1",
+          "first_postorder_index": 2,
+          "occurrence_count": 2,
+          "structural_hash": 4265633960,
+          "subtree_node_count": 3
+        },
+        {
+          "expression_text": "2",
+          "first_postorder_index": 3,
+          "occurrence_count": 2,
+          "structural_hash": 263572322,
+          "subtree_node_count": 1
+        },
+        {
+          "expression_text": "(x + 1)^2",
+          "first_postorder_index": 4,
+          "occurrence_count": 2,
+          "structural_hash": 1821921140,
+          "subtree_node_count": 5
+        },
+        {
+          "expression_text": "(x + 1)^2 + (x + 1)^2",
+          "first_postorder_index": 10,
+          "occurrence_count": 1,
+          "structural_hash": 378760719,
+          "subtree_node_count": 11
+        }
+      ],
+      "entry_count": 6,
+      "max_probe_distance": 1,
+      "shared_entry_count": 5,
+      "status": "ok",
+      "total_occurrences": 11
+    },
+    "status": "ok",
+    "workflow_contract": {
+      "benchmark_reference": "wolfram-mathematica-modeling-workflow",
+      "downstream_consumer": "input-parsing-and-formula-asset-loading",
+      "produced_assets": [
+        "symbolic-result-object-package",
+        "hybrid-symbolic-numeric-sample-package"
+      ],
+      "public_commitment": true,
+      "public_scope": "public-mainline",
+      "upstream_dependency": "unified-runtime-and-error-model",
+      "workflow_id": "expression-modeling-and-domain-boundary-confirmation"
+    },
+    "workspace_targets": [
+      "hala://desktop/symbolic-workspace/expression-object",
+      "hala://scheduler/symbolic-ir",
+      "hala://project/symbolic-assets"
+    ]
+  }
+}

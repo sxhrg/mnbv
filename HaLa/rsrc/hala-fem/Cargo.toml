@@ -1,0 +1,13 @@
+[package]
+name = "hala-fem"
+version = "0.1.0"
+edition = "2021"
+description = "Finite element assembly, mesh operations, PDE solving"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-linalg = { path = "../hala-linalg" }
+hala-sparse = { path = "../hala-sparse" }
+ndarray = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }

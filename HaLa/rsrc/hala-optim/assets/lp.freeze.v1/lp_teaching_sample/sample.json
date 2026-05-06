@@ -1,0 +1,117 @@
+{
+  "asset_path": "industrial_case_and_regression_sample_bundle/lp_teaching_sample",
+  "expected_objective": -10.0,
+  "expected_solution": [
+    2.0,
+    2.0
+  ],
+  "model": {
+    "asset_path": "optimization_result_object_pack/lp_model_object",
+    "constraint_archive": {
+      "asset_path": "model_and_solve_log_cache_bundle/constraint_matrix_archive",
+      "col_idx": [],
+      "column_names": [
+        "x",
+        "y"
+      ],
+      "density": 0.6666666666666666,
+      "n_cols": 2,
+      "n_rows": 3,
+      "nnz": 4,
+      "nonzero_values": [],
+      "packet": "P1-LP-MODEL-001",
+      "row_names": [
+        "sum_cap",
+        "x_cap",
+        "y_cap"
+      ],
+      "row_ptr": [],
+      "schema_version": "lp.freeze.v1",
+      "storage_kind": "dense_row_major",
+      "values": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "version_tag": "hala.optim.lp.freeze.v1"
+    },
+    "constraint_lower": [
+      -Infinity,
+      -Infinity,
+      -Infinity
+    ],
+    "constraint_types": [
+      "le",
+      "le",
+      "le"
+    ],
+    "constraint_upper": [
+      4.0,
+      2.0,
+      3.0
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_LP_ARCHIVE_DENSE",
+        "context": {
+          "nnz": 4,
+          "storage_kind": "dense_row_major"
+        },
+        "message": "constraint matrix archive is frozen in dense row-major form",
+        "severity": "info"
+      }
+    ],
+    "lower_bounds": [
+      0.0,
+      0.0
+    ],
+    "model_name": "lp_teaching_sample",
+    "objective": [
+      -3.0,
+      -2.0
+    ],
+    "objective_offset": 0.0,
+    "objective_sense": "min",
+    "packet": "P1-LP-MODEL-001",
+    "schema_version": "lp.freeze.v1",
+    "stage": "foundation_frozen",
+    "upper_bounds": [
+      Infinity,
+      Infinity
+    ],
+    "variable_names": [
+      "x",
+      "y"
+    ],
+    "version_tag": "hala.optim.lp.freeze.v1"
+  },
+  "name": "lp_teaching_sample",
+  "packet": "P1-LP-SAMPLE-001",
+  "reference_profile": "matlab_optimization_toolbox_workflow_reference",
+  "scenario": "linear programming teaching sample",
+  "schema_version": "lp.freeze.v1",
+  "stage": "foundation_frozen",
+  "tags": [
+    "teaching",
+    "public",
+    "lp"
+  ],
+  "thresholds": {
+    "max_iterations": 2000,
+    "max_objective_error": 1e-08,
+    "max_primal_violation": 1e-07,
+    "max_runtime_sec": 5.0,
+    "max_solution_error": 1e-07,
+    "require_success": true
+  },
+  "version_tag": "hala.optim.lp.freeze.v1"
+}

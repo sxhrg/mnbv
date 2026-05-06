@@ -1,0 +1,61 @@
+{
+  "name": "error_stability_repro_sample",
+  "scenario": "cancellation and reference comparison archive",
+  "workflow_binding": "algorithm_error_budgeting",
+  "asset_route": "高精度与可信计算样例包/error_stability_repro_sample",
+  "summary": "provides a reproducible archive payload for stability-diagnosis workflows",
+  "snapshot": {
+    "current_mode": "nearest_away",
+    "previous_mode": "nearest_even",
+    "timestamp_ns": 0,
+    "switch_count": 1,
+    "thread_local": true
+  },
+  "reference_archive": {
+    "computed": 0.0,
+    "reference": 1.0,
+    "absolute_error": 1.0,
+    "relative_error": 1.0,
+    "ulp_error": 4607182418800017408,
+    "tolerance_abs": 1.0,
+    "tolerance_rel": 1.0,
+    "tolerance_ulp": 1048576,
+    "within_abs_tol": true,
+    "within_rel_tol": true,
+    "within_ulp_tol": false,
+    "both_nan": false,
+    "both_inf": false,
+    "passed": false,
+    "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FLOAT_MODEL_REPRO_SAMPLE",
+      "severity": "info",
+      "message": "repro sample freezes cancellation-sensitive comparison evidence for stability diagnosis",
+      "context": {
+        "scenario": "error_propagation_and_stability_diagnosis",
+        "cancellation_expression": "(1.0e16 + 1.0) - 1.0e16",
+        "computed_output": 0.0,
+        "reference_output": 1.0,
+        "absolute_error": 1.0,
+        "relative_error": 1.0,
+        "ulp_error": 4607182418800017408,
+        "within_abs_tol": true,
+        "within_rel_tol": true,
+        "within_ulp_tol": false,
+        "failing_gates": [
+          "within_ulp_tol"
+        ],
+        "passed": false,
+        "catastrophic_cancellation_observed": true
+      }
+    }
+  ],
+  "commitment_level": "public_mainline",
+  "workspace_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ]
+}

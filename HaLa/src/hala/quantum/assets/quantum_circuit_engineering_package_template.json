@@ -1,0 +1,75 @@
+{
+  "asset_id": "package.template.quantum_circuit_engineering.v1",
+  "display_name": "quantum_circuit_engineering_package_template",
+  "workspace_path": "workspace/quantum/packages/template_bundle",
+  "producer": "hala_quantum",
+  "scenario_tag": "engineering_space",
+  "workflow_tag": "circuit_modeling_validation",
+  "diagnostic_tag": "quantum.circuit.package",
+  "source_format": "openqasm3",
+  "target_format": "qir",
+  "unit_kind": "dimensionless",
+  "version_trace": {
+    "schema_version": {
+      "major": 1,
+      "minor": 0,
+      "patch": 0,
+      "revision": 0
+    },
+    "payload_version": {
+      "major": 1,
+      "minor": 0,
+      "patch": 0,
+      "revision": 2
+    },
+    "created_at_us": 1763500010000000,
+    "updated_at_us": 1763500011000000,
+    "parent_asset_id": "",
+    "version_note": "foundation_freeze_template"
+  },
+  "interop_boundaries": {
+    "openqasm3": "assets/main.qasm",
+    "qir": "assets/main.bc",
+    "reference_qiskit_import": "reference/qiskit_import.json"
+  },
+  "rewrite_chain": {
+    "rewrite_chain_id": "rewrite.foundation.freeze.v1",
+    "stages": [
+      "syntax_normalize",
+      "layout_lift",
+      "noise_annotation",
+      "sampling_contract_bind"
+    ]
+  },
+  "compare_keys": [
+    "asset_id",
+    "version_trace.payload_version",
+    "rewrite_chain.rewrite_chain_id",
+    "interop_boundaries.openqasm3",
+    "interop_boundaries.qir"
+  ],
+  "archive_slots": [
+    "circuit_package",
+    "state_snapshot",
+    "measurement_archive",
+    "noise_template",
+    "variational_record"
+  ],
+  "integration_targets": [
+    "desktop_shell_workspace",
+    "unified_visualization",
+    "unified_reporting",
+    "unified_database_consumers"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_QUANTUM_CIRCUIT_PACKAGE_TEMPLATE_READY",
+      "severity": "info",
+      "message": "template exposes interop boundaries and stable rewrite stages",
+      "context": {
+        "supports_openqasm3": true,
+        "supports_qir": true
+      }
+    }
+  ]
+}

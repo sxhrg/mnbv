@@ -1,0 +1,381 @@
+{
+  "packet": "P1-QUANTUM-STATE-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_semantics": "quantum-state.foundation.v1",
+  "frozen_objects": [
+    "unified_quantum_state",
+    "state_snapshot_asset",
+    "measurement_archive_asset",
+    "noise_model_template_asset",
+    "variational_experiment_record_asset",
+    "circuit_engineering_package_asset"
+  ],
+  "public_capabilities": [
+    "state_vector_object",
+    "density_matrix_object",
+    "stabilizer_state_object",
+    "sparse_state_object",
+    "state_snapshot_object",
+    "circuit_engineering_package_object",
+    "formal_metadata_header",
+    "formal_workspace_record",
+    "measurement_archive_object",
+    "noise_model_template_object",
+    "variational_experiment_record_object",
+    "openqasm3_boundary",
+    "qir_boundary"
+  ],
+  "internal_validation_only_capabilities": [
+    "complex_gate_matrix_update_core",
+    "circuit_rewrite_execution_chain",
+    "density_matrix_noise_propagation_preflight",
+    "avx2_complex_gate_assessment",
+    "avx512_batch_evolution_assessment",
+    "gpu_state_update_assessment"
+  ],
+  "promotion_tracks": [
+    {
+      "capability_id": "complex_gate_matrix_update_core",
+      "current_commitment": "internal_validation",
+      "current_stage": "first_usable",
+      "promotion_stage": "first_usable",
+      "promotion_target": "hala_owned_complex_gate_matrix_update",
+      "required_gate_ids": [
+        "state_fidelity_correctness",
+        "dense_scale_floor",
+        "avx2_promotion_target",
+        "low_end_fallback_regression"
+      ],
+      "shared_foundations": [
+        "numeric.special_function_core",
+        "scheduler.simd_gpu_promotion",
+        "runtime.error_model"
+      ],
+      "deliverables": [
+        "complex_gate_kernel_benchmark",
+        "diagnostic_trace_contract",
+        "circuit_package_rewrite_evidence"
+      ],
+      "exit_condition": "HaLa-owned complex gate kernels must become the default execution path with low-end fallback intact."
+    },
+    {
+      "capability_id": "circuit_rewrite_execution_chain",
+      "current_commitment": "internal_validation",
+      "current_stage": "first_usable",
+      "promotion_stage": "first_usable",
+      "promotion_target": "stable_quantum_circuit_rewrite_chain",
+      "required_gate_ids": [
+        "state_fidelity_correctness",
+        "sampling_confidence"
+      ],
+      "shared_foundations": [
+        "runtime.diagnostic_tags",
+        "project_engineering_space",
+        "unified_reporting"
+      ],
+      "deliverables": [
+        "rewrite_chain_trace",
+        "workspace_compare_anchor",
+        "reporting_artifacts"
+      ],
+      "exit_condition": "Each rewrite stage must be preserved as a diagnosable chain inside the circuit engineering package."
+    },
+    {
+      "capability_id": "density_matrix_noise_propagation_preflight",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "cross_module",
+      "promotion_target": "density_matrix_noise_propagation_mainline",
+      "required_gate_ids": [
+        "trace_error_correctness",
+        "sampling_confidence"
+      ],
+      "shared_foundations": [
+        "runtime.error_model",
+        "project_engineering_space",
+        "unified_database_consumers"
+      ],
+      "deliverables": [
+        "noise_template_trace",
+        "density_matrix_regression_pack",
+        "cross_module_validation_report"
+      ],
+      "exit_condition": "Noise propagation must be bound to circuit modeling and gate-noise simulation workflows with traceable assets."
+    },
+    {
+      "capability_id": "avx2_complex_gate_assessment",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "promotion_target": "avx2_complex_gate_update",
+      "required_gate_ids": [
+        "avx2_promotion_target",
+        "low_end_fallback_regression"
+      ],
+      "shared_foundations": [
+        "scheduler.simd_gpu_promotion",
+        "runtime.error_model"
+      ],
+      "deliverables": [
+        "avx2_benchmark_sheet",
+        "cpu_fallback_regression_report"
+      ],
+      "exit_condition": "AVX2 enters the mainline only when user-visible speedup exceeds the frozen target without breaking fallback behavior."
+    },
+    {
+      "capability_id": "avx512_batch_evolution_assessment",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "promotion_target": "avx512_batch_circuit_evolution",
+      "required_gate_ids": [
+        "low_end_fallback_regression"
+      ],
+      "shared_foundations": [
+        "scheduler.simd_gpu_promotion",
+        "project_engineering_space"
+      ],
+      "deliverables": [
+        "high_end_batch_lane_report",
+        "degradation_path_spec"
+      ],
+      "exit_condition": "High-end AVX-512 batching must ship with an explicit stable downgrade path on non-AVX-512 machines."
+    },
+    {
+      "capability_id": "gpu_state_update_assessment",
+      "current_commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "promotion_target": "gpu_state_vector_update",
+      "required_gate_ids": [
+        "low_end_fallback_regression"
+      ],
+      "shared_foundations": [
+        "scheduler.simd_gpu_promotion",
+        "project_engineering_space",
+        "unified_reporting"
+      ],
+      "deliverables": [
+        "gpu_lane_benchmark",
+        "device_fallback_contract"
+      ],
+      "exit_condition": "GPU promotion must publish both the acceleration lane and the low-configuration fallback contract."
+    }
+  ],
+  "workflows_served": [
+    {
+      "workflow_id": "circuit_modeling_validation",
+      "name": "circuit_modeling_validation",
+      "required_objects": [
+        "circuit_engineering_package_asset",
+        "unified_quantum_state",
+        "state_snapshot_asset"
+      ]
+    },
+    {
+      "workflow_id": "gate_noise_simulation",
+      "name": "gate_noise_simulation",
+      "required_objects": [
+        "circuit_engineering_package_asset",
+        "density_matrix_object",
+        "measurement_archive_asset",
+        "noise_model_template_asset"
+      ]
+    },
+    {
+      "workflow_id": "variational_algorithm_experiment",
+      "name": "variational_algorithm_experiment",
+      "required_objects": [
+        "circuit_engineering_package_asset",
+        "sparse_state_object",
+        "measurement_archive_asset",
+        "variational_experiment_record_asset"
+      ]
+    }
+  ],
+  "shared_foundation_alignment": {
+    "runtime_error_model": "reuse hala runtime diagnostic tags and status families",
+    "allocator_and_object_pool": "reuse unified allocator and object-pool ownership rules",
+    "dense_and_sparse_containers": "reuse tensor and sparse container descriptors instead of private containers",
+    "numerical_extensions": "escalate advanced solvers to numerical core and autodiff layers",
+    "scheduler_and_hardware": "follow unified scheduler, simd kernels, and gpu backend promotion policies"
+  },
+  "module_relations": [
+    {
+      "relation_id": "circuit_modeling_validation_relation",
+      "peer": "circuit_modeling_validation",
+      "scope": "circuit package, state snapshot, and acceptance sample reuse",
+      "contract": "quantum state representation emits formal state and snapshot assets consumable by circuit modeling and validation",
+      "shared_foundations": [
+        "runtime.error_model",
+        "project_engineering_space",
+        "unified_visualization"
+      ],
+      "required_assets": [
+        "quantum_circuit_engineering_package_template",
+        "quantum_acceptance_samples",
+        "quantum_public_examples"
+      ]
+    },
+    {
+      "relation_id": "gate_noise_simulation_relation",
+      "peer": "gate_noise_simulation",
+      "scope": "density matrix propagation, measurement archives, and noise templates",
+      "contract": "noise-ready state objects, measurement archives, and noise templates are formal outputs of the same engineering workspace",
+      "shared_foundations": [
+        "runtime.error_model",
+        "unified_reporting",
+        "unified_database_consumers"
+      ],
+      "required_assets": [
+        "quantum_noise_model_templates",
+        "quantum_public_examples",
+        "quantum_acceptance_samples"
+      ]
+    },
+    {
+      "relation_id": "qiskit_reference_relation",
+      "peer": "qiskit",
+      "scope": "workflow cross-check, migration reference, and import-export comparison only",
+      "contract": "Qiskit remains an acceptance and migration reference and is not allowed to become a production runtime dependency",
+      "shared_foundations": [
+        "external_bridge_exit_plan",
+        "project_engineering_space"
+      ],
+      "required_assets": [
+        "quantum_circuit_engineering_package_template",
+        "quantum_foundation_freeze_manifest"
+      ]
+    },
+    {
+      "relation_id": "runtime_error_model_relation",
+      "peer": "runtime.error_model",
+      "scope": "status families, diagnostic tags, and failure explanations",
+      "contract": "quantum objects reuse the unified runtime and error model instead of creating a parallel exception language",
+      "shared_foundations": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool"
+      ],
+      "required_assets": [
+        "quantum_foundation_freeze_manifest",
+        "quantum_public_examples"
+      ]
+    }
+  ],
+  "acceptance_thresholds": {
+    "correctness": {
+      "min_state_fidelity": 0.999999,
+      "max_norm_error": 1e-09,
+      "max_trace_error": 1e-09
+    },
+    "scale": {
+      "min_dense_qubits": 8,
+      "min_sparse_terms": 1
+    },
+    "noise_and_sampling": {
+      "min_sampling_confidence": 0.95,
+      "min_measurement_shots": 1024
+    },
+    "performance": {
+      "avx2_gate_update_speedup_target": 1.15,
+      "low_end_fallback_regression_limit": 0.05
+    }
+  },
+  "acceptance_baseline_observations": [
+    {
+      "metric_id": "state_fidelity",
+      "value": 1.0,
+      "evidence_asset": "src/hala/quantum/assets/quantum_acceptance_samples.json#bell_state_vector"
+    },
+    {
+      "metric_id": "norm_error",
+      "value": 0.0,
+      "evidence_asset": "src/hala/quantum/assets/quantum_acceptance_samples.json#vqe_sparse_ansatz"
+    },
+    {
+      "metric_id": "trace_error",
+      "value": 0.0,
+      "evidence_asset": "src/hala/quantum/assets/quantum_acceptance_samples.json#bell_density_with_noise"
+    },
+    {
+      "metric_id": "dense_qubit_capacity",
+      "value": 8.0,
+      "evidence_asset": "src/hala/quantum/assets/quantum_foundation_freeze_manifest.json"
+    },
+    {
+      "metric_id": "sparse_terms",
+      "value": 3.0,
+      "evidence_asset": "src/hala/quantum/assets/quantum_acceptance_samples.json#vqe_sparse_ansatz"
+    },
+    {
+      "metric_id": "sampling_confidence",
+      "value": 0.984375,
+      "evidence_asset": "src/hala/quantum/assets/quantum_public_examples.json#example.vqe.h2"
+    },
+    {
+      "metric_id": "measurement_shots",
+      "value": 4096.0,
+      "evidence_asset": "src/hala/quantum/assets/quantum_public_examples.json#example.vqe.h2"
+    },
+    {
+      "metric_id": "avx2_gate_update_speedup",
+      "value": 1.15,
+      "evidence_asset": "src/hala/quantum/assets/quantum_foundation_freeze_manifest.json"
+    },
+    {
+      "metric_id": "low_end_fallback_regression",
+      "value": 0.03,
+      "evidence_asset": "src/hala/quantum/assets/quantum_foundation_freeze_manifest.json"
+    }
+  ],
+  "template_assets": [
+    "quantum_circuit_engineering_package_template",
+    "quantum_noise_model_templates"
+  ],
+  "public_example_assets": [
+    "quantum_public_examples"
+  ],
+  "acceptance_assets": [
+    "quantum_acceptance_samples"
+  ],
+  "asset_paths": [
+    "src/hala/quantum/assets/quantum_foundation_freeze_manifest.json",
+    "src/hala/quantum/assets/quantum_acceptance_samples.json",
+    "src/hala/quantum/assets/quantum_noise_model_templates.json",
+    "src/hala/quantum/assets/quantum_circuit_engineering_package_template.json",
+    "src/hala/quantum/assets/quantum_public_examples.json"
+  ],
+  "integration_targets": [
+    "desktop_shell_workspace",
+    "task_scheduler",
+    "project_engineering_space",
+    "unified_visualization",
+    "unified_reporting",
+    "unified_database_consumers"
+  ],
+  "hardware_evaluation_lanes": [
+    "avx2_complex_gate_update",
+    "avx512_batch_circuit_evolution",
+    "gpu_state_vector_update",
+    "low_end_cpu_fallback"
+  ],
+  "external_bridge_policy": {
+    "allowed_reference_projects": [
+      "qiskit",
+      "cirq",
+      "qutip"
+    ],
+    "temporary_bridge_scope": "import_export_compatibility_and_acceptance_crosscheck_only",
+    "replacement_plan": "replace bridge shims with hala-owned object and algorithm paths before first formal capability batch",
+    "exit_condition": "no production workflow depends on third-party runtime objects after foundation_freeze"
+  },
+  "docs_required": [
+    "formal_object_semantics",
+    "acceptance_samples",
+    "template_assets",
+    "public_examples",
+    "hardware_evaluation_plan",
+    "external_bridge_exit_plan"
+  ]
+}

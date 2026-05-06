@@ -1,0 +1,37 @@
+{
+  "asset_path": "model_and_solve_log_cache_bundle/constraint_matrix_archive",
+  "col_idx": [],
+  "column_names": [
+    "x",
+    "y"
+  ],
+  "density": 0.6666666666666666,
+  "n_cols": 2,
+  "n_rows": 3,
+  "nnz": 4,
+  "nonzero_values": [],
+  "packet": "P1-LP-MODEL-001",
+  "row_names": [
+    "sum_cap",
+    "x_cap",
+    "y_cap"
+  ],
+  "row_ptr": [],
+  "schema_version": "lp.freeze.v1",
+  "storage_kind": "dense_row_major",
+  "values": [
+    [
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "version_tag": "hala.optim.lp.freeze.v1"
+}

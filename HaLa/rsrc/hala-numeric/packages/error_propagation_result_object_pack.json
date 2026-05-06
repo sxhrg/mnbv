@@ -1,0 +1,18 @@
+{
+  "pack_id": "error_propagation_result_object_pack",
+  "packet": "P1-ERROR-PROPAGATION-FOUNDATION-001",
+  "formal_objects": [
+    {
+      "object_id": "error_budget_table",
+      "route": "数值内核结果对象包/error_propagation/error_budget_table"
+    },
+    {
+      "object_id": "condition_amplification_record",
+      "route": "数值内核结果对象包/error_propagation/condition_amplification_record"
+    },
+    {
+      "object_id": "stability_diagnostic_card",
+      "route": "数值内核结果对象包/error_propagation/stability_diagnostic_card"
+    }
+  ]
+}

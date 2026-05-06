@@ -1,0 +1,88 @@
+{
+  "object_type": "hala.robotics_kinematics_sample_bundle",
+  "sample_name": "teaching_planar_2r",
+  "title": "Robot Kinematics Teaching Example",
+  "description": "Planar 2R teaching sample covering formal object freezing, pose capture, and explanation report generation.",
+  "sample_kind": "teaching",
+  "workflow_role": "teaching",
+  "reference_profile": "ros2_workflow_reference",
+  "template_id": "robotics_kinematics_teaching",
+  "asset_path": "rsrc/hala-robotics/freeze-stage/teaching_planar_2r.json",
+  "object_id": "teaching_planar_2r",
+  "robot_name": "TeachingPlanar2R",
+  "base_frame": "world",
+  "tool_frame": "tool0",
+  "convention": "standard",
+  "joints": [
+    {
+      "a": 1.0,
+      "alpha": 0.0,
+      "d": 0.0,
+      "theta_offset": 0.0,
+      "lower_limit": -3.141592653589793,
+      "upper_limit": 3.141592653589793,
+      "nominal_velocity": 2.0,
+      "nominal_acceleration": 4.0,
+      "joint_name": "joint_shoulder",
+      "link_name": "link_upper",
+      "joint_type": "revolute"
+    },
+    {
+      "a": 1.0,
+      "alpha": 0.0,
+      "d": 0.0,
+      "theta_offset": 0.0,
+      "lower_limit": -3.141592653589793,
+      "upper_limit": 3.141592653589793,
+      "nominal_velocity": 2.0,
+      "nominal_acceleration": 4.0,
+      "joint_name": "joint_elbow",
+      "link_name": "link_forearm",
+      "joint_type": "revolute"
+    }
+  ],
+  "home_values": [
+    0.0,
+    0.0
+  ],
+  "workflow_ids": [
+    "robot_modeling_and_task_boundary_confirmation",
+    "scene_asset_and_sensor_loading",
+    "planning_strategy_and_control_configuration"
+  ],
+  "integration_targets": [
+    "desktop_workspace",
+    "task_scheduler",
+    "project_engineering_space"
+  ],
+  "asset_targets": [
+    "result_object_package",
+    "cache_package",
+    "scenario_package"
+  ],
+  "joint_values": [
+    0.7853981633974483,
+    -0.7853981633974483
+  ],
+  "expected_position": [
+    1.7071067811865475,
+    0.7071067811865476,
+    0.0
+  ],
+  "expected_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "position_tolerance": 1e-09,
+  "orientation_tolerance": 1e-09,
+  "condition_metric_id": "reciprocal_nonzero_jacobian_condition",
+  "min_condition_estimate": 0.19,
+  "runtime_budget_us": 2000.0,
+  "package_paths": {
+    "result": "robotics/task-results/teaching_planar_2r",
+    "cache": "robotics/planning-cache/teaching_planar_2r",
+    "scenario": "robotics/regression-samples/teaching_planar_2r"
+  }
+}

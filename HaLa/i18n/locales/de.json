@@ -1,0 +1,123 @@
+{
+  "ui": {
+    "button": {
+      "submit": "Absenden",
+      "cancel": "Abbrechen",
+      "save": "Speichern",
+      "delete": "Löschen",
+      "edit": "Bearbeiten",
+      "close": "Schließen",
+      "back": "Zurück",
+      "next": "Weiter",
+      "previous": "Zurück",
+      "confirm": "Bestätigen",
+      "reset": "Zurücksetzen",
+      "search": "Suchen",
+      "filter": "Filtern",
+      "export": "Exportieren",
+      "import": "Importieren",
+      "upload": "Hochladen",
+      "download": "Herunterladen"
+    },
+    "label": {
+      "name": "Name",
+      "description": "Beschreibung",
+      "status": "Status",
+      "type": "Typ",
+      "date": "Datum",
+      "time": "Zeit",
+      "user": "Benutzer",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "language": "Sprache",
+      "settings": "Einstellungen"
+    },
+    "message": {
+      "success": "Vorgang erfolgreich abgeschlossen",
+      "error": "Ein Fehler ist aufgetreten",
+      "warning": "Warnung",
+      "info": "Information",
+      "loading": "Wird geladen...",
+      "saving": "Wird gespeichert...",
+      "deleting": "Wird gelöscht...",
+      "processing": "Wird verarbeitet...",
+      "no_data": "Keine Daten verfügbar",
+      "confirm_delete": "Möchten Sie dieses Element wirklich löschen?"
+    },
+    "navigation": {
+      "home": "Startseite",
+      "dashboard": "Dashboard",
+      "projects": "Projekte",
+      "tasks": "Aufgaben",
+      "reports": "Berichte",
+      "settings": "Einstellungen",
+      "help": "Hilfe",
+      "logout": "Abmelden"
+    }
+  },
+  "error": {
+    "network": "Netzwerkfehler. Bitte überprüfen Sie Ihre Verbindung.",
+    "server": "Serverfehler. Bitte versuchen Sie es später erneut.",
+    "validation": "Validierungsfehler. Bitte überprüfen Sie Ihre Eingabe.",
+    "unauthorized": "Nicht autorisiert. Bitte melden Sie sich an.",
+    "forbidden": "Zugriff verweigert.",
+    "not_found": "Ressource nicht gefunden.",
+    "timeout": "Zeitüberschreitung der Anfrage. Bitte versuchen Sie es erneut.",
+    "unknown": "Ein unbekannter Fehler ist aufgetreten."
+  },
+  "validation": {
+    "required": "Dieses Feld ist erforderlich",
+    "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    "min_length": "Mindestlänge beträgt {min} Zeichen",
+    "max_length": "Maximale Länge beträgt {max} Zeichen",
+    "numeric": "Bitte geben Sie eine gültige Zahl ein",
+    "positive": "Der Wert muss positiv sein",
+    "integer": "Bitte geben Sie eine ganze Zahl ein",
+    "url": "Bitte geben Sie eine gültige URL ein",
+    "date": "Bitte geben Sie ein gültiges Datum ein",
+    "password_strength": "Das Passwort muss mindestens 8 Zeichen enthalten, einschließlich Groß- und Kleinbuchstaben sowie Zahlen"
+  },
+  "time": {
+    "just_now": "Gerade eben",
+    "minutes_ago": "vor {count} Minute",
+    "minutes_ago_plural": "vor {count} Minuten",
+    "hours_ago": "vor {count} Stunde",
+    "hours_ago_plural": "vor {count} Stunden",
+    "days_ago": "vor {count} Tag",
+    "days_ago_plural": "vor {count} Tagen",
+    "weeks_ago": "vor {count} Woche",
+    "weeks_ago_plural": "vor {count} Wochen",
+    "months_ago": "vor {count} Monat",
+    "months_ago_plural": "vor {count} Monaten",
+    "years_ago": "vor {count} Jahr",
+    "years_ago_plural": "vor {count} Jahren"
+  },
+  "units": {
+    "bytes": "Bytes",
+    "kilobytes": "KB",
+    "megabytes": "MB",
+    "gigabytes": "GB",
+    "terabytes": "TB",
+    "meters": "m",
+    "kilometers": "km",
+    "feet": "Fuß",
+    "miles": "Meilen"
+  },
+  "api": {
+    "computing": "Berechnung läuft...",
+    "analyzing": "Analyse läuft...",
+    "optimizing": "Optimierung läuft...",
+    "training": "Modell wird trainiert...",
+    "predicting": "Vorhersage läuft...",
+    "visualizing": "Visualisierung wird erstellt...",
+    "exporting": "Ergebnisse werden exportiert..."
+  },
+  "tutorial": {
+    "welcome": "Willkommen bei HaLa",
+    "getting_started": "Erste Schritte",
+    "basic_usage": "Grundlegende Verwendung",
+    "advanced_features": "Erweiterte Funktionen",
+    "examples": "Beispiele",
+    "documentation": "Dokumentation"
+  }
+}

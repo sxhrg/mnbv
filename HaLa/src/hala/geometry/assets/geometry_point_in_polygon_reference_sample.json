@@ -1,0 +1,36 @@
+{
+  "sample_id": "geometry_point_in_polygon_reference",
+  "polygon": [
+    [0.0, 0.0],
+    [4.0, 0.0],
+    [4.0, 2.0],
+    [2.0, 3.0],
+    [0.0, 2.0]
+  ],
+  "probe_points": [
+    {
+      "point": [1.0, 1.0],
+      "inside": true
+    },
+    {
+      "point": [3.0, 1.0],
+      "inside": true
+    },
+    {
+      "point": [2.0, 2.5],
+      "inside": true
+    },
+    {
+      "point": [-0.5, 1.0],
+      "inside": false
+    },
+    {
+      "point": [4.5, 1.0],
+      "inside": false
+    },
+    {
+      "point": [2.0, 3.5],
+      "inside": false
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "acceptance_gate": {
+    "functionality_floor": 0.85,
+    "gate_id": "foundation-freeze-gate",
+    "long_regression_window": 16,
+    "performance_floor": 0.7,
+    "requires_engineer_workflow": true,
+    "requires_researcher_workflow": true,
+    "stability_floor": 0.9
+  },
+  "capability_commitment_ids": [
+    "formal-expression-object-carrier",
+    "parser-tag-interpretation-contract",
+    "rule-rewrite-cache-routing",
+    "workspace-routing-entry",
+    "foundation-delivery-coverage-audit",
+    "hardware-promotion-evaluation"
+  ],
+  "delivery_audit_asset": "acceptance_reports/foundation_delivery_audit.json",
+  "diagnostics": [
+    {
+      "code": "HALA_SYMBOLIC_FOUNDATION_SNAPSHOT_BUILT",
+      "context": {
+        "sample_ids": [
+          "teaching-shared-binomial",
+          "parser-research-piecewise",
+          "hybrid-symbolic-numeric-summation"
+        ],
+        "workflow_ids": [
+          "expression-modeling-and-domain-boundary-confirmation",
+          "input-parsing-and-formula-asset-loading",
+          "rule-selection-and-derivation-strategy-configuration"
+        ]
+      },
+      "message": "foundation-freeze snapshot aggregates teaching, parser research and hybrid symbolic-numeric samples",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_FOUNDATION_SNAPSHOT_READY",
+      "context": {
+        "passed_sample_count": 3
+      },
+      "message": "foundation-freeze snapshot confirms that frozen symbolic objects are ready for formal reuse",
+      "severity": "info"
+    }
+  ],
+  "evaluation_count": 3,
+  "evaluations": [
+    {
+      "acceptance_report": {
+        "diagnostics": [
+          {
+            "code": "HALA_SYMBOLIC_ACCEPTANCE_GATE_PASSED",
+            "context": {
+              "gate_id": "foundation-freeze-gate",
+              "sample_id": "teaching-shared-binomial"
+            },
+            "message": "symbolic foundation acceptance gate passed",
+            "severity": "info"
+          }
+        ],
+        "failing_dimensions": [],
+        "functionality_pass": true,
+        "functionality_score": 1.0,
+        "passed": true,
+        "performance_pass": true,
+        "performance_score": 1.0,
+        "stability_pass": true,
+        "stability_score": 1.0
+      },
+      "asset_pack_id": "symbolic-result-object-package",
+      "asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+      "expression_object": {
+        "accumulated_flags": [
+          "foundation-frozen",
+          "shared-subexpression-present",
+          "validated"
+        ],
+        "edge_count": 10,
+        "expression_text": "((x + 1)^2) + ((x + 1)^2)",
+        "function_node_count": 0,
+        "ir_version": 1,
+        "ir_version_name": "ir-version-descriptor",
+        "max_depth": 4,
+        "node_count": 11,
+        "node_tag_table_name": "node-tag-table",
+        "nonfinite_numeric_count": 0,
+        "normalized_expression_text": "(x + 1)^2 + (x + 1)^2",
+        "numeric_leaf_count": 4,
+        "object_name": "expression-object",
+        "repeated_occurrence_count": 5,
+        "repeated_subexpression_count": 5,
+        "root_tag": "ADD",
+        "shared_subexpression_index_name": "shared-subexpression-index",
+        "status": "ok",
+        "structural_hash": 378760719,
+        "symbol_node_count": 2,
+        "undefined_node_count": 0,
+        "validation_issue_count": 0
+      },
+      "passed": true,
+      "sample": {
+        "asset_path": "teaching_samples/expression_tree_ir_teaching_sample.json",
+        "expected_interpretation": "the shared-subexpression index should report one repeated power subtree and a stable public expression object",
+        "expression_text": "((x + 1)^2) + ((x + 1)^2)",
+        "minimum_functionality_score": 0.85,
+        "minimum_node_count": 7,
+        "minimum_performance_score": 0.7,
+        "minimum_shared_subexpression_count": 1,
+        "minimum_stability_score": 0.9,
+        "required_workflows": [
+          "expression-modeling-and-domain-boundary-confirmation"
+        ],
+        "sample_id": "teaching-shared-binomial",
+        "scenario_name": "expression-tree-and-ir-teaching-sample"
+      },
+      "workflow_id": "expression-modeling-and-domain-boundary-confirmation",
+      "workspace_status": "ok",
+      "workspace_targets": [
+        "hala://desktop/symbolic-workspace/expression-object",
+        "hala://scheduler/symbolic-ir",
+        "hala://project/symbolic-assets"
+      ]
+    },
+    {
+      "acceptance_report": {
+        "diagnostics": [
+          {
+            "code": "HALA_SYMBOLIC_ACCEPTANCE_GATE_PASSED",
+            "context": {
+              "gate_id": "foundation-freeze-gate",
+              "sample_id": "parser-research-piecewise"
+            },
+            "message": "symbolic foundation acceptance gate passed",
+            "severity": "info"
+          }
+        ],
+        "failing_dimensions": [],
+        "functionality_pass": true,
+        "functionality_score": 1.0,
+        "passed": true,
+        "performance_pass": true,
+        "performance_score": 0.9857142857142857,
+        "stability_pass": true,
+        "stability_score": 1.0
+      },
+      "asset_pack_id": "rule-and-rewrite-cache-package",
+      "asset_path": "packages/rule-and-rewrite-cache-package/rewrite_cache_template.json",
+      "expression_object": {
+        "accumulated_flags": [
+          "foundation-frozen",
+          "shared-subexpression-present",
+          "validated"
+        ],
+        "edge_count": 13,
+        "expression_text": "Piecewise((x^2, x >= 0), (-x, x < 0))",
+        "function_node_count": 0,
+        "ir_version": 1,
+        "ir_version_name": "ir-version-descriptor",
+        "max_depth": 4,
+        "node_count": 14,
+        "node_tag_table_name": "node-tag-table",
+        "nonfinite_numeric_count": 0,
+        "normalized_expression_text": "Piecewise((x^2, x >= 0), (-x, x < 0))",
+        "numeric_leaf_count": 3,
+        "object_name": "expression-object",
+        "repeated_occurrence_count": 4,
+        "repeated_subexpression_count": 2,
+        "root_tag": "PIECEWISE",
+        "shared_subexpression_index_name": "shared-subexpression-index",
+        "status": "ok",
+        "structural_hash": 1872632615,
+        "symbol_node_count": 4,
+        "undefined_node_count": 0,
+        "validation_issue_count": 0
+      },
+      "passed": true,
+      "sample": {
+        "asset_path": "research_samples/lexer_parser_reproduction_sample.json",
+        "expected_interpretation": "the node-tag table should keep control-form arity and relation semantics interpretable for parser experiments",
+        "expression_text": "Piecewise((x^2, x >= 0), (-x, x < 0))",
+        "minimum_functionality_score": 0.85,
+        "minimum_node_count": 8,
+        "minimum_performance_score": 0.6,
+        "minimum_shared_subexpression_count": 0,
+        "minimum_stability_score": 0.9,
+        "required_workflows": [
+          "input-parsing-and-formula-asset-loading"
+        ],
+        "sample_id": "parser-research-piecewise",
+        "scenario_name": "lexer-parser-research-reproduction"
+      },
+      "workflow_id": "input-parsing-and-formula-asset-loading",
+      "workspace_status": "ok",
+      "workspace_targets": [
+        "hala://desktop/symbolic-workspace/expression-object",
+        "hala://scheduler/symbolic-ir",
+        "hala://project/symbolic-assets"
+      ]
+    },
+    {
+      "acceptance_report": {
+        "diagnostics": [
+          {
+            "code": "HALA_SYMBOLIC_ACCEPTANCE_GATE_PASSED",
+            "context": {
+              "gate_id": "foundation-freeze-gate",
+              "sample_id": "hybrid-symbolic-numeric-summation"
+            },
+            "message": "symbolic foundation acceptance gate passed",
+            "severity": "info"
+          }
+        ],
+        "failing_dimensions": [],
+        "functionality_pass": true,
+        "functionality_score": 1.0,
+        "passed": true,
+        "performance_pass": true,
+        "performance_score": 0.8111111111111112,
+        "stability_pass": true,
+        "stability_score": 1.0
+      },
+      "asset_pack_id": "hybrid-symbolic-numeric-sample-package",
+      "asset_path": "packages/hybrid-symbolic-numeric-sample-package/hybrid_symbolic_numeric_sample.json",
+      "expression_object": {
+        "accumulated_flags": [
+          "foundation-frozen",
+          "shared-subexpression-present",
+          "validated"
+        ],
+        "edge_count": 8,
+        "expression_text": "Sum((x + 1)^2, {x, 0, 8})",
+        "function_node_count": 0,
+        "ir_version": 1,
+        "ir_version_name": "ir-version-descriptor",
+        "max_depth": 4,
+        "node_count": 9,
+        "node_tag_table_name": "node-tag-table",
+        "nonfinite_numeric_count": 0,
+        "normalized_expression_text": "Sum((x + 1)^2, {x, 0, 8})",
+        "numeric_leaf_count": 4,
+        "object_name": "expression-object",
+        "repeated_occurrence_count": 1,
+        "repeated_subexpression_count": 1,
+        "root_tag": "SUM",
+        "shared_subexpression_index_name": "shared-subexpression-index",
+        "status": "ok",
+        "structural_hash": 750479613,
+        "symbol_node_count": 2,
+        "undefined_node_count": 0,
+        "validation_issue_count": 0
+      },
+      "passed": true,
+      "sample": {
+        "asset_path": "packages/hybrid-symbolic-numeric-sample-package/hybrid_symbolic_numeric_sample.json",
+        "expected_interpretation": "the result object package should preserve calculus intent while remaining consumable by numeric follow-up tasks",
+        "expression_text": "Sum((x + 1)^2, {x, 0, 8})",
+        "minimum_functionality_score": 0.85,
+        "minimum_node_count": 6,
+        "minimum_performance_score": 0.65,
+        "minimum_shared_subexpression_count": 0,
+        "minimum_stability_score": 0.9,
+        "required_workflows": [
+          "rule-selection-and-derivation-strategy-configuration"
+        ],
+        "sample_id": "hybrid-symbolic-numeric-summation",
+        "scenario_name": "mixed-symbolic-numeric-sample-package"
+      },
+      "workflow_id": "rule-selection-and-derivation-strategy-configuration",
+      "workspace_status": "ok",
+      "workspace_targets": [
+        "hala://desktop/symbolic-workspace/expression-object",
+        "hala://scheduler/symbolic-ir",
+        "hala://project/symbolic-assets"
+      ]
+    }
+  ],
+  "external_bridge_ids": [],
+  "formal_asset_pack_ids": [
+    "symbolic-result-object-package",
+    "rule-and-rewrite-cache-package",
+    "hybrid-symbolic-numeric-sample-package"
+  ],
+  "formal_object_ids": [
+    "expression-object",
+    "node-tag-table",
+    "shared-subexpression-index",
+    "ir-version-descriptor"
+  ],
+  "foundation_ready": true,
+  "frozen_objects": [
+    "expression-object",
+    "node-tag-table",
+    "shared-subexpression-index",
+    "ir-version-descriptor"
+  ],
+  "functionality_pass_count": 3,
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "internal_validation_capabilities": [
+    "wolfram_mathematica_workflow_reference",
+    "maple_template_threshold",
+    "sympy_result_interpretation_threshold",
+    "avx2_symbol_scan_batch_evaluation",
+    "avx512_pattern_batch_evaluation",
+    "cuda_hybrid_symbolic_numeric_evaluation"
+  ],
+  "minimum_functionality_score": 1.0,
+  "minimum_performance_score": 0.8111111111111112,
+  "minimum_stability_score": 1.0,
+  "packet": "P1-SYMBOLIC-FOUNDATION-001",
+  "passed_evaluation_count": 3,
+  "performance_pass_count": 3,
+  "public_capabilities": [
+    "formal_expression_object",
+    "formal_node_tag_table",
+    "formal_shared_subexpression_index",
+    "formal_ir_version_descriptor",
+    "formal_symbolic_result_object_package",
+    "formal_rule_rewrite_cache_package",
+    "formal_hybrid_symbolic_numeric_sample_package",
+    "formal_workspace_entry"
+  ],
+  "reference_profiles": [
+    "wolfram_mathematica_workflow_reference",
+    "maple_template_threshold",
+    "sympy_result_interpretation_threshold"
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "schema_version": 1,
+  "stability_pass_count": 3,
+  "stage": "foundation_freeze",
+  "stage_milestones": [
+    {
+      "blocked_by": [
+        "private exception semantics outside unified-runtime-and-error-model",
+        "private cache models outside unified-memory-and-object-pool",
+        "private shared operator exits outside tensor and sparse-container baselines"
+      ],
+      "exit_criteria": [
+        "expression-object, node-tag-table, shared-subexpression-index and ir-version-descriptor are versioned and regression-stable",
+        "delivery audit covers functionality, performance, diagnostics, documentation, templates and public samples",
+        "workspace entry routes frozen symbolic results into desktop shell, scheduler and project space"
+      ],
+      "focus": "freeze formal object semantics, shared-foundation reclaim points, acceptance samples and workspace routing carriers",
+      "promotion_targets": [
+        "formal-modeling-domain-capability",
+        "formal-parser-asset-load-capability",
+        "formal-rule-strategy-capability"
+      ],
+      "stage": "foundation_freeze"
+    },
+    {
+      "blocked_by": [
+        "foundation-freeze regressions",
+        "missing formal asset carriers in public workflows"
+      ],
+      "exit_criteria": [
+        "algorithm engineers and application researchers complete formal tasks without temporary scripts",
+        "formal result object, rewrite cache and hybrid sample packages are reused directly in official workflows"
+      ],
+      "focus": "promote modeling, parser asset-loading and rule-strategy workflows into first public usable capabilities",
+      "promotion_targets": [
+        "cross-module-workspace-routing",
+        "project-space-asset-reuse"
+      ],
+      "stage": "first_usable_capability"
+    },
+    {
+      "blocked_by": [
+        "cross-module coupling remains unresolved",
+        "formal assets diverge between symbolic and shared runtime layers"
+      ],
+      "exit_criteria": [
+        "desktop shell, scheduler and project space share the same frozen symbolic carriers",
+        "shared diagnostics and memory recovery points are reused instead of duplicated inside the symbolic direction"
+      ],
+      "focus": "resolve cross-module coupling with runtime, memory pool, tensor-sparse containers, scheduler and workspace surfaces",
+      "promotion_targets": [
+        "performance-closure-hardware-review"
+      ],
+      "stage": "cross_module_coordination"
+    },
+    {
+      "blocked_by": [
+        "no measurable end-to-end user-visible gain",
+        "numerical stability or integration regressions after hardware promotion"
+      ],
+      "exit_criteria": [
+        "hardware promotion improves user-visible latency or throughput in formal symbolic workflows",
+        "long regression windows remain green after any promoted hardware path lands on the mainline"
+      ],
+      "focus": "review AVX2, AVX-512 and CUDA promotions strictly by end-to-end user-visible benefit",
+      "promotion_targets": [
+        "frozen-mainline-performance-baseline"
+      ],
+      "stage": "performance_closure"
+    }
+  ],
+  "surface_packet": {
+    "available_backends": {
+      "c_ctypes": true,
+      "c_pybind": true,
+      "rust": false,
+      "zig": false
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_SYMBOLIC_CTYPES_ACTIVE",
+        "context": {
+          "backend": "c_ctypes"
+        },
+        "message": "symbolic surface is dispatching through the ctypes native bridge",
+        "severity": "info"
+      }
+    ],
+    "fallback_backend": "python",
+    "native_library_loaded": true,
+    "operations": [
+      "expression_modeling_and_domain_boundary_confirmation",
+      "input_parsing_and_formula_asset_loading",
+      "rule_selection_and_derivation_strategy_configuration",
+      "workspace_result_object_routing",
+      "desktop_scheduler_project_space_integration"
+    ],
+    "selected_backend": "c_ctypes",
+    "surface": "symbolic"
+  },
+  "template_asset_ids": [
+    "expression_tree_ir_teaching_sample",
+    "lexer_parser_reproduction_sample",
+    "hardware_promotion_evaluation"
+  ],
+  "version_tag": "hala.symbolic.foundation.v1",
+  "workflow_ids": [
+    "expression-modeling-and-domain-boundary-confirmation",
+    "input-parsing-and-formula-asset-loading",
+    "rule-selection-and-derivation-strategy-configuration"
+  ]
+}

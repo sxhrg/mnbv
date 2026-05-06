@@ -1,0 +1,123 @@
+{
+  "ui": {
+    "button": {
+      "submit": "送信",
+      "cancel": "キャンセル",
+      "save": "保存",
+      "delete": "削除",
+      "edit": "編集",
+      "close": "閉じる",
+      "back": "戻る",
+      "next": "次へ",
+      "previous": "前へ",
+      "confirm": "確認",
+      "reset": "リセット",
+      "search": "検索",
+      "filter": "フィルター",
+      "export": "エクスポート",
+      "import": "インポート",
+      "upload": "アップロード",
+      "download": "ダウンロード"
+    },
+    "label": {
+      "name": "名前",
+      "description": "説明",
+      "status": "ステータス",
+      "type": "タイプ",
+      "date": "日付",
+      "time": "時刻",
+      "user": "ユーザー",
+      "email": "メール",
+      "password": "パスワード",
+      "language": "言語",
+      "settings": "設定"
+    },
+    "message": {
+      "success": "操作が完了しました",
+      "error": "エラーが発生しました",
+      "warning": "警告",
+      "info": "情報",
+      "loading": "読み込み中...",
+      "saving": "保存中...",
+      "deleting": "削除中...",
+      "processing": "処理中...",
+      "no_data": "データがありません",
+      "confirm_delete": "このアイテムを削除してもよろしいですか？"
+    },
+    "navigation": {
+      "home": "ホーム",
+      "dashboard": "ダッシュボード",
+      "projects": "プロジェクト",
+      "tasks": "タスク",
+      "reports": "レポート",
+      "settings": "設定",
+      "help": "ヘルプ",
+      "logout": "ログアウト"
+    }
+  },
+  "error": {
+    "network": "ネットワークエラー。接続を確認してください。",
+    "server": "サーバーエラー。後でもう一度お試しください。",
+    "validation": "検証エラー。入力を確認してください。",
+    "unauthorized": "未認証。ログインしてください。",
+    "forbidden": "アクセスが禁止されています。",
+    "not_found": "リソースが見つかりません。",
+    "timeout": "リクエストがタイムアウトしました。もう一度お試しください。",
+    "unknown": "不明なエラーが発生しました。"
+  },
+  "validation": {
+    "required": "このフィールドは必須です",
+    "email": "有効なメールアドレスを入力してください",
+    "min_length": "最小長は {min} 文字です",
+    "max_length": "最大長は {max} 文字です",
+    "numeric": "有効な数値を入力してください",
+    "positive": "値は正の数である必要があります",
+    "integer": "整数を入力してください",
+    "url": "有効なURLを入力してください",
+    "date": "有効な日付を入力してください",
+    "password_strength": "パスワードは大文字、小文字、数字を含む8文字以上である必要があります"
+  },
+  "time": {
+    "just_now": "たった今",
+    "minutes_ago": "{count} 分前",
+    "minutes_ago_plural": "{count} 分前",
+    "hours_ago": "{count} 時間前",
+    "hours_ago_plural": "{count} 時間前",
+    "days_ago": "{count} 日前",
+    "days_ago_plural": "{count} 日前",
+    "weeks_ago": "{count} 週間前",
+    "weeks_ago_plural": "{count} 週間前",
+    "months_ago": "{count} ヶ月前",
+    "months_ago_plural": "{count} ヶ月前",
+    "years_ago": "{count} 年前",
+    "years_ago_plural": "{count} 年前"
+  },
+  "units": {
+    "bytes": "バイト",
+    "kilobytes": "KB",
+    "megabytes": "MB",
+    "gigabytes": "GB",
+    "terabytes": "TB",
+    "meters": "m",
+    "kilometers": "km",
+    "feet": "フィート",
+    "miles": "マイル"
+  },
+  "api": {
+    "computing": "計算中...",
+    "analyzing": "分析中...",
+    "optimizing": "最適化中...",
+    "training": "モデルをトレーニング中...",
+    "predicting": "予測中...",
+    "visualizing": "可視化を生成中...",
+    "exporting": "結果をエクスポート中..."
+  },
+  "tutorial": {
+    "welcome": "HaLa へようこそ",
+    "getting_started": "はじめに",
+    "basic_usage": "基本的な使い方",
+    "advanced_features": "高度な機能",
+    "examples": "例",
+    "documentation": "ドキュメント"
+  }
+}

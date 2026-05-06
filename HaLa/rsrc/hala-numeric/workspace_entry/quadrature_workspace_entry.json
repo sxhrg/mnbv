@@ -1,0 +1,35 @@
+{
+  "entry_id": "workspace_entry.numeric_quadrature_foundation",
+  "integration_targets": [
+    "desktop_workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "formal_object_entry_routes": {
+    "desktop_workspace": {
+      "integration_domain_object": "hala://desktop/numeric/quadrature/integration_domain_object",
+      "subinterval_tree_record": "hala://desktop/numeric/quadrature/subinterval_tree_record",
+      "error_accumulation_table": "hala://desktop/numeric/quadrature/error_accumulation_table",
+      "adaptive_trace_record": "hala://desktop/numeric/quadrature/adaptive_trace_record"
+    },
+    "task_scheduler": {
+      "integration_domain_object": "hala://scheduler/numeric/quadrature/integration_domain_object",
+      "subinterval_tree_record": "hala://scheduler/numeric/quadrature/subinterval_tree_record",
+      "error_accumulation_table": "hala://scheduler/numeric/quadrature/error_accumulation_table",
+      "adaptive_trace_record": "hala://scheduler/numeric/quadrature/adaptive_trace_record"
+    },
+    "project_space": {
+      "integration_domain_object": "hala://project/numeric/quadrature/integration_domain_object",
+      "subinterval_tree_record": "hala://project/numeric/quadrature/subinterval_tree_record",
+      "error_accumulation_table": "hala://project/numeric/quadrature/error_accumulation_table",
+      "adaptive_trace_record": "hala://project/numeric/quadrature/adaptive_trace_record"
+    }
+  },
+  "template_assets": [
+    "quadrature_interactive_tuning_template",
+    "quadrature_regression_report_template"
+  ],
+  "public_sample_packages": [
+    "quadrature_public_samples"
+  ]
+}

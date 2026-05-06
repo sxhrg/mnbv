@@ -1,0 +1,18 @@
+{
+  "archive_id": "report_archive.interval_foundation",
+  "report_system_route": "hala://report/numeric/interval/foundation-archive",
+  "archived_formal_objects": [
+    "interval_object",
+    "bounding_error_evidence",
+    "range_contraction_record",
+    "trusted_assertion_card"
+  ],
+  "trusted_assertion_card_id": "assert.numeric.interval.foundation",
+  "contraction_record_archive_id": "trace.numeric.interval.foundation",
+  "acceptance_gate_ids": [
+    "interval_memory_envelope_gate",
+    "interval_diagnostics_gate",
+    "interval_document_usability_gate"
+  ],
+  "summary": "freeze the interval carriers, contraction evidence, and trusted assertion cards into a report-ready archive for Topic 04"
+}

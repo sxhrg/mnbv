@@ -1,0 +1,30 @@
+{
+  "template_id": "device_library_loading_contract",
+  "stage": "foundation_frozen",
+  "workflow_id": "device_and_netlist_asset_loading",
+  "scenario": "formal device library and netlist asset loading template",
+  "required_objects": [
+    "schematic_object",
+    "connection_topology_table",
+    "layout_record",
+    "explanation_card"
+  ],
+  "required_assets": [
+    "circuit_result_object_package/layout_record",
+    "netlist_solver_cache_package/connection_topology_table",
+    "circuit_result_object_package/explanation_card"
+  ],
+  "bridge_policy": {
+    "external_bridge_allowed": true,
+    "required_fields": [
+      "external_bridge_provider",
+      "replacement_phase",
+      "exit_condition"
+    ],
+    "default_exit_stage": "first_usable_capability"
+  },
+  "acceptance_evidence": [
+    "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json"
+  ],
+  "reference_profile": "pspice_capability_threshold"
+}

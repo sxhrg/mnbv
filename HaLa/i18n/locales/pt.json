@@ -1,0 +1,123 @@
+{
+  "ui": {
+    "button": {
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "save": "Salvar",
+      "delete": "Excluir",
+      "edit": "Editar",
+      "close": "Fechar",
+      "back": "Voltar",
+      "next": "Próximo",
+      "previous": "Anterior",
+      "confirm": "Confirmar",
+      "reset": "Redefinir",
+      "search": "Pesquisar",
+      "filter": "Filtrar",
+      "export": "Exportar",
+      "import": "Importar",
+      "upload": "Carregar",
+      "download": "Baixar"
+    },
+    "label": {
+      "name": "Nome",
+      "description": "Descrição",
+      "status": "Status",
+      "type": "Tipo",
+      "date": "Data",
+      "time": "Hora",
+      "user": "Usuário",
+      "email": "E-mail",
+      "password": "Senha",
+      "language": "Idioma",
+      "settings": "Configurações"
+    },
+    "message": {
+      "success": "Operação concluída com sucesso",
+      "error": "Ocorreu um erro",
+      "warning": "Aviso",
+      "info": "Informação",
+      "loading": "Carregando...",
+      "saving": "Salvando...",
+      "deleting": "Excluindo...",
+      "processing": "Processando...",
+      "no_data": "Nenhum dado disponível",
+      "confirm_delete": "Tem certeza de que deseja excluir este item?"
+    },
+    "navigation": {
+      "home": "Início",
+      "dashboard": "Painel",
+      "projects": "Projetos",
+      "tasks": "Tarefas",
+      "reports": "Relatórios",
+      "settings": "Configurações",
+      "help": "Ajuda",
+      "logout": "Sair"
+    }
+  },
+  "error": {
+    "network": "Erro de rede. Verifique sua conexão.",
+    "server": "Erro do servidor. Tente novamente mais tarde.",
+    "validation": "Erro de validação. Verifique sua entrada.",
+    "unauthorized": "Não autorizado. Faça login.",
+    "forbidden": "Acesso proibido.",
+    "not_found": "Recurso não encontrado.",
+    "timeout": "Tempo limite da solicitação. Tente novamente.",
+    "unknown": "Ocorreu um erro desconhecido."
+  },
+  "validation": {
+    "required": "Este campo é obrigatório",
+    "email": "Digite um endereço de e-mail válido",
+    "min_length": "O comprimento mínimo é de {min} caracteres",
+    "max_length": "O comprimento máximo é de {max} caracteres",
+    "numeric": "Digite um número válido",
+    "positive": "O valor deve ser positivo",
+    "integer": "Digite um número inteiro",
+    "url": "Digite uma URL válida",
+    "date": "Digite uma data válida",
+    "password_strength": "A senha deve conter pelo menos 8 caracteres, incluindo maiúsculas, minúsculas e números"
+  },
+  "time": {
+    "just_now": "Agora mesmo",
+    "minutes_ago": "{count} minuto atrás",
+    "minutes_ago_plural": "{count} minutos atrás",
+    "hours_ago": "{count} hora atrás",
+    "hours_ago_plural": "{count} horas atrás",
+    "days_ago": "{count} dia atrás",
+    "days_ago_plural": "{count} dias atrás",
+    "weeks_ago": "{count} semana atrás",
+    "weeks_ago_plural": "{count} semanas atrás",
+    "months_ago": "{count} mês atrás",
+    "months_ago_plural": "{count} meses atrás",
+    "years_ago": "{count} ano atrás",
+    "years_ago_plural": "{count} anos atrás"
+  },
+  "units": {
+    "bytes": "Bytes",
+    "kilobytes": "KB",
+    "megabytes": "MB",
+    "gigabytes": "GB",
+    "terabytes": "TB",
+    "meters": "m",
+    "kilometers": "km",
+    "feet": "pés",
+    "miles": "milhas"
+  },
+  "api": {
+    "computing": "Computando...",
+    "analyzing": "Analisando...",
+    "optimizing": "Otimizando...",
+    "training": "Treinando modelo...",
+    "predicting": "Fazendo previsões...",
+    "visualizing": "Gerando visualização...",
+    "exporting": "Exportando resultados..."
+  },
+  "tutorial": {
+    "welcome": "Bem-vindo ao HaLa",
+    "getting_started": "Começando",
+    "basic_usage": "Uso Básico",
+    "advanced_features": "Recursos Avançados",
+    "examples": "Exemplos",
+    "documentation": "Documentação"
+  }
+}

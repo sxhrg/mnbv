@@ -1,0 +1,196 @@
+{
+  "document_id": "random_foundation_contract",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.random.foundation.v1",
+  "formal_objects": [
+    "random_stream_object",
+    "sampling_plan_table",
+    "variance_convergence_curve",
+    "reproducibility_credential"
+  ],
+  "workflow_bindings": [
+    "algorithm_selection_error_budgeting",
+    "numeric_execution_batch_dispatch",
+    "result_interpretation_error_review"
+  ],
+  "integration_targets": [
+    "统一项目与工程空间",
+    "统一数据目录与数据库",
+    "统一可视化与报告系统"
+  ],
+  "public_capabilities": [
+    "hala.numeric.RandomStream",
+    "hala.numeric.QuasiSequence",
+    "hala.numeric.MonteCarloResult",
+    "hala.numeric.random_foundation_packet",
+    "random_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "hala_rng_seed",
+    "hala_rng_monte_carlo",
+    "hala_rng_quasi_next"
+  ],
+  "whole_machine_routes": {
+    "统一项目与工程空间": "hala://project/numeric/random",
+    "统一数据目录与数据库": "hala://data/numeric/random",
+    "统一可视化与报告系统": "hala://report/numeric/random"
+  },
+  "formal_object_catalog": [
+    {
+      "object_id": "random_stream_object",
+      "display_name": "随机流对象",
+      "public_object": "hala.numeric.RandomStream",
+      "summary": "freeze generator family, seed material, and replay identity",
+      "version_semantics": "stream identity semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting",
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "统一项目与工程空间",
+        "统一数据目录与数据库",
+        "统一可视化与报告系统"
+      ]
+    },
+    {
+      "object_id": "sampling_plan_table",
+      "display_name": "采样计划表",
+      "public_object": "sampling_plan_table",
+      "summary": "freeze sample counts, low-discrepancy strategy, and execution plan",
+      "version_semantics": "sampling-plan semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting",
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "统一项目与工程空间",
+        "统一数据目录与数据库",
+        "统一可视化与报告系统"
+      ]
+    },
+    {
+      "object_id": "variance_convergence_curve",
+      "display_name": "方差收敛曲线",
+      "public_object": "variance_convergence_curve",
+      "summary": "freeze convergence checkpoints and standard-error traces",
+      "version_semantics": "convergence semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting",
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "统一项目与工程空间",
+        "统一数据目录与数据库",
+        "统一可视化与报告系统"
+      ]
+    },
+    {
+      "object_id": "reproducibility_credential",
+      "display_name": "复现实验凭证",
+      "public_object": "reproducibility_credential",
+      "summary": "freeze seed, anchor samples, and replay signature",
+      "version_semantics": "reproducibility semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "algorithm_selection_error_budgeting",
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "统一项目与工程空间",
+        "统一数据目录与数据库",
+        "统一可视化与报告系统"
+      ]
+    }
+  ],
+  "acceptance_axes": [
+    {
+      "axis_id": "performance_ceiling",
+      "summary": "canonical sampling replay stays within a bounded latency envelope",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "memory_envelope",
+      "summary": "canonical convergence assets remain compact and auditable",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "error_diagnostics",
+      "summary": "Monte Carlo probes remain explainable and reproducible",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "random_performance_gate",
+      "dimension": "performance_ceiling",
+      "threshold": {
+        "elapsed_ns_max": 100000000
+      },
+      "summary": "canonical sampling replay stays within the frozen latency envelope"
+    },
+    {
+      "gate_id": "random_memory_gate",
+      "dimension": "memory_envelope",
+      "threshold": {
+        "curve_points_max": 5,
+        "halton_dimension_max": 2
+      },
+      "summary": "canonical convergence assets stay compact"
+    },
+    {
+      "gate_id": "random_diagnostics_gate",
+      "dimension": "error_diagnostics",
+      "threshold": {
+        "mean_abs_error_max": 0.05,
+        "std_error_max": 0.02
+      },
+      "summary": "Monte Carlo replay must remain explainable and reproducible"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_id": "random_batch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "template for replaying Monte Carlo batches and convergence traces",
+      "route": "hala://project/numeric/random/batch-template"
+    },
+    {
+      "asset_id": "random_report_template",
+      "workflow": "result_interpretation_error_review",
+      "summary": "template for reviewing sampling diagnostics and reproducibility evidence",
+      "route": "hala://report/numeric/random/report-template"
+    }
+  ],
+  "public_samples": [
+    {
+      "sample_id": "random_teaching_sample",
+      "user_role": "产品与交付负责人",
+      "workflow": "result_interpretation_error_review",
+      "summary": "teaching sample for float-model and rounding behavior via reproducible Monte Carlo traces",
+      "frozen_objects": [
+        "random_stream_object",
+        "sampling_plan_table",
+        "variance_convergence_curve",
+        "reproducibility_credential"
+      ]
+    },
+    {
+      "sample_id": "random_regression_sample",
+      "user_role": "质量与验收负责人",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "research reproduction sample for error propagation and stability diagnostics",
+      "frozen_objects": [
+        "random_stream_object",
+        "sampling_plan_table",
+        "variance_convergence_curve",
+        "reproducibility_credential"
+      ]
+    }
+  ]
+}

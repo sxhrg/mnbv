@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "numerical_stability_pass": true,
+  "performance_pass": true,
+  "memory_pass": true,
+  "gate_results": [
+    {
+      "gate_id": "diff_numerical_stability_gate",
+      "dimension": "numerical_stability",
+      "passed": true,
+      "measured": {
+        "derivative_abs_error": 9.713074788919585e-11,
+        "gradient_abs_error": 7.731557616352802e-10,
+        "jacobian_abs_error": 2.3004531612969004e-10,
+        "hessian_abs_error": 8.716303455225116e-06
+      },
+      "threshold": {
+        "derivative_abs_error_max": 1e-08,
+        "gradient_abs_error_max": 1e-05,
+        "jacobian_abs_error_max": 1e-05,
+        "hessian_abs_error_max": 0.0001
+      },
+      "summary": "foundation_freeze requires derivative and sensitivity carriers to stay close to analytic references"
+    },
+    {
+      "gate_id": "diff_performance_gate",
+      "dimension": "performance_ceiling",
+      "passed": true,
+      "measured": {
+        "function_evals": 8,
+        "step_order": 2
+      },
+      "threshold": {
+        "function_evals_max": 64,
+        "step_order": 2
+      },
+      "summary": "foundation_freeze keeps canonical differentiation replay within a bounded performance envelope"
+    },
+    {
+      "gate_id": "diff_memory_gate",
+      "dimension": "memory_envelope",
+      "passed": true,
+      "measured": {
+        "gradient_size": 2,
+        "jacobian_shape": [
+          2,
+          2
+        ],
+        "hessian_shape": [
+          2,
+          2
+        ]
+      },
+      "threshold": {
+        "gradient_size": 2,
+        "jacobian_shape": [
+          2,
+          2
+        ],
+        "hessian_shape": [
+          2,
+          2
+        ]
+      },
+      "summary": "foundation_freeze keeps canonical sensitivity carriers compact, typed, and auditable"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_DIFF_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "differentiation foundation runtime probe completed",
+      "context": {
+        "derivative": 2.718281828556176,
+        "error_estimate": 0.0,
+        "amplification_ratio": 0.0
+      }
+    },
+    {
+      "code": "HALA_DIFF_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "Topic 10 differentiation foundation packet passed all frozen acceptance gates",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3
+      }
+    }
+  ]
+}

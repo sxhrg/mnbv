@@ -1,0 +1,35 @@
+{
+  "entry_id": "workspace_entry.numeric_random_foundation",
+  "integration_targets": [
+    "统一项目与工程空间",
+    "统一数据目录与数据库",
+    "统一可视化与报告系统"
+  ],
+  "formal_object_entry_routes": {
+    "统一项目与工程空间": {
+      "random_stream_object": "hala://project/numeric/random/random_stream_object",
+      "sampling_plan_table": "hala://project/numeric/random/sampling_plan_table",
+      "variance_convergence_curve": "hala://project/numeric/random/variance_convergence_curve",
+      "reproducibility_credential": "hala://project/numeric/random/reproducibility_credential"
+    },
+    "统一数据目录与数据库": {
+      "random_stream_object": "hala://data/numeric/random/random_stream_object",
+      "sampling_plan_table": "hala://data/numeric/random/sampling_plan_table",
+      "variance_convergence_curve": "hala://data/numeric/random/variance_convergence_curve",
+      "reproducibility_credential": "hala://data/numeric/random/reproducibility_credential"
+    },
+    "统一可视化与报告系统": {
+      "random_stream_object": "hala://report/numeric/random/random_stream_object",
+      "sampling_plan_table": "hala://report/numeric/random/sampling_plan_table",
+      "variance_convergence_curve": "hala://report/numeric/random/variance_convergence_curve",
+      "reproducibility_credential": "hala://report/numeric/random/reproducibility_credential"
+    }
+  },
+  "template_assets": [
+    "random_batch_template",
+    "random_report_template"
+  ],
+  "public_sample_packages": [
+    "random_public_samples"
+  ]
+}

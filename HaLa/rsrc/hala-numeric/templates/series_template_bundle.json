@@ -1,0 +1,18 @@
+{
+  "template_bundle": "series_template_bundle",
+  "stage": "foundation_freeze",
+  "templates": [
+    {
+      "asset_id": "series_batch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "template for replaying sequence scans, convergence checks, and acceleration records",
+      "route": "hala://data/numeric/series/batch-template"
+    },
+    {
+      "asset_id": "series_report_template",
+      "workflow": "result_interpretation_error_review",
+      "summary": "template for documenting convergence control, truncation evidence, and acceleration choices",
+      "route": "hala://report/numeric/series/report-template"
+    }
+  ]
+}

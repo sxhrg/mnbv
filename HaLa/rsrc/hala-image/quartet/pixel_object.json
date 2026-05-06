@@ -1,0 +1,82 @@
+{
+  "asset_name": "image_pixel_colorspace_pixel_object",
+  "kind": "image_pixel_object",
+  "logical_asset_path": "visual_result_object_pack/pixel_object",
+  "payload": {
+    "colorspace": {
+      "identifier": "lab",
+      "name": "CIE Lab",
+      "channels": 3,
+      "has_alpha": false,
+      "is_linear": false,
+      "illuminant": "D65",
+      "channel_min": [
+        0.0,
+        -128.0,
+        -128.0
+      ],
+      "channel_max": [
+        100.0,
+        127.0,
+        127.0
+      ],
+      "workflow_roles": [
+        "visual_object_modeling_and_capture_boundary_confirmation",
+        "data_ingress_and_annotation_asset_loading",
+        "algorithm_selection_and_processing_chain_configuration"
+      ],
+      "integrations": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+          "severity": "info",
+          "message": "CIE Lab is frozen as a formal pixel/colorspace object",
+          "context": {
+            "colorspace": "lab"
+          }
+        }
+      ],
+      "aliases": [
+        "cielab",
+        "cie_lab"
+      ],
+      "contract_id": "hala.image.color_space_record.contract.v1",
+      "semantic_tags": [
+        "formal_object",
+        "channel_ranges_frozen",
+        "alias_resolution_frozen",
+        "result_interpretation_requires_colorspace_record"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+      "asset_path": "visual_result_object_pack/color_space_table/record"
+    },
+    "values": [
+      52.018187277843,
+      0.093398267959,
+      -39.363066496673
+    ],
+    "source_dtype": "float64",
+    "diagnostics": [],
+    "contract_id": "hala.image.pixel_object.contract.v1",
+    "semantic_tags": [
+      "formal_object",
+      "channel_values_follow_colorspace_order",
+      "range_enforced_by_colorspace_record",
+      "workspace_carrier"
+    ],
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+    "asset_path": "visual_result_object_pack/pixel_object"
+  },
+  "version_tag": "hala.image.pixel_colorspace.foundation.v1"
+}

@@ -1,0 +1,274 @@
+{
+  "asset_id": "volatility_surface_interpolation_benchmark",
+  "asset_path": "internal_samples/volatility_surface_interpolation_benchmark",
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1",
+  "diagnostics_asset": "internal_samples/volatility_surface_interpolation_benchmark/diagnostics",
+  "nodes": [
+    {
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "asof_date": "2026-03-20",
+      "underlying_id": "600000.SH",
+      "tenor_years": 0.25,
+      "moneyness": 0.9,
+      "implied_vol": 0.22,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+    },
+    {
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "asof_date": "2026-03-20",
+      "underlying_id": "600000.SH",
+      "tenor_years": 0.25,
+      "moneyness": 1.0,
+      "implied_vol": 0.21,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+    },
+    {
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "asof_date": "2026-03-20",
+      "underlying_id": "600000.SH",
+      "tenor_years": 0.25,
+      "moneyness": 1.1,
+      "implied_vol": 0.2,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+    },
+    {
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "asof_date": "2026-03-20",
+      "underlying_id": "600000.SH",
+      "tenor_years": 0.5,
+      "moneyness": 0.9,
+      "implied_vol": 0.23,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+    },
+    {
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "asof_date": "2026-03-20",
+      "underlying_id": "600000.SH",
+      "tenor_years": 0.5,
+      "moneyness": 1.0,
+      "implied_vol": 0.22,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+    },
+    {
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "asof_date": "2026-03-20",
+      "underlying_id": "600000.SH",
+      "tenor_years": 0.5,
+      "moneyness": 1.1,
+      "implied_vol": 0.21,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+    },
+    {
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "asof_date": "2026-03-20",
+      "underlying_id": "600000.SH",
+      "tenor_years": 1.0,
+      "moneyness": 0.9,
+      "implied_vol": 0.25,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+    },
+    {
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "asof_date": "2026-03-20",
+      "underlying_id": "600000.SH",
+      "tenor_years": 1.0,
+      "moneyness": 1.0,
+      "implied_vol": 0.24,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+    },
+    {
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "asof_date": "2026-03-20",
+      "underlying_id": "600000.SH",
+      "tenor_years": 1.0,
+      "moneyness": 1.1,
+      "implied_vol": 0.23,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_NODE_READY"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "surface_query_exact_atm_half_year",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.5,
+      "moneyness": 1.0
+    },
+    {
+      "query_id": "surface_query_linear_moneyness_mid",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.5,
+      "moneyness": 0.95
+    },
+    {
+      "query_id": "surface_query_linear_tenor_atm",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.75,
+      "moneyness": 1.0
+    },
+    {
+      "query_id": "surface_query_bilinear_left_skew",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.75,
+      "moneyness": 0.95
+    },
+    {
+      "query_id": "surface_query_bilinear_right_wing",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.375,
+      "moneyness": 1.05
+    }
+  ],
+  "interpolated_reference_rows": [
+    {
+      "query_id": "surface_query_exact_atm_half_year",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.5,
+      "moneyness": 1.0,
+      "interpolated_vol": 0.22,
+      "lower_tenor_years": 0.5,
+      "upper_tenor_years": 0.5,
+      "lower_moneyness": 1.0,
+      "upper_moneyness": 1.0,
+      "interpolation_mode": "exact_match",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    },
+    {
+      "query_id": "surface_query_linear_moneyness_mid",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.5,
+      "moneyness": 0.95,
+      "interpolated_vol": 0.225,
+      "lower_tenor_years": 0.5,
+      "upper_tenor_years": 0.5,
+      "lower_moneyness": 0.9,
+      "upper_moneyness": 1.0,
+      "interpolation_mode": "linear_moneyness",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    },
+    {
+      "query_id": "surface_query_linear_tenor_atm",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.75,
+      "moneyness": 1.0,
+      "interpolated_vol": 0.23,
+      "lower_tenor_years": 0.5,
+      "upper_tenor_years": 1.0,
+      "lower_moneyness": 1.0,
+      "upper_moneyness": 1.0,
+      "interpolation_mode": "linear_tenor",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    },
+    {
+      "query_id": "surface_query_bilinear_left_skew",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.75,
+      "moneyness": 0.95,
+      "interpolated_vol": 0.235,
+      "lower_tenor_years": 0.5,
+      "upper_tenor_years": 1.0,
+      "lower_moneyness": 0.9,
+      "upper_moneyness": 1.0,
+      "interpolation_mode": "bilinear",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    },
+    {
+      "query_id": "surface_query_bilinear_right_wing",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.375,
+      "moneyness": 1.05,
+      "interpolated_vol": 0.21,
+      "lower_tenor_years": 0.25,
+      "upper_tenor_years": 0.5,
+      "lower_moneyness": 1.0,
+      "upper_moneyness": 1.1,
+      "interpolation_mode": "bilinear",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    }
+  ],
+  "interpolated_rows": [
+    {
+      "query_id": "surface_query_exact_atm_half_year",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.5,
+      "moneyness": 1.0,
+      "interpolated_vol": 0.22,
+      "lower_tenor_years": 0.5,
+      "upper_tenor_years": 0.5,
+      "lower_moneyness": 1.0,
+      "upper_moneyness": 1.0,
+      "interpolation_mode": "exact_match",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    },
+    {
+      "query_id": "surface_query_linear_moneyness_mid",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.5,
+      "moneyness": 0.95,
+      "interpolated_vol": 0.225,
+      "lower_tenor_years": 0.5,
+      "upper_tenor_years": 0.5,
+      "lower_moneyness": 0.9,
+      "upper_moneyness": 1.0,
+      "interpolation_mode": "linear_moneyness",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    },
+    {
+      "query_id": "surface_query_linear_tenor_atm",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.75,
+      "moneyness": 1.0,
+      "interpolated_vol": 0.22999999999999998,
+      "lower_tenor_years": 0.5,
+      "upper_tenor_years": 1.0,
+      "lower_moneyness": 1.0,
+      "upper_moneyness": 1.0,
+      "interpolation_mode": "linear_tenor",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    },
+    {
+      "query_id": "surface_query_bilinear_left_skew",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.75,
+      "moneyness": 0.95,
+      "interpolated_vol": 0.235,
+      "lower_tenor_years": 0.5,
+      "upper_tenor_years": 1.0,
+      "lower_moneyness": 0.9,
+      "upper_moneyness": 1.0,
+      "interpolation_mode": "bilinear",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    },
+    {
+      "query_id": "surface_query_bilinear_right_wing",
+      "surface_id": "cn_a_share_call_surface_20260320",
+      "tenor_years": 0.375,
+      "moneyness": 1.05,
+      "interpolated_vol": 0.21,
+      "lower_tenor_years": 0.25,
+      "upper_tenor_years": 0.5,
+      "lower_moneyness": 1.0,
+      "upper_moneyness": 1.1,
+      "interpolation_mode": "bilinear",
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_INTERPOLATION_READY"
+    }
+  ],
+  "summary": {
+    "lane_id": "volatility_surface_interpolation_benchmark_lane",
+    "acceptance_case_id": "volatility_surface_interpolation_benchmark",
+    "sample_asset": "internal_samples/volatility_surface_interpolation_benchmark",
+    "node_count": 9,
+    "query_count": 5,
+    "tenor_bucket_count": 3,
+    "moneyness_bucket_count": 3,
+    "exact_match_count": 1,
+    "linear_tenor_count": 1,
+    "linear_moneyness_count": 1,
+    "bilinear_count": 2,
+    "min_interpolated_vol": 0.21,
+    "max_interpolated_vol": 0.235,
+    "max_abs_error": 2.7755575615628914e-17,
+    "max_relative_error": 1.206764157201257e-16,
+    "diagnostic_code": "HALA_FINANCE_MARKET_DATA_VOL_SURFACE_BENCHMARK_READY"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "document_id": "units_foundation_contract",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.numeric.units.foundation.v1",
+  "formal_objects": [
+    "unit_system_registry",
+    "dimension_constraint_card",
+    "auto_conversion_record",
+    "violation_diagnostic_evidence"
+  ],
+  "workflow_bindings": [
+    "baseline_regression_evolution",
+    "numeric_object_precision_confirmation",
+    "input_unit_normalization"
+  ],
+  "integration_targets": [
+    "publish_distribution",
+    "desktop_shell_workspace",
+    "task_scheduler"
+  ],
+  "public_capabilities": [
+    "hala.numeric.Dimension",
+    "hala.numeric.Unit",
+    "hala.numeric.UnitConstraintCard",
+    "hala.numeric.UnitAutoConversionRecord",
+    "hala.numeric.UnitViolationEvidence",
+    "hala.numeric.unit_lookup",
+    "hala.numeric.unit_convert_record",
+    "hala.numeric.unit_violation_evidence",
+    "hala.numeric.units_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "low_end_cpu_full_fallback_lane",
+    "avx2_scalar_error_analysis_batch_lane",
+    "avx512_interval_special_batch_lane"
+  ],
+  "served_roles": [
+    "性能工程师",
+    "质量与验收负责人"
+  ],
+  "shared_foundation_dependencies": {
+    "数值与特殊函数核心": "reuse shared diagnostic tags for unit mismatch and conversion diagnostics",
+    "线性代数与稀疏求解": "unit constraints must stay consumable by numeric-object and solver setup workflows",
+    "图与几何引擎": "dimension-aware carriers must stay alignable with geometry-style coordinate and extent semantics"
+  },
+  "whole_machine_routes": {
+    "publish_distribution": "hala://distribution/numeric/units",
+    "desktop_shell_workspace": "hala://desktop/numeric/units",
+    "task_scheduler": "hala://scheduler/numeric/units"
+  },
+  "formal_object_catalog": [
+    {
+      "object_id": "unit_system_registry",
+      "display_name": "单位体系表",
+      "public_object": "hala.numeric.Unit",
+      "summary": "freeze the registry-backed unit identities, canonical symbols, and dimension bindings as a formal engineering carrier",
+      "version_semantics": "canonical symbols, scale/offset meaning, and dimension bindings are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_object_precision_confirmation",
+        "input_unit_normalization"
+      ],
+      "integration_targets": [
+        "publish_distribution",
+        "desktop_shell_workspace",
+        "task_scheduler"
+      ]
+    },
+    {
+      "object_id": "dimension_constraint_card",
+      "display_name": "量纲约束卡",
+      "public_object": "hala.numeric.UnitConstraintCard",
+      "summary": "freeze exact-unit and compatible-dimension policies as a formal input-validation object rather than scattered local checks",
+      "version_semantics": "constraint-card policy flags, context semantics, and expected-dimension meaning are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_object_precision_confirmation",
+        "input_unit_normalization"
+      ],
+      "integration_targets": [
+        "publish_distribution",
+        "desktop_shell_workspace",
+        "task_scheduler"
+      ]
+    },
+    {
+      "object_id": "auto_conversion_record",
+      "display_name": "自动换算记录",
+      "public_object": "hala.numeric.UnitAutoConversionRecord",
+      "summary": "freeze conversion evidence, offsets, scale ratios, and context tags as a formal audit carrier for unit normalization workflows",
+      "version_semantics": "conversion-record fields and audit wording are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "baseline_regression_evolution",
+        "input_unit_normalization"
+      ],
+      "integration_targets": [
+        "publish_distribution",
+        "desktop_shell_workspace",
+        "task_scheduler"
+      ]
+    },
+    {
+      "object_id": "violation_diagnostic_evidence",
+      "display_name": "违规诊断证据",
+      "public_object": "hala.numeric.UnitViolationEvidence",
+      "summary": "freeze mismatch-axis, expected/observed symbols, and diagnostic reasoning as a formal evidence object for blocked workflows",
+      "version_semantics": "violation reason ids, mismatch-axis semantics, and diagnostic evidence fields are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "baseline_regression_evolution",
+        "input_unit_normalization"
+      ],
+      "integration_targets": [
+        "publish_distribution",
+        "desktop_shell_workspace",
+        "task_scheduler"
+      ]
+    }
+  ],
+  "formal_object_semantics": [
+    {
+      "object_id": "unit_system_registry",
+      "semantic_scope": "单位体系表",
+      "publish_route": "hala://distribution/numeric/units/unit_system_registry",
+      "desktop_route": "hala://desktop/numeric/units/unit_system_registry",
+      "scheduler_route": "hala://scheduler/numeric/units/unit_system_registry",
+      "workflow_bindings": [
+        "numeric_object_precision_confirmation",
+        "input_unit_normalization"
+      ]
+    },
+    {
+      "object_id": "dimension_constraint_card",
+      "semantic_scope": "量纲约束卡",
+      "publish_route": "hala://distribution/numeric/units/dimension_constraint_card",
+      "desktop_route": "hala://desktop/numeric/units/dimension_constraint_card",
+      "scheduler_route": "hala://scheduler/numeric/units/dimension_constraint_card",
+      "workflow_bindings": [
+        "numeric_object_precision_confirmation",
+        "input_unit_normalization"
+      ]
+    },
+    {
+      "object_id": "auto_conversion_record",
+      "semantic_scope": "自动换算记录",
+      "publish_route": "hala://distribution/numeric/units/auto_conversion_record",
+      "desktop_route": "hala://desktop/numeric/units/auto_conversion_record",
+      "scheduler_route": "hala://scheduler/numeric/units/auto_conversion_record",
+      "workflow_bindings": [
+        "baseline_regression_evolution",
+        "input_unit_normalization"
+      ]
+    },
+    {
+      "object_id": "violation_diagnostic_evidence",
+      "semantic_scope": "违规诊断证据",
+      "publish_route": "hala://distribution/numeric/units/violation_diagnostic_evidence",
+      "desktop_route": "hala://desktop/numeric/units/violation_diagnostic_evidence",
+      "scheduler_route": "hala://scheduler/numeric/units/violation_diagnostic_evidence",
+      "workflow_bindings": [
+        "baseline_regression_evolution",
+        "input_unit_normalization"
+      ]
+    }
+  ],
+  "acceptance_axes": [
+    {
+      "axis_id": "version_maintainability",
+      "summary": "formal object ids, canonical symbols, and packet semantics remain stable until an explicit version-tag change",
+      "quantitative": false,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "functionality",
+      "summary": "registry lookup, constraint cards, conversion audit, and violation diagnostics remain usable on the public surface",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "numerical_stability",
+      "summary": "scale and offset conversions remain stable for the frozen reference cases",
+      "quantitative": true,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "documentation_usability",
+      "summary": "help/template assets and public samples explain unit normalization without relying on internal scripts",
+      "quantitative": false,
+      "frozen_in_stage": "foundation_freeze"
+    },
+    {
+      "axis_id": "integration_readiness",
+      "summary": "publish distribution, desktop workspace, and task scheduler routes remain aligned to the same formal objects",
+      "quantitative": false,
+      "frozen_in_stage": "foundation_freeze"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "units_version_contract_gate",
+      "dimension": "version_maintainability",
+      "threshold": {
+        "required_symbols": [
+          "m",
+          "km",
+          "s",
+          "K",
+          "degC",
+          "eV",
+          "J",
+          "N"
+        ],
+        "context": "mesh_spacing",
+        "reason": "dimension_mismatch"
+      },
+      "summary": "foundation_freeze requires canonical unit symbols, context wording, and mismatch reasons to stay stable across the public surface"
+    },
+    {
+      "gate_id": "units_functionality_gate",
+      "dimension": "functional_completeness",
+      "threshold": {
+        "distance_accepts_km": true,
+        "required_formal_objects": 4,
+        "asset_count": 8
+      },
+      "summary": "foundation_freeze requires the registry, constraint cards, conversion records, and violation evidence to stay loadable and routable"
+    },
+    {
+      "gate_id": "units_numerical_stability_gate",
+      "dimension": "numerical_stability",
+      "threshold": {
+        "km_to_m": 1250.0,
+        "c_to_k": 298.15,
+        "ev_to_j": 1.602176634e-19,
+        "abs_tol": 1e-12,
+        "ev_abs_tol": 1e-30
+      },
+      "summary": "foundation_freeze requires scale and offset conversions to remain numerically stable for the frozen reference cases"
+    }
+  ],
+  "route_contracts": [
+    {
+      "route_id": "units_publish_distribution_contract",
+      "target_surface": "publish_distribution",
+      "required_objects": [
+        "unit_system_registry",
+        "dimension_constraint_card",
+        "auto_conversion_record",
+        "violation_diagnostic_evidence"
+      ],
+      "asset_bundle": "distribution_manifest.units_foundation",
+      "summary": "offline distribution must ship the unit registry, constraint cards, conversion audit, and violation evidence with stable ids and template references"
+    },
+    {
+      "route_id": "units_desktop_workspace_contract",
+      "target_surface": "desktop_shell_workspace",
+      "required_objects": [
+        "unit_system_registry",
+        "dimension_constraint_card"
+      ],
+      "asset_bundle": "help_template.units_foundation",
+      "summary": "desktop workspace must surface canonical unit selection and dimension-constraint guidance as first-class input-normalization assets"
+    },
+    {
+      "route_id": "units_task_scheduler_contract",
+      "target_surface": "task_scheduler",
+      "required_objects": [
+        "dimension_constraint_card",
+        "auto_conversion_record",
+        "violation_diagnostic_evidence"
+      ],
+      "asset_bundle": "numeric_result_pack.units_foundation",
+      "summary": "task scheduler must preserve conversion audit and violation diagnostics so batch runs remain reproducible and reviewable"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_id": "units_float_model_teaching_template",
+      "workflow": "input_unit_normalization",
+      "summary": "freeze the teaching template that pairs float-model precision policy with canonical unit selection and conversion audit",
+      "asset_bundle": "help_template.units_foundation"
+    },
+    {
+      "asset_id": "units_error_propagation_repro_template",
+      "workflow": "baseline_regression_evolution",
+      "summary": "freeze the reproducibility template that couples unit constraints and violation diagnostics to long-term regression and report delivery",
+      "asset_bundle": "help_template.units_foundation"
+    }
+  ],
+  "help_template_bundle": {
+    "bundle_id": "help_template.units_foundation",
+    "template_assets": [
+      "units_float_model_teaching_template",
+      "units_error_propagation_repro_template"
+    ],
+    "supported_workflows": [
+      "baseline_regression_evolution",
+      "numeric_object_precision_confirmation",
+      "input_unit_normalization"
+    ],
+    "served_roles": [
+      "性能工程师",
+      "质量与验收负责人"
+    ],
+    "summary": "freeze the help/template assets that make unit normalization, regression, and audit flows usable without memorizing internal semantics"
+  },
+  "distribution_manifest": {
+    "manifest_id": "distribution_manifest.units_foundation",
+    "required_formal_objects": [
+      "unit_system_registry",
+      "dimension_constraint_card",
+      "auto_conversion_record",
+      "violation_diagnostic_evidence"
+    ],
+    "delivery_routes": {
+      "publish_distribution": "hala://distribution/numeric/units",
+      "desktop_shell_workspace": "hala://desktop/numeric/units",
+      "task_scheduler": "hala://scheduler/numeric/units"
+    },
+    "template_bundle_id": "help_template.units_foundation",
+    "public_sample_ids": [
+      "float_model_units_teaching_sample",
+      "error_propagation_units_repro_sample"
+    ],
+    "summary": "freeze the offline distribution manifest so release artifacts always carry the formal unit objects, help templates, and public sample identifiers together"
+  },
+  "public_samples": [
+    {
+      "sample_id": "float_model_units_teaching_sample",
+      "user_role": "性能工程师",
+      "workflow": "input_unit_normalization",
+      "summary": "teach users how float-model precision choices stay aligned with canonical units, exact-unit policies, and audited conversion records",
+      "frozen_objects": [
+        "unit_system_registry",
+        "dimension_constraint_card",
+        "auto_conversion_record",
+        "violation_diagnostic_evidence"
+      ],
+      "asset_bundle": "help_template.units_foundation"
+    },
+    {
+      "sample_id": "error_propagation_units_repro_sample",
+      "user_role": "质量与验收负责人",
+      "workflow": "baseline_regression_evolution",
+      "summary": "replay an error-propagation experiment with explicit unit constraints, conversion evidence, and violation diagnostics preserved in the result carrier",
+      "frozen_objects": [
+        "unit_system_registry",
+        "dimension_constraint_card",
+        "auto_conversion_record",
+        "violation_diagnostic_evidence"
+      ],
+      "asset_bundle": "distribution_manifest.units_foundation"
+    }
+  ],
+  "formal_processes": [
+    {
+      "process_id": "units_foundation_asset_writeback",
+      "entrypoint": "hala.numeric.units_write_foundation_assets",
+      "summary": "write the generated units foundation packet, result-object pack, template bundle, distribution manifest, contract, public samples, workspace entry, and acceptance report back into rsrc/hala-numeric",
+      "stage": "foundation_freeze"
+    }
+  ]
+}

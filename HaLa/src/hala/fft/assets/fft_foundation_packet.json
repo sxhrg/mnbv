@@ -1,0 +1,12 @@
+{
+  "alias_of": "src/hala/fft/assets/fft_foundation_freeze_manifest.json",
+  "compatibility_only": true,
+  "notes": [
+    "fft_foundation_packet is retained as a compatibility alias only",
+    "formal public contract is fft_foundation_freeze"
+  ],
+  "object_type": "hala.fft.foundation_packet_compatibility_alias",
+  "packet": "P1-FFT-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_semantics": "hala.fft.foundation.v1"
+}

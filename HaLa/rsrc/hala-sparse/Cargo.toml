@@ -1,0 +1,11 @@
+[package]
+name = "hala-sparse"
+version = "0.1.0"
+edition = "2021"
+description = "CSR/CSC/COO formats, SpMV, iterative solvers (CG/GMRES/BiCGSTAB)"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+ndarray = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }

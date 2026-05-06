@@ -1,0 +1,599 @@
+{
+  "object_type": "hala.bio_sequence_formal_asset_archive",
+  "version": "1.0.0-foundation-freeze",
+  "archive_records": [
+    {
+      "record_id": "archive.sample_metadata_directory.genome_reads_fastq_public",
+      "display_name": "Genome Reads Sample Metadata Directory",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "object_kind": "sample_metadata_directory",
+      "asset_kind": "sample_metadata_directory",
+      "format": "sample_metadata_directory",
+      "template_id": "template.sample_metadata_directory.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sample_metadata_directory.genome_reads_fastq_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "genome_reads_fastq_public"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "project_space",
+        "database"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "sample_metadata.archive.ready"
+      ],
+      "serialized_text": "#HALA-BIO-SAMPLE-METADATA\t1\n@asset_id\tsample_metadata_directory.genome_reads_fastq_public\n@asset_version\t1.0.0-foundation-freeze\n@workspace_path\tproject://bio_sequence_foundation/genome_variant_analysis/genome_reads_fastq_public\n@diagnostic\t1700000001000000\t0\tsample_metadata.archive.ready\tsample metadata directory is archived as a formal workspace asset\n@record\tHG001\tHG001\tHG001\tL001\tdna\tfastq\t\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#genome_reads_fastq_public\n@entry\tHG001\texample_record_id\tread0001\n@entry\tHG001\trecord_count\t2\n@entry\tHG001\ttotal_bases\t24\n@entry\tHG001\tambiguous_bases\t2\n@entry\tHG001\tsource_format\tfastq\n@entry\tHG001\tmolecule_scope\tdna\n@entry\tHG001\tworkflow_lane\tsequence_and_omics_data_ingress\n"
+    },
+    {
+      "record_id": "archive.qc_report.genome_reads_fastq_public",
+      "display_name": "Genome Reads QC Report",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "qc_report",
+      "asset_kind": "qc_report",
+      "format": "qc_report",
+      "template_id": "template.qc_report.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.qc_report.genome_reads_fastq_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "genome_reads_fastq_public"
+      ],
+      "integration_targets": [
+        "visualization",
+        "reporting",
+        "database"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "qc.ambiguous"
+      ],
+      "serialized_text": "#HALA-BIO-QC-REPORT\t1\n@asset_id\tqc_report.genome_reads_fastq_public\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\tsequence_batch.genome_reads_fastq_public\n@source_asset_version\t1.0.0-foundation-freeze\n@source_format\tfastq\n@dominant_molecule\tDNA\n@total_records\t2\n@total_bases\t24\n@min_length\t12\n@max_length\t12\n@mean_length\t12\n@gc_fraction\t0.45454545454545453\n@mean_quality\t36.666666666666664\n@q20_bases\t22\n@q30_bases\t22\n@ambiguous_bases\t2\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tsource_format\tfastq\n@metadata\tdominant_molecule\tDNA\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#genome_reads_fastq_public\n@metadata\ttotal_records\t2\n@metadata\ttotal_bases\t24\n@metadata\tmin_length\t12\n@metadata\tmax_length\t12\n@metadata\tmean_length\t12\n@metadata\tgc_fraction\t0.45454545454545453\n@metadata\tmean_quality\t36.666666666666664\n@metadata\tq20_bases\t22\n@metadata\tq30_bases\t22\n@metadata\tambiguous_bases\t2\n@diagnostic\t1700000001000100\t-22\tqc.ambiguous\tambiguous bases were observed in the sequence batch\n"
+    },
+    {
+      "record_id": "archive.sequence_index_repository.genome_reads_fastq_public",
+      "display_name": "Genome Reads Sequence Index Repository",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "sequence_index_repository",
+      "asset_kind": "sequence_index_repository",
+      "format": "sequence_index_repo",
+      "template_id": "template.sequence_index_repository.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sequence_index_repository.genome_reads_fastq_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "genome_reads_fastq_public"
+      ],
+      "integration_targets": [
+        "scheduler",
+        "project_space",
+        "desktop_workspace"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "index.skipped_kmers"
+      ],
+      "serialized_text": "#HALA-BIO-INDEX\t1\n@asset_id\tsequence_index_repository.genome_reads_fastq_public\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\tsequence_batch.genome_reads_fastq_public\n@source_asset_version\t1.0.0-foundation-freeze\n@build_trace\tkmer-build-v1\n@built_at_us\t1700000001000200\n@molecule\tDNA\n@kmer_length\t5\n@sequence_count\t2\n@total_bases\t24\n@total_kmers\t10\n@distinct_kmers\t6\n@bucket_count\t6\n@hit_count\t10\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tmolecule\tDNA\n@metadata\tkmer_length\t5\n@metadata\tsequence_count\t2\n@metadata\tslot_count\t32\n@metadata\tbucket_count\t6\n@metadata\thit_count\t10\n@metadata\ttotal_bases\t24\n@metadata\ttotal_kmers\t10\n@metadata\tdistinct_kmers\t6\n@metadata\tskipped_kmers\t6\n@metadata\tbuilt_at_us\t1700000001000200\n@metadata\tbuild_trace\tkmer-build-v1\n@metadata\tsource_format\tfastq\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#genome_reads_fastq_public\n@diagnostic\t1700000001000201\t-22\tindex.skipped_kmers\tnon-canonical k-mers were skipped during index construction\n@bucket\tACGTA\t16211005135272804911\t2\n@hit\t0\t0\n@hit\t0\t4\n@bucket\tCGTAC\t1726820431051300959\t2\n@hit\t0\t1\n@hit\t0\t5\n@bucket\tGTACG\t6849770564573135149\t2\n@hit\t0\t2\n@hit\t0\t6\n@bucket\tTACGT\t17262082515257810462\t2\n@hit\t0\t3\n@hit\t0\t7\n@bucket\tACCGT\t118413313467606599\t1\n@hit\t1\t6\n@bucket\tCCGTA\t12805133321907823121\t1\n@hit\t1\t7\n"
+    },
+    {
+      "record_id": "archive.sample_metadata_directory.transcriptome_reads_fastq_public",
+      "display_name": "Transcriptome Reads Sample Metadata Directory",
+      "scenario": "transcriptome_single_cell_analysis",
+      "workflow_ids": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "object_kind": "sample_metadata_directory",
+      "asset_kind": "sample_metadata_directory",
+      "format": "sample_metadata_directory",
+      "template_id": "template.sample_metadata_directory.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sample_metadata_directory.transcriptome_reads_fastq_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "transcriptome_reads_fastq_public"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "project_space",
+        "database"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "sample_metadata.archive.ready"
+      ],
+      "serialized_text": "#HALA-BIO-SAMPLE-METADATA\t1\n@asset_id\tsample_metadata_directory.transcriptome_reads_fastq_public\n@asset_version\t1.0.0-foundation-freeze\n@workspace_path\tproject://bio_sequence_foundation/transcriptome_single_cell_analysis/transcriptome_reads_fastq_public\n@diagnostic\t1700000001000300\t0\tsample_metadata.archive.ready\tsample metadata directory is archived as a formal workspace asset\n@record\tCellA\tCellA\tCellA\t\trna\tfastq\t\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#transcriptome_reads_fastq_public\n@entry\tCellA\texample_record_id\tcellA_read1\n@entry\tCellA\trecord_count\t1\n@entry\tCellA\ttotal_bases\t12\n@entry\tCellA\tambiguous_bases\t0\n@entry\tCellA\tsource_format\tfastq\n@entry\tCellA\tmolecule_scope\trna\n@entry\tCellA\tworkflow_lane\tsequence_and_omics_data_ingress\n@record\tCellB\tCellB\tCellB\t\trna\tfastq\t\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#transcriptome_reads_fastq_public\n@entry\tCellB\texample_record_id\tcellB_read1\n@entry\tCellB\trecord_count\t1\n@entry\tCellB\ttotal_bases\t12\n@entry\tCellB\tambiguous_bases\t1\n@entry\tCellB\tsource_format\tfastq\n@entry\tCellB\tmolecule_scope\trna\n@entry\tCellB\tworkflow_lane\tsequence_and_omics_data_ingress\n"
+    },
+    {
+      "record_id": "archive.qc_report.transcriptome_reads_fastq_public",
+      "display_name": "Transcriptome Reads QC Report",
+      "scenario": "transcriptome_single_cell_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "qc_report",
+      "asset_kind": "qc_report",
+      "format": "qc_report",
+      "template_id": "template.qc_report.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.qc_report.transcriptome_reads_fastq_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "transcriptome_reads_fastq_public"
+      ],
+      "integration_targets": [
+        "visualization",
+        "reporting",
+        "database"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "qc.ambiguous"
+      ],
+      "serialized_text": "#HALA-BIO-QC-REPORT\t1\n@asset_id\tqc_report.transcriptome_reads_fastq_public\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\tsequence_batch.transcriptome_reads_fastq_public\n@source_asset_version\t1.0.0-foundation-freeze\n@source_format\tfastq\n@dominant_molecule\tRNA\n@total_records\t2\n@total_bases\t24\n@min_length\t12\n@max_length\t12\n@mean_length\t12\n@gc_fraction\t0.30434782608695654\n@mean_quality\t32.083333333333336\n@q20_bases\t20\n@q30_bases\t20\n@ambiguous_bases\t1\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tsource_format\tfastq\n@metadata\tdominant_molecule\tRNA\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#transcriptome_reads_fastq_public\n@metadata\ttotal_records\t2\n@metadata\ttotal_bases\t24\n@metadata\tmin_length\t12\n@metadata\tmax_length\t12\n@metadata\tmean_length\t12\n@metadata\tgc_fraction\t0.30434782608695654\n@metadata\tmean_quality\t32.083333333333336\n@metadata\tq20_bases\t20\n@metadata\tq30_bases\t20\n@metadata\tambiguous_bases\t1\n@diagnostic\t1700000001000400\t-22\tqc.ambiguous\tambiguous bases were observed in the sequence batch\n"
+    },
+    {
+      "record_id": "archive.sequence_index_repository.transcriptome_reads_fastq_public",
+      "display_name": "Transcriptome Reads Sequence Index Repository",
+      "scenario": "transcriptome_single_cell_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "sequence_index_repository",
+      "asset_kind": "sequence_index_repository",
+      "format": "sequence_index_repo",
+      "template_id": "template.sequence_index_repository.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sequence_index_repository.transcriptome_reads_fastq_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "transcriptome_reads_fastq_public"
+      ],
+      "integration_targets": [
+        "scheduler",
+        "project_space",
+        "desktop_workspace"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "index.skipped_kmers"
+      ],
+      "serialized_text": "#HALA-BIO-INDEX\t1\n@asset_id\tsequence_index_repository.transcriptome_reads_fastq_public\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\tsequence_batch.transcriptome_reads_fastq_public\n@source_asset_version\t1.0.0-foundation-freeze\n@build_trace\tkmer-build-v1\n@built_at_us\t1700000001000500\n@molecule\tRNA\n@kmer_length\t5\n@sequence_count\t2\n@total_bases\t24\n@total_kmers\t12\n@distinct_kmers\t12\n@bucket_count\t12\n@hit_count\t12\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tmolecule\tRNA\n@metadata\tkmer_length\t5\n@metadata\tsequence_count\t2\n@metadata\tslot_count\t32\n@metadata\tbucket_count\t12\n@metadata\thit_count\t12\n@metadata\ttotal_bases\t24\n@metadata\ttotal_kmers\t12\n@metadata\tdistinct_kmers\t12\n@metadata\tskipped_kmers\t4\n@metadata\tbuilt_at_us\t1700000001000500\n@metadata\tbuild_trace\tkmer-build-v1\n@metadata\tsource_format\tfastq\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#transcriptome_reads_fastq_public\n@diagnostic\t1700000001000501\t-22\tindex.skipped_kmers\tnon-canonical k-mers were skipped during index construction\n@bucket\tAUGCU\t12942060800604661978\t1\n@hit\t0\t0\n@bucket\tUGCUU\t9150279506571940050\t1\n@hit\t0\t1\n@bucket\tGCUUA\t41640420805259266\t1\n@hit\t0\t2\n@bucket\tCUUAG\t2578061745503373838\t1\n@hit\t0\t3\n@bucket\tUUAGG\t15122981244981132370\t1\n@hit\t0\t4\n@bucket\tUAGGA\t9678414452886043506\t1\n@hit\t0\t5\n@bucket\tAGGAU\t5740311770367142326\t1\n@hit\t0\t6\n@bucket\tGGAUU\t15648117109436623774\t1\n@hit\t0\t7\n@bucket\tAUGGC\t12946003649302669724\t1\n@hit\t1\t0\n@bucket\tUGGCU\t6796963983016466092\t1\n@hit\t1\t1\n@bucket\tGGCUU\t16766221478977154884\t1\n@hit\t1\t2\n@bucket\tGCUUU\t41618430572695046\t1\n@hit\t1\t3\n"
+    },
+    {
+      "record_id": "archive.variant_result_package.raw_vcf_bridge_internal",
+      "display_name": "Raw VCF Bridge Variant Result Package",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "variant_result_package",
+      "asset_kind": "variant_result_package",
+      "format": "variant_result_package",
+      "template_id": "template.variant_result_package.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.variant_result_package.raw_vcf_bridge_internal",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "raw_vcf_bridge_internal"
+      ],
+      "integration_targets": [
+        "reporting",
+        "database",
+        "desktop_workspace"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "variant.bridge.completed"
+      ],
+      "serialized_text": "#HALA-BIO-VARIANT-PACKAGE\t1\n@asset_id\tvariant_result_package.raw_vcf_bridge_internal\n@asset_version\t1.0.0-foundation-freeze\n@source_format\tvcf\n@package_name\traw_vcf_bridge_internal\n@reference_name\tunspecified\n@schema_version\t1.0.0-foundation-freeze\n@unit_name\tvariant_call\n@encoding_name\tvcf_text\n@precision_name\tphred_qual\n@metadata\tcalling_pipeline\tHaLaBioFixture\n@metadata\tfilter_profile\tunspecified\n@metadata\tsample_scope\tproject\n@metadata\treference_build\tunspecified\n@metadata\tsource_format\tvcf\n@metadata\tschema_version\t1.0.0-foundation-freeze\n@metadata\tunit_name\tvariant_call\n@metadata\tencoding_name\tvcf_text\n@metadata\tprecision_name\tphred_qual\n@metadata\tworkflow_lane\tvariation_and_expression_analysis\n@metadata\tbridge_source_format\tvcf\n@metadata\tbridge_scope\traw_vcf_to_variant_result_package\n@metadata\tvcf_version\tVCFv4.3\n@metadata\tsource_name\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#raw_vcf_bridge_internal\n@metadata\tvariant_record_count\t1\n@metadata\tsample_count\t0\n@metadata\theader_line_count\t3\n@diagnostic\t1700000001000600\t0\tvariant.bridge.completed\traw VCF evidence was promoted into a formal variant result package\n"
+    },
+    {
+      "record_id": "archive.variant_result_package.raw_bcf_bridge_internal",
+      "display_name": "Raw BCF Bridge Variant Result Package",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "variant_result_package",
+      "asset_kind": "variant_result_package",
+      "format": "variant_result_package",
+      "template_id": "template.variant_result_package.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.variant_result_package.raw_bcf_bridge_internal",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "raw_bcf_bridge_internal"
+      ],
+      "integration_targets": [
+        "reporting",
+        "database",
+        "desktop_workspace"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "variant.bridge.completed"
+      ],
+      "serialized_text": "#HALA-BIO-VARIANT-PACKAGE\t1\n@asset_id\tvariant_result_package.raw_bcf_bridge_internal\n@asset_version\t1.0.0-foundation-freeze\n@source_format\tbcf\n@package_name\traw_bcf_bridge_internal\n@reference_name\tunspecified\n@schema_version\t1.0.0-foundation-freeze\n@unit_name\tvariant_call\n@encoding_name\tbcf_binary\n@precision_name\tphred_qual\n@metadata\tcalling_pipeline\tHaLaBioUnit\n@metadata\tfilter_profile\tunspecified\n@metadata\tsample_scope\tproject\n@metadata\treference_build\tunspecified\n@metadata\tsource_format\tbcf\n@metadata\tschema_version\t1.0.0-foundation-freeze\n@metadata\tunit_name\tvariant_call\n@metadata\tencoding_name\tbcf_binary\n@metadata\tprecision_name\tphred_qual\n@metadata\tworkflow_lane\tvariation_and_expression_analysis\n@metadata\tbridge_source_format\tbcf\n@metadata\tbridge_scope\traw_bcf_to_variant_result_package\n@metadata\tbcf_version\tBCFv2.2\n@metadata\tvcf_version\tVCFv4.3\n@metadata\tsource_name\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#raw_bcf_bridge_internal\n@metadata\tvariant_record_count\t1\n@metadata\tsample_count\t0\n@metadata\theader_line_count\t3\n@diagnostic\t1700000001000610\t0\tvariant.bridge.completed\traw BCF evidence was promoted into a formal variant result package\n"
+    },
+    {
+      "record_id": "archive.sample_metadata_directory.genome_reference_fasta_public",
+      "display_name": "Genome Reference Sample Metadata Directory",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "object_kind": "sample_metadata_directory",
+      "asset_kind": "sample_metadata_directory",
+      "format": "sample_metadata_directory",
+      "template_id": "template.sample_metadata_directory.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sample_metadata_directory.genome_reference_fasta_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "genome_reference_fasta_public"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "project_space",
+        "database"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "sample_metadata.archive.ready"
+      ],
+      "serialized_text": "#HALA-BIO-SAMPLE-METADATA\t1\n@asset_id\tsample_metadata_directory.genome_reference_fasta_public\n@asset_version\t1.0.0-foundation-freeze\n@workspace_path\tproject://bio_sequence_foundation/genome_variant_analysis/genome_reference_fasta_public\n@diagnostic\t1700000001000700\t0\tsample_metadata.archive.ready\tsample metadata directory is archived as a formal workspace asset\n@record\tHG001\tHG001\tHG001\tREF-LIB-01\tdna_reference\tfasta\tREF-GENOME-01\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#genome_reference_fasta_public\n@entry\tHG001\texample_record_id\tchrMock\n@entry\tHG001\trecord_count\t2\n@entry\tHG001\ttotal_bases\t38\n@entry\tHG001\tambiguous_bases\t2\n@entry\tHG001\tsource_format\tfasta\n@entry\tHG001\tmolecule_scope\tdna\n@entry\tHG001\tworkflow_lane\tsequence_and_omics_data_ingress\n"
+    },
+    {
+      "record_id": "archive.qc_report.genome_reference_fasta_public",
+      "display_name": "Genome Reference QC Report",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "qc_report",
+      "asset_kind": "qc_report",
+      "format": "qc_report",
+      "template_id": "template.qc_report.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.qc_report.genome_reference_fasta_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "genome_reference_fasta_public"
+      ],
+      "integration_targets": [
+        "visualization",
+        "reporting",
+        "database"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "qc.ambiguous"
+      ],
+      "serialized_text": "#HALA-BIO-QC-REPORT\t1\n@asset_id\tqc_report.genome_reference_fasta_public\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\tsequence_batch.genome_reference_fasta_public\n@source_asset_version\t1.0.0-foundation-freeze\n@source_format\tfasta\n@dominant_molecule\tDNA\n@total_records\t2\n@total_bases\t38\n@min_length\t16\n@max_length\t22\n@mean_length\t19\n@gc_fraction\t0.5\n@mean_quality\t0\n@q20_bases\t0\n@q30_bases\t0\n@ambiguous_bases\t2\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tsource_format\tfasta\n@metadata\tdominant_molecule\tDNA\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#genome_reference_fasta_public\n@metadata\ttotal_records\t2\n@metadata\ttotal_bases\t38\n@metadata\tmin_length\t16\n@metadata\tmax_length\t22\n@metadata\tmean_length\t19\n@metadata\tgc_fraction\t0.5\n@metadata\tmean_quality\t0\n@metadata\tq20_bases\t0\n@metadata\tq30_bases\t0\n@metadata\tambiguous_bases\t2\n@diagnostic\t1700000001000710\t-22\tqc.ambiguous\tambiguous bases were observed in the sequence batch\n"
+    },
+    {
+      "record_id": "archive.sequence_index_repository.genome_reference_fasta_public",
+      "display_name": "Genome Reference Sequence Index Repository",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "sequence_index_repository",
+      "asset_kind": "sequence_index_repository",
+      "format": "sequence_index_repo",
+      "template_id": "template.sequence_index_repository.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sequence_index_repository.genome_reference_fasta_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "genome_reference_fasta_public"
+      ],
+      "integration_targets": [
+        "scheduler",
+        "project_space",
+        "desktop_workspace"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "index.skipped_kmers"
+      ],
+      "serialized_text": "#HALA-BIO-INDEX\t1\n@asset_id\tsequence_index_repository.genome_reference_fasta_public\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\tsequence_batch.genome_reference_fasta_public\n@source_asset_version\t1.0.0-foundation-freeze\n@build_trace\tkmer-build-v1\n@built_at_us\t1700000001000720\n@molecule\tDNA\n@kmer_length\t5\n@sequence_count\t2\n@total_bases\t38\n@total_kmers\t24\n@distinct_kmers\t16\n@bucket_count\t16\n@hit_count\t24\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tmolecule\tDNA\n@metadata\tkmer_length\t5\n@metadata\tsequence_count\t2\n@metadata\tslot_count\t64\n@metadata\tbucket_count\t16\n@metadata\thit_count\t24\n@metadata\ttotal_bases\t38\n@metadata\ttotal_kmers\t24\n@metadata\tdistinct_kmers\t16\n@metadata\tskipped_kmers\t6\n@metadata\tbuilt_at_us\t1700000001000720\n@metadata\tbuild_trace\tkmer-build-v1\n@metadata\tsource_format\tfasta\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#genome_reference_fasta_public\n@diagnostic\t1700000001000721\t-22\tindex.skipped_kmers\tnon-canonical k-mers were skipped during index construction\n@bucket\tACGTA\t16211005135272804911\t3\n@hit\t0\t0\n@hit\t0\t4\n@hit\t0\t14\n@bucket\tCGTAC\t1726820431051300959\t3\n@hit\t0\t1\n@hit\t0\t5\n@hit\t0\t15\n@bucket\tGTACG\t6849770564573135149\t3\n@hit\t0\t2\n@hit\t0\t6\n@hit\t0\t16\n@bucket\tTACGT\t17262082515257810462\t3\n@hit\t0\t3\n@hit\t0\t7\n@hit\t0\t17\n@bucket\tTTGAC\t6011367597003137292\t1\n@hit\t1\t0\n@bucket\tTGACC\t17392507622791937043\t1\n@hit\t1\t1\n@bucket\tGACCG\t452699359230893502\t1\n@hit\t1\t2\n@bucket\tACCGT\t118413313467606599\t1\n@hit\t1\t3\n@bucket\tCCGTA\t12805133321907823121\t1\n@hit\t1\t4\n@bucket\tCGTAA\t1726822630074557381\t1\n@hit\t1\t5\n@bucket\tGTAAC\t6851815656201229159\t1\n@hit\t1\t6\n@bucket\tTAACT\t16013646435381394856\t1\n@hit\t1\t7\n@bucket\tAACTG\t7213360708817671151\t1\n@hit\t1\t8\n@bucket\tACTGG\t7960068668716692223\t1\n@hit\t1\t9\n@bucket\tCTGGC\t14351643203515969923\t1\n@hit\t1\t10\n@bucket\tTGGCA\t13766274293451221203\t1\n@hit\t1\t11\n"
+    },
+    {
+      "record_id": "archive.sample_metadata_directory.protein_reference_fasta_public",
+      "display_name": "Protein Reference Sample Metadata Directory",
+      "scenario": "proteome_reference_analysis",
+      "workflow_ids": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing"
+      ],
+      "object_kind": "sample_metadata_directory",
+      "asset_kind": "sample_metadata_directory",
+      "format": "sample_metadata_directory",
+      "template_id": "template.sample_metadata_directory.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sample_metadata_directory.protein_reference_fasta_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "protein_reference_fasta_public"
+      ],
+      "integration_targets": [
+        "desktop_workspace",
+        "project_space",
+        "database"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "sample_metadata.archive.ready"
+      ],
+      "serialized_text": "#HALA-BIO-SAMPLE-METADATA\t1\n@asset_id\tsample_metadata_directory.protein_reference_fasta_public\n@asset_version\t1.0.0-foundation-freeze\n@workspace_path\tproject://bio_sequence_foundation/proteome_reference_analysis/protein_reference_fasta_public\n@diagnostic\t1700000001000800\t0\tsample_metadata.archive.ready\tsample metadata directory is archived as a formal workspace asset\n@record\tProtA\tProtA\tProtA\t\tproteome\torbitrap\tRUN-PROT-01\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#protein_reference_fasta_public\n@entry\tProtA\texample_record_id\tpepAlpha\n@entry\tProtA\trecord_count\t1\n@entry\tProtA\ttotal_bases\t12\n@entry\tProtA\tambiguous_bases\t0\n@entry\tProtA\tsource_format\tfasta\n@entry\tProtA\tmolecule_scope\tprotein\n@entry\tProtA\tworkflow_lane\tsequence_and_omics_data_ingress\n@record\tProtB\tProtB\tProtB\t\tproteome\torbitrap\tRUN-PROT-01\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#protein_reference_fasta_public\n@entry\tProtB\texample_record_id\tpepBeta\n@entry\tProtB\trecord_count\t1\n@entry\tProtB\ttotal_bases\t13\n@entry\tProtB\tambiguous_bases\t0\n@entry\tProtB\tsource_format\tfasta\n@entry\tProtB\tmolecule_scope\tprotein\n@entry\tProtB\tworkflow_lane\tsequence_and_omics_data_ingress\n"
+    },
+    {
+      "record_id": "archive.qc_report.protein_reference_fasta_public",
+      "display_name": "Protein Reference QC Report",
+      "scenario": "proteome_reference_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "qc_report",
+      "asset_kind": "qc_report",
+      "format": "qc_report",
+      "template_id": "template.qc_report.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.qc_report.protein_reference_fasta_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "protein_reference_fasta_public"
+      ],
+      "integration_targets": [
+        "visualization",
+        "reporting",
+        "database"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "qc.report.ready"
+      ],
+      "serialized_text": "#HALA-BIO-QC-REPORT\t1\n@asset_id\tqc_report.protein_reference_fasta_public\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\tsequence_batch.protein_reference_fasta_public\n@source_asset_version\t1.0.0-foundation-freeze\n@source_format\tfasta\n@dominant_molecule\tPROTEIN\n@total_records\t2\n@total_bases\t25\n@min_length\t12\n@max_length\t13\n@mean_length\t12.5\n@gc_fraction\t0\n@mean_quality\t0\n@q20_bases\t0\n@q30_bases\t0\n@ambiguous_bases\t0\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tsource_format\tfasta\n@metadata\tdominant_molecule\tPROTEIN\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#protein_reference_fasta_public\n@metadata\ttotal_records\t2\n@metadata\ttotal_bases\t25\n@metadata\tmin_length\t12\n@metadata\tmax_length\t13\n@metadata\tmean_length\t12.5\n@metadata\tgc_fraction\t0\n@metadata\tmean_quality\t0\n@metadata\tq20_bases\t0\n@metadata\tq30_bases\t0\n@metadata\tambiguous_bases\t0\n@diagnostic\t1700000001000810\t0\tqc.report.ready\tqc report is archived as a formal workflow asset\n"
+    },
+    {
+      "record_id": "archive.sequence_index_repository.protein_reference_fasta_public",
+      "display_name": "Protein Reference Sequence Index Repository",
+      "scenario": "proteome_reference_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "sequence_index_repository",
+      "asset_kind": "sequence_index_repository",
+      "format": "sequence_index_repo",
+      "template_id": "template.sequence_index_repository.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sequence_index_repository.protein_reference_fasta_public",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "protein_reference_fasta_public"
+      ],
+      "integration_targets": [
+        "scheduler",
+        "project_space",
+        "desktop_workspace"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "index.archive.ready"
+      ],
+      "serialized_text": "#HALA-BIO-INDEX\t1\n@asset_id\tsequence_index_repository.protein_reference_fasta_public\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\tsequence_batch.protein_reference_fasta_public\n@source_asset_version\t1.0.0-foundation-freeze\n@build_trace\tkmer-build-v1\n@built_at_us\t1700000001000820\n@molecule\tPROTEIN\n@kmer_length\t5\n@sequence_count\t2\n@total_bases\t25\n@total_kmers\t17\n@distinct_kmers\t17\n@bucket_count\t17\n@hit_count\t17\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tmolecule\tPROTEIN\n@metadata\tkmer_length\t5\n@metadata\tsequence_count\t2\n@metadata\tslot_count\t64\n@metadata\tbucket_count\t17\n@metadata\thit_count\t17\n@metadata\ttotal_bases\t25\n@metadata\ttotal_kmers\t17\n@metadata\tdistinct_kmers\t17\n@metadata\tskipped_kmers\t0\n@metadata\tbuilt_at_us\t1700000001000820\n@metadata\tbuild_trace\tkmer-build-v1\n@metadata\tsource_format\tfasta\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#protein_reference_fasta_public\n@diagnostic\t1700000001000821\t0\tindex.archive.ready\tprotein sequence index repository is archived as a formal workspace asset\n@bucket\tMKWVT\t16084786391186313006\t1\n@hit\t0\t0\n@bucket\tKWVTF\t8895996669036164379\t1\n@hit\t0\t1\n@bucket\tWVTFI\t13018772611665553683\t1\n@hit\t0\t2\n@bucket\tVTFIS\t1033372353866419349\t1\n@hit\t0\t3\n@bucket\tTFISL\t16712190325138281023\t1\n@hit\t0\t4\n@bucket\tFISLL\t14242120921364162979\t1\n@hit\t0\t5\n@bucket\tISLLF\t11957754198364805219\t1\n@hit\t0\t6\n@bucket\tSLLFL\t13783657921659028882\t1\n@hit\t0\t7\n@bucket\tGAVLI\t7171206885101790284\t1\n@hit\t1\t0\n@bucket\tAVLIP\t1184518864048807381\t1\n@hit\t1\t1\n@bucket\tVLIPF\t10254056323741665458\t1\n@hit\t1\t2\n@bucket\tLIPFY\t4018821847216557421\t1\n@hit\t1\t3\n@bucket\tIPFYW\t16020971956103991344\t1\n@hit\t1\t4\n@bucket\tPFYWS\t8845708846260709782\t1\n@hit\t1\t5\n@bucket\tFYWST\t8977845578780846384\t1\n@hit\t1\t6\n@bucket\tYWSTN\t15468994430456152350\t1\n@hit\t1\t7\n@bucket\tWSTNQ\t15317246872980447338\t1\n@hit\t1\t8\n"
+    },
+    {
+      "record_id": "archive.sequence_index_repository.raw_fasta_index_bridge_internal",
+      "display_name": "Raw FASTA Index Bridge Sequence Index Repository",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "sequence_index_repository",
+      "asset_kind": "sequence_index_repository",
+      "format": "sequence_index_repo",
+      "template_id": "template.sequence_index_repository.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sequence_index_repository.raw_fasta_index_bridge_internal",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "raw_fasta_index_bridge_internal"
+      ],
+      "integration_targets": [
+        "scheduler",
+        "project_space",
+        "desktop_workspace"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "index.bridge.completed"
+      ],
+      "serialized_text": "#HALA-BIO-INDEX\t1\n@asset_id\tsequence_index_repository.raw_fasta_index_bridge_internal\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\traw_index_source.raw_fasta_index_bridge_internal\n@source_asset_version\t1.0.0-foundation-freeze\n@build_trace\tfasta-index-bridge-v1\n@built_at_us\t1700000001000830\n@molecule\tDNA\n@kmer_length\t5\n@sequence_count\t2\n@total_bases\t38\n@total_kmers\t0\n@distinct_kmers\t0\n@bucket_count\t0\n@hit_count\t0\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tmolecule\tDNA\n@metadata\tkmer_length\t5\n@metadata\tsequence_count\t2\n@metadata\tslot_count\t0\n@metadata\tbucket_count\t0\n@metadata\thit_count\t0\n@metadata\ttotal_bases\t38\n@metadata\ttotal_kmers\t0\n@metadata\tdistinct_kmers\t0\n@metadata\tskipped_kmers\t0\n@metadata\tbuilt_at_us\t1700000001000830\n@metadata\tbuild_trace\tfasta-index-bridge-v1\n@metadata\tsource_format\tfasta_index\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#raw_fasta_index_bridge_internal\n@metadata\tbridge_source_format\tfasta_index\n@metadata\tbridge_scope\traw_fasta_index_to_sequence_index_repository\n@metadata\tline_bases\t22\n@metadata\tline_width\t23\n@metadata\tlargest_sequence_name\tchrMock\n@metadata\tlargest_sequence_length\t22\n@diagnostic\t1700000001000831\t0\tindex.bridge.completed\traw FASTA index evidence was promoted into a formal sequence index repository\n"
+    },
+    {
+      "record_id": "archive.sequence_index_repository.raw_gzip_index_bridge_internal",
+      "display_name": "Raw GZIP Index Bridge Sequence Index Repository",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "object_kind": "sequence_index_repository",
+      "asset_kind": "sequence_index_repository",
+      "format": "sequence_index_repo",
+      "template_id": "template.sequence_index_repository.core",
+      "asset_path": "src/hala/bioinformatics/assets/bio_sequence_formal_asset_archive.json#archive.sequence_index_repository.raw_gzip_index_bridge_internal",
+      "commitment": "public_freeze",
+      "source_sample_ids": [
+        "raw_gzip_index_bridge_internal"
+      ],
+      "integration_targets": [
+        "scheduler",
+        "project_space",
+        "desktop_workspace"
+      ],
+      "archive_scope": [
+        "view",
+        "reuse",
+        "compare",
+        "archive"
+      ],
+      "required_diagnostic_tags": [
+        "index.bridge.completed"
+      ],
+      "serialized_text": "#HALA-BIO-INDEX\t1\n@asset_id\tsequence_index_repository.raw_gzip_index_bridge_internal\n@asset_version\t1.0.0-foundation-freeze\n@source_asset_id\traw_index_source.raw_gzip_index_bridge_internal\n@source_asset_version\t1.0.0-foundation-freeze\n@build_trace\tgzip-index-bridge-v1\n@built_at_us\t1700000001000840\n@molecule\tDNA\n@kmer_length\t5\n@sequence_count\t0\n@total_bases\t0\n@total_kmers\t0\n@distinct_kmers\t0\n@bucket_count\t0\n@hit_count\t0\n@metadata\tworkflow_lane\tquality_control_and_preprocessing\n@metadata\tmolecule\tDNA\n@metadata\tkmer_length\t5\n@metadata\tsequence_count\t0\n@metadata\tslot_count\t0\n@metadata\tbucket_count\t0\n@metadata\thit_count\t0\n@metadata\ttotal_bases\t0\n@metadata\ttotal_kmers\t0\n@metadata\tdistinct_kmers\t0\n@metadata\tskipped_kmers\t0\n@metadata\tbuilt_at_us\t1700000001000840\n@metadata\tbuild_trace\tgzip-index-bridge-v1\n@metadata\tsource_format\tgzip_index\n@metadata\tsource_uri\tsrc/hala/bioinformatics/assets/bio_sequence_acceptance_samples.json#raw_gzip_index_bridge_internal\n@metadata\tbridge_source_format\tgzip_index\n@metadata\tbridge_scope\traw_gzip_index_to_sequence_index_repository\n@metadata\tgzip_pair_count\t1\n@metadata\tlast_compressed_offset\t123\n@metadata\tlast_uncompressed_offset\t456\n@diagnostic\t1700000001000841\t0\tindex.bridge.completed\traw gzip index evidence was promoted into a formal sequence index repository\n"
+    }
+  ],
+  "workflow_asset_packs": [
+    {
+      "pack_id": "workflow_pack.genome_variant_analysis.public_outputs",
+      "display_name": "Genome Variant Public Workflow Output Pack",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "record_ids": [
+        "archive.sample_metadata_directory.genome_reads_fastq_public",
+        "archive.qc_report.genome_reads_fastq_public",
+        "archive.sequence_index_repository.genome_reads_fastq_public",
+        "archive.variant_result_package.raw_vcf_bridge_internal"
+      ],
+      "commitment": "public_freeze"
+    },
+    {
+      "pack_id": "workflow_pack.transcriptome_single_cell_analysis.public_outputs",
+      "display_name": "Transcriptome Single-Cell Public Workflow Output Pack",
+      "scenario": "transcriptome_single_cell_analysis",
+      "workflow_ids": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "record_ids": [
+        "archive.sample_metadata_directory.transcriptome_reads_fastq_public",
+        "archive.qc_report.transcriptome_reads_fastq_public",
+        "archive.sequence_index_repository.transcriptome_reads_fastq_public"
+      ],
+      "commitment": "public_freeze"
+    },
+    {
+      "pack_id": "workflow_pack.genome_reference_analysis.public_outputs",
+      "display_name": "Genome Reference Public Workflow Output Pack",
+      "scenario": "genome_variant_analysis",
+      "workflow_ids": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "record_ids": [
+        "archive.sample_metadata_directory.genome_reference_fasta_public",
+        "archive.qc_report.genome_reference_fasta_public",
+        "archive.sequence_index_repository.genome_reference_fasta_public"
+      ],
+      "commitment": "public_freeze"
+    },
+    {
+      "pack_id": "workflow_pack.proteome_reference_analysis.public_outputs",
+      "display_name": "Proteome Reference Public Workflow Output Pack",
+      "scenario": "proteome_reference_analysis",
+      "workflow_ids": [
+        "sequence_and_omics_data_ingress",
+        "quality_control_and_preprocessing",
+        "variation_and_expression_analysis"
+      ],
+      "record_ids": [
+        "archive.sample_metadata_directory.protein_reference_fasta_public",
+        "archive.qc_report.protein_reference_fasta_public",
+        "archive.sequence_index_repository.protein_reference_fasta_public"
+      ],
+      "commitment": "public_freeze"
+    }
+  ]
+}

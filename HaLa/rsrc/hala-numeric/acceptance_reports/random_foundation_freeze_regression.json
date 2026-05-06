@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "performance_pass": true,
+  "memory_pass": true,
+  "diagnostics_pass": true,
+  "gate_results": [
+    {
+      "gate_id": "random_performance_gate",
+      "dimension": "performance_ceiling",
+      "passed": true,
+      "measured": {
+        "elapsed_ns": 0
+      },
+      "threshold": {
+        "elapsed_ns_max": 100000000
+      },
+      "summary": "canonical sampling replay stays within the frozen latency envelope"
+    },
+    {
+      "gate_id": "random_memory_gate",
+      "dimension": "memory_envelope",
+      "passed": true,
+      "measured": {
+        "curve_points": 5,
+        "halton_dimension": 2
+      },
+      "threshold": {
+        "curve_points_max": 5,
+        "halton_dimension_max": 2
+      },
+      "summary": "canonical convergence assets stay compact"
+    },
+    {
+      "gate_id": "random_diagnostics_gate",
+      "dimension": "error_diagnostics",
+      "passed": true,
+      "measured": {
+        "mean_abs_error": 0.00764495964724321,
+        "std_error": 0.004504818847755181
+      },
+      "threshold": {
+        "mean_abs_error_max": 0.05,
+        "std_error_max": 0.02
+      },
+      "summary": "Monte Carlo replay must remain explainable and reproducible"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_RANDOM_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "random foundation runtime probe completed",
+      "context": {
+        "elapsed_ns": 0,
+        "final_mean": 0.5076449596472432,
+        "final_std_error": 0.004504818847755181
+      }
+    },
+    {
+      "code": "HALA_RANDOM_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "Topic 11 random foundation packet passed all frozen acceptance gates",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3
+      }
+    }
+  ]
+}

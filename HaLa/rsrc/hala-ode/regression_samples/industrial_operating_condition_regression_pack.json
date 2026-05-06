@@ -1,0 +1,386 @@
+{
+  "asset_path": "regression_samples/industrial_operating_condition_regression_pack",
+  "diagnostics": [
+    {
+      "code": "HALA_ODE_SAMPLE_READY",
+      "context": {
+        "sample_id": "industrial_operating_condition_regression_pack"
+      },
+      "message": "industrial operating-condition regression pack is ready for frozen-stage validation",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_ODE_EVENT_RULES_FROZEN",
+      "context": {
+        "event_rule_names": [
+          "temperature_trip",
+          "settling_window"
+        ]
+      },
+      "message": "industrial regression pack freezes event-rule loading and terminal event interpretation",
+      "severity": "info"
+    }
+  ],
+  "expected_diagnostic_tags": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "ode.system_definition_object",
+    "ode.initial_value_specification",
+    "ode.step_trace_record",
+    "ode.result_archive"
+  ],
+  "initial_values": {
+    "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+    "consistent": true,
+    "project_entry": "hala.project.ode_ivp",
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "source_tag": "industrial_regression_pack",
+    "state_labels": [
+      "reactant_fraction",
+      "reactor_temperature",
+      "cooling_duty"
+    ],
+    "system_id": "industrial.evented.cstr_operating_window",
+    "t0": 0.0,
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp",
+    "y0": [
+      0.92,
+      318.0,
+      0.35
+    ]
+  },
+  "pack_id": "industrial_operating_condition_regression_pack",
+  "project_entry": "hala.project.ode_ivp",
+  "public": true,
+  "reference_profile": "simulink_solver_capability_threshold",
+  "required_gate_ids": [
+    "functional_object_coverage",
+    "workflow_coverage",
+    "frozen_baseline_throughput"
+  ],
+  "result_archive": {
+    "asset_path": "dynamics_result_object_pack/result_archive",
+    "diagnostics": [
+      {
+        "code": "HALA_ODE_SAMPLE_READY",
+        "context": {
+          "sample_id": "industrial_operating_condition_regression_pack"
+        },
+        "message": "industrial operating-condition regression pack is ready for frozen-stage validation",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_ODE_EVENT_RULES_FROZEN",
+        "context": {
+          "event_rule_names": [
+            "temperature_trip",
+            "settling_window"
+          ]
+        },
+        "message": "industrial regression pack freezes event-rule loading and terminal event interpretation",
+        "severity": "info"
+      }
+    ],
+    "initial_values": {
+      "asset_path": "time_advance_event_cache_pack/initial_value_specification",
+      "consistent": true,
+      "project_entry": "hala.project.ode_ivp",
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "source_tag": "industrial_regression_pack",
+      "state_labels": [
+        "reactant_fraction",
+        "reactor_temperature",
+        "cooling_duty"
+      ],
+      "system_id": "industrial.evented.cstr_operating_window",
+      "t0": 0.0,
+      "version_tag": "hala.ode.foundation.v1",
+      "workspace_entry": "hala.workspace.ode_ivp",
+      "y0": [
+        0.92,
+        318.0,
+        0.35
+      ]
+    },
+    "message": "industrial regression pack captures the terminal protection event in the formal step trace and result archive path",
+    "project_entry": "hala.project.ode_ivp",
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "status": "event_terminal",
+    "step_trace": {
+      "accepted_steps": 5,
+      "asset_path": "time_advance_event_cache_pack/step_trace_record",
+      "error_control_profile": {
+        "adaptive": true,
+        "atol": 1e-08,
+        "dense_output": false,
+        "error_norm_kind": "weighted_rms",
+        "initial_step": 0.02,
+        "max_step": 0.5,
+        "max_steps": 1024,
+        "method_family": "multistep_implicit",
+        "min_step": 0.0,
+        "rtol": 1e-06,
+        "solver_name": "bdf",
+        "step_controller": "gustafsson",
+        "tolerance_mode": "scalar"
+      },
+      "event_hits": 1,
+      "project_entry": "hala.project.ode_ivp",
+      "rejected_steps": 1,
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "solver_name": "bdf",
+      "state_preview": [
+        [
+          0.92,
+          318.0,
+          0.35
+        ],
+        [
+          0.88,
+          321.4,
+          0.39
+        ],
+        [
+          0.83,
+          326.1,
+          0.44
+        ],
+        [
+          0.77,
+          332.8,
+          0.52
+        ],
+        [
+          0.71,
+          340.6,
+          0.67
+        ],
+        [
+          0.69,
+          344.0,
+          0.81
+        ]
+      ],
+      "system_id": "industrial.evented.cstr_operating_window",
+      "time_grid": [
+        0.0,
+        0.2,
+        0.5,
+        1.0,
+        2.0,
+        2.7
+      ],
+      "version_tag": "hala.ode.foundation.v1",
+      "workspace_entry": "hala.workspace.ode_ivp"
+    },
+    "system_definition": {
+      "asset_path": "dynamics_result_object_pack/system_definition_object",
+      "event_rule_contracts": [
+        {
+          "direction": "rising",
+          "enabled": true,
+          "rule_name": "temperature_trip",
+          "source_tag": "industrial_regression_pack",
+          "terminal": true
+        },
+        {
+          "direction": "any",
+          "enabled": true,
+          "rule_name": "settling_window",
+          "source_tag": "industrial_regression_pack",
+          "terminal": false
+        }
+      ],
+      "event_rule_names": [
+        "temperature_trip",
+        "settling_window"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "n_vars": 3,
+      "parameter_bindings": [
+        {
+          "parameter_name": "feed_rate",
+          "parameter_value": 1.0,
+          "role": "model_parameter",
+          "source_tag": "industrial_regression_pack"
+        },
+        {
+          "parameter_name": "cooling_gain",
+          "parameter_value": 0.85,
+          "role": "model_parameter",
+          "source_tag": "industrial_regression_pack"
+        },
+        {
+          "parameter_name": "trip_temperature",
+          "parameter_value": 344.0,
+          "role": "model_parameter",
+          "source_tag": "industrial_regression_pack"
+        }
+      ],
+      "parameter_names": [
+        "feed_rate",
+        "cooling_gain",
+        "trip_temperature"
+      ],
+      "project_entry": "hala.project.ode_ivp",
+      "scheduler_entry": "hala.scheduler.ode_ivp",
+      "schema_version": 1,
+      "system_id": "industrial.evented.cstr_operating_window",
+      "system_type": "stiff_evented_ode",
+      "version_tag": "hala.ode.foundation.v1",
+      "workspace_entry": "hala.workspace.ode_ivp"
+    },
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "sample_id": "industrial_operating_condition_regression_pack",
+  "scenario": "Industrial operating-condition regression pack",
+  "scheduler_entry": "hala.scheduler.ode_ivp",
+  "schema_version": 1,
+  "step_trace": {
+    "accepted_steps": 5,
+    "asset_path": "time_advance_event_cache_pack/step_trace_record",
+    "error_control_profile": {
+      "adaptive": true,
+      "atol": 1e-08,
+      "dense_output": false,
+      "error_norm_kind": "weighted_rms",
+      "initial_step": 0.02,
+      "max_step": 0.5,
+      "max_steps": 1024,
+      "method_family": "multistep_implicit",
+      "min_step": 0.0,
+      "rtol": 1e-06,
+      "solver_name": "bdf",
+      "step_controller": "gustafsson",
+      "tolerance_mode": "scalar"
+    },
+    "event_hits": 1,
+    "project_entry": "hala.project.ode_ivp",
+    "rejected_steps": 1,
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "solver_name": "bdf",
+    "state_preview": [
+      [
+        0.92,
+        318.0,
+        0.35
+      ],
+      [
+        0.88,
+        321.4,
+        0.39
+      ],
+      [
+        0.83,
+        326.1,
+        0.44
+      ],
+      [
+        0.77,
+        332.8,
+        0.52
+      ],
+      [
+        0.71,
+        340.6,
+        0.67
+      ],
+      [
+        0.69,
+        344.0,
+        0.81
+      ]
+    ],
+    "system_id": "industrial.evented.cstr_operating_window",
+    "time_grid": [
+      0.0,
+      0.2,
+      0.5,
+      1.0,
+      2.0,
+      2.7
+    ],
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp"
+  },
+  "system_definition": {
+    "asset_path": "dynamics_result_object_pack/system_definition_object",
+    "event_rule_contracts": [
+      {
+        "direction": "rising",
+        "enabled": true,
+        "rule_name": "temperature_trip",
+        "source_tag": "industrial_regression_pack",
+        "terminal": true
+      },
+      {
+        "direction": "any",
+        "enabled": true,
+        "rule_name": "settling_window",
+        "source_tag": "industrial_regression_pack",
+        "terminal": false
+      }
+    ],
+    "event_rule_names": [
+      "temperature_trip",
+      "settling_window"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "n_vars": 3,
+    "parameter_bindings": [
+      {
+        "parameter_name": "feed_rate",
+        "parameter_value": 1.0,
+        "role": "model_parameter",
+        "source_tag": "industrial_regression_pack"
+      },
+      {
+        "parameter_name": "cooling_gain",
+        "parameter_value": 0.85,
+        "role": "model_parameter",
+        "source_tag": "industrial_regression_pack"
+      },
+      {
+        "parameter_name": "trip_temperature",
+        "parameter_value": 344.0,
+        "role": "model_parameter",
+        "source_tag": "industrial_regression_pack"
+      }
+    ],
+    "parameter_names": [
+      "feed_rate",
+      "cooling_gain",
+      "trip_temperature"
+    ],
+    "project_entry": "hala.project.ode_ivp",
+    "scheduler_entry": "hala.scheduler.ode_ivp",
+    "schema_version": 1,
+    "system_id": "industrial.evented.cstr_operating_window",
+    "system_type": "stiff_evented_ode",
+    "version_tag": "hala.ode.foundation.v1",
+    "workspace_entry": "hala.workspace.ode_ivp"
+  },
+  "version_tag": "hala.ode.foundation.v1",
+  "workflow_id": "event_rule_loading",
+  "workspace_entry": "hala.workspace.ode_ivp"
+}

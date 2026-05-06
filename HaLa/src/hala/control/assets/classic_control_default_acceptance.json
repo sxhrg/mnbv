@@ -1,0 +1,9 @@
+{
+  "profile_name": "classic_control_default_acceptance",
+  "minimum_functional_completeness": 1.0,
+  "minimum_numeric_stability": 0.99,
+  "maximum_build_time_ms": 250.0,
+  "minimum_frequency_points": 512,
+  "target_phase_margin_deg": 35.0,
+  "target_gain_margin_db": 6.0
+}

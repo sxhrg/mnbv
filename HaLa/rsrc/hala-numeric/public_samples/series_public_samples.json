@@ -1,0 +1,30 @@
+{
+  "sample_bundle": "series_public_samples",
+  "stage": "foundation_freeze",
+  "samples": [
+    {
+      "sample_id": "series_delivery_sample",
+      "user_role": "product_delivery_owner",
+      "workflow": "result_interpretation_error_review",
+      "summary": "delivery-facing sample for convergence evidence, truncation explanation, and report generation",
+      "frozen_objects": [
+        "series_term_cache",
+        "convergence_criterion_card",
+        "acceleration_strategy_record",
+        "truncation_error_description"
+      ]
+    },
+    {
+      "sample_id": "series_algorithm_sample",
+      "user_role": "numeric_algorithm_engineer",
+      "workflow": "performance_diagnosis_tuning",
+      "summary": "algorithm-facing sample for acceleration replay and convergence-control diagnostics",
+      "frozen_objects": [
+        "series_term_cache",
+        "convergence_criterion_card",
+        "acceleration_strategy_record",
+        "truncation_error_description"
+      ]
+    }
+  ]
+}

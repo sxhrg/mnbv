@@ -1,0 +1,13 @@
+{
+  "package_id": "benchmark_reference.rootfind_foundation",
+  "benchmark_cases": [
+    "sqrt2_bisection",
+    "sqrt2_bracket_probe",
+    "double_root_multiplicity_probe"
+  ],
+  "reference_root_values": {
+    "sqrt2_bisection": 1.4142135623730951,
+    "double_root_multiplicity_probe": 1.0
+  },
+  "replay_route": "hala://delivery/numeric/rootfind/benchmark-reference"
+}

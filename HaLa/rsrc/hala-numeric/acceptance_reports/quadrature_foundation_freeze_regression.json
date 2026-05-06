@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "functionality_pass": true,
+  "numerical_stability_pass": true,
+  "performance_pass": true,
+  "gate_results": [
+    {
+      "gate_id": "quadrature_functionality_gate",
+      "dimension": "functional_completeness",
+      "passed": true,
+      "measured": {
+        "trace_count": 11,
+        "tree_count": 11,
+        "error_bucket_count": 5
+      },
+      "threshold": {
+        "trace_count_min": 1,
+        "tree_count_min": 1,
+        "error_bucket_count_min": 1
+      },
+      "summary": "foundation_freeze requires all four frozen objects to be populated by the native adaptive-trace sample"
+    },
+    {
+      "gate_id": "quadrature_numerical_stability_gate",
+      "dimension": "numerical_stability",
+      "passed": true,
+      "measured": {
+        "converged": true,
+        "value_abs_error": 3.469446951953614e-18,
+        "error_estimate": 1.1976639304064854e-13
+      },
+      "threshold": {
+        "converged": true,
+        "value_abs_tol": 1e-12,
+        "error_estimate_max": 1e-10
+      },
+      "summary": "the frozen adaptive sample must converge to the known exp(-50x) integral with bounded error"
+    },
+    {
+      "gate_id": "quadrature_performance_gate",
+      "dimension": "performance_ceiling",
+      "passed": true,
+      "measured": {
+        "n_evals": 165,
+        "n_subdivisions": 6,
+        "template_count": 2
+      },
+      "threshold": {
+        "max_evals": 2048,
+        "max_subdivisions": 64,
+        "template_count": 2
+      },
+      "summary": "foundation_freeze requires bounded evaluation/subdivision cost and at least two frozen workflow templates"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_QUADRATURE_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "quadrature foundation runtime probe completed",
+      "context": {
+        "trace_entries": 11,
+        "subintervals": 11,
+        "converged": true
+      }
+    },
+    {
+      "code": "HALA_QUADRATURE_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "quadrature foundation packet freezes the four Topic 09 formal objects and their workspace/result/diagnostic routes",
+      "context": {
+        "formal_objects": 4,
+        "integration_targets": 3
+      }
+    }
+  ]
+}

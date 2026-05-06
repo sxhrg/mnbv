@@ -1,0 +1,12 @@
+{
+  "reference_profile": "matlab_communications_toolbox_reference_only_lane",
+  "sample_count": 64,
+  "sample_id": "fft_single_tone_power_spectrum",
+  "sample_rate_hz": 64.0,
+  "signal_frequency_hz": 8.0,
+  "title": "Single-tone power spectrum reference",
+  "workflow_ids": [
+    "execution_scheduling_and_realtime_pipeline_running"
+  ],
+  "workflow_role": "realtime_pipeline_peak_validation"
+}

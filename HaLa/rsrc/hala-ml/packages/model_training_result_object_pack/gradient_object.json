@@ -1,0 +1,107 @@
+{
+  "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+  "formal_object": {
+    "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+    "commitment": "public_mainline",
+    "display_name": "Gradient Object",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "gradient_object",
+    "required_by_workflows": [
+      "experiment_object_modeling_and_task_boundary_confirmation",
+      "model_selection_and_training_configuration"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1"
+  },
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "sample_bindings": [
+    {
+      "payload": {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "l2_norm": 0.353553390593,
+        "max_abs": 0.25,
+        "parameter_name": "boundary_weight",
+        "schema_version": 1,
+        "tensor_shape": [
+          2,
+          2
+        ],
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_experiment_boundary_confirmation"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "l2_norm": 0.488140604744,
+        "max_abs": 0.3125,
+        "parameter_name": "ingress_weight",
+        "schema_version": 1,
+        "tensor_shape": [
+          2,
+          2
+        ],
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_data_ingress_sample_loading"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "l2_norm": 0.625,
+        "max_abs": 0.4375,
+        "parameter_name": "teaching_weight",
+        "schema_version": 1,
+        "tensor_shape": [
+          2,
+          2
+        ],
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_teaching_sample"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+        "l2_norm": 0.200030609229,
+        "max_abs": 0.139130883817,
+        "parameter_name": "research_theta",
+        "schema_version": 1,
+        "tensor_shape": [
+          2,
+          2
+        ],
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "computation_graph_execution_graph_reproduction"
+    }
+  ]
+}

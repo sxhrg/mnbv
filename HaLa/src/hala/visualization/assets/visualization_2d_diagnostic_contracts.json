@@ -1,0 +1,89 @@
+{
+  "object_type": "hala.visualization_2d_diagnostic_contracts",
+  "version_tag": "hala.visualization.2d.foundation.v1",
+  "stage": "foundation_frozen",
+  "required_diagnostic_tags": [
+    {
+      "tag_id": "runtime.error_model",
+      "source": "unified_runtime_and_error_model",
+      "applies_to": [
+        "chart_object",
+        "result_description_card",
+        "acceptance_report",
+        "workspace_entry"
+      ]
+    },
+    {
+      "tag_id": "runtime.diagnostic_tags",
+      "source": "unified_runtime_and_error_model",
+      "applies_to": [
+        "acceptance_samples",
+        "workflow_bundle",
+        "task_scheduler_entry"
+      ]
+    },
+    {
+      "tag_id": "array.tensor_sparse_container",
+      "source": "shared_array_tensor_and_sparse_container",
+      "applies_to": [
+        "series_binding",
+        "scene_cache_package",
+        "acceptance_samples"
+      ]
+    }
+  ],
+  "diagnostic_codes": [
+    {
+      "code": "HALA_VIS2D_NONFINITE_SERIES_VALUES",
+      "severity": "warning",
+      "trigger": "Series binding contains non-finite x or y values.",
+      "formal_response": "Keep the warning on the shared runtime tag path and fail the numerical stability gate when the finite ratio drops below threshold."
+    },
+    {
+      "code": "HALA_VIS2D_NONMONOTONIC_X_AXIS",
+      "severity": "info",
+      "trigger": "Series binding uses a non-monotonic x-domain.",
+      "formal_response": "Preserve the info diagnostic without creating a private visualization-only exception path."
+    },
+    {
+      "code": "HALA_VIS2D_STYLE_ARCHIVE_INCOMPLETE",
+      "severity": "warning",
+      "trigger": "Series style archive does not cover every formal series.",
+      "formal_response": "Keep the archive incomplete warning visible to both workflow review and acceptance packaging."
+    },
+    {
+      "code": "HALA_VIS2D_RESULT_INTERPRETATION_EMPTY",
+      "severity": "warning",
+      "trigger": "Result description card omits the frozen interpretation field.",
+      "formal_response": "Treat the description card as incomplete and keep the issue on the shared diagnostic tag route."
+    },
+    {
+      "code": "HALA_VIS2D_ACCEPTANCE_GATE_FAILED",
+      "severity": "warning",
+      "trigger": "Any of the frozen functional, numerical, or performance gates fails.",
+      "formal_response": "Emit a shared warning tied to the gate evidence assets instead of a private visualization-only error model."
+    },
+    {
+      "code": "HALA_VIS2D_EXTERNAL_BRIDGE_ACTIVE",
+      "severity": "info",
+      "trigger": "A temporary external bridge is still active during foundation_frozen.",
+      "formal_response": "Keep bridge scope visible until the first usable capability stage retires it."
+    },
+    {
+      "code": "HALA_VIS2D_WORKFLOW_BUNDLE_READY",
+      "severity": "info",
+      "trigger": "A workflow bundle is frozen and ready for whole-machine routing.",
+      "formal_response": "Use the info diagnostic as the official transition marker into desktop shell, scheduler, and project space."
+    }
+  ],
+  "error_model_rules": [
+    "Use runtime.error_model and runtime.diagnostic_tags instead of private exception semantics.",
+    "Attach frozen diagnostic tags to acceptance samples, workflow bundles, and whole-machine entries.",
+    "Let acceptance gate failures reference the same evidence assets used by the formal gate definitions."
+  ],
+  "acceptance_sample_required_tags": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "array.tensor_sparse_container"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "package_id": "project_package.matfunc_foundation",
+  "formal_objects": [
+    "matrix_function_request_record",
+    "spectral_decomposition_cache",
+    "operator_approximation_log",
+    "error_evidence_packet"
+  ],
+  "workflow_bindings": [
+    "performance_diagnosis_hardware_tuning",
+    "report_output_teaching_template",
+    "benchmark_regression_long_term_evolution"
+  ]
+}

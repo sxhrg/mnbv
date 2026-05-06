@@ -1,0 +1,39 @@
+[package]
+name = "hala-py"
+version = "0.1.0"
+edition = "2021"
+description = "PyO3 Python bindings for all HaLa Rust crates"
+
+[lib]
+name = "_hala_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { workspace = true }
+numpy = { workspace = true }
+hala-common = { path = "../hala-common" }
+hala-linalg = { path = "../hala-linalg" }
+hala-optim = { path = "../hala-optim" }
+hala-stats = { path = "../hala-stats" }
+hala-ml = { path = "../hala-ml" }
+hala-dl = { path = "../hala-dl" }
+hala-signal = { path = "../hala-signal" }
+hala-image = { path = "../hala-image" }
+hala-graph = { path = "../hala-graph" }
+hala-geometry = { path = "../hala-geometry" }
+hala-finance = { path = "../hala-finance" }
+hala-control = { path = "../hala-control" }
+hala-robotics = { path = "../hala-robotics" }
+hala-physics = { path = "../hala-physics" }
+hala-fem = { path = "../hala-fem" }
+hala-simulate = { path = "../hala-simulate" }
+hala-comm = { path = "../hala-comm" }
+hala-circuit = { path = "../hala-circuit" }
+hala-cv = { path = "../hala-cv" }
+hala-text = { path = "../hala-text" }
+hala-symbolic = { path = "../hala-symbolic" }
+hala-notebook = { path = "../hala-notebook" }
+hala-ode = { path = "../hala-ode" }
+hala-sparse = { path = "../hala-sparse" }
+hala-numeric = { path = "../hala-numeric" }
+ndarray = { workspace = true }

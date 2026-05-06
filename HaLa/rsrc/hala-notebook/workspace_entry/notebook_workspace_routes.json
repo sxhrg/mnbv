@@ -1,0 +1,93 @@
+{
+  "asset_path": "desktop_shell.workspace/notebook_workspace_routes",
+  "canonical_surface_count": 3,
+  "catalog_id": "hala.route_catalog.interactive_notebook_kernel",
+  "has_minimum_integration_set": true,
+  "minimum_canonical_surfaces": [
+    "desktop_shell.workspace",
+    "unified_task_scheduler",
+    "project_space"
+  ],
+  "minimum_integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "missing_surfaces": [],
+  "present_surfaces": [
+    "desktop_shell.workspace",
+    "unified_task_scheduler",
+    "project_space"
+  ],
+  "registry_bindings": [
+    {
+      "canonical_surface": "desktop_shell.workspace",
+      "entry_id": "workspace_entry.interactive_notebook_kernel",
+      "frozen_entry_id": "hala.workspace.interactive_notebook_kernel",
+      "logical_asset": "desktop_shell.workspace/notebook_workspace_entry",
+      "object_type": "hala.notebook.workspace_entry",
+      "public_surface": true,
+      "route_id": "hala.notebook.desktop_workspace_entry",
+      "surface_name": "desktop_shell.workspace",
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    {
+      "canonical_surface": "unified_task_scheduler",
+      "entry_id": "workspace_entry.interactive_notebook_kernel",
+      "frozen_entry_id": "hala.scheduler.interactive_notebook_kernel",
+      "logical_asset": "task_scheduler/workspace_session_result_object_pack",
+      "object_type": "hala.notebook.scheduler_entry",
+      "public_surface": true,
+      "route_id": "hala.notebook.task_scheduler_entry",
+      "surface_name": "task_scheduler",
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    {
+      "canonical_surface": "project_space",
+      "entry_id": "workspace_entry.interactive_notebook_kernel",
+      "frozen_entry_id": "hala.project.interactive_notebook_kernel",
+      "logical_asset": "project_space/execution_recovery_cache_pack",
+      "object_type": "hala.notebook.project_entry",
+      "public_surface": true,
+      "route_id": "hala.notebook.project_space_entry",
+      "surface_name": "project_space",
+      "version_tag": "hala.notebook.foundation.v1"
+    }
+  ],
+  "route_count": 3,
+  "routes": [
+    {
+      "canonical_surface": "desktop_shell.workspace",
+      "frozen_entry_id": "hala.workspace.interactive_notebook_kernel",
+      "logical_asset": "desktop_shell.workspace/notebook_workspace_entry",
+      "object_type": "hala.notebook.workspace_entry",
+      "public_surface": true,
+      "route_id": "hala.notebook.desktop_workspace_entry",
+      "target_surface": "desktop_shell.workspace",
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    {
+      "canonical_surface": "unified_task_scheduler",
+      "frozen_entry_id": "hala.scheduler.interactive_notebook_kernel",
+      "logical_asset": "task_scheduler/workspace_session_result_object_pack",
+      "object_type": "hala.notebook.scheduler_entry",
+      "public_surface": true,
+      "route_id": "hala.notebook.task_scheduler_entry",
+      "target_surface": "task_scheduler",
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    {
+      "canonical_surface": "project_space",
+      "frozen_entry_id": "hala.project.interactive_notebook_kernel",
+      "logical_asset": "project_space/execution_recovery_cache_pack",
+      "object_type": "hala.notebook.project_entry",
+      "public_surface": true,
+      "route_id": "hala.notebook.project_space_entry",
+      "target_surface": "project_space",
+      "version_tag": "hala.notebook.foundation.v1"
+    }
+  ],
+  "schema_version": 1,
+  "version_tag": "hala.notebook.foundation.v1",
+  "workspace_entry_id": "workspace_entry.interactive_notebook_kernel"
+}

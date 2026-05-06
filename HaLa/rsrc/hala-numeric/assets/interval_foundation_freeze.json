@@ -1,0 +1,404 @@
+{
+  "packet": "P1-INTERVAL-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "schema_version": 1,
+  "version_tag": "hala.numeric.interval.foundation.v1",
+  "formal_objects": [
+    "interval_object",
+    "bounding_error_evidence",
+    "range_contraction_record",
+    "trusted_assertion_card"
+  ],
+  "formal_object_catalog": [
+    {
+      "object_id": "interval_object",
+      "display_name": "区间对象",
+      "public_object": "hala.numeric.Interval",
+      "summary": "freeze outward-rounded interval identity, classification semantics, and carrier routes for trusted range workflows",
+      "version_semantics": "bounds meaning, classification tags, and outward-rounding semantics are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "result_interpretation_error_review"
+      ],
+      "integration_targets": [
+        "data_catalog",
+        "report_system",
+        "diagnostic_center"
+      ]
+    },
+    {
+      "object_id": "bounding_error_evidence",
+      "display_name": "包围误差证据",
+      "public_object": "hala.numeric.BoundEvidence",
+      "summary": "freeze width, midpoint, radius, and source semantics as the formal proof carrier for enclosure quality",
+      "version_semantics": "evidence fields and interpretation wording are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "result_interpretation_error_review",
+        "performance_diagnostics_tuning"
+      ],
+      "integration_targets": [
+        "data_catalog",
+        "report_system",
+        "diagnostic_center"
+      ]
+    },
+    {
+      "object_id": "range_contraction_record",
+      "display_name": "范围收缩记录",
+      "public_object": "hala.numeric.ContractionRecord",
+      "summary": "freeze before/after interval semantics and contraction-ratio evidence for replay, tuning, and long-term regression",
+      "version_semantics": "contraction ratio meaning and replay order remain frozen during foundation_freeze",
+      "workflow_bindings": [
+        "numeric_execution_batch_dispatch",
+        "performance_diagnostics_tuning"
+      ],
+      "integration_targets": [
+        "data_catalog",
+        "report_system",
+        "diagnostic_center"
+      ]
+    },
+    {
+      "object_id": "trusted_assertion_card",
+      "display_name": "可信断言卡",
+      "public_object": "hala.numeric.IntervalAssertion",
+      "summary": "freeze pass/fail assertion semantics for containment, positivity, and boundedness checks that feed reports and diagnostics",
+      "version_semantics": "assertion-type ids, pass semantics, and threshold meaning are frozen during foundation_freeze",
+      "workflow_bindings": [
+        "result_interpretation_error_review",
+        "performance_diagnostics_tuning"
+      ],
+      "integration_targets": [
+        "data_catalog",
+        "report_system",
+        "diagnostic_center"
+      ]
+    }
+  ],
+  "public_capabilities": [
+    "hala.numeric.Interval",
+    "hala.numeric.BoundEvidence",
+    "hala.numeric.ContractionRecord",
+    "hala.numeric.ContractionLog",
+    "hala.numeric.IntervalAssertion",
+    "hala.numeric.interval_newton_step",
+    "hala.numeric.interval_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "cuda_parameter_scan_lane",
+    "multithread_task_graph_lane",
+    "async_benchmark_archive_lane"
+  ],
+  "workflow_bindings": [
+    "numeric_execution_batch_dispatch",
+    "result_interpretation_error_review",
+    "performance_diagnostics_tuning"
+  ],
+  "shared_foundation_dependencies": {
+    "数值与特殊函数核心": "reuse shared numeric diagnostics and outward-rounding semantics",
+    "线性代数与稀疏求解": "range contraction must stay consumable by solver and conditioning workflows",
+    "图与几何引擎": "trusted range carriers must remain alignable with geometry-style interval and bounds reasoning"
+  },
+  "integration_targets": [
+    "data_catalog",
+    "report_system",
+    "diagnostic_center"
+  ],
+  "sample_interval": [
+    1.0,
+    2.0
+  ],
+  "sample_evidence": {
+    "width": 1.0,
+    "midpoint": 1.5,
+    "radius": 0.5,
+    "relative_width": 0.6666666666666666,
+    "source": "foundation_seed"
+  },
+  "sample_contraction": {
+    "before": [
+      1.0,
+      2.0
+    ],
+    "after": [
+      1.3749999999999996,
+      1.4375000000000004
+    ],
+    "contraction_ratio": 0.06250000000000089,
+    "method": "interval_newton",
+    "iteration": 1
+  },
+  "sample_assertion": {
+    "assertion_type": "contains",
+    "passed": true,
+    "description": "sqrt(2) remains enclosed after contraction",
+    "interval": [
+      1.3749999999999996,
+      1.4375000000000004
+    ]
+  },
+  "result_object_pack": {
+    "pack_id": "interval_result_object_pack",
+    "formal_objects": [
+      "interval_object",
+      "bounding_error_evidence",
+      "range_contraction_record",
+      "trusted_assertion_card"
+    ],
+    "carrier_routes": {
+      "interval_object": "hala://data/numeric/interval/result-pack/interval_object",
+      "bounding_error_evidence": "hala://data/numeric/interval/result-pack/bounding_error_evidence",
+      "range_contraction_record": "hala://data/numeric/interval/result-pack/range_contraction_record",
+      "trusted_assertion_card": "hala://data/numeric/interval/result-pack/trusted_assertion_card"
+    },
+    "asset_bundle": "project_package.interval_foundation"
+  },
+  "workspace_entry": {
+    "entry_id": "workspace_entry.numeric_interval_foundation",
+    "integration_targets": [
+      "data_catalog",
+      "report_system",
+      "diagnostic_center"
+    ],
+    "formal_object_entry_routes": {
+      "data_catalog": {
+        "interval_object": "hala://data/numeric/interval/interval_object",
+        "bounding_error_evidence": "hala://data/numeric/interval/bounding_error_evidence",
+        "range_contraction_record": "hala://data/numeric/interval/range_contraction_record",
+        "trusted_assertion_card": "hala://data/numeric/interval/trusted_assertion_card"
+      },
+      "report_system": {
+        "interval_object": "hala://report/numeric/interval/interval_object",
+        "bounding_error_evidence": "hala://report/numeric/interval/bounding_error_evidence",
+        "range_contraction_record": "hala://report/numeric/interval/range_contraction_record",
+        "trusted_assertion_card": "hala://report/numeric/interval/trusted_assertion_card"
+      },
+      "diagnostic_center": {
+        "interval_object": "hala://diagnostics/numeric/interval/interval_object",
+        "bounding_error_evidence": "hala://diagnostics/numeric/interval/bounding_error_evidence",
+        "range_contraction_record": "hala://diagnostics/numeric/interval/range_contraction_record",
+        "trusted_assertion_card": "hala://diagnostics/numeric/interval/trusted_assertion_card"
+      }
+    },
+    "asset_bundles": [
+      "project_package.interval_foundation",
+      "report_archive.interval_foundation"
+    ],
+    "public_sample_ids": [
+      "interactive_interval_tuning",
+      "long_regression_interval_report"
+    ]
+  },
+  "public_samples": [
+    {
+      "sample_id": "interactive_interval_tuning",
+      "user_role": "性能工程师",
+      "workflow": "performance_diagnostics_tuning",
+      "summary": "interactively inspect interval evidence, contraction ratios, and assertion cards while tuning a trusted-range workflow",
+      "frozen_objects": [
+        "interval_object",
+        "bounding_error_evidence",
+        "range_contraction_record",
+        "trusted_assertion_card"
+      ],
+      "asset_bundle": "project_package.interval_foundation"
+    },
+    {
+      "sample_id": "long_regression_interval_report",
+      "user_role": "质量与验收负责人",
+      "workflow": "result_interpretation_error_review",
+      "summary": "ship long-term regression and report-delivery bundles with trusted interval evidence and assertion cards preserved",
+      "frozen_objects": [
+        "interval_object",
+        "bounding_error_evidence",
+        "range_contraction_record",
+        "trusted_assertion_card"
+      ],
+      "asset_bundle": "report_archive.interval_foundation"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "interval_memory_envelope_gate",
+      "dimension": "memory_envelope",
+      "threshold": {
+        "max_contraction_log_entries": 1,
+        "contracted_width_lt_base_width": true
+      },
+      "summary": "foundation_freeze requires contraction records to stay compact and to prove actual interval narrowing"
+    },
+    {
+      "gate_id": "interval_diagnostics_gate",
+      "dimension": "error_diagnostics",
+      "threshold": {
+        "assertion_passed": true,
+        "relative_width_positive": true,
+        "contains_sqrt2": true
+      },
+      "summary": "foundation_freeze requires enclosure evidence and trusted assertion cards to stay diagnostic-ready"
+    },
+    {
+      "gate_id": "interval_document_usability_gate",
+      "dimension": "document_usability",
+      "threshold": {
+        "asset_count": 6,
+        "public_sample_count": 2,
+        "workflow_count": 3
+      },
+      "summary": "foundation_freeze requires a stable asset bundle, public samples, and workflow declarations rather than raw function-only exposure"
+    }
+  ],
+  "acceptance_report": {
+    "passed": true,
+    "memory_pass": true,
+    "diagnostics_pass": true,
+    "documentation_pass": true,
+    "gate_results": [
+      {
+        "gate_id": "interval_memory_envelope_gate",
+        "dimension": "memory_envelope",
+        "passed": true,
+        "measured": {
+          "contraction_log_entries": 1,
+          "base_width": 1.0,
+          "contracted_width": 0.06250000000000089
+        },
+        "threshold": {
+          "max_contraction_log_entries": 1,
+          "contracted_width_lt_base_width": true
+        },
+        "summary": "foundation_freeze requires contraction records to stay compact and to prove actual interval narrowing"
+      },
+      {
+        "gate_id": "interval_diagnostics_gate",
+        "dimension": "error_diagnostics",
+        "passed": true,
+        "measured": {
+          "assertion_passed": true,
+          "relative_width": 0.6666666666666666,
+          "contains_sqrt2": true
+        },
+        "threshold": {
+          "assertion_passed": true,
+          "relative_width_positive": true,
+          "contains_sqrt2": true
+        },
+        "summary": "foundation_freeze requires enclosure evidence and trusted assertion cards to stay diagnostic-ready"
+      },
+      {
+        "gate_id": "interval_document_usability_gate",
+        "dimension": "document_usability",
+        "passed": true,
+        "measured": {
+          "asset_count": 6,
+          "public_sample_count": 2,
+          "workflow_count": 3
+        },
+        "threshold": {
+          "asset_count": 6,
+          "public_sample_count": 2,
+          "workflow_count": 3
+        },
+        "summary": "foundation_freeze requires a stable asset bundle, public samples, and workflow declarations rather than raw function-only exposure"
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_INTERVAL_PROBE_COMPLETE",
+        "severity": "info",
+        "message": "interval foundation runtime probe completed",
+        "context": {
+          "base": "[1.0000000000000000e+00, 2.0000000000000000e+00]",
+          "contracted": "[1.3749999999999996e+00, 1.4375000000000004e+00]",
+          "contraction_count": 1
+        }
+      },
+      {
+        "code": "HALA_INTERVAL_FOUNDATION_FROZEN",
+        "severity": "info",
+        "message": "interval foundation packet freezes interval, evidence, contraction, and assertion carriers for Topic 04",
+        "context": {
+          "formal_objects": 4,
+          "workflows": 3,
+          "integration_targets": 3
+        }
+      }
+    ]
+  },
+  "asset_paths": [
+    "rsrc/hala-numeric/assets/interval_foundation_freeze.json",
+    "rsrc/hala-numeric/packages/interval_result_object_pack.json",
+    "rsrc/hala-numeric/documentation/interval_foundation_contract.json",
+    "rsrc/hala-numeric/public_samples/interval_public_samples.json",
+    "rsrc/hala-numeric/workspace_entry/interval_workspace_entry.json",
+    "rsrc/hala-numeric/acceptance_reports/interval_foundation_freeze_regression.json"
+  ],
+  "surface_packet": {
+    "surface": "numeric_interval",
+    "selected_backend": "c_ctypes",
+    "fallback_backend": "python",
+    "native_library_loaded": true,
+    "available_backends": {
+      "c_ctypes": true,
+      "c_pybind": true,
+      "rust": false,
+      "zig": false
+    },
+    "operations": [
+      "interval_object",
+      "bound_evidence",
+      "contraction_log",
+      "trusted_assertion"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_NUMERIC_INTERVAL_CTYPES_ACTIVE",
+        "severity": "info",
+        "message": "numeric_interval surface is dispatching through the ctypes native bridge",
+        "context": {
+          "backend": "c_ctypes"
+        }
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_NUMERIC_INTERVAL_CTYPES_ACTIVE",
+      "severity": "info",
+      "message": "numeric_interval surface is dispatching through the ctypes native bridge",
+      "context": {
+        "backend": "c_ctypes"
+      }
+    },
+    {
+      "code": "HALA_INTERVAL_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "interval foundation runtime probe completed",
+      "context": {
+        "base": "[1.0000000000000000e+00, 2.0000000000000000e+00]",
+        "contracted": "[1.3749999999999996e+00, 1.4375000000000004e+00]",
+        "contraction_count": 1
+      }
+    },
+    {
+      "code": "HALA_INTERVAL_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "interval foundation runtime probe completed",
+      "context": {
+        "base": "[1.0000000000000000e+00, 2.0000000000000000e+00]",
+        "contracted": "[1.3749999999999996e+00, 1.4375000000000004e+00]",
+        "contraction_count": 1
+      }
+    },
+    {
+      "code": "HALA_INTERVAL_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "interval foundation packet freezes interval, evidence, contraction, and assertion carriers for Topic 04",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3,
+        "integration_targets": 3
+      }
+    }
+  ]
+}

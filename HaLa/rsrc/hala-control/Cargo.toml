@@ -1,0 +1,12 @@
+[package]
+name = "hala-control"
+version = "0.1.0"
+edition = "2021"
+description = "Transfer functions, frequency response, state-space, MPC"
+
+[dependencies]
+hala-common = { path = "../hala-common" }
+hala-linalg = { path = "../hala-linalg" }
+ndarray = { workspace = true }
+num-complex = { workspace = true }
+thiserror = { workspace = true }

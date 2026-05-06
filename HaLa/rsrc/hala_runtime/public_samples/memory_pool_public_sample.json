@@ -1,0 +1,19 @@
+{
+  "sample_id": "sample.memory_pool.fragmentation.topic03",
+  "packet": "P1-MEMPOOL-FOUNDATION-001",
+  "page_pool": {
+    "page_size": 4096,
+    "total_pages": 2,
+    "active_pages": 1,
+    "cached_pages": 1
+  },
+  "object_pools": [
+    {
+      "name": "topic03.registry",
+      "object_size": 32,
+      "total_objects": 4,
+      "active_objects": 1
+    }
+  ],
+  "lease_active_count": 1
+}

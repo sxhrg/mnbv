@@ -1,0 +1,8 @@
+{
+  "bundle_id": "help_bundle.matfunc_foundation",
+  "template_assets": [
+    "matfunc_interactive_template",
+    "matfunc_regression_template"
+  ],
+  "route": "hala://help/numeric/matfunc/bundle"
+}

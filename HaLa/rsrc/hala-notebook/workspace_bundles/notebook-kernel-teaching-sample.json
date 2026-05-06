@@ -1,0 +1,4292 @@
+{
+  "acceptance_gates": [
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "workspace_session_result_object_pack/notebook_session_object",
+        "execution_recovery_cache_pack/cell_execution_trace",
+        "execution_recovery_cache_pack/variable_snapshot",
+        "execution_recovery_cache_pack/recovery_record"
+      ],
+      "gate_id": "functional_object_coverage",
+      "metric_id": "formal_object_coverage_ratio",
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": ">=",
+      "dimension": "functional_completeness",
+      "evidence_assets": [
+        "workbench_object_modeling_and_interaction_boundary_confirmation",
+        "document_and_engineering_asset_loading",
+        "execution_configuration_and_debug_strategy"
+      ],
+      "gate_id": "workflow_coverage",
+      "metric_id": "required_workflow_coverage_ratio",
+      "threshold": 1.0,
+      "unit": "ratio"
+    },
+    {
+      "comparator": "<=",
+      "dimension": "numerical_stability",
+      "evidence_assets": [
+        "teaching_samples/notebook_kernel_teaching_sample",
+        "research_samples/script_engineering_reproduction_experiment"
+      ],
+      "gate_id": "numerical_replay_stability",
+      "metric_id": "max_relative_numeric_drift",
+      "threshold": 1e-09,
+      "unit": "relative_error"
+    },
+    {
+      "comparator": "<=",
+      "dimension": "performance_ceiling",
+      "evidence_assets": [
+        "usability_interaction_regression_sample_pack",
+        "performance_profiles/hardware_promotion_evaluation"
+      ],
+      "gate_id": "interaction_restore_latency",
+      "metric_id": "p95_restore_latency_ms",
+      "threshold": 150.0,
+      "unit": "ms"
+    }
+  ],
+  "asset_manifest": {
+    "asset_manifest": "asset_manifest.json",
+    "execution_recovery_cache_pack:interactive-usability-regression-pack": "execution_recovery_cache_packs/interactive-usability-regression-pack.json",
+    "execution_recovery_cache_pack:notebook-kernel-teaching-sample": "execution_recovery_cache_packs/notebook-kernel-teaching-sample.json",
+    "execution_recovery_cache_pack:script-engineering-reproduction-experiment": "execution_recovery_cache_packs/script-engineering-reproduction-experiment.json",
+    "foundation_bundle": "foundation_bundle.json",
+    "foundation_freeze_readiness_report": "foundation_freeze_readiness_report.json",
+    "foundation_packet": "foundation_packet.json",
+    "hardware_promotion_evaluation": "performance_profiles/hardware_promotion_evaluation.json",
+    "interactive_usability_regression_pack": "regression_samples/interactive_usability_regression_pack.json",
+    "notebook_kernel_teaching_sample": "teaching_samples/notebook_kernel_teaching_sample.json",
+    "reference_ipynb:interactive-usability-regression-pack": "reference_ipynb/interactive_usability_regression_pack.ipynb",
+    "reference_ipynb:notebook-kernel-teaching-sample": "reference_ipynb/notebook_kernel_teaching_sample.ipynb",
+    "reference_ipynb:script-engineering-reproduction-experiment": "reference_ipynb/script_engineering_reproduction_experiment.ipynb",
+    "script_engineering_reproduction_experiment": "research_samples/script_engineering_reproduction_experiment.json",
+    "shell_workspace_bridge:interactive-usability-regression-pack": "shell_workspace_bridges/interactive-usability-regression-pack.json",
+    "shell_workspace_bridge:notebook-kernel-teaching-sample": "shell_workspace_bridges/notebook-kernel-teaching-sample.json",
+    "shell_workspace_bridge:script-engineering-reproduction-experiment": "shell_workspace_bridges/script-engineering-reproduction-experiment.json",
+    "workspace_bundle:interactive-usability-regression-pack": "workspace_bundles/interactive-usability-regression-pack.json",
+    "workspace_bundle:notebook-kernel-teaching-sample": "workspace_bundles/notebook-kernel-teaching-sample.json",
+    "workspace_bundle:script-engineering-reproduction-experiment": "workspace_bundles/script-engineering-reproduction-experiment.json",
+    "workspace_entry": "workspace_entry/notebook_workspace_entry.json",
+    "workspace_route_catalog": "workspace_entry/notebook_workspace_routes.json",
+    "workspace_session_result_object_pack:interactive-usability-regression-pack": "workspace_session_result_packs/interactive-usability-regression-pack.json",
+    "workspace_session_result_object_pack:notebook-kernel-teaching-sample": "workspace_session_result_packs/notebook-kernel-teaching-sample.json",
+    "workspace_session_result_object_pack:script-engineering-reproduction-experiment": "workspace_session_result_packs/script-engineering-reproduction-experiment.json"
+  },
+  "external_bridges": [
+    {
+      "bridge_id": "ipynb_import_export_bridge",
+      "commitment": "internal_validation",
+      "exit_condition": "workspace_session_result_object_pack and execution_recovery_cache_pack cover all frozen workflows without relying on transient bridge metadata",
+      "replacement_plan": "retain ipynb as migration and acceptance reference while promoting workspace and recovery packs as the primary official assets",
+      "scope": "import_export_only",
+      "upstream": "jupyter.ipynb"
+    }
+  ],
+  "formal_asset_packs": [
+    {
+      "asset_path": "workspace_session_result_object_pack",
+      "commitment": "public_mainline",
+      "display_name": "Workspace Session Result Object Pack",
+      "included_objects": [
+        "notebook_session_object"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "pack_id": "workspace_session_result_object_pack",
+      "schema_version": 1,
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    {
+      "asset_path": "execution_recovery_cache_pack",
+      "commitment": "public_mainline",
+      "display_name": "Execution Recovery Cache Pack",
+      "included_objects": [
+        "cell_execution_trace",
+        "variable_snapshot",
+        "recovery_record"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "pack_id": "execution_recovery_cache_pack",
+      "schema_version": 1,
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    {
+      "asset_path": "usability_interaction_regression_sample_pack",
+      "commitment": "public_mainline",
+      "display_name": "Usability Interaction Regression Sample Pack",
+      "included_objects": [
+        "notebook_session_object",
+        "cell_execution_trace",
+        "variable_snapshot",
+        "recovery_record"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "pack_id": "usability_interaction_regression_sample_pack",
+      "schema_version": 1,
+      "version_tag": "hala.notebook.foundation.v1"
+    }
+  ],
+  "formal_objects": [
+    {
+      "asset_path": "workspace_session_result_object_pack/notebook_session_object",
+      "commitment": "public_mainline",
+      "display_name": "Notebook Session Object",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "notebook_session_object",
+      "required_by_workflows": [
+        "workbench_object_modeling_and_interaction_boundary_confirmation",
+        "document_and_engineering_asset_loading",
+        "execution_configuration_and_debug_strategy"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    {
+      "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+      "commitment": "public_mainline",
+      "display_name": "Cell Execution Trace",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "cell_execution_trace",
+      "required_by_workflows": [
+        "document_and_engineering_asset_loading",
+        "execution_configuration_and_debug_strategy"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    {
+      "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+      "commitment": "public_mainline",
+      "display_name": "Variable Snapshot",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "variable_snapshot",
+      "required_by_workflows": [
+        "execution_configuration_and_debug_strategy"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    {
+      "asset_path": "execution_recovery_cache_pack/recovery_record",
+      "commitment": "public_mainline",
+      "display_name": "Recovery Record",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "recovery_record",
+      "required_by_workflows": [
+        "execution_configuration_and_debug_strategy"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.notebook.foundation.v1"
+    }
+  ],
+  "foundation_packet": {
+    "acceptance_gates": [
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "workspace_session_result_object_pack/notebook_session_object",
+          "execution_recovery_cache_pack/cell_execution_trace",
+          "execution_recovery_cache_pack/variable_snapshot",
+          "execution_recovery_cache_pack/recovery_record"
+        ],
+        "gate_id": "functional_object_coverage",
+        "metric_id": "formal_object_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": ">=",
+        "dimension": "functional_completeness",
+        "evidence_assets": [
+          "workbench_object_modeling_and_interaction_boundary_confirmation",
+          "document_and_engineering_asset_loading",
+          "execution_configuration_and_debug_strategy"
+        ],
+        "gate_id": "workflow_coverage",
+        "metric_id": "required_workflow_coverage_ratio",
+        "threshold": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "numerical_stability",
+        "evidence_assets": [
+          "teaching_samples/notebook_kernel_teaching_sample",
+          "research_samples/script_engineering_reproduction_experiment"
+        ],
+        "gate_id": "numerical_replay_stability",
+        "metric_id": "max_relative_numeric_drift",
+        "threshold": 1e-09,
+        "unit": "relative_error"
+      },
+      {
+        "comparator": "<=",
+        "dimension": "performance_ceiling",
+        "evidence_assets": [
+          "usability_interaction_regression_sample_pack",
+          "performance_profiles/hardware_promotion_evaluation"
+        ],
+        "gate_id": "interaction_restore_latency",
+        "metric_id": "p95_restore_latency_ms",
+        "threshold": 150.0,
+        "unit": "ms"
+      }
+    ],
+    "capability_contracts": [
+      {
+        "capability_id": "formal_notebook_session_object",
+        "commitment": "public_mainline",
+        "promotion_rule": "notebook_session_object_aligns_with_runtime_error_model_and_workspace_scheduler_project_routing",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "workbench_object_modeling_and_interaction_boundary_confirmation",
+          "document_and_engineering_asset_loading",
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "formal_cell_execution_trace",
+        "commitment": "public_mainline",
+        "promotion_rule": "cell_execution_trace_reuses_shared_runtime_diagnostics_and_execution_recovery_cache_pack",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "document_and_engineering_asset_loading",
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "formal_variable_snapshot",
+        "commitment": "public_mainline",
+        "promotion_rule": "variable_snapshot_reuses_tensor_sparse_container_and_shared_diagnostic_tags",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "formal_recovery_record",
+        "commitment": "public_mainline",
+        "promotion_rule": "recovery_record_routes_resume_semantics_through_execution_recovery_cache_pack",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "formal_workspace_session_result_object_pack",
+        "commitment": "public_mainline",
+        "promotion_rule": "workspace_session_result_object_pack_is_the_primary_workspace_scheduler_and_project_asset",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "workbench_object_modeling_and_interaction_boundary_confirmation",
+          "document_and_engineering_asset_loading"
+        ]
+      },
+      {
+        "capability_id": "formal_execution_recovery_cache_pack",
+        "commitment": "public_mainline",
+        "promotion_rule": "execution_recovery_cache_pack_carries_trace_snapshot_and_recovery_record_without_private_cache_models",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "document_and_engineering_asset_loading",
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "formal_usability_interaction_regression_sample_pack",
+        "commitment": "public_mainline",
+        "promotion_rule": "teaching_research_and_regression_samples_pass_quantified_acceptance_gates_under_long_horizon_replay",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "formal_notebook_workspace_entry",
+        "commitment": "public_mainline",
+        "promotion_rule": "desktop_shell_scheduler_and_project_entries_are_registered_with_frozen_notebook_assets",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "workbench_object_modeling_and_interaction_boundary_confirmation",
+          "document_and_engineering_asset_loading",
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "workflow_workbench_object_modeling_and_interaction_boundary_confirmation",
+        "commitment": "public_mainline",
+        "promotion_rule": "session_object_is_the_primary_interaction_boundary_carrier",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "workbench_object_modeling_and_interaction_boundary_confirmation"
+        ]
+      },
+      {
+        "capability_id": "workflow_document_and_engineering_asset_loading",
+        "commitment": "public_mainline",
+        "promotion_rule": "asset_loading_uses_formal_session_trace_and_pack_paths_without_ad_hoc_scripts",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "document_and_engineering_asset_loading"
+        ]
+      },
+      {
+        "capability_id": "workflow_execution_configuration_and_debug_strategy",
+        "commitment": "public_mainline",
+        "promotion_rule": "debug_strategy_uses_variable_snapshot_and_recovery_record_under_shared_runtime_error_model",
+        "promotion_stage": "foundation_frozen",
+        "workflows": [
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "jupyterlab_workflow_reference",
+        "commitment": "internal_validation",
+        "promotion_rule": "jupyterlab_reference_remains_limited_to_workflow_organization_and_migration_checks",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "workbench_object_modeling_and_interaction_boundary_confirmation",
+          "document_and_engineering_asset_loading"
+        ]
+      },
+      {
+        "capability_id": "vscode_notebook_capability_threshold",
+        "commitment": "internal_validation",
+        "promotion_rule": "self_hosted_notebook_experience_matches_threshold_without_relying_on_vscode_runtime",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "matlab_live_editor_result_interpretation_threshold",
+        "commitment": "internal_validation",
+        "promotion_rule": "result_interpretation_is_stable_without_external_live_editor_replay",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "avx2_document_index_batch_evaluation",
+        "commitment": "internal_validation",
+        "promotion_rule": "avx2_lane_beats_frozen_baseline_for_document_index_batch_workloads_with_visible_user_gain",
+        "promotion_stage": "performance_closure",
+        "workflows": [
+          "document_and_engineering_asset_loading"
+        ]
+      },
+      {
+        "capability_id": "avx512_large_table_diff_evaluation",
+        "commitment": "internal_validation",
+        "promotion_rule": "avx512_lane_beats_frozen_baseline_for_large_table_diff_workloads_with_visible_user_gain",
+        "promotion_stage": "performance_closure",
+        "workflows": [
+          "execution_configuration_and_debug_strategy"
+        ]
+      },
+      {
+        "capability_id": "gpu_panel_composition_evaluation",
+        "commitment": "internal_validation",
+        "promotion_rule": "gpu_lane_improves_embedded_visual_panel_composition_without_breaking_formal_object_paths",
+        "promotion_stage": "performance_closure",
+        "workflows": [
+          "workbench_object_modeling_and_interaction_boundary_confirmation"
+        ]
+      },
+      {
+        "capability_id": "external_ipynb_bridge_exit_plan",
+        "commitment": "internal_validation",
+        "promotion_rule": "all_public_assets_load_without_relying_on_transient_ipynb_bridge_metadata",
+        "promotion_stage": "first_usable_capability",
+        "workflows": [
+          "document_and_engineering_asset_loading",
+          "execution_configuration_and_debug_strategy"
+        ]
+      }
+    ],
+    "diagnostic_tags": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "notebook.session_object",
+      "notebook.execution_trace",
+      "notebook.variable_snapshot",
+      "notebook.recovery_record"
+    ],
+    "diagnostics": [
+      {
+        "code": "HALA_NOTEBOOK_PYTHON_FALLBACK",
+        "context": {
+          "preferred_backend": "c_ctypes"
+        },
+        "message": "notebook surface is using the Python fallback because no native backend is currently available",
+        "severity": "warning"
+      },
+      {
+        "code": "HALA_NOTEBOOK_FOUNDATION_NATIVE_PENDING",
+        "context": {
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ]
+        },
+        "message": "notebook foundation contracts are frozen but native kernel runtime integration is not loaded",
+        "severity": "warning"
+      },
+      {
+        "code": "HALA_NOTEBOOK_EXTERNAL_BRIDGE_SCOPED",
+        "context": {
+          "reference_profiles": [
+            "jupyterlab_workflow_reference",
+            "vscode_notebook_capability_threshold",
+            "matlab_live_editor_result_interpretation_threshold"
+          ]
+        },
+        "message": "ipynb compatibility is limited to migration and acceptance bridging, not the primary frozen asset path",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_NOTEBOOK_REFERENCE_PROFILES_SCOPED",
+        "context": {
+          "capability_threshold": "vscode_notebook_capability_threshold",
+          "result_interpretation_threshold": "matlab_live_editor_result_interpretation_threshold",
+          "workflow_reference": "jupyterlab_workflow_reference"
+        },
+        "message": "JupyterLab defines workflow organization while VS Code Notebook and MATLAB Live Editor define threshold and interpretation references only",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_NOTEBOOK_WORKSPACE_ENTRY_FROZEN",
+        "context": {
+          "asset_path": "desktop_shell.workspace/notebook_workspace_entry"
+        },
+        "message": "interactive notebook kernel workspace entry is frozen for desktop shell, task scheduler, and project space routing",
+        "severity": "info"
+      }
+    ],
+    "external_bridges": [
+      {
+        "bridge_id": "ipynb_import_export_bridge",
+        "commitment": "internal_validation",
+        "exit_condition": "workspace_session_result_object_pack and execution_recovery_cache_pack cover all frozen workflows without relying on transient bridge metadata",
+        "replacement_plan": "retain ipynb as migration and acceptance reference while promoting workspace and recovery packs as the primary official assets",
+        "scope": "import_export_only",
+        "upstream": "jupyter.ipynb"
+      }
+    ],
+    "formal_asset_packs": [
+      {
+        "asset_path": "workspace_session_result_object_pack",
+        "commitment": "public_mainline",
+        "display_name": "Workspace Session Result Object Pack",
+        "included_objects": [
+          "notebook_session_object"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "pack_id": "workspace_session_result_object_pack",
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1"
+      },
+      {
+        "asset_path": "execution_recovery_cache_pack",
+        "commitment": "public_mainline",
+        "display_name": "Execution Recovery Cache Pack",
+        "included_objects": [
+          "cell_execution_trace",
+          "variable_snapshot",
+          "recovery_record"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "pack_id": "execution_recovery_cache_pack",
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1"
+      },
+      {
+        "asset_path": "usability_interaction_regression_sample_pack",
+        "commitment": "public_mainline",
+        "display_name": "Usability Interaction Regression Sample Pack",
+        "included_objects": [
+          "notebook_session_object",
+          "cell_execution_trace",
+          "variable_snapshot",
+          "recovery_record"
+        ],
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "pack_id": "usability_interaction_regression_sample_pack",
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1"
+      }
+    ],
+    "formal_objects": [
+      {
+        "asset_path": "workspace_session_result_object_pack/notebook_session_object",
+        "commitment": "public_mainline",
+        "display_name": "Notebook Session Object",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "notebook_session_object",
+        "required_by_workflows": [
+          "workbench_object_modeling_and_interaction_boundary_confirmation",
+          "document_and_engineering_asset_loading",
+          "execution_configuration_and_debug_strategy"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1"
+      },
+      {
+        "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+        "commitment": "public_mainline",
+        "display_name": "Cell Execution Trace",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "cell_execution_trace",
+        "required_by_workflows": [
+          "document_and_engineering_asset_loading",
+          "execution_configuration_and_debug_strategy"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1"
+      },
+      {
+        "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+        "commitment": "public_mainline",
+        "display_name": "Variable Snapshot",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "variable_snapshot",
+        "required_by_workflows": [
+          "execution_configuration_and_debug_strategy"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1"
+      },
+      {
+        "asset_path": "execution_recovery_cache_pack/recovery_record",
+        "commitment": "public_mainline",
+        "display_name": "Recovery Record",
+        "integration_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ],
+        "object_id": "recovery_record",
+        "required_by_workflows": [
+          "execution_configuration_and_debug_strategy"
+        ],
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1"
+      }
+    ],
+    "frozen_objects": [
+      "notebook_session_object",
+      "cell_execution_trace",
+      "variable_snapshot",
+      "recovery_record"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "internal_validation_capabilities": [
+      "jupyterlab_workflow_reference",
+      "vscode_notebook_capability_threshold",
+      "matlab_live_editor_result_interpretation_threshold",
+      "avx2_document_index_batch_evaluation",
+      "avx512_large_table_diff_evaluation",
+      "gpu_panel_composition_evaluation",
+      "external_ipynb_bridge_exit_plan"
+    ],
+    "internal_validation_only_capabilities": [
+      "jupyterlab_workflow_reference",
+      "vscode_notebook_capability_threshold",
+      "matlab_live_editor_result_interpretation_threshold",
+      "avx2_document_index_batch_evaluation",
+      "avx512_large_table_diff_evaluation",
+      "gpu_panel_composition_evaluation",
+      "external_ipynb_bridge_exit_plan"
+    ],
+    "packet": "P1-NOTEBOOK-FOUNDATION-013",
+    "public_capabilities": [
+      "formal_notebook_session_object",
+      "formal_cell_execution_trace",
+      "formal_variable_snapshot",
+      "formal_recovery_record",
+      "formal_workspace_session_result_object_pack",
+      "formal_execution_recovery_cache_pack",
+      "formal_usability_interaction_regression_sample_pack",
+      "formal_notebook_workspace_entry"
+    ],
+    "reference_profiles": [
+      "jupyterlab_workflow_reference",
+      "vscode_notebook_capability_threshold",
+      "matlab_live_editor_result_interpretation_threshold"
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "shared_foundation_alignment": {
+      "allocator_and_object_pool": "memory.object_pool",
+      "array_tensor_sparse_container": "array.tensor_sparse_container",
+      "diagnostic_tags": "runtime.diagnostic_tags",
+      "numeric_special_core": "numeric.special_function_core",
+      "runtime_error_model": "runtime.error_model"
+    },
+    "stage": "foundation_frozen",
+    "stage_deliverables": [
+      {
+        "asset_path": "workspace_session_result_object_pack",
+        "audience": [
+          "interactive_development_algorithm_engineer",
+          "interactive_development_application_researcher"
+        ],
+        "category": "function",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_function_contracts",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "performance_profiles/hardware_promotion_evaluation",
+        "audience": [
+          "interactive_development_algorithm_engineer"
+        ],
+        "category": "performance",
+        "commitment": "internal_validation",
+        "deliverable_id": "foundation_performance_evaluation",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "runtime.error_model",
+        "audience": [
+          "interactive_development_algorithm_engineer",
+          "interactive_development_application_researcher"
+        ],
+        "category": "diagnostics",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_diagnostic_contracts",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "foundation_packet.json",
+        "audience": [
+          "interactive_development_algorithm_engineer",
+          "interactive_development_application_researcher"
+        ],
+        "category": "documentation",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_documentation_assets",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "teaching_samples/notebook_kernel_teaching_sample",
+        "audience": [
+          "interactive_development_algorithm_engineer",
+          "interactive_development_application_researcher"
+        ],
+        "category": "template",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_template_assets",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "regression_samples/interactive_usability_regression_pack",
+        "audience": [
+          "interactive_development_algorithm_engineer",
+          "interactive_development_application_researcher"
+        ],
+        "category": "public_sample",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_public_regression_samples",
+        "stage": "foundation_frozen"
+      },
+      {
+        "asset_path": "shell_workspace_bridges",
+        "audience": [
+          "interactive_development_algorithm_engineer",
+          "interactive_development_application_researcher"
+        ],
+        "category": "integration",
+        "commitment": "public_mainline",
+        "deliverable_id": "foundation_shell_workspace_bridge",
+        "stage": "foundation_frozen"
+      }
+    ],
+    "surface_packet": {
+      "available_backends": {
+        "c_ctypes": false,
+        "c_pybind": false,
+        "rust": false,
+        "zig": false
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_NOTEBOOK_PYTHON_FALLBACK",
+          "context": {
+            "preferred_backend": "c_ctypes"
+          },
+          "message": "notebook surface is using the Python fallback because no native backend is currently available",
+          "severity": "warning"
+        }
+      ],
+      "fallback_backend": "python",
+      "native_library_loaded": false,
+      "operations": [
+        "workbench_object_modeling_and_interaction_boundary_confirmation",
+        "document_and_engineering_asset_loading",
+        "execution_configuration_and_debug_strategy",
+        "workspace_result_package_routing",
+        "execution_recovery_cache_routing",
+        "workspace_entry"
+      ],
+      "selected_backend": "python",
+      "surface": "notebook"
+    },
+    "template_assets": [
+      {
+        "asset_path": "teaching_samples/notebook_kernel_teaching_sample",
+        "commitment": "public_mainline",
+        "reference_profile": "jupyterlab_workflow_reference",
+        "scenario": "Interactive notebook kernel teaching sample",
+        "template_id": "notebook_kernel_teaching_sample",
+        "workflow_id": "document_and_engineering_asset_loading"
+      },
+      {
+        "asset_path": "research_samples/script_engineering_reproduction_experiment",
+        "commitment": "public_mainline",
+        "reference_profile": "matlab_live_editor_result_interpretation_threshold",
+        "scenario": "Script editor and engineering editor scientific reproduction experiment",
+        "template_id": "script_engineering_reproduction_experiment",
+        "workflow_id": "execution_configuration_and_debug_strategy"
+      },
+      {
+        "asset_path": "regression_samples/interactive_usability_regression_pack",
+        "commitment": "public_mainline",
+        "reference_profile": "vscode_notebook_capability_threshold",
+        "scenario": "Interactive usability and regression validation pack",
+        "template_id": "interactive_usability_regression_pack",
+        "workflow_id": "execution_configuration_and_debug_strategy"
+      },
+      {
+        "asset_path": "performance_profiles/hardware_promotion_evaluation",
+        "commitment": "internal_validation",
+        "reference_profile": "vscode_notebook_capability_threshold",
+        "scenario": "AVX2 AVX512 GPU hardware promotion evaluation",
+        "template_id": "hardware_promotion_evaluation",
+        "workflow_id": "execution_configuration_and_debug_strategy"
+      }
+    ],
+    "version_semantics": "hala.notebook.foundation.v1",
+    "workflow_service_bindings": [
+      {
+        "commitment": "public_mainline",
+        "entrypoints": [
+          "notebook_session_object"
+        ],
+        "relation_notes": [
+          "notebook_session_object_is_the_primary_workbench_interaction_boundary_object",
+          "jupyterlab_only_informs_workflow_arrangement_not_runtime_or_object_semantics"
+        ],
+        "workflow_id": "workbench_object_modeling_and_interaction_boundary_confirmation"
+      },
+      {
+        "commitment": "public_mainline",
+        "entrypoints": [
+          "notebook_session_object",
+          "cell_execution_trace"
+        ],
+        "relation_notes": [
+          "documents_and_engineering_assets_flow_into_workspace_session_result_object_pack_and_execution_recovery_cache_pack",
+          "asset_loading_reuses_runtime_error_model_and_shared_diagnostic_tags"
+        ],
+        "workflow_id": "document_and_engineering_asset_loading"
+      },
+      {
+        "commitment": "public_mainline",
+        "entrypoints": [
+          "notebook_session_object",
+          "cell_execution_trace",
+          "variable_snapshot",
+          "recovery_record"
+        ],
+        "relation_notes": [
+          "variable_snapshot_and_recovery_record_are_the_formal_debug_and_restore_entrypoints",
+          "vscode_notebook_and_matlab_live_editor_only_define_capability_and_result_interpretation_thresholds"
+        ],
+        "workflow_id": "execution_configuration_and_debug_strategy"
+      }
+    ],
+    "workflows": [
+      {
+        "commitment": "public_mainline",
+        "display_name": "Workbench Object Modeling And Interaction Boundary Confirmation",
+        "produced_assets": [
+          "workspace_session_result_object_pack"
+        ],
+        "required_objects": [
+          "notebook_session_object"
+        ],
+        "workflow_id": "workbench_object_modeling_and_interaction_boundary_confirmation"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Document And Engineering Asset Loading",
+        "produced_assets": [
+          "workspace_session_result_object_pack",
+          "execution_recovery_cache_pack"
+        ],
+        "required_objects": [
+          "notebook_session_object",
+          "cell_execution_trace"
+        ],
+        "workflow_id": "document_and_engineering_asset_loading"
+      },
+      {
+        "commitment": "public_mainline",
+        "display_name": "Execution Configuration And Debug Strategy",
+        "produced_assets": [
+          "execution_recovery_cache_pack",
+          "usability_interaction_regression_sample_pack"
+        ],
+        "required_objects": [
+          "notebook_session_object",
+          "cell_execution_trace",
+          "variable_snapshot",
+          "recovery_record"
+        ],
+        "workflow_id": "execution_configuration_and_debug_strategy"
+      }
+    ]
+  },
+  "hardware_promotion_evaluation": {
+    "asset_path": "performance_profiles/hardware_promotion_evaluation",
+    "exit_rule": "promotion remains internal validation until latency gains survive long-horizon regression and end-user interaction review",
+    "packet": "P1-NOTEBOOK-HARDWARE-EVAL-013",
+    "promotion_candidates": [
+      {
+        "baseline_metric_id": "p95_document_index_latency_ms",
+        "baseline_value": 84.0,
+        "candidate_value": 51.0,
+        "lane": "avx2_document_index_batch",
+        "promotion_condition": "candidate_value <= 0.75 * baseline_value",
+        "user_visible_gain_required": true,
+        "user_workflow": "document_and_engineering_asset_loading"
+      },
+      {
+        "baseline_metric_id": "p95_large_table_diff_latency_ms",
+        "baseline_value": 132.0,
+        "candidate_value": 79.0,
+        "lane": "avx512_large_table_diff",
+        "promotion_condition": "candidate_value <= 0.75 * baseline_value",
+        "user_visible_gain_required": true,
+        "user_workflow": "execution_configuration_and_debug_strategy"
+      },
+      {
+        "baseline_metric_id": "p95_panel_composition_latency_ms",
+        "baseline_value": 41.0,
+        "candidate_value": 22.0,
+        "lane": "gpu_panel_composition",
+        "promotion_condition": "candidate_value <= 0.75 * baseline_value",
+        "user_visible_gain_required": true,
+        "user_workflow": "workbench_object_modeling_and_interaction_boundary_confirmation"
+      }
+    ],
+    "runtime_alignment": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "memory.object_pool",
+      "array.tensor_sparse_container",
+      "numeric.special_function_core"
+    ],
+    "schema_version": 1,
+    "stage": "foundation_frozen",
+    "version_tag": "hala.notebook.foundation.v1"
+  },
+  "sample_acceptance": {
+    "diagnostics": [
+      {
+        "code": "HALA_NOTEBOOK_ACCEPTANCE_GATE_PASSED",
+        "context": {
+          "gate_count": 4
+        },
+        "message": "interactive notebook kernel acceptance gates satisfied",
+        "severity": "info"
+      }
+    ],
+    "failing_gate_ids": [],
+    "metrics": {
+      "formal_object_coverage_ratio": 1.0,
+      "max_relative_numeric_drift": 1e-10,
+      "p95_restore_latency_ms": 118.0,
+      "required_workflow_coverage_ratio": 1.0
+    },
+    "passed": true
+  },
+  "sample_validation": {
+    "diagnostics": [
+      {
+        "code": "HALA_NOTEBOOK_SAMPLE_VALIDATED",
+        "context": {
+          "sample_pack_id": "notebook-kernel-teaching-sample",
+          "snapshot_count": 2,
+          "trace_count": 2,
+          "workflow_id": "document_and_engineering_asset_loading"
+        },
+        "message": "sample pack satisfies frozen notebook object and workflow invariants",
+        "severity": "info"
+      }
+    ],
+    "valid": true,
+    "validation_id": "sample_pack.notebook-kernel-teaching-sample"
+  },
+  "shell_workspace_bridge": {
+    "active_context_json": "{\"active_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"active_panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"active_project_id\":\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\",\"breadcrumb\":[{\"context_type\":\"Notebook\",\"label\":\"notebook_kernel_teaching_sample.hnb\",\"target_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"timestamp\":1000000},{\"context_type\":\"Editor\",\"label\":\"notebook_kernel_teaching_sample.md\",\"target_id\":\"46b354b0-0711-abef-d481-e70bc601f0a5\",\"timestamp\":1000001},{\"context_type\":\"ResultView\",\"label\":\"notebook-kernel-teaching-sample results\",\"target_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"timestamp\":46000000}],\"context_id\":\"ea9af446-dee2-8d5c-d1dd-6144de313f8d\",\"context_type\":\"Notebook\",\"forward_stack\":[],\"notebook_focus\":{\"active_cell_id\":\"cell-003\",\"notebook_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"notebook_panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"result_panel_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"}}",
+    "active_context_payload": {
+      "active_document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+      "active_panel_id": "33a7ac2f-05e8-89e8-48ad-4c44b34ac748",
+      "active_project_id": "7085b6d4-7b73-50cc-2887-cc2a92628f3e",
+      "breadcrumb": [
+        {
+          "context_type": "Notebook",
+          "label": "notebook_kernel_teaching_sample.hnb",
+          "target_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+          "timestamp": 1000000
+        },
+        {
+          "context_type": "Editor",
+          "label": "notebook_kernel_teaching_sample.md",
+          "target_id": "46b354b0-0711-abef-d481-e70bc601f0a5",
+          "timestamp": 1000001
+        },
+        {
+          "context_type": "ResultView",
+          "label": "notebook-kernel-teaching-sample results",
+          "target_id": "94886e18-8e67-24ae-2394-3fb066c7a238",
+          "timestamp": 46000000
+        }
+      ],
+      "context_id": "ea9af446-dee2-8d5c-d1dd-6144de313f8d",
+      "context_type": "Notebook",
+      "forward_stack": [],
+      "notebook_focus": {
+        "active_cell_id": "cell-003",
+        "notebook_document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+        "notebook_panel_id": "33a7ac2f-05e8-89e8-48ad-4c44b34ac748",
+        "recovery_record_id": "notebook-teaching-session-recovery",
+        "result_panel_id": "94886e18-8e67-24ae-2394-3fb066c7a238",
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "session_id": "notebook-teaching-session",
+        "workspace_result_asset_path": "workspace_session_result_object_pack",
+        "workspace_session_id": "ac5d124a-487e-448f-a47b-f98c3026b6b6"
+      }
+    },
+    "asset_path": "shell_workspace_bridges/notebook-kernel-teaching-sample",
+    "crash_recovery_snapshot_json": "{\"active_context_json\":\"{\\\"active_document_id\\\":\\\"9237893b-de25-6a87-7362-7f22ed57242a\\\",\\\"active_panel_id\\\":\\\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\\\",\\\"active_project_id\\\":\\\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\\\",\\\"breadcrumb\\\":[{\\\"context_type\\\":\\\"Notebook\\\",\\\"label\\\":\\\"notebook_kernel_teaching_sample.hnb\\\",\\\"target_id\\\":\\\"9237893b-de25-6a87-7362-7f22ed57242a\\\",\\\"timestamp\\\":1000000},{\\\"context_type\\\":\\\"Editor\\\",\\\"label\\\":\\\"notebook_kernel_teaching_sample.md\\\",\\\"target_id\\\":\\\"46b354b0-0711-abef-d481-e70bc601f0a5\\\",\\\"timestamp\\\":1000001},{\\\"context_type\\\":\\\"ResultView\\\",\\\"label\\\":\\\"notebook-kernel-teaching-sample results\\\",\\\"target_id\\\":\\\"94886e18-8e67-24ae-2394-3fb066c7a238\\\",\\\"timestamp\\\":46000000}],\\\"context_id\\\":\\\"ea9af446-dee2-8d5c-d1dd-6144de313f8d\\\",\\\"context_type\\\":\\\"Notebook\\\",\\\"forward_stack\\\":[],\\\"notebook_focus\\\":{\\\"active_cell_id\\\":\\\"cell-003\\\",\\\"notebook_document_id\\\":\\\"9237893b-de25-6a87-7362-7f22ed57242a\\\",\\\"notebook_panel_id\\\":\\\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\\\",\\\"recovery_record_id\\\":\\\"notebook-teaching-session-recovery\\\",\\\"result_panel_id\\\":\\\"94886e18-8e67-24ae-2394-3fb066c7a238\\\",\\\"sample_pack_id\\\":\\\"notebook-kernel-teaching-sample\\\",\\\"session_id\\\":\\\"notebook-teaching-session\\\",\\\"workspace_result_asset_path\\\":\\\"workspace_session_result_object_pack\\\",\\\"workspace_session_id\\\":\\\"ac5d124a-487e-448f-a47b-f98c3026b6b6\\\"}}\",\"created_at\":46000000,\"layout_state_json\":\"{\\\"floating_panels\\\":[{\\\"dock_position\\\":\\\"Bottom\\\",\\\"height_ratio\\\":0.24,\\\"locked\\\":false,\\\"min_height\\\":180,\\\"min_width\\\":320,\\\"minimized\\\":false,\\\"panel_id\\\":\\\"94886e18-8e67-24ae-2394-3fb066c7a238\\\",\\\"panel_role\\\":\\\"result_dock\\\",\\\"recovery_record_id\\\":\\\"notebook-teaching-session-recovery\\\",\\\"sample_pack_id\\\":\\\"notebook-kernel-teaching-sample\\\",\\\"session_id\\\":\\\"notebook-teaching-session\\\",\\\"tab_group_id\\\":null,\\\"title\\\":\\\"notebook-kernel-teaching-sample result dock\\\",\\\"visible\\\":true,\\\"width_ratio\\\":0.72}],\\\"layout_id\\\":\\\"227d3a33-4c42-153f-132a-41cfca1c7d05\\\",\\\"layout_name\\\":\\\"Notebook Workspace notebook-kernel-teaching-sample\\\",\\\"root\\\":{\\\"active_cell_id\\\":\\\"cell-003\\\",\\\"dock_position\\\":\\\"Center\\\",\\\"document_id\\\":\\\"9237893b-de25-6a87-7362-7f22ed57242a\\\",\\\"document_role\\\":\\\"notebook_session\\\",\\\"height_ratio\\\":0.76,\\\"locked\\\":false,\\\"min_height\\\":220,\\\"min_width\\\":320,\\\"minimized\\\":false,\\\"panel_id\\\":\\\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\\\",\\\"panel_role\\\":\\\"notebook_editor\\\",\\\"session_id\\\":\\\"notebook-teaching-session\\\",\\\"tab_group_id\\\":null,\\\"title\\\":\\\"notebook_kernel_teaching_sample.hnb\\\",\\\"visible\\\":true,\\\"width_ratio\\\":0.72}}\",\"notebook_recovery_state\":{\"active_cell_id\":\"cell-003\",\"active_context_id\":\"ea9af446-dee2-8d5c-d1dd-6144de313f8d\",\"cache_asset_path\":\"execution_recovery_cache_pack\",\"clean_shutdown\":false,\"layout_id\":\"227d3a33-4c42-153f-132a-41cfca1c7d05\",\"notebook_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"record_id\":\"notebook-teaching-session-recovery\",\"recovery_record_asset_path\":\"execution_recovery_cache_pack/recovery_record\",\"restored_cell_ids\":[\"cell-002\",\"cell-003\"],\"result_dock_id\":\"afe72b96-ae3f-88c8-ec62-2eecfaa2ec88\",\"resume_token\":\"notebook-teaching-session-resume-token\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"snapshot_ids\":[\"snap-teaching-grid\",\"snap-teaching-error\"],\"trigger\":\"autosave_restore\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"},\"open_documents\":[{\"active_cell_id\":\"cell-003\",\"cursor_column\":1,\"cursor_line\":3,\"document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"document_role\":\"notebook_session\",\"file_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"is_modified\":true,\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"scroll_position\":2,\"session_id\":\"notebook-teaching-session\"},{\"cursor_column\":1,\"cursor_line\":1,\"document_id\":\"46b354b0-0711-abef-d481-e70bc601f0a5\",\"document_role\":\"attached_document\",\"file_path\":\"workspace/docs/notebook_kernel_teaching_sample.md\",\"is_modified\":false,\"linked_notebook_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"scroll_position\":0,\"session_id\":\"notebook-teaching-session\"}],\"session_state_json\":\"{\\\"active_project_id\\\":\\\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\\\",\\\"created_at\\\":1000000,\\\"environment_variables\\\":{\\\"HALA_NOTEBOOK_DEBUG_PROFILE\\\":\\\"debug.step\\\",\\\"HALA_NOTEBOOK_EXECUTION_PROFILE\\\":\\\"exec.default\\\",\\\"HALA_NOTEBOOK_KERNEL\\\":\\\"hala\\\",\\\"HALA_NOTEBOOK_PATH\\\":\\\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\\\",\\\"HALA_NOTEBOOK_SAMPLE_PACK\\\":\\\"notebook-kernel-teaching-sample\\\",\\\"HALA_NOTEBOOK_SESSION_ID\\\":\\\"notebook-teaching-session\\\",\\\"HALA_PROJECT_ENTRY\\\":\\\"hala.project.interactive_notebook_kernel\\\",\\\"HALA_SCHEDULER_ENTRY\\\":\\\"hala.scheduler.interactive_notebook_kernel\\\",\\\"HALA_WORKSPACE_ENTRY\\\":\\\"hala.workspace.interactive_notebook_kernel\\\"},\\\"last_active_at\\\":46000000,\\\"notebook_binding\\\":{\\\"active_cell_id\\\":\\\"cell-003\\\",\\\"binding_id\\\":\\\"d75cc2e0-9608-ec24-8152-dde2ed1d251e\\\",\\\"debug_profile_id\\\":\\\"debug.step\\\",\\\"execution_profile_id\\\":\\\"exec.default\\\",\\\"kernel_language\\\":\\\"python\\\",\\\"kernel_name\\\":\\\"hala\\\",\\\"notebook_path\\\":\\\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\\\",\\\"project_entry\\\":\\\"hala.project.interactive_notebook_kernel\\\",\\\"recovery_cache_asset_path\\\":\\\"execution_recovery_cache_pack\\\",\\\"recovery_record_id\\\":\\\"notebook-teaching-session-recovery\\\",\\\"sample_pack_id\\\":\\\"notebook-kernel-teaching-sample\\\",\\\"scheduler_entry\\\":\\\"hala.scheduler.interactive_notebook_kernel\\\",\\\"session_id\\\":\\\"notebook-teaching-session\\\",\\\"workspace_entry\\\":\\\"hala.workspace.interactive_notebook_kernel\\\",\\\"workspace_result_asset_path\\\":\\\"workspace_session_result_object_pack\\\",\\\"workspace_session_id\\\":\\\"ac5d124a-487e-448f-a47b-f98c3026b6b6\\\"},\\\"session_id\\\":\\\"ac5d124a-487e-448f-a47b-f98c3026b6b6\\\",\\\"session_name\\\":\\\"Notebook Workspace notebook-kernel-teaching-sample\\\",\\\"state\\\":\\\"Active\\\"}\",\"snapshot_id\":\"16d798d2-cd62-d245-9235-da5f8b653490\",\"unsaved_changes\":[{\"active_cell_id\":\"cell-003\",\"backup_path\":\"recovery/notebook-kernel-teaching-sample/notebook_kernel_teaching_sample.hnb.autosave\",\"change_type\":0,\"description\":\"notebook-kernel-teaching-sample notebook autosave recovery bridge\",\"document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"record_id\":\"notebook-teaching-session-recovery\",\"resume_token\":\"notebook-teaching-session-resume-token\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\"}]}",
+    "crash_recovery_snapshot_payload": {
+      "active_context_json": "{\"active_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"active_panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"active_project_id\":\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\",\"breadcrumb\":[{\"context_type\":\"Notebook\",\"label\":\"notebook_kernel_teaching_sample.hnb\",\"target_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"timestamp\":1000000},{\"context_type\":\"Editor\",\"label\":\"notebook_kernel_teaching_sample.md\",\"target_id\":\"46b354b0-0711-abef-d481-e70bc601f0a5\",\"timestamp\":1000001},{\"context_type\":\"ResultView\",\"label\":\"notebook-kernel-teaching-sample results\",\"target_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"timestamp\":46000000}],\"context_id\":\"ea9af446-dee2-8d5c-d1dd-6144de313f8d\",\"context_type\":\"Notebook\",\"forward_stack\":[],\"notebook_focus\":{\"active_cell_id\":\"cell-003\",\"notebook_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"notebook_panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"result_panel_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"}}",
+      "created_at": 46000000,
+      "layout_state_json": "{\"floating_panels\":[{\"dock_position\":\"Bottom\",\"height_ratio\":0.24,\"locked\":false,\"min_height\":180,\"min_width\":320,\"minimized\":false,\"panel_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"panel_role\":\"result_dock\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"tab_group_id\":null,\"title\":\"notebook-kernel-teaching-sample result dock\",\"visible\":true,\"width_ratio\":0.72}],\"layout_id\":\"227d3a33-4c42-153f-132a-41cfca1c7d05\",\"layout_name\":\"Notebook Workspace notebook-kernel-teaching-sample\",\"root\":{\"active_cell_id\":\"cell-003\",\"dock_position\":\"Center\",\"document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"document_role\":\"notebook_session\",\"height_ratio\":0.76,\"locked\":false,\"min_height\":220,\"min_width\":320,\"minimized\":false,\"panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"panel_role\":\"notebook_editor\",\"session_id\":\"notebook-teaching-session\",\"tab_group_id\":null,\"title\":\"notebook_kernel_teaching_sample.hnb\",\"visible\":true,\"width_ratio\":0.72}}",
+      "notebook_recovery_state": {
+        "active_cell_id": "cell-003",
+        "active_context_id": "ea9af446-dee2-8d5c-d1dd-6144de313f8d",
+        "cache_asset_path": "execution_recovery_cache_pack",
+        "clean_shutdown": false,
+        "layout_id": "227d3a33-4c42-153f-132a-41cfca1c7d05",
+        "notebook_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+        "record_id": "notebook-teaching-session-recovery",
+        "recovery_record_asset_path": "execution_recovery_cache_pack/recovery_record",
+        "restored_cell_ids": [
+          "cell-002",
+          "cell-003"
+        ],
+        "result_dock_id": "afe72b96-ae3f-88c8-ec62-2eecfaa2ec88",
+        "resume_token": "notebook-teaching-session-resume-token",
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "session_id": "notebook-teaching-session",
+        "snapshot_ids": [
+          "snap-teaching-grid",
+          "snap-teaching-error"
+        ],
+        "trigger": "autosave_restore",
+        "workspace_result_asset_path": "workspace_session_result_object_pack",
+        "workspace_session_id": "ac5d124a-487e-448f-a47b-f98c3026b6b6"
+      },
+      "open_documents": [
+        {
+          "active_cell_id": "cell-003",
+          "cursor_column": 1,
+          "cursor_line": 3,
+          "document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+          "document_role": "notebook_session",
+          "file_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+          "is_modified": true,
+          "sample_pack_id": "notebook-kernel-teaching-sample",
+          "scroll_position": 2,
+          "session_id": "notebook-teaching-session"
+        },
+        {
+          "cursor_column": 1,
+          "cursor_line": 1,
+          "document_id": "46b354b0-0711-abef-d481-e70bc601f0a5",
+          "document_role": "attached_document",
+          "file_path": "workspace/docs/notebook_kernel_teaching_sample.md",
+          "is_modified": false,
+          "linked_notebook_document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+          "sample_pack_id": "notebook-kernel-teaching-sample",
+          "scroll_position": 0,
+          "session_id": "notebook-teaching-session"
+        }
+      ],
+      "session_state_json": "{\"active_project_id\":\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\",\"created_at\":1000000,\"environment_variables\":{\"HALA_NOTEBOOK_DEBUG_PROFILE\":\"debug.step\",\"HALA_NOTEBOOK_EXECUTION_PROFILE\":\"exec.default\",\"HALA_NOTEBOOK_KERNEL\":\"hala\",\"HALA_NOTEBOOK_PATH\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"HALA_NOTEBOOK_SAMPLE_PACK\":\"notebook-kernel-teaching-sample\",\"HALA_NOTEBOOK_SESSION_ID\":\"notebook-teaching-session\",\"HALA_PROJECT_ENTRY\":\"hala.project.interactive_notebook_kernel\",\"HALA_SCHEDULER_ENTRY\":\"hala.scheduler.interactive_notebook_kernel\",\"HALA_WORKSPACE_ENTRY\":\"hala.workspace.interactive_notebook_kernel\"},\"last_active_at\":46000000,\"notebook_binding\":{\"active_cell_id\":\"cell-003\",\"binding_id\":\"d75cc2e0-9608-ec24-8152-dde2ed1d251e\",\"debug_profile_id\":\"debug.step\",\"execution_profile_id\":\"exec.default\",\"kernel_language\":\"python\",\"kernel_name\":\"hala\",\"notebook_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"project_entry\":\"hala.project.interactive_notebook_kernel\",\"recovery_cache_asset_path\":\"execution_recovery_cache_pack\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"scheduler_entry\":\"hala.scheduler.interactive_notebook_kernel\",\"session_id\":\"notebook-teaching-session\",\"workspace_entry\":\"hala.workspace.interactive_notebook_kernel\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"},\"session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\",\"session_name\":\"Notebook Workspace notebook-kernel-teaching-sample\",\"state\":\"Active\"}",
+      "snapshot_id": "16d798d2-cd62-d245-9235-da5f8b653490",
+      "unsaved_changes": [
+        {
+          "active_cell_id": "cell-003",
+          "backup_path": "recovery/notebook-kernel-teaching-sample/notebook_kernel_teaching_sample.hnb.autosave",
+          "change_type": 0,
+          "description": "notebook-kernel-teaching-sample notebook autosave recovery bridge",
+          "document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+          "record_id": "notebook-teaching-session-recovery",
+          "resume_token": "notebook-teaching-session-resume-token",
+          "sample_pack_id": "notebook-kernel-teaching-sample",
+          "session_id": "notebook-teaching-session"
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_NOTEBOOK_SAMPLE_VALIDATED",
+        "context": {
+          "sample_pack_id": "notebook-kernel-teaching-sample",
+          "snapshot_count": 2,
+          "trace_count": 2,
+          "workflow_id": "document_and_engineering_asset_loading"
+        },
+        "message": "sample pack satisfies frozen notebook object and workflow invariants",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_NOTEBOOK_SHELL_BRIDGE_READY",
+        "context": {
+          "open_document_count": 2,
+          "result_entry_count": 6,
+          "sample_pack_id": "notebook-kernel-teaching-sample"
+        },
+        "message": "notebook sample pack has been projected into workspace session, active context, result dock, and crash recovery shell payloads",
+        "severity": "info"
+      }
+    ],
+    "layout_payload": {
+      "floating_panels": [
+        {
+          "dock_position": "Bottom",
+          "height_ratio": 0.24,
+          "locked": false,
+          "min_height": 180,
+          "min_width": 320,
+          "minimized": false,
+          "panel_id": "94886e18-8e67-24ae-2394-3fb066c7a238",
+          "panel_role": "result_dock",
+          "recovery_record_id": "notebook-teaching-session-recovery",
+          "sample_pack_id": "notebook-kernel-teaching-sample",
+          "session_id": "notebook-teaching-session",
+          "tab_group_id": null,
+          "title": "notebook-kernel-teaching-sample result dock",
+          "visible": true,
+          "width_ratio": 0.72
+        }
+      ],
+      "layout_id": "227d3a33-4c42-153f-132a-41cfca1c7d05",
+      "layout_name": "Notebook Workspace notebook-kernel-teaching-sample",
+      "root": {
+        "active_cell_id": "cell-003",
+        "dock_position": "Center",
+        "document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+        "document_role": "notebook_session",
+        "height_ratio": 0.76,
+        "locked": false,
+        "min_height": 220,
+        "min_width": 320,
+        "minimized": false,
+        "panel_id": "33a7ac2f-05e8-89e8-48ad-4c44b34ac748",
+        "panel_role": "notebook_editor",
+        "session_id": "notebook-teaching-session",
+        "tab_group_id": null,
+        "title": "notebook_kernel_teaching_sample.hnb",
+        "visible": true,
+        "width_ratio": 0.72
+      }
+    },
+    "layout_state_json": "{\"floating_panels\":[{\"dock_position\":\"Bottom\",\"height_ratio\":0.24,\"locked\":false,\"min_height\":180,\"min_width\":320,\"minimized\":false,\"panel_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"panel_role\":\"result_dock\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"tab_group_id\":null,\"title\":\"notebook-kernel-teaching-sample result dock\",\"visible\":true,\"width_ratio\":0.72}],\"layout_id\":\"227d3a33-4c42-153f-132a-41cfca1c7d05\",\"layout_name\":\"Notebook Workspace notebook-kernel-teaching-sample\",\"root\":{\"active_cell_id\":\"cell-003\",\"dock_position\":\"Center\",\"document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"document_role\":\"notebook_session\",\"height_ratio\":0.76,\"locked\":false,\"min_height\":220,\"min_width\":320,\"minimized\":false,\"panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"panel_role\":\"notebook_editor\",\"session_id\":\"notebook-teaching-session\",\"tab_group_id\":null,\"title\":\"notebook_kernel_teaching_sample.hnb\",\"visible\":true,\"width_ratio\":0.72}}",
+    "packet": "P1-NOTEBOOK-SHELL-BRIDGE-013",
+    "result_dock_json": "{\"dock_id\":\"afe72b96-ae3f-88c8-ec62-2eecfaa2ec88\",\"entries\":[{\"created_at\":1000000,\"data_size_bytes\":128,\"metadata\":{\"asset_path\":\"workspace_session_result_object_pack\",\"notebook_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"session_id\":\"notebook-teaching-session\",\"workflow_id\":\"document_and_engineering_asset_loading\"},\"pinned\":true,\"result_id\":\"3ca0c70c-43c9-fb0c-6e62-5965e284e2c7\",\"result_type\":\"Report\",\"source_task_id\":\"45b8ecc2-aa09-b7f2-81c0-cbc9b2c3ea3e\",\"summary\":\"Interactive notebook kernel teaching sample\",\"title\":\"notebook-kernel-teaching-sample workspace package\"},{\"created_at\":12500000,\"data_size_bytes\":64,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/cell_execution_trace\",\"cell_id\":\"cell-001\",\"engine_profile\":\"python_surface\",\"runtime_status\":\"HALA_OK\"},\"pinned\":false,\"result_id\":\"e882f873-6b85-4cd0-5442-fcbe911080c6\",\"result_type\":\"Log\",\"source_task_id\":\"117723d2-146b-d864-a208-d73ecb7a7031\",\"summary\":\"load_teaching_bundle()\",\"title\":\"cell-001 execution trace\"},{\"created_at\":46000000,\"data_size_bytes\":64,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/cell_execution_trace\",\"cell_id\":\"cell-002\",\"engine_profile\":\"python_surface\",\"runtime_status\":\"HALA_OK\"},\"pinned\":false,\"result_id\":\"b4e9e54b-0078-1ee6-ac21-3083ba37ab12\",\"result_type\":\"Log\",\"source_task_id\":\"43d768e3-6c7f-325d-5d7a-303f00ac2612\",\"summary\":\"run_teaching_model_and_capture_snapshot()\",\"title\":\"cell-002 execution trace\"},{\"created_at\":46000000,\"data_size_bytes\":32,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/variable_snapshot\",\"dtype\":\"float64\",\"shape\":\"[2,2]\",\"snapshot_id\":\"snap-teaching-grid\",\"storage_kind\":\"dense_array\"},\"pinned\":true,\"result_id\":\"5b0550a8-856d-c36e-a229-19c59a0d8019\",\"result_type\":\"Table\",\"source_task_id\":\"bc54eeb3-0afe-0cf6-bf2f-ce013149f76e\",\"summary\":\"float64 2x2\",\"title\":\"state_grid\"},{\"created_at\":46000000,\"data_size_bytes\":5,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/variable_snapshot\",\"dtype\":\"float64\",\"shape\":\"[]\",\"snapshot_id\":\"snap-teaching-error\",\"storage_kind\":\"scalar\"},\"pinned\":true,\"result_id\":\"de311e1f-fafa-6e18-8ded-4364ebd76540\",\"result_type\":\"Scalar\",\"source_task_id\":\"2b945c95-6025-8a46-3684-d909c9f5340a\",\"summary\":\"float64 scalar\",\"title\":\"error_norm\"},{\"created_at\":46000000,\"data_size_bytes\":64,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/recovery_record\",\"clean_shutdown\":\"false\",\"record_id\":\"notebook-teaching-session-recovery\",\"resume_token\":\"notebook-teaching-session-resume-token\"},\"pinned\":true,\"result_id\":\"4cb310e7-2a9a-032b-24a9-78e2277e8374\",\"result_type\":\"Report\",\"source_task_id\":\"1758bf7c-8c1e-19e7-5d1e-db768f0eae9a\",\"summary\":\"autosave_restore\",\"title\":\"notebook-kernel-teaching-sample recovery record\"}],\"max_entries\":32,\"max_total_bytes\":4096}",
+    "result_dock_payload": {
+      "dock_id": "afe72b96-ae3f-88c8-ec62-2eecfaa2ec88",
+      "entries": [
+        {
+          "created_at": 1000000,
+          "data_size_bytes": 128,
+          "metadata": {
+            "asset_path": "workspace_session_result_object_pack",
+            "notebook_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+            "session_id": "notebook-teaching-session",
+            "workflow_id": "document_and_engineering_asset_loading"
+          },
+          "pinned": true,
+          "result_id": "3ca0c70c-43c9-fb0c-6e62-5965e284e2c7",
+          "result_type": "Report",
+          "source_task_id": "45b8ecc2-aa09-b7f2-81c0-cbc9b2c3ea3e",
+          "summary": "Interactive notebook kernel teaching sample",
+          "title": "notebook-kernel-teaching-sample workspace package"
+        },
+        {
+          "created_at": 12500000,
+          "data_size_bytes": 64,
+          "metadata": {
+            "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+            "cell_id": "cell-001",
+            "engine_profile": "python_surface",
+            "runtime_status": "HALA_OK"
+          },
+          "pinned": false,
+          "result_id": "e882f873-6b85-4cd0-5442-fcbe911080c6",
+          "result_type": "Log",
+          "source_task_id": "117723d2-146b-d864-a208-d73ecb7a7031",
+          "summary": "load_teaching_bundle()",
+          "title": "cell-001 execution trace"
+        },
+        {
+          "created_at": 46000000,
+          "data_size_bytes": 64,
+          "metadata": {
+            "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+            "cell_id": "cell-002",
+            "engine_profile": "python_surface",
+            "runtime_status": "HALA_OK"
+          },
+          "pinned": false,
+          "result_id": "b4e9e54b-0078-1ee6-ac21-3083ba37ab12",
+          "result_type": "Log",
+          "source_task_id": "43d768e3-6c7f-325d-5d7a-303f00ac2612",
+          "summary": "run_teaching_model_and_capture_snapshot()",
+          "title": "cell-002 execution trace"
+        },
+        {
+          "created_at": 46000000,
+          "data_size_bytes": 32,
+          "metadata": {
+            "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+            "dtype": "float64",
+            "shape": "[2,2]",
+            "snapshot_id": "snap-teaching-grid",
+            "storage_kind": "dense_array"
+          },
+          "pinned": true,
+          "result_id": "5b0550a8-856d-c36e-a229-19c59a0d8019",
+          "result_type": "Table",
+          "source_task_id": "bc54eeb3-0afe-0cf6-bf2f-ce013149f76e",
+          "summary": "float64 2x2",
+          "title": "state_grid"
+        },
+        {
+          "created_at": 46000000,
+          "data_size_bytes": 5,
+          "metadata": {
+            "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+            "dtype": "float64",
+            "shape": "[]",
+            "snapshot_id": "snap-teaching-error",
+            "storage_kind": "scalar"
+          },
+          "pinned": true,
+          "result_id": "de311e1f-fafa-6e18-8ded-4364ebd76540",
+          "result_type": "Scalar",
+          "source_task_id": "2b945c95-6025-8a46-3684-d909c9f5340a",
+          "summary": "float64 scalar",
+          "title": "error_norm"
+        },
+        {
+          "created_at": 46000000,
+          "data_size_bytes": 64,
+          "metadata": {
+            "asset_path": "execution_recovery_cache_pack/recovery_record",
+            "clean_shutdown": "false",
+            "record_id": "notebook-teaching-session-recovery",
+            "resume_token": "notebook-teaching-session-resume-token"
+          },
+          "pinned": true,
+          "result_id": "4cb310e7-2a9a-032b-24a9-78e2277e8374",
+          "result_type": "Report",
+          "source_task_id": "1758bf7c-8c1e-19e7-5d1e-db768f0eae9a",
+          "summary": "autosave_restore",
+          "title": "notebook-kernel-teaching-sample recovery record"
+        }
+      ],
+      "max_entries": 32,
+      "max_total_bytes": 4096
+    },
+    "sample_pack_id": "notebook-kernel-teaching-sample",
+    "schema_version": 1,
+    "session_id": "notebook-teaching-session",
+    "version_tag": "hala.notebook.foundation.v1",
+    "workspace_session_json": "{\"active_project_id\":\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\",\"created_at\":1000000,\"environment_variables\":{\"HALA_NOTEBOOK_DEBUG_PROFILE\":\"debug.step\",\"HALA_NOTEBOOK_EXECUTION_PROFILE\":\"exec.default\",\"HALA_NOTEBOOK_KERNEL\":\"hala\",\"HALA_NOTEBOOK_PATH\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"HALA_NOTEBOOK_SAMPLE_PACK\":\"notebook-kernel-teaching-sample\",\"HALA_NOTEBOOK_SESSION_ID\":\"notebook-teaching-session\",\"HALA_PROJECT_ENTRY\":\"hala.project.interactive_notebook_kernel\",\"HALA_SCHEDULER_ENTRY\":\"hala.scheduler.interactive_notebook_kernel\",\"HALA_WORKSPACE_ENTRY\":\"hala.workspace.interactive_notebook_kernel\"},\"last_active_at\":46000000,\"notebook_binding\":{\"active_cell_id\":\"cell-003\",\"binding_id\":\"d75cc2e0-9608-ec24-8152-dde2ed1d251e\",\"debug_profile_id\":\"debug.step\",\"execution_profile_id\":\"exec.default\",\"kernel_language\":\"python\",\"kernel_name\":\"hala\",\"notebook_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"project_entry\":\"hala.project.interactive_notebook_kernel\",\"recovery_cache_asset_path\":\"execution_recovery_cache_pack\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"scheduler_entry\":\"hala.scheduler.interactive_notebook_kernel\",\"session_id\":\"notebook-teaching-session\",\"workspace_entry\":\"hala.workspace.interactive_notebook_kernel\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"},\"session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\",\"session_name\":\"Notebook Workspace notebook-kernel-teaching-sample\",\"state\":\"Active\"}",
+    "workspace_session_payload": {
+      "active_project_id": "7085b6d4-7b73-50cc-2887-cc2a92628f3e",
+      "created_at": 1000000,
+      "environment_variables": {
+        "HALA_NOTEBOOK_DEBUG_PROFILE": "debug.step",
+        "HALA_NOTEBOOK_EXECUTION_PROFILE": "exec.default",
+        "HALA_NOTEBOOK_KERNEL": "hala",
+        "HALA_NOTEBOOK_PATH": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+        "HALA_NOTEBOOK_SAMPLE_PACK": "notebook-kernel-teaching-sample",
+        "HALA_NOTEBOOK_SESSION_ID": "notebook-teaching-session",
+        "HALA_PROJECT_ENTRY": "hala.project.interactive_notebook_kernel",
+        "HALA_SCHEDULER_ENTRY": "hala.scheduler.interactive_notebook_kernel",
+        "HALA_WORKSPACE_ENTRY": "hala.workspace.interactive_notebook_kernel"
+      },
+      "last_active_at": 46000000,
+      "notebook_binding": {
+        "active_cell_id": "cell-003",
+        "binding_id": "d75cc2e0-9608-ec24-8152-dde2ed1d251e",
+        "debug_profile_id": "debug.step",
+        "execution_profile_id": "exec.default",
+        "kernel_language": "python",
+        "kernel_name": "hala",
+        "notebook_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "recovery_cache_asset_path": "execution_recovery_cache_pack",
+        "recovery_record_id": "notebook-teaching-session-recovery",
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "session_id": "notebook-teaching-session",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+        "workspace_result_asset_path": "workspace_session_result_object_pack",
+        "workspace_session_id": "ac5d124a-487e-448f-a47b-f98c3026b6b6"
+      },
+      "session_id": "ac5d124a-487e-448f-a47b-f98c3026b6b6",
+      "session_name": "Notebook Workspace notebook-kernel-teaching-sample",
+      "state": "Active"
+    }
+  },
+  "stage_deliverables": [
+    {
+      "asset_path": "workspace_session_result_object_pack",
+      "audience": [
+        "interactive_development_algorithm_engineer",
+        "interactive_development_application_researcher"
+      ],
+      "category": "function",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_function_contracts",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "performance_profiles/hardware_promotion_evaluation",
+      "audience": [
+        "interactive_development_algorithm_engineer"
+      ],
+      "category": "performance",
+      "commitment": "internal_validation",
+      "deliverable_id": "foundation_performance_evaluation",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "runtime.error_model",
+      "audience": [
+        "interactive_development_algorithm_engineer",
+        "interactive_development_application_researcher"
+      ],
+      "category": "diagnostics",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_diagnostic_contracts",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "foundation_packet.json",
+      "audience": [
+        "interactive_development_algorithm_engineer",
+        "interactive_development_application_researcher"
+      ],
+      "category": "documentation",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_documentation_assets",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "teaching_samples/notebook_kernel_teaching_sample",
+      "audience": [
+        "interactive_development_algorithm_engineer",
+        "interactive_development_application_researcher"
+      ],
+      "category": "template",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_template_assets",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "regression_samples/interactive_usability_regression_pack",
+      "audience": [
+        "interactive_development_algorithm_engineer",
+        "interactive_development_application_researcher"
+      ],
+      "category": "public_sample",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_public_regression_samples",
+      "stage": "foundation_frozen"
+    },
+    {
+      "asset_path": "shell_workspace_bridges",
+      "audience": [
+        "interactive_development_algorithm_engineer",
+        "interactive_development_application_researcher"
+      ],
+      "category": "integration",
+      "commitment": "public_mainline",
+      "deliverable_id": "foundation_shell_workspace_bridge",
+      "stage": "foundation_frozen"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_path": "teaching_samples/notebook_kernel_teaching_sample",
+      "commitment": "public_mainline",
+      "reference_profile": "jupyterlab_workflow_reference",
+      "scenario": "Interactive notebook kernel teaching sample",
+      "template_id": "notebook_kernel_teaching_sample",
+      "workflow_id": "document_and_engineering_asset_loading"
+    },
+    {
+      "asset_path": "research_samples/script_engineering_reproduction_experiment",
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_live_editor_result_interpretation_threshold",
+      "scenario": "Script editor and engineering editor scientific reproduction experiment",
+      "template_id": "script_engineering_reproduction_experiment",
+      "workflow_id": "execution_configuration_and_debug_strategy"
+    },
+    {
+      "asset_path": "regression_samples/interactive_usability_regression_pack",
+      "commitment": "public_mainline",
+      "reference_profile": "vscode_notebook_capability_threshold",
+      "scenario": "Interactive usability and regression validation pack",
+      "template_id": "interactive_usability_regression_pack",
+      "workflow_id": "execution_configuration_and_debug_strategy"
+    },
+    {
+      "asset_path": "performance_profiles/hardware_promotion_evaluation",
+      "commitment": "internal_validation",
+      "reference_profile": "vscode_notebook_capability_threshold",
+      "scenario": "AVX2 AVX512 GPU hardware promotion evaluation",
+      "template_id": "hardware_promotion_evaluation",
+      "workflow_id": "execution_configuration_and_debug_strategy"
+    }
+  ],
+  "workflow_contracts": [
+    {
+      "commitment": "public_mainline",
+      "display_name": "Workbench Object Modeling And Interaction Boundary Confirmation",
+      "produced_assets": [
+        "workspace_session_result_object_pack"
+      ],
+      "required_objects": [
+        "notebook_session_object"
+      ],
+      "workflow_id": "workbench_object_modeling_and_interaction_boundary_confirmation"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "Document And Engineering Asset Loading",
+      "produced_assets": [
+        "workspace_session_result_object_pack",
+        "execution_recovery_cache_pack"
+      ],
+      "required_objects": [
+        "notebook_session_object",
+        "cell_execution_trace"
+      ],
+      "workflow_id": "document_and_engineering_asset_loading"
+    },
+    {
+      "commitment": "public_mainline",
+      "display_name": "Execution Configuration And Debug Strategy",
+      "produced_assets": [
+        "execution_recovery_cache_pack",
+        "usability_interaction_regression_sample_pack"
+      ],
+      "required_objects": [
+        "notebook_session_object",
+        "cell_execution_trace",
+        "variable_snapshot",
+        "recovery_record"
+      ],
+      "workflow_id": "execution_configuration_and_debug_strategy"
+    }
+  ],
+  "workspace_bundle": {
+    "asset_path": "usability_interaction_regression_sample_pack",
+    "expected_diagnostic_tags": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "notebook.session_object",
+      "notebook.execution_trace",
+      "notebook.variable_snapshot",
+      "notebook.recovery_record"
+    ],
+    "project_entry": "hala.project.interactive_notebook_kernel",
+    "recovery_cache_pack": {
+      "asset_path": "execution_recovery_cache_pack",
+      "debug_profile_id": "debug.step",
+      "diagnostics": [
+        {
+          "code": "HALA_NOTEBOOK_SAMPLE_READY",
+          "context": {
+            "sample_pack_id": "notebook-kernel-teaching-sample",
+            "session_id": "notebook-teaching-session",
+            "workflow_id": "document_and_engineering_asset_loading"
+          },
+          "message": "Interactive notebook kernel teaching sample assets are ready for frozen-stage validation",
+          "severity": "info"
+        }
+      ],
+      "execution_traces": [
+        {
+          "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+          "cell_id": "cell-001",
+          "diagnostic_tags": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "notebook.session_object",
+            "notebook.execution_trace",
+            "notebook.variable_snapshot",
+            "notebook.recovery_record"
+          ],
+          "duration_ms": 11.5,
+          "engine_profile": "python_surface",
+          "error_domain": "HALA_DOMAIN_CORE",
+          "execution_index": 1,
+          "finished_at_ns": 12500000,
+          "input_summary": "load_teaching_bundle()",
+          "output_assets": [
+            "workspace_session_result_object_pack"
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "referenced_snapshot_ids": [],
+          "runtime_status": "HALA_OK",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-teaching-session",
+          "started_at_ns": 1000000,
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        },
+        {
+          "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+          "cell_id": "cell-002",
+          "diagnostic_tags": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "notebook.session_object",
+            "notebook.execution_trace",
+            "notebook.variable_snapshot",
+            "notebook.recovery_record"
+          ],
+          "duration_ms": 32.0,
+          "engine_profile": "python_surface",
+          "error_domain": "HALA_DOMAIN_CORE",
+          "execution_index": 2,
+          "finished_at_ns": 46000000,
+          "input_summary": "run_teaching_model_and_capture_snapshot()",
+          "output_assets": [
+            "execution_recovery_cache_pack"
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "referenced_snapshot_ids": [
+            "snap-teaching-grid",
+            "snap-teaching-error"
+          ],
+          "runtime_status": "HALA_OK",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-teaching-session",
+          "started_at_ns": 14000000,
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        }
+      ],
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "recovery_record": {
+        "asset_path": "execution_recovery_cache_pack/recovery_record",
+        "cache_asset_path": "execution_recovery_cache_pack",
+        "clean_shutdown": false,
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "error_domain": "HALA_DOMAIN_CORE",
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "record_id": "notebook-teaching-session-recovery",
+        "restored_cell_ids": [
+          "cell-002",
+          "cell-003"
+        ],
+        "resume_token": "notebook-teaching-session-resume-token",
+        "runtime_status": "HALA_OK",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-teaching-session",
+        "snapshot_ids": [
+          "snap-teaching-grid",
+          "snap-teaching-error"
+        ],
+        "trigger": "autosave_restore",
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+      },
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "schema_version": 1,
+      "session_id": "notebook-teaching-session",
+      "variable_snapshots": [
+        {
+          "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+          "descriptor": {
+            "contiguous": true,
+            "device_id": 0,
+            "device_kind": "cpu",
+            "diagnostics": [],
+            "dtype": "float64",
+            "itemsize": 8,
+            "name": "variable_snapshot",
+            "nbytes": 32,
+            "ndim": 2,
+            "shape": [
+              2,
+              2
+            ],
+            "size": 4,
+            "storage_order": "row_major",
+            "strides": [
+              16,
+              8
+            ],
+            "writeable": true
+          },
+          "diagnostic_tags": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "notebook.session_object",
+            "notebook.execution_trace",
+            "notebook.variable_snapshot",
+            "notebook.recovery_record"
+          ],
+          "dtype": "float64",
+          "preview": [
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "runtime_status": "HALA_OK",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-teaching-session",
+          "shape": [
+            2,
+            2
+          ],
+          "snapshot_id": "snap-teaching-grid",
+          "storage_kind": "dense_array",
+          "variable_name": "state_grid",
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        },
+        {
+          "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+          "descriptor": {
+            "dtype": "float64"
+          },
+          "diagnostic_tags": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "notebook.session_object",
+            "notebook.execution_trace",
+            "notebook.variable_snapshot",
+            "notebook.recovery_record"
+          ],
+          "dtype": "float64",
+          "preview": 1e-10,
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "runtime_status": "HALA_OK",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-teaching-session",
+          "shape": [],
+          "snapshot_id": "snap-teaching-error",
+          "storage_kind": "scalar",
+          "variable_name": "error_norm",
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        }
+      ],
+      "version_tag": "hala.notebook.foundation.v1",
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+    },
+    "reference_profile": "jupyterlab_workflow_reference",
+    "required_gate_ids": [
+      "functional_object_coverage",
+      "workflow_coverage",
+      "numerical_replay_stability"
+    ],
+    "sample_pack_id": "notebook-kernel-teaching-sample",
+    "scenario": "Interactive notebook kernel teaching sample",
+    "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+    "schema_version": 1,
+    "version_tag": "hala.notebook.foundation.v1",
+    "workflow_id": "document_and_engineering_asset_loading",
+    "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+    "workspace_result_pack": {
+      "asset_path": "workspace_session_result_object_pack",
+      "diagnostics": [
+        {
+          "code": "HALA_NOTEBOOK_SAMPLE_READY",
+          "context": {
+            "sample_pack_id": "notebook-kernel-teaching-sample",
+            "session_id": "notebook-teaching-session",
+            "workflow_id": "document_and_engineering_asset_loading"
+          },
+          "message": "Interactive notebook kernel teaching sample assets are ready for frozen-stage validation",
+          "severity": "info"
+        }
+      ],
+      "execution_traces": [
+        {
+          "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+          "cell_id": "cell-001",
+          "diagnostic_tags": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "notebook.session_object",
+            "notebook.execution_trace",
+            "notebook.variable_snapshot",
+            "notebook.recovery_record"
+          ],
+          "duration_ms": 11.5,
+          "engine_profile": "python_surface",
+          "error_domain": "HALA_DOMAIN_CORE",
+          "execution_index": 1,
+          "finished_at_ns": 12500000,
+          "input_summary": "load_teaching_bundle()",
+          "output_assets": [
+            "workspace_session_result_object_pack"
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "referenced_snapshot_ids": [],
+          "runtime_status": "HALA_OK",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-teaching-session",
+          "started_at_ns": 1000000,
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        },
+        {
+          "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+          "cell_id": "cell-002",
+          "diagnostic_tags": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "notebook.session_object",
+            "notebook.execution_trace",
+            "notebook.variable_snapshot",
+            "notebook.recovery_record"
+          ],
+          "duration_ms": 32.0,
+          "engine_profile": "python_surface",
+          "error_domain": "HALA_DOMAIN_CORE",
+          "execution_index": 2,
+          "finished_at_ns": 46000000,
+          "input_summary": "run_teaching_model_and_capture_snapshot()",
+          "output_assets": [
+            "execution_recovery_cache_pack"
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "referenced_snapshot_ids": [
+            "snap-teaching-grid",
+            "snap-teaching-error"
+          ],
+          "runtime_status": "HALA_OK",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-teaching-session",
+          "started_at_ns": 14000000,
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        }
+      ],
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "schema_version": 1,
+      "session_object": {
+        "active_cell_id": "cell-003",
+        "asset_path": "workspace_session_result_object_pack/notebook_session_object",
+        "attached_documents": [
+          "workspace/docs/notebook_kernel_teaching_sample.md"
+        ],
+        "cell_order": [
+          "cell-001",
+          "cell-002",
+          "cell-003"
+        ],
+        "debug_profile_id": "debug.step",
+        "diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "execution_profile_id": "exec.default",
+        "kernel_language": "python",
+        "kernel_name": "hala",
+        "notebook_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "session_id": "notebook-teaching-session",
+        "version_tag": "hala.notebook.foundation.v1",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "variable_snapshots": [
+        {
+          "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+          "descriptor": {
+            "contiguous": true,
+            "device_id": 0,
+            "device_kind": "cpu",
+            "diagnostics": [],
+            "dtype": "float64",
+            "itemsize": 8,
+            "name": "variable_snapshot",
+            "nbytes": 32,
+            "ndim": 2,
+            "shape": [
+              2,
+              2
+            ],
+            "size": 4,
+            "storage_order": "row_major",
+            "strides": [
+              16,
+              8
+            ],
+            "writeable": true
+          },
+          "diagnostic_tags": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "notebook.session_object",
+            "notebook.execution_trace",
+            "notebook.variable_snapshot",
+            "notebook.recovery_record"
+          ],
+          "dtype": "float64",
+          "preview": [
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "runtime_status": "HALA_OK",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-teaching-session",
+          "shape": [
+            2,
+            2
+          ],
+          "snapshot_id": "snap-teaching-grid",
+          "storage_kind": "dense_array",
+          "variable_name": "state_grid",
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        },
+        {
+          "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+          "descriptor": {
+            "dtype": "float64"
+          },
+          "diagnostic_tags": [
+            "runtime.error_model",
+            "runtime.diagnostic_tags",
+            "notebook.session_object",
+            "notebook.execution_trace",
+            "notebook.variable_snapshot",
+            "notebook.recovery_record"
+          ],
+          "dtype": "float64",
+          "preview": 1e-10,
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "runtime_status": "HALA_OK",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-teaching-session",
+          "shape": [],
+          "snapshot_id": "snap-teaching-error",
+          "storage_kind": "scalar",
+          "variable_name": "error_norm",
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        }
+      ],
+      "version_tag": "hala.notebook.foundation.v1",
+      "workflow_outputs": [
+        "workspace_session_result_object_pack",
+        "execution_recovery_cache_pack"
+      ],
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+    }
+  },
+  "workspace_entry": {
+    "asset_path": "desktop_shell.workspace/notebook_workspace_entry",
+    "diagnostics": [
+      {
+        "code": "HALA_NOTEBOOK_PYTHON_FALLBACK",
+        "context": {
+          "preferred_backend": "c_ctypes"
+        },
+        "message": "notebook surface is using the Python fallback because no native backend is currently available",
+        "severity": "warning"
+      },
+      {
+        "code": "HALA_NOTEBOOK_FOUNDATION_NATIVE_PENDING",
+        "context": {
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ]
+        },
+        "message": "notebook foundation contracts are frozen but native kernel runtime integration is not loaded",
+        "severity": "warning"
+      },
+      {
+        "code": "HALA_NOTEBOOK_EXTERNAL_BRIDGE_SCOPED",
+        "context": {
+          "reference_profiles": [
+            "jupyterlab_workflow_reference",
+            "vscode_notebook_capability_threshold",
+            "matlab_live_editor_result_interpretation_threshold"
+          ]
+        },
+        "message": "ipynb compatibility is limited to migration and acceptance bridging, not the primary frozen asset path",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_NOTEBOOK_REFERENCE_PROFILES_SCOPED",
+        "context": {
+          "capability_threshold": "vscode_notebook_capability_threshold",
+          "result_interpretation_threshold": "matlab_live_editor_result_interpretation_threshold",
+          "workflow_reference": "jupyterlab_workflow_reference"
+        },
+        "message": "JupyterLab defines workflow organization while VS Code Notebook and MATLAB Live Editor define threshold and interpretation references only",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_NOTEBOOK_WORKSPACE_ENTRY_FROZEN",
+        "context": {
+          "asset_path": "desktop_shell.workspace/notebook_workspace_entry"
+        },
+        "message": "interactive notebook kernel workspace entry is frozen for desktop shell, task scheduler, and project space routing",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_NOTEBOOK_SAMPLE_READY",
+        "context": {
+          "sample_pack_id": "notebook-kernel-teaching-sample",
+          "session_id": "notebook-teaching-session",
+          "workflow_id": "document_and_engineering_asset_loading"
+        },
+        "message": "Interactive notebook kernel teaching sample assets are ready for frozen-stage validation",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_NOTEBOOK_SAMPLE_READY",
+        "context": {
+          "sample_pack_id": "script-engineering-reproduction-experiment",
+          "session_id": "notebook-research-session",
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        },
+        "message": "Script editor and engineering editor scientific reproduction experiment assets are ready for frozen-stage validation",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_NOTEBOOK_SAMPLE_READY",
+        "context": {
+          "sample_pack_id": "interactive-usability-regression-pack",
+          "session_id": "notebook-regression-session",
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        },
+        "message": "Interactive usability regression pack assets are ready for frozen-stage validation",
+        "severity": "info"
+      },
+      {
+        "code": "HALA_NOTEBOOK_WORKSPACE_ENTRY_FROZEN",
+        "context": {
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "regression_sample_count": 3,
+          "route_ids": [
+            "hala.notebook.desktop_workspace_entry",
+            "hala.notebook.task_scheduler_entry",
+            "hala.notebook.project_space_entry"
+          ],
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        },
+        "message": "interactive notebook kernel workspace entry freezes desktop shell, scheduler, and project-space integration",
+        "severity": "info"
+      }
+    ],
+    "entry_id": "workspace_entry.interactive_notebook_kernel",
+    "foundation_packet": {
+      "acceptance_gates": [
+        {
+          "comparator": ">=",
+          "dimension": "functional_completeness",
+          "evidence_assets": [
+            "workspace_session_result_object_pack/notebook_session_object",
+            "execution_recovery_cache_pack/cell_execution_trace",
+            "execution_recovery_cache_pack/variable_snapshot",
+            "execution_recovery_cache_pack/recovery_record"
+          ],
+          "gate_id": "functional_object_coverage",
+          "metric_id": "formal_object_coverage_ratio",
+          "threshold": 1.0,
+          "unit": "ratio"
+        },
+        {
+          "comparator": ">=",
+          "dimension": "functional_completeness",
+          "evidence_assets": [
+            "workbench_object_modeling_and_interaction_boundary_confirmation",
+            "document_and_engineering_asset_loading",
+            "execution_configuration_and_debug_strategy"
+          ],
+          "gate_id": "workflow_coverage",
+          "metric_id": "required_workflow_coverage_ratio",
+          "threshold": 1.0,
+          "unit": "ratio"
+        },
+        {
+          "comparator": "<=",
+          "dimension": "numerical_stability",
+          "evidence_assets": [
+            "teaching_samples/notebook_kernel_teaching_sample",
+            "research_samples/script_engineering_reproduction_experiment"
+          ],
+          "gate_id": "numerical_replay_stability",
+          "metric_id": "max_relative_numeric_drift",
+          "threshold": 1e-09,
+          "unit": "relative_error"
+        },
+        {
+          "comparator": "<=",
+          "dimension": "performance_ceiling",
+          "evidence_assets": [
+            "usability_interaction_regression_sample_pack",
+            "performance_profiles/hardware_promotion_evaluation"
+          ],
+          "gate_id": "interaction_restore_latency",
+          "metric_id": "p95_restore_latency_ms",
+          "threshold": 150.0,
+          "unit": "ms"
+        }
+      ],
+      "capability_contracts": [
+        {
+          "capability_id": "formal_notebook_session_object",
+          "commitment": "public_mainline",
+          "promotion_rule": "notebook_session_object_aligns_with_runtime_error_model_and_workspace_scheduler_project_routing",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "workbench_object_modeling_and_interaction_boundary_confirmation",
+            "document_and_engineering_asset_loading",
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "formal_cell_execution_trace",
+          "commitment": "public_mainline",
+          "promotion_rule": "cell_execution_trace_reuses_shared_runtime_diagnostics_and_execution_recovery_cache_pack",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "document_and_engineering_asset_loading",
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "formal_variable_snapshot",
+          "commitment": "public_mainline",
+          "promotion_rule": "variable_snapshot_reuses_tensor_sparse_container_and_shared_diagnostic_tags",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "formal_recovery_record",
+          "commitment": "public_mainline",
+          "promotion_rule": "recovery_record_routes_resume_semantics_through_execution_recovery_cache_pack",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "formal_workspace_session_result_object_pack",
+          "commitment": "public_mainline",
+          "promotion_rule": "workspace_session_result_object_pack_is_the_primary_workspace_scheduler_and_project_asset",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "workbench_object_modeling_and_interaction_boundary_confirmation",
+            "document_and_engineering_asset_loading"
+          ]
+        },
+        {
+          "capability_id": "formal_execution_recovery_cache_pack",
+          "commitment": "public_mainline",
+          "promotion_rule": "execution_recovery_cache_pack_carries_trace_snapshot_and_recovery_record_without_private_cache_models",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "document_and_engineering_asset_loading",
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "formal_usability_interaction_regression_sample_pack",
+          "commitment": "public_mainline",
+          "promotion_rule": "teaching_research_and_regression_samples_pass_quantified_acceptance_gates_under_long_horizon_replay",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "formal_notebook_workspace_entry",
+          "commitment": "public_mainline",
+          "promotion_rule": "desktop_shell_scheduler_and_project_entries_are_registered_with_frozen_notebook_assets",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "workbench_object_modeling_and_interaction_boundary_confirmation",
+            "document_and_engineering_asset_loading",
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "workflow_workbench_object_modeling_and_interaction_boundary_confirmation",
+          "commitment": "public_mainline",
+          "promotion_rule": "session_object_is_the_primary_interaction_boundary_carrier",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "workbench_object_modeling_and_interaction_boundary_confirmation"
+          ]
+        },
+        {
+          "capability_id": "workflow_document_and_engineering_asset_loading",
+          "commitment": "public_mainline",
+          "promotion_rule": "asset_loading_uses_formal_session_trace_and_pack_paths_without_ad_hoc_scripts",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "document_and_engineering_asset_loading"
+          ]
+        },
+        {
+          "capability_id": "workflow_execution_configuration_and_debug_strategy",
+          "commitment": "public_mainline",
+          "promotion_rule": "debug_strategy_uses_variable_snapshot_and_recovery_record_under_shared_runtime_error_model",
+          "promotion_stage": "foundation_frozen",
+          "workflows": [
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "jupyterlab_workflow_reference",
+          "commitment": "internal_validation",
+          "promotion_rule": "jupyterlab_reference_remains_limited_to_workflow_organization_and_migration_checks",
+          "promotion_stage": "first_usable_capability",
+          "workflows": [
+            "workbench_object_modeling_and_interaction_boundary_confirmation",
+            "document_and_engineering_asset_loading"
+          ]
+        },
+        {
+          "capability_id": "vscode_notebook_capability_threshold",
+          "commitment": "internal_validation",
+          "promotion_rule": "self_hosted_notebook_experience_matches_threshold_without_relying_on_vscode_runtime",
+          "promotion_stage": "first_usable_capability",
+          "workflows": [
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "matlab_live_editor_result_interpretation_threshold",
+          "commitment": "internal_validation",
+          "promotion_rule": "result_interpretation_is_stable_without_external_live_editor_replay",
+          "promotion_stage": "first_usable_capability",
+          "workflows": [
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "avx2_document_index_batch_evaluation",
+          "commitment": "internal_validation",
+          "promotion_rule": "avx2_lane_beats_frozen_baseline_for_document_index_batch_workloads_with_visible_user_gain",
+          "promotion_stage": "performance_closure",
+          "workflows": [
+            "document_and_engineering_asset_loading"
+          ]
+        },
+        {
+          "capability_id": "avx512_large_table_diff_evaluation",
+          "commitment": "internal_validation",
+          "promotion_rule": "avx512_lane_beats_frozen_baseline_for_large_table_diff_workloads_with_visible_user_gain",
+          "promotion_stage": "performance_closure",
+          "workflows": [
+            "execution_configuration_and_debug_strategy"
+          ]
+        },
+        {
+          "capability_id": "gpu_panel_composition_evaluation",
+          "commitment": "internal_validation",
+          "promotion_rule": "gpu_lane_improves_embedded_visual_panel_composition_without_breaking_formal_object_paths",
+          "promotion_stage": "performance_closure",
+          "workflows": [
+            "workbench_object_modeling_and_interaction_boundary_confirmation"
+          ]
+        },
+        {
+          "capability_id": "external_ipynb_bridge_exit_plan",
+          "commitment": "internal_validation",
+          "promotion_rule": "all_public_assets_load_without_relying_on_transient_ipynb_bridge_metadata",
+          "promotion_stage": "first_usable_capability",
+          "workflows": [
+            "document_and_engineering_asset_loading",
+            "execution_configuration_and_debug_strategy"
+          ]
+        }
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "notebook.session_object",
+        "notebook.execution_trace",
+        "notebook.variable_snapshot",
+        "notebook.recovery_record"
+      ],
+      "diagnostics": [
+        {
+          "code": "HALA_NOTEBOOK_PYTHON_FALLBACK",
+          "context": {
+            "preferred_backend": "c_ctypes"
+          },
+          "message": "notebook surface is using the Python fallback because no native backend is currently available",
+          "severity": "warning"
+        },
+        {
+          "code": "HALA_NOTEBOOK_FOUNDATION_NATIVE_PENDING",
+          "context": {
+            "integration_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ]
+          },
+          "message": "notebook foundation contracts are frozen but native kernel runtime integration is not loaded",
+          "severity": "warning"
+        },
+        {
+          "code": "HALA_NOTEBOOK_EXTERNAL_BRIDGE_SCOPED",
+          "context": {
+            "reference_profiles": [
+              "jupyterlab_workflow_reference",
+              "vscode_notebook_capability_threshold",
+              "matlab_live_editor_result_interpretation_threshold"
+            ]
+          },
+          "message": "ipynb compatibility is limited to migration and acceptance bridging, not the primary frozen asset path",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_NOTEBOOK_REFERENCE_PROFILES_SCOPED",
+          "context": {
+            "capability_threshold": "vscode_notebook_capability_threshold",
+            "result_interpretation_threshold": "matlab_live_editor_result_interpretation_threshold",
+            "workflow_reference": "jupyterlab_workflow_reference"
+          },
+          "message": "JupyterLab defines workflow organization while VS Code Notebook and MATLAB Live Editor define threshold and interpretation references only",
+          "severity": "info"
+        },
+        {
+          "code": "HALA_NOTEBOOK_WORKSPACE_ENTRY_FROZEN",
+          "context": {
+            "asset_path": "desktop_shell.workspace/notebook_workspace_entry"
+          },
+          "message": "interactive notebook kernel workspace entry is frozen for desktop shell, task scheduler, and project space routing",
+          "severity": "info"
+        }
+      ],
+      "external_bridges": [
+        {
+          "bridge_id": "ipynb_import_export_bridge",
+          "commitment": "internal_validation",
+          "exit_condition": "workspace_session_result_object_pack and execution_recovery_cache_pack cover all frozen workflows without relying on transient bridge metadata",
+          "replacement_plan": "retain ipynb as migration and acceptance reference while promoting workspace and recovery packs as the primary official assets",
+          "scope": "import_export_only",
+          "upstream": "jupyter.ipynb"
+        }
+      ],
+      "formal_asset_packs": [
+        {
+          "asset_path": "workspace_session_result_object_pack",
+          "commitment": "public_mainline",
+          "display_name": "Workspace Session Result Object Pack",
+          "included_objects": [
+            "notebook_session_object"
+          ],
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "pack_id": "workspace_session_result_object_pack",
+          "schema_version": 1,
+          "version_tag": "hala.notebook.foundation.v1"
+        },
+        {
+          "asset_path": "execution_recovery_cache_pack",
+          "commitment": "public_mainline",
+          "display_name": "Execution Recovery Cache Pack",
+          "included_objects": [
+            "cell_execution_trace",
+            "variable_snapshot",
+            "recovery_record"
+          ],
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "pack_id": "execution_recovery_cache_pack",
+          "schema_version": 1,
+          "version_tag": "hala.notebook.foundation.v1"
+        },
+        {
+          "asset_path": "usability_interaction_regression_sample_pack",
+          "commitment": "public_mainline",
+          "display_name": "Usability Interaction Regression Sample Pack",
+          "included_objects": [
+            "notebook_session_object",
+            "cell_execution_trace",
+            "variable_snapshot",
+            "recovery_record"
+          ],
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "pack_id": "usability_interaction_regression_sample_pack",
+          "schema_version": 1,
+          "version_tag": "hala.notebook.foundation.v1"
+        }
+      ],
+      "formal_objects": [
+        {
+          "asset_path": "workspace_session_result_object_pack/notebook_session_object",
+          "commitment": "public_mainline",
+          "display_name": "Notebook Session Object",
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "object_id": "notebook_session_object",
+          "required_by_workflows": [
+            "workbench_object_modeling_and_interaction_boundary_confirmation",
+            "document_and_engineering_asset_loading",
+            "execution_configuration_and_debug_strategy"
+          ],
+          "schema_version": 1,
+          "version_tag": "hala.notebook.foundation.v1"
+        },
+        {
+          "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+          "commitment": "public_mainline",
+          "display_name": "Cell Execution Trace",
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "object_id": "cell_execution_trace",
+          "required_by_workflows": [
+            "document_and_engineering_asset_loading",
+            "execution_configuration_and_debug_strategy"
+          ],
+          "schema_version": 1,
+          "version_tag": "hala.notebook.foundation.v1"
+        },
+        {
+          "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+          "commitment": "public_mainline",
+          "display_name": "Variable Snapshot",
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "object_id": "variable_snapshot",
+          "required_by_workflows": [
+            "execution_configuration_and_debug_strategy"
+          ],
+          "schema_version": 1,
+          "version_tag": "hala.notebook.foundation.v1"
+        },
+        {
+          "asset_path": "execution_recovery_cache_pack/recovery_record",
+          "commitment": "public_mainline",
+          "display_name": "Recovery Record",
+          "integration_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "object_id": "recovery_record",
+          "required_by_workflows": [
+            "execution_configuration_and_debug_strategy"
+          ],
+          "schema_version": 1,
+          "version_tag": "hala.notebook.foundation.v1"
+        }
+      ],
+      "frozen_objects": [
+        "notebook_session_object",
+        "cell_execution_trace",
+        "variable_snapshot",
+        "recovery_record"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "internal_validation_capabilities": [
+        "jupyterlab_workflow_reference",
+        "vscode_notebook_capability_threshold",
+        "matlab_live_editor_result_interpretation_threshold",
+        "avx2_document_index_batch_evaluation",
+        "avx512_large_table_diff_evaluation",
+        "gpu_panel_composition_evaluation",
+        "external_ipynb_bridge_exit_plan"
+      ],
+      "internal_validation_only_capabilities": [
+        "jupyterlab_workflow_reference",
+        "vscode_notebook_capability_threshold",
+        "matlab_live_editor_result_interpretation_threshold",
+        "avx2_document_index_batch_evaluation",
+        "avx512_large_table_diff_evaluation",
+        "gpu_panel_composition_evaluation",
+        "external_ipynb_bridge_exit_plan"
+      ],
+      "packet": "P1-NOTEBOOK-FOUNDATION-013",
+      "public_capabilities": [
+        "formal_notebook_session_object",
+        "formal_cell_execution_trace",
+        "formal_variable_snapshot",
+        "formal_recovery_record",
+        "formal_workspace_session_result_object_pack",
+        "formal_execution_recovery_cache_pack",
+        "formal_usability_interaction_regression_sample_pack",
+        "formal_notebook_workspace_entry"
+      ],
+      "reference_profiles": [
+        "jupyterlab_workflow_reference",
+        "vscode_notebook_capability_threshold",
+        "matlab_live_editor_result_interpretation_threshold"
+      ],
+      "runtime_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "shared_foundation_alignment": {
+        "allocator_and_object_pool": "memory.object_pool",
+        "array_tensor_sparse_container": "array.tensor_sparse_container",
+        "diagnostic_tags": "runtime.diagnostic_tags",
+        "numeric_special_core": "numeric.special_function_core",
+        "runtime_error_model": "runtime.error_model"
+      },
+      "stage": "foundation_frozen",
+      "stage_deliverables": [
+        {
+          "asset_path": "workspace_session_result_object_pack",
+          "audience": [
+            "interactive_development_algorithm_engineer",
+            "interactive_development_application_researcher"
+          ],
+          "category": "function",
+          "commitment": "public_mainline",
+          "deliverable_id": "foundation_function_contracts",
+          "stage": "foundation_frozen"
+        },
+        {
+          "asset_path": "performance_profiles/hardware_promotion_evaluation",
+          "audience": [
+            "interactive_development_algorithm_engineer"
+          ],
+          "category": "performance",
+          "commitment": "internal_validation",
+          "deliverable_id": "foundation_performance_evaluation",
+          "stage": "foundation_frozen"
+        },
+        {
+          "asset_path": "runtime.error_model",
+          "audience": [
+            "interactive_development_algorithm_engineer",
+            "interactive_development_application_researcher"
+          ],
+          "category": "diagnostics",
+          "commitment": "public_mainline",
+          "deliverable_id": "foundation_diagnostic_contracts",
+          "stage": "foundation_frozen"
+        },
+        {
+          "asset_path": "foundation_packet.json",
+          "audience": [
+            "interactive_development_algorithm_engineer",
+            "interactive_development_application_researcher"
+          ],
+          "category": "documentation",
+          "commitment": "public_mainline",
+          "deliverable_id": "foundation_documentation_assets",
+          "stage": "foundation_frozen"
+        },
+        {
+          "asset_path": "teaching_samples/notebook_kernel_teaching_sample",
+          "audience": [
+            "interactive_development_algorithm_engineer",
+            "interactive_development_application_researcher"
+          ],
+          "category": "template",
+          "commitment": "public_mainline",
+          "deliverable_id": "foundation_template_assets",
+          "stage": "foundation_frozen"
+        },
+        {
+          "asset_path": "regression_samples/interactive_usability_regression_pack",
+          "audience": [
+            "interactive_development_algorithm_engineer",
+            "interactive_development_application_researcher"
+          ],
+          "category": "public_sample",
+          "commitment": "public_mainline",
+          "deliverable_id": "foundation_public_regression_samples",
+          "stage": "foundation_frozen"
+        },
+        {
+          "asset_path": "shell_workspace_bridges",
+          "audience": [
+            "interactive_development_algorithm_engineer",
+            "interactive_development_application_researcher"
+          ],
+          "category": "integration",
+          "commitment": "public_mainline",
+          "deliverable_id": "foundation_shell_workspace_bridge",
+          "stage": "foundation_frozen"
+        }
+      ],
+      "surface_packet": {
+        "available_backends": {
+          "c_ctypes": false,
+          "c_pybind": false,
+          "rust": false,
+          "zig": false
+        },
+        "diagnostics": [
+          {
+            "code": "HALA_NOTEBOOK_PYTHON_FALLBACK",
+            "context": {
+              "preferred_backend": "c_ctypes"
+            },
+            "message": "notebook surface is using the Python fallback because no native backend is currently available",
+            "severity": "warning"
+          }
+        ],
+        "fallback_backend": "python",
+        "native_library_loaded": false,
+        "operations": [
+          "workbench_object_modeling_and_interaction_boundary_confirmation",
+          "document_and_engineering_asset_loading",
+          "execution_configuration_and_debug_strategy",
+          "workspace_result_package_routing",
+          "execution_recovery_cache_routing",
+          "workspace_entry"
+        ],
+        "selected_backend": "python",
+        "surface": "notebook"
+      },
+      "template_assets": [
+        {
+          "asset_path": "teaching_samples/notebook_kernel_teaching_sample",
+          "commitment": "public_mainline",
+          "reference_profile": "jupyterlab_workflow_reference",
+          "scenario": "Interactive notebook kernel teaching sample",
+          "template_id": "notebook_kernel_teaching_sample",
+          "workflow_id": "document_and_engineering_asset_loading"
+        },
+        {
+          "asset_path": "research_samples/script_engineering_reproduction_experiment",
+          "commitment": "public_mainline",
+          "reference_profile": "matlab_live_editor_result_interpretation_threshold",
+          "scenario": "Script editor and engineering editor scientific reproduction experiment",
+          "template_id": "script_engineering_reproduction_experiment",
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        },
+        {
+          "asset_path": "regression_samples/interactive_usability_regression_pack",
+          "commitment": "public_mainline",
+          "reference_profile": "vscode_notebook_capability_threshold",
+          "scenario": "Interactive usability and regression validation pack",
+          "template_id": "interactive_usability_regression_pack",
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        },
+        {
+          "asset_path": "performance_profiles/hardware_promotion_evaluation",
+          "commitment": "internal_validation",
+          "reference_profile": "vscode_notebook_capability_threshold",
+          "scenario": "AVX2 AVX512 GPU hardware promotion evaluation",
+          "template_id": "hardware_promotion_evaluation",
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        }
+      ],
+      "version_semantics": "hala.notebook.foundation.v1",
+      "workflow_service_bindings": [
+        {
+          "commitment": "public_mainline",
+          "entrypoints": [
+            "notebook_session_object"
+          ],
+          "relation_notes": [
+            "notebook_session_object_is_the_primary_workbench_interaction_boundary_object",
+            "jupyterlab_only_informs_workflow_arrangement_not_runtime_or_object_semantics"
+          ],
+          "workflow_id": "workbench_object_modeling_and_interaction_boundary_confirmation"
+        },
+        {
+          "commitment": "public_mainline",
+          "entrypoints": [
+            "notebook_session_object",
+            "cell_execution_trace"
+          ],
+          "relation_notes": [
+            "documents_and_engineering_assets_flow_into_workspace_session_result_object_pack_and_execution_recovery_cache_pack",
+            "asset_loading_reuses_runtime_error_model_and_shared_diagnostic_tags"
+          ],
+          "workflow_id": "document_and_engineering_asset_loading"
+        },
+        {
+          "commitment": "public_mainline",
+          "entrypoints": [
+            "notebook_session_object",
+            "cell_execution_trace",
+            "variable_snapshot",
+            "recovery_record"
+          ],
+          "relation_notes": [
+            "variable_snapshot_and_recovery_record_are_the_formal_debug_and_restore_entrypoints",
+            "vscode_notebook_and_matlab_live_editor_only_define_capability_and_result_interpretation_thresholds"
+          ],
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        }
+      ],
+      "workflows": [
+        {
+          "commitment": "public_mainline",
+          "display_name": "Workbench Object Modeling And Interaction Boundary Confirmation",
+          "produced_assets": [
+            "workspace_session_result_object_pack"
+          ],
+          "required_objects": [
+            "notebook_session_object"
+          ],
+          "workflow_id": "workbench_object_modeling_and_interaction_boundary_confirmation"
+        },
+        {
+          "commitment": "public_mainline",
+          "display_name": "Document And Engineering Asset Loading",
+          "produced_assets": [
+            "workspace_session_result_object_pack",
+            "execution_recovery_cache_pack"
+          ],
+          "required_objects": [
+            "notebook_session_object",
+            "cell_execution_trace"
+          ],
+          "workflow_id": "document_and_engineering_asset_loading"
+        },
+        {
+          "commitment": "public_mainline",
+          "display_name": "Execution Configuration And Debug Strategy",
+          "produced_assets": [
+            "execution_recovery_cache_pack",
+            "usability_interaction_regression_sample_pack"
+          ],
+          "required_objects": [
+            "notebook_session_object",
+            "cell_execution_trace",
+            "variable_snapshot",
+            "recovery_record"
+          ],
+          "workflow_id": "execution_configuration_and_debug_strategy"
+        }
+      ]
+    },
+    "hardware_promotion_evaluation": {
+      "asset_path": "performance_profiles/hardware_promotion_evaluation",
+      "exit_rule": "promotion remains internal validation until latency gains survive long-horizon regression and end-user interaction review",
+      "packet": "P1-NOTEBOOK-HARDWARE-EVAL-013",
+      "promotion_candidates": [
+        {
+          "baseline_metric_id": "p95_document_index_latency_ms",
+          "baseline_value": 84.0,
+          "candidate_value": 51.0,
+          "lane": "avx2_document_index_batch",
+          "promotion_condition": "candidate_value <= 0.75 * baseline_value",
+          "user_visible_gain_required": true,
+          "user_workflow": "document_and_engineering_asset_loading"
+        },
+        {
+          "baseline_metric_id": "p95_large_table_diff_latency_ms",
+          "baseline_value": 132.0,
+          "candidate_value": 79.0,
+          "lane": "avx512_large_table_diff",
+          "promotion_condition": "candidate_value <= 0.75 * baseline_value",
+          "user_visible_gain_required": true,
+          "user_workflow": "execution_configuration_and_debug_strategy"
+        },
+        {
+          "baseline_metric_id": "p95_panel_composition_latency_ms",
+          "baseline_value": 41.0,
+          "candidate_value": 22.0,
+          "lane": "gpu_panel_composition",
+          "promotion_condition": "candidate_value <= 0.75 * baseline_value",
+          "user_visible_gain_required": true,
+          "user_workflow": "workbench_object_modeling_and_interaction_boundary_confirmation"
+        }
+      ],
+      "runtime_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "schema_version": 1,
+      "stage": "foundation_frozen",
+      "version_tag": "hala.notebook.foundation.v1"
+    },
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "minimum_integration_set_complete": true,
+    "packet": "P1-NOTEBOOK-WORKSPACE-013",
+    "project_entry": "hala.project.interactive_notebook_kernel",
+    "regression_samples": [
+      {
+        "asset_path": "usability_interaction_regression_sample_pack",
+        "expected_diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "recovery_cache_pack": {
+          "asset_path": "execution_recovery_cache_pack",
+          "debug_profile_id": "debug.step",
+          "diagnostics": [
+            {
+              "code": "HALA_NOTEBOOK_SAMPLE_READY",
+              "context": {
+                "sample_pack_id": "notebook-kernel-teaching-sample",
+                "session_id": "notebook-teaching-session",
+                "workflow_id": "document_and_engineering_asset_loading"
+              },
+              "message": "Interactive notebook kernel teaching sample assets are ready for frozen-stage validation",
+              "severity": "info"
+            }
+          ],
+          "execution_traces": [
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-001",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 11.5,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 1,
+              "finished_at_ns": 12500000,
+              "input_summary": "load_teaching_bundle()",
+              "output_assets": [
+                "workspace_session_result_object_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-teaching-session",
+              "started_at_ns": 1000000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-002",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 32.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 2,
+              "finished_at_ns": 46000000,
+              "input_summary": "run_teaching_model_and_capture_snapshot()",
+              "output_assets": [
+                "execution_recovery_cache_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [
+                "snap-teaching-grid",
+                "snap-teaching-error"
+              ],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-teaching-session",
+              "started_at_ns": 14000000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "recovery_record": {
+            "asset_path": "execution_recovery_cache_pack/recovery_record",
+            "cache_asset_path": "execution_recovery_cache_pack",
+            "clean_shutdown": false,
+            "diagnostic_tags": [
+              "runtime.error_model",
+              "runtime.diagnostic_tags",
+              "notebook.session_object",
+              "notebook.execution_trace",
+              "notebook.variable_snapshot",
+              "notebook.recovery_record"
+            ],
+            "error_domain": "HALA_DOMAIN_CORE",
+            "project_entry": "hala.project.interactive_notebook_kernel",
+            "record_id": "notebook-teaching-session-recovery",
+            "restored_cell_ids": [
+              "cell-002",
+              "cell-003"
+            ],
+            "resume_token": "notebook-teaching-session-resume-token",
+            "runtime_status": "HALA_OK",
+            "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+            "schema_version": 1,
+            "session_id": "notebook-teaching-session",
+            "snapshot_ids": [
+              "snap-teaching-grid",
+              "snap-teaching-error"
+            ],
+            "trigger": "autosave_restore",
+            "version_tag": "hala.notebook.foundation.v1",
+            "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+          },
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-teaching-session",
+          "variable_snapshots": [
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "contiguous": true,
+                "device_id": 0,
+                "device_kind": "cpu",
+                "diagnostics": [],
+                "dtype": "float64",
+                "itemsize": 8,
+                "name": "variable_snapshot",
+                "nbytes": 32,
+                "ndim": 2,
+                "shape": [
+                  2,
+                  2
+                ],
+                "size": 4,
+                "storage_order": "row_major",
+                "strides": [
+                  16,
+                  8
+                ],
+                "writeable": true
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": [
+                1.0,
+                2.0,
+                3.0,
+                4.0
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-teaching-session",
+              "shape": [
+                2,
+                2
+              ],
+              "snapshot_id": "snap-teaching-grid",
+              "storage_kind": "dense_array",
+              "variable_name": "state_grid",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "dtype": "float64"
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": 1e-10,
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-teaching-session",
+              "shape": [],
+              "snapshot_id": "snap-teaching-error",
+              "storage_kind": "scalar",
+              "variable_name": "error_norm",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        },
+        "reference_profile": "jupyterlab_workflow_reference",
+        "required_gate_ids": [
+          "functional_object_coverage",
+          "workflow_coverage",
+          "numerical_replay_stability"
+        ],
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "scenario": "Interactive notebook kernel teaching sample",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1",
+        "workflow_id": "document_and_engineering_asset_loading",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+        "workspace_result_pack": {
+          "asset_path": "workspace_session_result_object_pack",
+          "diagnostics": [
+            {
+              "code": "HALA_NOTEBOOK_SAMPLE_READY",
+              "context": {
+                "sample_pack_id": "notebook-kernel-teaching-sample",
+                "session_id": "notebook-teaching-session",
+                "workflow_id": "document_and_engineering_asset_loading"
+              },
+              "message": "Interactive notebook kernel teaching sample assets are ready for frozen-stage validation",
+              "severity": "info"
+            }
+          ],
+          "execution_traces": [
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-001",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 11.5,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 1,
+              "finished_at_ns": 12500000,
+              "input_summary": "load_teaching_bundle()",
+              "output_assets": [
+                "workspace_session_result_object_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-teaching-session",
+              "started_at_ns": 1000000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-002",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 32.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 2,
+              "finished_at_ns": 46000000,
+              "input_summary": "run_teaching_model_and_capture_snapshot()",
+              "output_assets": [
+                "execution_recovery_cache_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [
+                "snap-teaching-grid",
+                "snap-teaching-error"
+              ],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-teaching-session",
+              "started_at_ns": 14000000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_object": {
+            "active_cell_id": "cell-003",
+            "asset_path": "workspace_session_result_object_pack/notebook_session_object",
+            "attached_documents": [
+              "workspace/docs/notebook_kernel_teaching_sample.md"
+            ],
+            "cell_order": [
+              "cell-001",
+              "cell-002",
+              "cell-003"
+            ],
+            "debug_profile_id": "debug.step",
+            "diagnostic_tags": [
+              "runtime.error_model",
+              "runtime.diagnostic_tags",
+              "notebook.session_object",
+              "notebook.execution_trace",
+              "notebook.variable_snapshot",
+              "notebook.recovery_record"
+            ],
+            "execution_profile_id": "exec.default",
+            "kernel_language": "python",
+            "kernel_name": "hala",
+            "notebook_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+            "project_entry": "hala.project.interactive_notebook_kernel",
+            "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+            "schema_version": 1,
+            "session_id": "notebook-teaching-session",
+            "version_tag": "hala.notebook.foundation.v1",
+            "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ]
+          },
+          "variable_snapshots": [
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "contiguous": true,
+                "device_id": 0,
+                "device_kind": "cpu",
+                "diagnostics": [],
+                "dtype": "float64",
+                "itemsize": 8,
+                "name": "variable_snapshot",
+                "nbytes": 32,
+                "ndim": 2,
+                "shape": [
+                  2,
+                  2
+                ],
+                "size": 4,
+                "storage_order": "row_major",
+                "strides": [
+                  16,
+                  8
+                ],
+                "writeable": true
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": [
+                1.0,
+                2.0,
+                3.0,
+                4.0
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-teaching-session",
+              "shape": [
+                2,
+                2
+              ],
+              "snapshot_id": "snap-teaching-grid",
+              "storage_kind": "dense_array",
+              "variable_name": "state_grid",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "dtype": "float64"
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": 1e-10,
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-teaching-session",
+              "shape": [],
+              "snapshot_id": "snap-teaching-error",
+              "storage_kind": "scalar",
+              "variable_name": "error_norm",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "version_tag": "hala.notebook.foundation.v1",
+          "workflow_outputs": [
+            "workspace_session_result_object_pack",
+            "execution_recovery_cache_pack"
+          ],
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        }
+      },
+      {
+        "asset_path": "usability_interaction_regression_sample_pack",
+        "expected_diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "recovery_cache_pack": {
+          "asset_path": "execution_recovery_cache_pack",
+          "debug_profile_id": "debug.research.repro",
+          "diagnostics": [
+            {
+              "code": "HALA_NOTEBOOK_SAMPLE_READY",
+              "context": {
+                "sample_pack_id": "script-engineering-reproduction-experiment",
+                "session_id": "notebook-research-session",
+                "workflow_id": "execution_configuration_and_debug_strategy"
+              },
+              "message": "Script editor and engineering editor scientific reproduction experiment assets are ready for frozen-stage validation",
+              "severity": "info"
+            }
+          ],
+          "execution_traces": [
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-101",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 17.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 1,
+              "finished_at_ns": 19500000,
+              "input_summary": "mount_reproduction_bundle()",
+              "output_assets": [
+                "workspace_session_result_object_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-research-session",
+              "started_at_ns": 2500000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-102",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 57.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 2,
+              "finished_at_ns": 81000000,
+              "input_summary": "replay_script_and_engineering_editors()",
+              "output_assets": [
+                "execution_recovery_cache_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [
+                "snap-research-sweep",
+                "snap-research-drift"
+              ],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-research-session",
+              "started_at_ns": 24000000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "recovery_record": {
+            "asset_path": "execution_recovery_cache_pack/recovery_record",
+            "cache_asset_path": "execution_recovery_cache_pack",
+            "clean_shutdown": false,
+            "diagnostic_tags": [
+              "runtime.error_model",
+              "runtime.diagnostic_tags",
+              "notebook.session_object",
+              "notebook.execution_trace",
+              "notebook.variable_snapshot",
+              "notebook.recovery_record"
+            ],
+            "error_domain": "HALA_DOMAIN_CORE",
+            "project_entry": "hala.project.interactive_notebook_kernel",
+            "record_id": "notebook-research-session-recovery",
+            "restored_cell_ids": [
+              "cell-102",
+              "cell-103"
+            ],
+            "resume_token": "notebook-research-session-resume-token",
+            "runtime_status": "HALA_OK",
+            "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+            "schema_version": 1,
+            "session_id": "notebook-research-session",
+            "snapshot_ids": [
+              "snap-research-sweep",
+              "snap-research-drift"
+            ],
+            "trigger": "reproduction_resume",
+            "version_tag": "hala.notebook.foundation.v1",
+            "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+          },
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-research-session",
+          "variable_snapshots": [
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "contiguous": true,
+                "device_id": 0,
+                "device_kind": "cpu",
+                "diagnostics": [],
+                "dtype": "float64",
+                "itemsize": 8,
+                "name": "variable_snapshot",
+                "nbytes": 72,
+                "ndim": 2,
+                "shape": [
+                  3,
+                  3
+                ],
+                "size": 9,
+                "storage_order": "row_major",
+                "strides": [
+                  24,
+                  8
+                ],
+                "writeable": true
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": [
+                0.25,
+                0.98,
+                0.01,
+                0.5,
+                0.87,
+                0.02,
+                0.75,
+                0.81
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-research-session",
+              "shape": [
+                3,
+                3
+              ],
+              "snapshot_id": "snap-research-sweep",
+              "storage_kind": "dense_array",
+              "variable_name": "sweep_summary",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "dtype": "float64"
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": 3.5e-10,
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-research-session",
+              "shape": [],
+              "snapshot_id": "snap-research-drift",
+              "storage_kind": "scalar",
+              "variable_name": "replay_drift_ratio",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        },
+        "reference_profile": "matlab_live_editor_result_interpretation_threshold",
+        "required_gate_ids": [
+          "workflow_coverage",
+          "numerical_replay_stability",
+          "interaction_restore_latency"
+        ],
+        "sample_pack_id": "script-engineering-reproduction-experiment",
+        "scenario": "Script editor and engineering editor scientific reproduction experiment",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1",
+        "workflow_id": "execution_configuration_and_debug_strategy",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+        "workspace_result_pack": {
+          "asset_path": "workspace_session_result_object_pack",
+          "diagnostics": [
+            {
+              "code": "HALA_NOTEBOOK_SAMPLE_READY",
+              "context": {
+                "sample_pack_id": "script-engineering-reproduction-experiment",
+                "session_id": "notebook-research-session",
+                "workflow_id": "execution_configuration_and_debug_strategy"
+              },
+              "message": "Script editor and engineering editor scientific reproduction experiment assets are ready for frozen-stage validation",
+              "severity": "info"
+            }
+          ],
+          "execution_traces": [
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-101",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 17.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 1,
+              "finished_at_ns": 19500000,
+              "input_summary": "mount_reproduction_bundle()",
+              "output_assets": [
+                "workspace_session_result_object_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-research-session",
+              "started_at_ns": 2500000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-102",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 57.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 2,
+              "finished_at_ns": 81000000,
+              "input_summary": "replay_script_and_engineering_editors()",
+              "output_assets": [
+                "execution_recovery_cache_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [
+                "snap-research-sweep",
+                "snap-research-drift"
+              ],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-research-session",
+              "started_at_ns": 24000000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_object": {
+            "active_cell_id": "cell-103",
+            "asset_path": "workspace_session_result_object_pack/notebook_session_object",
+            "attached_documents": [
+              "workspace/docs/script_engineering_reproduction_experiment.md"
+            ],
+            "cell_order": [
+              "cell-101",
+              "cell-102",
+              "cell-103"
+            ],
+            "debug_profile_id": "debug.research.repro",
+            "diagnostic_tags": [
+              "runtime.error_model",
+              "runtime.diagnostic_tags",
+              "notebook.session_object",
+              "notebook.execution_trace",
+              "notebook.variable_snapshot",
+              "notebook.recovery_record"
+            ],
+            "execution_profile_id": "exec.research.replay",
+            "kernel_language": "python",
+            "kernel_name": "hala",
+            "notebook_path": "workspace/notebooks/script_engineering_reproduction_experiment.hnb",
+            "project_entry": "hala.project.interactive_notebook_kernel",
+            "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+            "schema_version": 1,
+            "session_id": "notebook-research-session",
+            "version_tag": "hala.notebook.foundation.v1",
+            "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ]
+          },
+          "variable_snapshots": [
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "contiguous": true,
+                "device_id": 0,
+                "device_kind": "cpu",
+                "diagnostics": [],
+                "dtype": "float64",
+                "itemsize": 8,
+                "name": "variable_snapshot",
+                "nbytes": 72,
+                "ndim": 2,
+                "shape": [
+                  3,
+                  3
+                ],
+                "size": 9,
+                "storage_order": "row_major",
+                "strides": [
+                  24,
+                  8
+                ],
+                "writeable": true
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": [
+                0.25,
+                0.98,
+                0.01,
+                0.5,
+                0.87,
+                0.02,
+                0.75,
+                0.81
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-research-session",
+              "shape": [
+                3,
+                3
+              ],
+              "snapshot_id": "snap-research-sweep",
+              "storage_kind": "dense_array",
+              "variable_name": "sweep_summary",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "dtype": "float64"
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": 3.5e-10,
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-research-session",
+              "shape": [],
+              "snapshot_id": "snap-research-drift",
+              "storage_kind": "scalar",
+              "variable_name": "replay_drift_ratio",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "version_tag": "hala.notebook.foundation.v1",
+          "workflow_outputs": [
+            "workspace_session_result_object_pack",
+            "execution_recovery_cache_pack"
+          ],
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        }
+      },
+      {
+        "asset_path": "usability_interaction_regression_sample_pack",
+        "expected_diagnostic_tags": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "notebook.session_object",
+          "notebook.execution_trace",
+          "notebook.variable_snapshot",
+          "notebook.recovery_record"
+        ],
+        "project_entry": "hala.project.interactive_notebook_kernel",
+        "recovery_cache_pack": {
+          "asset_path": "execution_recovery_cache_pack",
+          "debug_profile_id": "debug.interaction.regression",
+          "diagnostics": [
+            {
+              "code": "HALA_NOTEBOOK_SAMPLE_READY",
+              "context": {
+                "sample_pack_id": "interactive-usability-regression-pack",
+                "session_id": "notebook-regression-session",
+                "workflow_id": "execution_configuration_and_debug_strategy"
+              },
+              "message": "Interactive usability regression pack assets are ready for frozen-stage validation",
+              "severity": "info"
+            }
+          ],
+          "execution_traces": [
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-201",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 13.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 1,
+              "finished_at_ns": 16000000,
+              "input_summary": "restore_interaction_baseline()",
+              "output_assets": [
+                "workspace_session_result_object_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-regression-session",
+              "started_at_ns": 3000000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-202",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 43.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 2,
+              "finished_at_ns": 61500000,
+              "input_summary": "diff_interaction_expectations()",
+              "output_assets": [
+                "execution_recovery_cache_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [
+                "snap-regression-diff",
+                "snap-regression-margin"
+              ],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-regression-session",
+              "started_at_ns": 18500000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "recovery_record": {
+            "asset_path": "execution_recovery_cache_pack/recovery_record",
+            "cache_asset_path": "execution_recovery_cache_pack",
+            "clean_shutdown": false,
+            "diagnostic_tags": [
+              "runtime.error_model",
+              "runtime.diagnostic_tags",
+              "notebook.session_object",
+              "notebook.execution_trace",
+              "notebook.variable_snapshot",
+              "notebook.recovery_record"
+            ],
+            "error_domain": "HALA_DOMAIN_CORE",
+            "project_entry": "hala.project.interactive_notebook_kernel",
+            "record_id": "notebook-regression-session-recovery",
+            "restored_cell_ids": [
+              "cell-202",
+              "cell-203"
+            ],
+            "resume_token": "notebook-regression-session-resume-token",
+            "runtime_status": "HALA_OK",
+            "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+            "schema_version": 1,
+            "session_id": "notebook-regression-session",
+            "snapshot_ids": [
+              "snap-regression-diff",
+              "snap-regression-margin"
+            ],
+            "trigger": "interaction_regression_restore",
+            "version_tag": "hala.notebook.foundation.v1",
+            "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+          },
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_id": "notebook-regression-session",
+          "variable_snapshots": [
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "contiguous": true,
+                "device_id": 0,
+                "device_kind": "cpu",
+                "diagnostics": [],
+                "dtype": "float64",
+                "itemsize": 8,
+                "name": "variable_snapshot",
+                "nbytes": 72,
+                "ndim": 2,
+                "shape": [
+                  3,
+                  3
+                ],
+                "size": 9,
+                "storage_order": "row_major",
+                "strides": [
+                  24,
+                  8
+                ],
+                "writeable": true
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-regression-session",
+              "shape": [
+                3,
+                3
+              ],
+              "snapshot_id": "snap-regression-diff",
+              "storage_kind": "dense_array",
+              "variable_name": "interaction_diff_table",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "dtype": "float64"
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": 64.0,
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-regression-session",
+              "shape": [],
+              "snapshot_id": "snap-regression-margin",
+              "storage_kind": "scalar",
+              "variable_name": "restore_budget_margin_ms",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "version_tag": "hala.notebook.foundation.v1",
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        },
+        "reference_profile": "vscode_notebook_capability_threshold",
+        "required_gate_ids": [
+          "functional_object_coverage",
+          "workflow_coverage",
+          "numerical_replay_stability",
+          "interaction_restore_latency"
+        ],
+        "sample_pack_id": "interactive-usability-regression-pack",
+        "scenario": "Interactive usability regression pack",
+        "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+        "schema_version": 1,
+        "version_tag": "hala.notebook.foundation.v1",
+        "workflow_id": "execution_configuration_and_debug_strategy",
+        "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+        "workspace_result_pack": {
+          "asset_path": "workspace_session_result_object_pack",
+          "diagnostics": [
+            {
+              "code": "HALA_NOTEBOOK_SAMPLE_READY",
+              "context": {
+                "sample_pack_id": "interactive-usability-regression-pack",
+                "session_id": "notebook-regression-session",
+                "workflow_id": "execution_configuration_and_debug_strategy"
+              },
+              "message": "Interactive usability regression pack assets are ready for frozen-stage validation",
+              "severity": "info"
+            }
+          ],
+          "execution_traces": [
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-201",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 13.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 1,
+              "finished_at_ns": 16000000,
+              "input_summary": "restore_interaction_baseline()",
+              "output_assets": [
+                "workspace_session_result_object_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-regression-session",
+              "started_at_ns": 3000000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+              "cell_id": "cell-202",
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "duration_ms": 43.0,
+              "engine_profile": "python_surface",
+              "error_domain": "HALA_DOMAIN_CORE",
+              "execution_index": 2,
+              "finished_at_ns": 61500000,
+              "input_summary": "diff_interaction_expectations()",
+              "output_assets": [
+                "execution_recovery_cache_pack"
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "referenced_snapshot_ids": [
+                "snap-regression-diff",
+                "snap-regression-margin"
+              ],
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-regression-session",
+              "started_at_ns": 18500000,
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "project_entry": "hala.project.interactive_notebook_kernel",
+          "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+          "schema_version": 1,
+          "session_object": {
+            "active_cell_id": "cell-203",
+            "asset_path": "workspace_session_result_object_pack/notebook_session_object",
+            "attached_documents": [
+              "workspace/docs/interactive_usability_regression_pack.md"
+            ],
+            "cell_order": [
+              "cell-201",
+              "cell-202",
+              "cell-203"
+            ],
+            "debug_profile_id": "debug.interaction.regression",
+            "diagnostic_tags": [
+              "runtime.error_model",
+              "runtime.diagnostic_tags",
+              "notebook.session_object",
+              "notebook.execution_trace",
+              "notebook.variable_snapshot",
+              "notebook.recovery_record"
+            ],
+            "execution_profile_id": "exec.interaction.regression",
+            "kernel_language": "python",
+            "kernel_name": "hala",
+            "notebook_path": "workspace/notebooks/interactive_usability_regression_pack.hnb",
+            "project_entry": "hala.project.interactive_notebook_kernel",
+            "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+            "schema_version": 1,
+            "session_id": "notebook-regression-session",
+            "version_tag": "hala.notebook.foundation.v1",
+            "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ]
+          },
+          "variable_snapshots": [
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "contiguous": true,
+                "device_id": 0,
+                "device_kind": "cpu",
+                "diagnostics": [],
+                "dtype": "float64",
+                "itemsize": 8,
+                "name": "variable_snapshot",
+                "nbytes": 72,
+                "ndim": 2,
+                "shape": [
+                  3,
+                  3
+                ],
+                "size": 9,
+                "storage_order": "row_major",
+                "strides": [
+                  24,
+                  8
+                ],
+                "writeable": true
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-regression-session",
+              "shape": [
+                3,
+                3
+              ],
+              "snapshot_id": "snap-regression-diff",
+              "storage_kind": "dense_array",
+              "variable_name": "interaction_diff_table",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            },
+            {
+              "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+              "descriptor": {
+                "dtype": "float64"
+              },
+              "diagnostic_tags": [
+                "runtime.error_model",
+                "runtime.diagnostic_tags",
+                "notebook.session_object",
+                "notebook.execution_trace",
+                "notebook.variable_snapshot",
+                "notebook.recovery_record"
+              ],
+              "dtype": "float64",
+              "preview": 64.0,
+              "project_entry": "hala.project.interactive_notebook_kernel",
+              "runtime_status": "HALA_OK",
+              "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+              "schema_version": 1,
+              "session_id": "notebook-regression-session",
+              "shape": [],
+              "snapshot_id": "snap-regression-margin",
+              "storage_kind": "scalar",
+              "variable_name": "restore_budget_margin_ms",
+              "version_tag": "hala.notebook.foundation.v1",
+              "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+            }
+          ],
+          "version_tag": "hala.notebook.foundation.v1",
+          "workflow_outputs": [
+            "workspace_session_result_object_pack",
+            "execution_recovery_cache_pack"
+          ],
+          "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+        }
+      }
+    ],
+    "route_catalog": {
+      "asset_path": "desktop_shell.workspace/notebook_workspace_routes",
+      "canonical_surface_count": 3,
+      "catalog_id": "hala.route_catalog.interactive_notebook_kernel",
+      "has_minimum_integration_set": true,
+      "minimum_canonical_surfaces": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ],
+      "minimum_integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "missing_surfaces": [],
+      "present_surfaces": [
+        "desktop_shell.workspace",
+        "unified_task_scheduler",
+        "project_space"
+      ],
+      "registry_bindings": [
+        {
+          "canonical_surface": "desktop_shell.workspace",
+          "entry_id": "workspace_entry.interactive_notebook_kernel",
+          "frozen_entry_id": "hala.workspace.interactive_notebook_kernel",
+          "logical_asset": "desktop_shell.workspace/notebook_workspace_entry",
+          "object_type": "hala.notebook.workspace_entry",
+          "public_surface": true,
+          "route_id": "hala.notebook.desktop_workspace_entry",
+          "surface_name": "desktop_shell.workspace",
+          "version_tag": "hala.notebook.foundation.v1"
+        },
+        {
+          "canonical_surface": "unified_task_scheduler",
+          "entry_id": "workspace_entry.interactive_notebook_kernel",
+          "frozen_entry_id": "hala.scheduler.interactive_notebook_kernel",
+          "logical_asset": "task_scheduler/workspace_session_result_object_pack",
+          "object_type": "hala.notebook.scheduler_entry",
+          "public_surface": true,
+          "route_id": "hala.notebook.task_scheduler_entry",
+          "surface_name": "task_scheduler",
+          "version_tag": "hala.notebook.foundation.v1"
+        },
+        {
+          "canonical_surface": "project_space",
+          "entry_id": "workspace_entry.interactive_notebook_kernel",
+          "frozen_entry_id": "hala.project.interactive_notebook_kernel",
+          "logical_asset": "project_space/execution_recovery_cache_pack",
+          "object_type": "hala.notebook.project_entry",
+          "public_surface": true,
+          "route_id": "hala.notebook.project_space_entry",
+          "surface_name": "project_space",
+          "version_tag": "hala.notebook.foundation.v1"
+        }
+      ],
+      "route_count": 3,
+      "routes": [
+        {
+          "canonical_surface": "desktop_shell.workspace",
+          "frozen_entry_id": "hala.workspace.interactive_notebook_kernel",
+          "logical_asset": "desktop_shell.workspace/notebook_workspace_entry",
+          "object_type": "hala.notebook.workspace_entry",
+          "public_surface": true,
+          "route_id": "hala.notebook.desktop_workspace_entry",
+          "target_surface": "desktop_shell.workspace",
+          "version_tag": "hala.notebook.foundation.v1"
+        },
+        {
+          "canonical_surface": "unified_task_scheduler",
+          "frozen_entry_id": "hala.scheduler.interactive_notebook_kernel",
+          "logical_asset": "task_scheduler/workspace_session_result_object_pack",
+          "object_type": "hala.notebook.scheduler_entry",
+          "public_surface": true,
+          "route_id": "hala.notebook.task_scheduler_entry",
+          "target_surface": "task_scheduler",
+          "version_tag": "hala.notebook.foundation.v1"
+        },
+        {
+          "canonical_surface": "project_space",
+          "frozen_entry_id": "hala.project.interactive_notebook_kernel",
+          "logical_asset": "project_space/execution_recovery_cache_pack",
+          "object_type": "hala.notebook.project_entry",
+          "public_surface": true,
+          "route_id": "hala.notebook.project_space_entry",
+          "target_surface": "project_space",
+          "version_tag": "hala.notebook.foundation.v1"
+        }
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.notebook.foundation.v1",
+      "workspace_entry_id": "workspace_entry.interactive_notebook_kernel"
+    },
+    "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+    "schema_version": 1,
+    "version_tag": "hala.notebook.foundation.v1",
+    "workspace_entry": "hala.workspace.interactive_notebook_kernel"
+  },
+  "workspace_route_catalog": {
+    "asset_path": "desktop_shell.workspace/notebook_workspace_routes",
+    "canonical_surface_count": 3,
+    "catalog_id": "hala.route_catalog.interactive_notebook_kernel",
+    "has_minimum_integration_set": true,
+    "minimum_canonical_surfaces": [
+      "desktop_shell.workspace",
+      "unified_task_scheduler",
+      "project_space"
+    ],
+    "minimum_integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "missing_surfaces": [],
+    "present_surfaces": [
+      "desktop_shell.workspace",
+      "unified_task_scheduler",
+      "project_space"
+    ],
+    "registry_bindings": [
+      {
+        "canonical_surface": "desktop_shell.workspace",
+        "entry_id": "workspace_entry.interactive_notebook_kernel",
+        "frozen_entry_id": "hala.workspace.interactive_notebook_kernel",
+        "logical_asset": "desktop_shell.workspace/notebook_workspace_entry",
+        "object_type": "hala.notebook.workspace_entry",
+        "public_surface": true,
+        "route_id": "hala.notebook.desktop_workspace_entry",
+        "surface_name": "desktop_shell.workspace",
+        "version_tag": "hala.notebook.foundation.v1"
+      },
+      {
+        "canonical_surface": "unified_task_scheduler",
+        "entry_id": "workspace_entry.interactive_notebook_kernel",
+        "frozen_entry_id": "hala.scheduler.interactive_notebook_kernel",
+        "logical_asset": "task_scheduler/workspace_session_result_object_pack",
+        "object_type": "hala.notebook.scheduler_entry",
+        "public_surface": true,
+        "route_id": "hala.notebook.task_scheduler_entry",
+        "surface_name": "task_scheduler",
+        "version_tag": "hala.notebook.foundation.v1"
+      },
+      {
+        "canonical_surface": "project_space",
+        "entry_id": "workspace_entry.interactive_notebook_kernel",
+        "frozen_entry_id": "hala.project.interactive_notebook_kernel",
+        "logical_asset": "project_space/execution_recovery_cache_pack",
+        "object_type": "hala.notebook.project_entry",
+        "public_surface": true,
+        "route_id": "hala.notebook.project_space_entry",
+        "surface_name": "project_space",
+        "version_tag": "hala.notebook.foundation.v1"
+      }
+    ],
+    "route_count": 3,
+    "routes": [
+      {
+        "canonical_surface": "desktop_shell.workspace",
+        "frozen_entry_id": "hala.workspace.interactive_notebook_kernel",
+        "logical_asset": "desktop_shell.workspace/notebook_workspace_entry",
+        "object_type": "hala.notebook.workspace_entry",
+        "public_surface": true,
+        "route_id": "hala.notebook.desktop_workspace_entry",
+        "target_surface": "desktop_shell.workspace",
+        "version_tag": "hala.notebook.foundation.v1"
+      },
+      {
+        "canonical_surface": "unified_task_scheduler",
+        "frozen_entry_id": "hala.scheduler.interactive_notebook_kernel",
+        "logical_asset": "task_scheduler/workspace_session_result_object_pack",
+        "object_type": "hala.notebook.scheduler_entry",
+        "public_surface": true,
+        "route_id": "hala.notebook.task_scheduler_entry",
+        "target_surface": "task_scheduler",
+        "version_tag": "hala.notebook.foundation.v1"
+      },
+      {
+        "canonical_surface": "project_space",
+        "frozen_entry_id": "hala.project.interactive_notebook_kernel",
+        "logical_asset": "project_space/execution_recovery_cache_pack",
+        "object_type": "hala.notebook.project_entry",
+        "public_surface": true,
+        "route_id": "hala.notebook.project_space_entry",
+        "target_surface": "project_space",
+        "version_tag": "hala.notebook.foundation.v1"
+      }
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.notebook.foundation.v1",
+    "workspace_entry_id": "workspace_entry.interactive_notebook_kernel"
+  }
+}

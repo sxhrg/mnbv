@@ -1,0 +1,47 @@
+{
+  "object_type": "hala.gis.crs_promotion_plans",
+  "schema_version": 1,
+  "version_semantics": "hala.gis.crs.foundation.v1",
+  "promotion_plans": [
+    {
+      "promotion_id": "promote_ellipsoid_geodesic_mainline",
+      "capability_id": "ellipsoid_geodesic_mainline",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "promotion_stage": "first_usable",
+      "required_gates": "survey_horizontal_datum_consistency;survey_vertical_datum_consistency",
+      "evidence_assets": "acceptance_samples/national_survey_control_pack;coordinate_reference_assets/crs_registry/cgcs2000_geographic",
+      "exit_condition": "Promote when the self-developed geodesic implementation passes surveying precision gates and ships archived baseline comparisons."
+    },
+    {
+      "promotion_id": "promote_seven_parameter_chain",
+      "capability_id": "seven_parameter_chain",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "promotion_stage": "first_usable",
+      "required_gates": "survey_horizontal_datum_consistency;diagnostic_trace_completeness",
+      "evidence_assets": "acceptance_samples/national_survey_control_pack;acceptance_samples/grid_correction_comparison_pack",
+      "exit_condition": "Promote when seven-parameter execution emits stable diagnostics, baseline comparisons, and passes datum consistency gates."
+    },
+    {
+      "promotion_id": "promote_grid_correction_chain",
+      "capability_id": "grid_correction_chain",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "promotion_stage": "cross_module",
+      "required_gates": "vector_raster_overlay_correctness;diagnostic_trace_completeness",
+      "evidence_assets": "acceptance_samples/grid_correction_comparison_pack;import_boundary_samples/filegdb_precision_boundary",
+      "exit_condition": "Promote when grid assets integrate with import validation, overlay correctness, and unified diagnostics across workflows."
+    },
+    {
+      "promotion_id": "promote_hardware_paths",
+      "capability_id": "hardware_promotion_evaluation",
+      "current_commitment": "internal_validation",
+      "target_commitment": "public_mainline",
+      "promotion_stage": "performance_closure",
+      "required_gates": "large_imagery_throughput;large_imagery_peak_memory",
+      "evidence_assets": "performance_profiles/imagery_frozen_cpu_baseline;terrain_assets/dem_layer_cache/remote_sensing",
+      "exit_condition": "Promote AVX2, AVX-512, and CUDA paths only after high-end acceleration and low-end fallback share one stable evidence chain."
+    }
+  ]
+}

@@ -1,0 +1,4607 @@
+{
+  "asset_name": "image_pixel_colorspace_acceptance_report",
+  "kind": "image_acceptance_report",
+  "logical_asset_path": "foundation/image_pixel_colorspace_packet/acceptance_report",
+  "payload": {
+    "report_id": "hala.image.acceptance_report.foundation.v1",
+    "evaluations": [
+      {
+        "case": {
+          "case_id": "image_public_teaching_sample",
+          "scenario": "pixel_and_colorspace_teaching_sample",
+          "workflow_id": "visual_object_modeling_and_capture_boundary_confirmation",
+          "source_pixel_values": [
+            0.1,
+            0.6,
+            0.25
+          ],
+          "source_colorspace": "srgb",
+          "destination_colorspace": "hsv",
+          "sample_count": 64,
+          "public": true,
+          "expected_note_prefix": "formal_external_contract",
+          "reference_profile": "opencv_workflow_organization_reference"
+        },
+        "sample_package": {
+          "package_id": "hala.image.dataset_sample_pack.teaching.v1",
+          "sample_id": "pixel_and_colorspace_teaching_sample",
+          "scenario": "pixel_and_colorspace_teaching_sample",
+          "workflow_id": "visual_object_modeling_and_capture_boundary_confirmation",
+          "pixel_object": {
+            "colorspace": {
+              "identifier": "hsv",
+              "name": "HSV",
+              "channels": 3,
+              "has_alpha": false,
+              "is_linear": false,
+              "illuminant": null,
+              "channel_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "channel_max": [
+                360.0,
+                1.0,
+                1.0
+              ],
+              "workflow_roles": [
+                "visual_object_modeling_and_capture_boundary_confirmation",
+                "data_ingress_and_annotation_asset_loading",
+                "algorithm_selection_and_processing_chain_configuration"
+              ],
+              "integrations": [
+                "desktop_shell.workspace",
+                "task_scheduler",
+                "project_space"
+              ],
+              "diagnostics": [
+                {
+                  "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                  "severity": "info",
+                  "message": "HSV is frozen as a formal pixel/colorspace object",
+                  "context": {
+                    "colorspace": "hsv"
+                  }
+                }
+              ],
+              "aliases": [],
+              "contract_id": "hala.image.color_space_record.contract.v1",
+              "semantic_tags": [
+                "formal_object",
+                "channel_ranges_frozen",
+                "alias_resolution_frozen",
+                "result_interpretation_requires_colorspace_record"
+              ],
+              "schema_version": 1,
+              "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+              "asset_path": "visual_result_object_pack/color_space_table/record"
+            },
+            "values": [
+              127.944912333516,
+              0.968535781043,
+              0.318546778125
+            ],
+            "source_dtype": "float64",
+            "diagnostics": [],
+            "contract_id": "hala.image.pixel_object.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "channel_values_follow_colorspace_order",
+              "range_enforced_by_colorspace_record",
+              "workspace_carrier"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "visual_result_object_pack/pixel_object"
+          },
+          "color_space_table": {
+            "table_id": "hala.image.colorspace.table.v1",
+            "records": [
+              {
+                "identifier": "gray",
+                "name": "Grayscale",
+                "channels": 1,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": null,
+                "channel_min": [
+                  0.0
+                ],
+                "channel_max": [
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Grayscale is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "gray"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "grey",
+                  "grayscale",
+                  "greyscale"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "rgb",
+                "name": "Linear RGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Linear RGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "rgb"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "linear_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "srgb",
+                "name": "sRGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "sRGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "srgb"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "standard_rgb",
+                  "s_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "bgr",
+                "name": "BGR",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "BGR is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "bgr"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "rgba",
+                "name": "Linear RGBA",
+                "channels": 4,
+                "has_alpha": true,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Linear RGBA is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "rgba"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "linear_rgba"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "bgra",
+                "name": "BGRA",
+                "channels": 4,
+                "has_alpha": true,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "BGRA is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "bgra"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "bgra8888"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "hsv",
+                "name": "HSV",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  360.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "HSV is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "hsv"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "hsl",
+                "name": "HSL",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  360.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "HSL is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "hsl"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "xyz",
+                "name": "CIE XYZ",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE XYZ is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "xyz"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cie_xyz"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "lab",
+                "name": "CIE Lab",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  -128.0,
+                  -128.0
+                ],
+                "channel_max": [
+                  100.0,
+                  127.0,
+                  127.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE Lab is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "lab"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cielab",
+                  "cie_lab"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "luv",
+                "name": "CIE Luv",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  -134.0,
+                  -140.0
+                ],
+                "channel_max": [
+                  100.0,
+                  220.0,
+                  122.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE Luv is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "luv"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cieluv",
+                  "cie_luv"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "ycbcr601",
+                "name": "YCbCr BT.601",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YCbCr BT.601 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "ycbcr601"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ycbcr_bt601",
+                  "ycbcr_bt_601",
+                  "bt601"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "ycbcr709",
+                "name": "YCbCr BT.709",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YCbCr BT.709 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "ycbcr709"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ycbcr_bt709",
+                  "ycbcr_bt_709",
+                  "bt709"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "ycbcr2020",
+                "name": "YCbCr BT.2020",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YCbCr BT.2020 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "ycbcr2020"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ycbcr_bt2020",
+                  "ycbcr_bt_2020",
+                  "bt2020"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "yuv",
+                "name": "YUV",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YUV is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "yuv"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "cmy",
+                "name": "CMY",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CMY is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "cmy"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "cmyk",
+                "name": "CMYK",
+                "channels": 4,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CMYK is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "cmyk"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "lch",
+                "name": "CIE LCH",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  100.0,
+                  181.0,
+                  360.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE LCH is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "lch"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cielch",
+                  "cie_lch"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "oklab",
+                "name": "Oklab",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Oklab is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "oklab"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ok_lab"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "oklch",
+                "name": "Oklch",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  360.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Oklch is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "oklch"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ok_lch"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "rec2020",
+                "name": "Rec.2020",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Rec.2020 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "rec2020"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "rec_2020",
+                  "bt_2020"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "displayp3",
+                "name": "Display P3",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Display P3 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "displayp3"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "display_p3",
+                  "p3"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "adobergb",
+                "name": "Adobe RGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Adobe RGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "adobergb"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "adobe_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "prophoto",
+                "name": "ProPhoto RGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D50",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "ProPhoto RGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "prophoto"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "prophoto_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              }
+            ],
+            "workflow_roles": [
+              "visual_object_modeling_and_capture_boundary_confirmation",
+              "data_ingress_and_annotation_asset_loading",
+              "algorithm_selection_and_processing_chain_configuration"
+            ],
+            "integrations": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "diagnostics": [
+              {
+                "code": "HALA_IMAGE_COLORSPACE_TABLE_FROZEN",
+                "severity": "info",
+                "message": "color space table is frozen as a formal image foundation object",
+                "context": {
+                  "record_count": 24,
+                  "alias_count": 32
+                }
+              }
+            ],
+            "contract_id": "hala.image.color_space_table.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "record_order_frozen",
+              "alias_lookup_frozen",
+              "workspace_carrier"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "visual_result_object_pack/color_space_table"
+          },
+          "conversion_trajectory_record": {
+            "source_colorspace": "srgb",
+            "destination_colorspace": "hsv",
+            "path": [
+              "srgb",
+              "rgb",
+              "hsv"
+            ],
+            "pixels_processed": 1,
+            "gamut_clipped": false,
+            "diagnostics": [
+              {
+                "code": "HALA_IMAGE_CONVERSION_TRACE_READY",
+                "severity": "info",
+                "message": "pixel conversion trace recorded through the frozen image workflow",
+                "context": {
+                  "path": [
+                    "srgb",
+                    "rgb",
+                    "hsv"
+                  ],
+                  "backend": "c_ctypes",
+                  "step_count": 2,
+                  "final_step_max_error": 0.0,
+                  "total_elapsed_us": 0.0
+                }
+              }
+            ],
+            "steps": [
+              {
+                "step_index": 0,
+                "source_colorspace": "srgb",
+                "destination_colorspace": "rgb",
+                "max_error": 0.0,
+                "elapsed_us": 0.0
+              },
+              {
+                "step_index": 1,
+                "source_colorspace": "rgb",
+                "destination_colorspace": "hsv",
+                "max_error": 0.0,
+                "elapsed_us": 0.0
+              }
+            ],
+            "total_elapsed_us": 0.0,
+            "final_step_max_error": 0.0,
+            "backend": "c_ctypes",
+            "contract_id": "hala.image.conversion_trajectory_record.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "cache_carrier",
+              "diagnostic_aligned",
+              "explainable_conversion_path"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "image_video_processing_cache_pack/conversion_trajectory_record"
+          },
+          "precision_card": {
+            "source_colorspace": "srgb",
+            "destination_colorspace": "hsv",
+            "max_roundtrip_error": 0.0,
+            "mean_roundtrip_error": 0.0,
+            "max_channel_error": 0.0,
+            "sample_count": 64,
+            "is_lossless": true,
+            "note": "formal_external_contract;functional_complete;numeric_stable;performance_path=scalar;stage=foundation_frozen",
+            "diagnostics": [
+              {
+                "code": "HALA_IMAGE_PRECISION_CARD_READY",
+                "severity": "info",
+                "message": "precision card computed through the frozen pixel/colorspace workflow",
+                "context": {
+                  "source": "srgb",
+                  "destination": "hsv",
+                  "samples": 64,
+                  "backend": "c_ctypes",
+                  "contract_level": "formal_external_contract",
+                  "interpretation_status": "functional_complete",
+                  "performance_path": "scalar",
+                  "stage": "foundation_frozen"
+                }
+              }
+            ],
+            "contract_level": "formal_external_contract",
+            "interpretation_status": "functional_complete",
+            "performance_path": "scalar",
+            "stage": "foundation_frozen",
+            "contract_id": "hala.image.precision_card.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "acceptance_carrier",
+              "numeric_gate_input",
+              "result_interpretation_card"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "image_video_processing_cache_pack/precision_card"
+          },
+          "workspace_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "diagnostics": [
+            {
+              "code": "HALA_IMAGE_REGRESSION_SAMPLE_READY",
+              "severity": "info",
+              "message": "image regression sample package is ready for frozen acceptance and workspace replay",
+              "context": {
+                "case_id": "image_public_teaching_sample",
+                "workflow_id": "visual_object_modeling_and_capture_boundary_confirmation",
+                "reference_profile": "opencv_workflow_organization_reference"
+              }
+            }
+          ],
+          "schema_version": 1,
+          "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+          "asset_path": "dataset_and_evaluation_sample_pack/pixel_and_colorspace_teaching_sample"
+        },
+        "passed": true,
+        "measured_max_roundtrip_error": 0.0,
+        "diagnostics": [
+          {
+            "code": "HALA_IMAGE_REGRESSION_SAMPLE_READY",
+            "severity": "info",
+            "message": "image regression sample package is ready for frozen acceptance and workspace replay",
+            "context": {
+              "case_id": "image_public_teaching_sample",
+              "workflow_id": "visual_object_modeling_and_capture_boundary_confirmation",
+              "reference_profile": "opencv_workflow_organization_reference"
+            }
+          }
+        ]
+      },
+      {
+        "case": {
+          "case_id": "image_public_io_metadata_sample",
+          "scenario": "image_io_and_metadata_research_reproduction",
+          "workflow_id": "data_ingress_and_annotation_asset_loading",
+          "source_pixel_values": [
+            0.8,
+            0.3,
+            0.15
+          ],
+          "source_colorspace": "srgb",
+          "destination_colorspace": "ycbcr601",
+          "sample_count": 64,
+          "public": true,
+          "expected_note_prefix": "formal_external_contract",
+          "reference_profile": "matlab_image_processing_toolbox_capability_threshold"
+        },
+        "sample_package": {
+          "package_id": "hala.image.dataset_sample_pack.io_metadata.v1",
+          "sample_id": "image_io_metadata_reproducibility_sample",
+          "scenario": "image_io_and_metadata_research_reproduction",
+          "workflow_id": "data_ingress_and_annotation_asset_loading",
+          "pixel_object": {
+            "colorspace": {
+              "identifier": "ycbcr601",
+              "name": "YCbCr BT.601",
+              "channels": 3,
+              "has_alpha": false,
+              "is_linear": false,
+              "illuminant": null,
+              "channel_min": [
+                0.0,
+                -0.5,
+                -0.5
+              ],
+              "channel_max": [
+                1.0,
+                0.5,
+                0.5
+              ],
+              "workflow_roles": [
+                "visual_object_modeling_and_capture_boundary_confirmation",
+                "data_ingress_and_annotation_asset_loading",
+                "algorithm_selection_and_processing_chain_configuration"
+              ],
+              "integrations": [
+                "desktop_shell.workspace",
+                "task_scheduler",
+                "project_space"
+              ],
+              "diagnostics": [
+                {
+                  "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                  "severity": "info",
+                  "message": "YCbCr BT.601 is frozen as a formal pixel/colorspace object",
+                  "context": {
+                    "colorspace": "ycbcr601"
+                  }
+                }
+              ],
+              "aliases": [
+                "ycbcr_bt601",
+                "ycbcr_bt_601",
+                "bt601"
+              ],
+              "contract_id": "hala.image.color_space_record.contract.v1",
+              "semantic_tags": [
+                "formal_object",
+                "channel_ranges_frozen",
+                "alias_resolution_frozen",
+                "result_interpretation_requires_colorspace_record"
+              ],
+              "schema_version": 1,
+              "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+              "asset_path": "visual_result_object_pack/color_space_table/record"
+            },
+            "values": [
+              0.225770799349,
+              -0.116345515071,
+              0.269655141665
+            ],
+            "source_dtype": "float64",
+            "diagnostics": [],
+            "contract_id": "hala.image.pixel_object.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "channel_values_follow_colorspace_order",
+              "range_enforced_by_colorspace_record",
+              "workspace_carrier"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "visual_result_object_pack/pixel_object"
+          },
+          "color_space_table": {
+            "table_id": "hala.image.colorspace.table.v1",
+            "records": [
+              {
+                "identifier": "gray",
+                "name": "Grayscale",
+                "channels": 1,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": null,
+                "channel_min": [
+                  0.0
+                ],
+                "channel_max": [
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Grayscale is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "gray"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "grey",
+                  "grayscale",
+                  "greyscale"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "rgb",
+                "name": "Linear RGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Linear RGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "rgb"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "linear_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "srgb",
+                "name": "sRGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "sRGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "srgb"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "standard_rgb",
+                  "s_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "bgr",
+                "name": "BGR",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "BGR is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "bgr"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "rgba",
+                "name": "Linear RGBA",
+                "channels": 4,
+                "has_alpha": true,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Linear RGBA is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "rgba"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "linear_rgba"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "bgra",
+                "name": "BGRA",
+                "channels": 4,
+                "has_alpha": true,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "BGRA is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "bgra"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "bgra8888"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "hsv",
+                "name": "HSV",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  360.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "HSV is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "hsv"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "hsl",
+                "name": "HSL",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  360.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "HSL is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "hsl"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "xyz",
+                "name": "CIE XYZ",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE XYZ is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "xyz"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cie_xyz"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "lab",
+                "name": "CIE Lab",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  -128.0,
+                  -128.0
+                ],
+                "channel_max": [
+                  100.0,
+                  127.0,
+                  127.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE Lab is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "lab"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cielab",
+                  "cie_lab"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "luv",
+                "name": "CIE Luv",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  -134.0,
+                  -140.0
+                ],
+                "channel_max": [
+                  100.0,
+                  220.0,
+                  122.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE Luv is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "luv"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cieluv",
+                  "cie_luv"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "ycbcr601",
+                "name": "YCbCr BT.601",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YCbCr BT.601 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "ycbcr601"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ycbcr_bt601",
+                  "ycbcr_bt_601",
+                  "bt601"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "ycbcr709",
+                "name": "YCbCr BT.709",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YCbCr BT.709 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "ycbcr709"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ycbcr_bt709",
+                  "ycbcr_bt_709",
+                  "bt709"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "ycbcr2020",
+                "name": "YCbCr BT.2020",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YCbCr BT.2020 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "ycbcr2020"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ycbcr_bt2020",
+                  "ycbcr_bt_2020",
+                  "bt2020"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "yuv",
+                "name": "YUV",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YUV is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "yuv"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "cmy",
+                "name": "CMY",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CMY is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "cmy"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "cmyk",
+                "name": "CMYK",
+                "channels": 4,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CMYK is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "cmyk"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "lch",
+                "name": "CIE LCH",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  100.0,
+                  181.0,
+                  360.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE LCH is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "lch"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cielch",
+                  "cie_lch"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "oklab",
+                "name": "Oklab",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Oklab is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "oklab"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ok_lab"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "oklch",
+                "name": "Oklch",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  360.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Oklch is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "oklch"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ok_lch"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "rec2020",
+                "name": "Rec.2020",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Rec.2020 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "rec2020"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "rec_2020",
+                  "bt_2020"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "displayp3",
+                "name": "Display P3",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Display P3 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "displayp3"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "display_p3",
+                  "p3"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "adobergb",
+                "name": "Adobe RGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Adobe RGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "adobergb"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "adobe_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "prophoto",
+                "name": "ProPhoto RGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D50",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "ProPhoto RGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "prophoto"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "prophoto_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              }
+            ],
+            "workflow_roles": [
+              "visual_object_modeling_and_capture_boundary_confirmation",
+              "data_ingress_and_annotation_asset_loading",
+              "algorithm_selection_and_processing_chain_configuration"
+            ],
+            "integrations": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "diagnostics": [
+              {
+                "code": "HALA_IMAGE_COLORSPACE_TABLE_FROZEN",
+                "severity": "info",
+                "message": "color space table is frozen as a formal image foundation object",
+                "context": {
+                  "record_count": 24,
+                  "alias_count": 32
+                }
+              }
+            ],
+            "contract_id": "hala.image.color_space_table.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "record_order_frozen",
+              "alias_lookup_frozen",
+              "workspace_carrier"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "visual_result_object_pack/color_space_table"
+          },
+          "conversion_trajectory_record": {
+            "source_colorspace": "srgb",
+            "destination_colorspace": "ycbcr601",
+            "path": [
+              "srgb",
+              "rgb",
+              "ycbcr601"
+            ],
+            "pixels_processed": 1,
+            "gamut_clipped": false,
+            "diagnostics": [
+              {
+                "code": "HALA_IMAGE_CONVERSION_TRACE_READY",
+                "severity": "info",
+                "message": "pixel conversion trace recorded through the frozen image workflow",
+                "context": {
+                  "path": [
+                    "srgb",
+                    "rgb",
+                    "ycbcr601"
+                  ],
+                  "backend": "c_ctypes",
+                  "step_count": 2,
+                  "final_step_max_error": 0.0,
+                  "total_elapsed_us": 0.0
+                }
+              }
+            ],
+            "steps": [
+              {
+                "step_index": 0,
+                "source_colorspace": "srgb",
+                "destination_colorspace": "rgb",
+                "max_error": 0.0,
+                "elapsed_us": 0.0
+              },
+              {
+                "step_index": 1,
+                "source_colorspace": "rgb",
+                "destination_colorspace": "ycbcr601",
+                "max_error": 0.0,
+                "elapsed_us": 0.0
+              }
+            ],
+            "total_elapsed_us": 0.0,
+            "final_step_max_error": 0.0,
+            "backend": "c_ctypes",
+            "contract_id": "hala.image.conversion_trajectory_record.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "cache_carrier",
+              "diagnostic_aligned",
+              "explainable_conversion_path"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "image_video_processing_cache_pack/conversion_trajectory_record"
+          },
+          "precision_card": {
+            "source_colorspace": "srgb",
+            "destination_colorspace": "ycbcr601",
+            "max_roundtrip_error": 1.992943e-06,
+            "mean_roundtrip_error": 5.18312e-07,
+            "max_channel_error": 1.992943e-06,
+            "sample_count": 64,
+            "is_lossless": false,
+            "note": "formal_external_contract;bounded_loss;numeric_stable;performance_path=scalar;stage=foundation_frozen",
+            "diagnostics": [
+              {
+                "code": "HALA_IMAGE_PRECISION_CARD_READY",
+                "severity": "info",
+                "message": "precision card computed through the frozen pixel/colorspace workflow",
+                "context": {
+                  "source": "srgb",
+                  "destination": "ycbcr601",
+                  "samples": 64,
+                  "backend": "c_ctypes",
+                  "contract_level": "formal_external_contract",
+                  "interpretation_status": "bounded_loss",
+                  "performance_path": "scalar",
+                  "stage": "foundation_frozen"
+                }
+              }
+            ],
+            "contract_level": "formal_external_contract",
+            "interpretation_status": "bounded_loss",
+            "performance_path": "scalar",
+            "stage": "foundation_frozen",
+            "contract_id": "hala.image.precision_card.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "acceptance_carrier",
+              "numeric_gate_input",
+              "result_interpretation_card"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "image_video_processing_cache_pack/precision_card"
+          },
+          "workspace_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "diagnostics": [
+            {
+              "code": "HALA_IMAGE_REGRESSION_SAMPLE_READY",
+              "severity": "info",
+              "message": "image regression sample package is ready for frozen acceptance and workspace replay",
+              "context": {
+                "case_id": "image_public_io_metadata_sample",
+                "workflow_id": "data_ingress_and_annotation_asset_loading",
+                "reference_profile": "matlab_image_processing_toolbox_capability_threshold"
+              }
+            }
+          ],
+          "schema_version": 1,
+          "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+          "asset_path": "dataset_and_evaluation_sample_pack/image_io_metadata_reproducibility_sample"
+        },
+        "passed": true,
+        "measured_max_roundtrip_error": 1.992943e-06,
+        "diagnostics": [
+          {
+            "code": "HALA_IMAGE_REGRESSION_SAMPLE_READY",
+            "severity": "info",
+            "message": "image regression sample package is ready for frozen acceptance and workspace replay",
+            "context": {
+              "case_id": "image_public_io_metadata_sample",
+              "workflow_id": "data_ingress_and_annotation_asset_loading",
+              "reference_profile": "matlab_image_processing_toolbox_capability_threshold"
+            }
+          }
+        ]
+      },
+      {
+        "case": {
+          "case_id": "image_algorithm_chain_lab_projection",
+          "scenario": "algorithm_selection_and_processing_chain_configuration",
+          "workflow_id": "algorithm_selection_and_processing_chain_configuration",
+          "source_pixel_values": [
+            0.25,
+            0.5,
+            0.75
+          ],
+          "source_colorspace": "srgb",
+          "destination_colorspace": "lab",
+          "sample_count": 96,
+          "public": true,
+          "expected_note_prefix": "formal_external_contract",
+          "reference_profile": "matlab_computer_vision_toolbox_result_interpretation_threshold"
+        },
+        "sample_package": {
+          "package_id": "hala.image.dataset_sample_pack.image_algorithm_chain_lab_projection.v1",
+          "sample_id": "image_algorithm_chain_lab_projection",
+          "scenario": "algorithm_selection_and_processing_chain_configuration",
+          "workflow_id": "algorithm_selection_and_processing_chain_configuration",
+          "pixel_object": {
+            "colorspace": {
+              "identifier": "lab",
+              "name": "CIE Lab",
+              "channels": 3,
+              "has_alpha": false,
+              "is_linear": false,
+              "illuminant": "D65",
+              "channel_min": [
+                0.0,
+                -128.0,
+                -128.0
+              ],
+              "channel_max": [
+                100.0,
+                127.0,
+                127.0
+              ],
+              "workflow_roles": [
+                "visual_object_modeling_and_capture_boundary_confirmation",
+                "data_ingress_and_annotation_asset_loading",
+                "algorithm_selection_and_processing_chain_configuration"
+              ],
+              "integrations": [
+                "desktop_shell.workspace",
+                "task_scheduler",
+                "project_space"
+              ],
+              "diagnostics": [
+                {
+                  "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                  "severity": "info",
+                  "message": "CIE Lab is frozen as a formal pixel/colorspace object",
+                  "context": {
+                    "colorspace": "lab"
+                  }
+                }
+              ],
+              "aliases": [
+                "cielab",
+                "cie_lab"
+              ],
+              "contract_id": "hala.image.color_space_record.contract.v1",
+              "semantic_tags": [
+                "formal_object",
+                "channel_ranges_frozen",
+                "alias_resolution_frozen",
+                "result_interpretation_requires_colorspace_record"
+              ],
+              "schema_version": 1,
+              "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+              "asset_path": "visual_result_object_pack/color_space_table/record"
+            },
+            "values": [
+              52.018187277843,
+              0.093398267959,
+              -39.363066496673
+            ],
+            "source_dtype": "float64",
+            "diagnostics": [],
+            "contract_id": "hala.image.pixel_object.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "channel_values_follow_colorspace_order",
+              "range_enforced_by_colorspace_record",
+              "workspace_carrier"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "visual_result_object_pack/pixel_object"
+          },
+          "color_space_table": {
+            "table_id": "hala.image.colorspace.table.v1",
+            "records": [
+              {
+                "identifier": "gray",
+                "name": "Grayscale",
+                "channels": 1,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": null,
+                "channel_min": [
+                  0.0
+                ],
+                "channel_max": [
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Grayscale is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "gray"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "grey",
+                  "grayscale",
+                  "greyscale"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "rgb",
+                "name": "Linear RGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Linear RGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "rgb"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "linear_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "srgb",
+                "name": "sRGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "sRGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "srgb"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "standard_rgb",
+                  "s_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "bgr",
+                "name": "BGR",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "BGR is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "bgr"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "rgba",
+                "name": "Linear RGBA",
+                "channels": 4,
+                "has_alpha": true,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Linear RGBA is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "rgba"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "linear_rgba"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "bgra",
+                "name": "BGRA",
+                "channels": 4,
+                "has_alpha": true,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "BGRA is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "bgra"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "bgra8888"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "hsv",
+                "name": "HSV",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  360.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "HSV is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "hsv"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "hsl",
+                "name": "HSL",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  360.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "HSL is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "hsl"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "xyz",
+                "name": "CIE XYZ",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE XYZ is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "xyz"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cie_xyz"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "lab",
+                "name": "CIE Lab",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  -128.0,
+                  -128.0
+                ],
+                "channel_max": [
+                  100.0,
+                  127.0,
+                  127.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE Lab is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "lab"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cielab",
+                  "cie_lab"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "luv",
+                "name": "CIE Luv",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  -134.0,
+                  -140.0
+                ],
+                "channel_max": [
+                  100.0,
+                  220.0,
+                  122.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE Luv is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "luv"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cieluv",
+                  "cie_luv"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "ycbcr601",
+                "name": "YCbCr BT.601",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YCbCr BT.601 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "ycbcr601"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ycbcr_bt601",
+                  "ycbcr_bt_601",
+                  "bt601"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "ycbcr709",
+                "name": "YCbCr BT.709",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YCbCr BT.709 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "ycbcr709"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ycbcr_bt709",
+                  "ycbcr_bt_709",
+                  "bt709"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "ycbcr2020",
+                "name": "YCbCr BT.2020",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YCbCr BT.2020 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "ycbcr2020"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ycbcr_bt2020",
+                  "ycbcr_bt_2020",
+                  "bt2020"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "yuv",
+                "name": "YUV",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "YUV is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "yuv"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "cmy",
+                "name": "CMY",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CMY is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "cmy"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "cmyk",
+                "name": "CMYK",
+                "channels": 4,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CMYK is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "cmyk"
+                    }
+                  }
+                ],
+                "aliases": [],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "lch",
+                "name": "CIE LCH",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  100.0,
+                  181.0,
+                  360.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "CIE LCH is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "lch"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "cielch",
+                  "cie_lch"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "oklab",
+                "name": "Oklab",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  0.5
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Oklab is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "oklab"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ok_lab"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "oklch",
+                "name": "Oklch",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": false,
+                "illuminant": null,
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  0.5,
+                  360.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Oklch is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "oklch"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "ok_lch"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "rec2020",
+                "name": "Rec.2020",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Rec.2020 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "rec2020"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "rec_2020",
+                  "bt_2020"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "displayp3",
+                "name": "Display P3",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Display P3 is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "displayp3"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "display_p3",
+                  "p3"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "adobergb",
+                "name": "Adobe RGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D65",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "Adobe RGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "adobergb"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "adobe_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              },
+              {
+                "identifier": "prophoto",
+                "name": "ProPhoto RGB",
+                "channels": 3,
+                "has_alpha": false,
+                "is_linear": true,
+                "illuminant": "D50",
+                "channel_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "channel_max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "workflow_roles": [
+                  "visual_object_modeling_and_capture_boundary_confirmation",
+                  "data_ingress_and_annotation_asset_loading",
+                  "algorithm_selection_and_processing_chain_configuration"
+                ],
+                "integrations": [
+                  "desktop_shell.workspace",
+                  "task_scheduler",
+                  "project_space"
+                ],
+                "diagnostics": [
+                  {
+                    "code": "HALA_IMAGE_COLORSPACE_FROZEN",
+                    "severity": "info",
+                    "message": "ProPhoto RGB is frozen as a formal pixel/colorspace object",
+                    "context": {
+                      "colorspace": "prophoto"
+                    }
+                  }
+                ],
+                "aliases": [
+                  "prophoto_rgb"
+                ],
+                "contract_id": "hala.image.color_space_record.contract.v1",
+                "semantic_tags": [
+                  "formal_object",
+                  "channel_ranges_frozen",
+                  "alias_resolution_frozen",
+                  "result_interpretation_requires_colorspace_record"
+                ],
+                "schema_version": 1,
+                "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+                "asset_path": "visual_result_object_pack/color_space_table/record"
+              }
+            ],
+            "workflow_roles": [
+              "visual_object_modeling_and_capture_boundary_confirmation",
+              "data_ingress_and_annotation_asset_loading",
+              "algorithm_selection_and_processing_chain_configuration"
+            ],
+            "integrations": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "diagnostics": [
+              {
+                "code": "HALA_IMAGE_COLORSPACE_TABLE_FROZEN",
+                "severity": "info",
+                "message": "color space table is frozen as a formal image foundation object",
+                "context": {
+                  "record_count": 24,
+                  "alias_count": 32
+                }
+              }
+            ],
+            "contract_id": "hala.image.color_space_table.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "record_order_frozen",
+              "alias_lookup_frozen",
+              "workspace_carrier"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "visual_result_object_pack/color_space_table"
+          },
+          "conversion_trajectory_record": {
+            "source_colorspace": "srgb",
+            "destination_colorspace": "lab",
+            "path": [
+              "srgb",
+              "rgb",
+              "lab"
+            ],
+            "pixels_processed": 1,
+            "gamut_clipped": false,
+            "diagnostics": [
+              {
+                "code": "HALA_IMAGE_CONVERSION_TRACE_READY",
+                "severity": "info",
+                "message": "pixel conversion trace recorded through the frozen image workflow",
+                "context": {
+                  "path": [
+                    "srgb",
+                    "rgb",
+                    "lab"
+                  ],
+                  "backend": "c_ctypes",
+                  "step_count": 2,
+                  "final_step_max_error": 0.0,
+                  "total_elapsed_us": 0.0
+                }
+              }
+            ],
+            "steps": [
+              {
+                "step_index": 0,
+                "source_colorspace": "srgb",
+                "destination_colorspace": "rgb",
+                "max_error": 0.0,
+                "elapsed_us": 0.0
+              },
+              {
+                "step_index": 1,
+                "source_colorspace": "rgb",
+                "destination_colorspace": "lab",
+                "max_error": 0.0,
+                "elapsed_us": 0.0
+              }
+            ],
+            "total_elapsed_us": 0.0,
+            "final_step_max_error": 0.0,
+            "backend": "c_ctypes",
+            "contract_id": "hala.image.conversion_trajectory_record.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "cache_carrier",
+              "diagnostic_aligned",
+              "explainable_conversion_path"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "image_video_processing_cache_pack/conversion_trajectory_record"
+          },
+          "precision_card": {
+            "source_colorspace": "srgb",
+            "destination_colorspace": "lab",
+            "max_roundtrip_error": 1.459014e-06,
+            "mean_roundtrip_error": 2.93982e-07,
+            "max_channel_error": 1.459014e-06,
+            "sample_count": 96,
+            "is_lossless": false,
+            "note": "formal_external_contract;bounded_loss;numeric_stable;performance_path=scalar;stage=foundation_frozen",
+            "diagnostics": [
+              {
+                "code": "HALA_IMAGE_PRECISION_CARD_READY",
+                "severity": "info",
+                "message": "precision card computed through the frozen pixel/colorspace workflow",
+                "context": {
+                  "source": "srgb",
+                  "destination": "lab",
+                  "samples": 96,
+                  "backend": "c_ctypes",
+                  "contract_level": "formal_external_contract",
+                  "interpretation_status": "bounded_loss",
+                  "performance_path": "scalar",
+                  "stage": "foundation_frozen"
+                }
+              }
+            ],
+            "contract_level": "formal_external_contract",
+            "interpretation_status": "bounded_loss",
+            "performance_path": "scalar",
+            "stage": "foundation_frozen",
+            "contract_id": "hala.image.precision_card.contract.v1",
+            "semantic_tags": [
+              "formal_object",
+              "acceptance_carrier",
+              "numeric_gate_input",
+              "result_interpretation_card"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ],
+            "schema_version": 1,
+            "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+            "asset_path": "image_video_processing_cache_pack/precision_card"
+          },
+          "workspace_targets": [
+            "desktop_shell.workspace",
+            "task_scheduler",
+            "project_space"
+          ],
+          "diagnostics": [
+            {
+              "code": "HALA_IMAGE_REGRESSION_SAMPLE_READY",
+              "severity": "info",
+              "message": "image regression sample package is ready for frozen acceptance and workspace replay",
+              "context": {
+                "case_id": "image_algorithm_chain_lab_projection",
+                "workflow_id": "algorithm_selection_and_processing_chain_configuration",
+                "reference_profile": "matlab_computer_vision_toolbox_result_interpretation_threshold"
+              }
+            }
+          ],
+          "schema_version": 1,
+          "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+          "asset_path": "dataset_and_evaluation_sample_pack/image_algorithm_chain_lab_projection"
+        },
+        "passed": true,
+        "measured_max_roundtrip_error": 1.459014e-06,
+        "diagnostics": [
+          {
+            "code": "HALA_IMAGE_REGRESSION_SAMPLE_READY",
+            "severity": "info",
+            "message": "image regression sample package is ready for frozen acceptance and workspace replay",
+            "context": {
+              "case_id": "image_algorithm_chain_lab_projection",
+              "workflow_id": "algorithm_selection_and_processing_chain_configuration",
+              "reference_profile": "matlab_computer_vision_toolbox_result_interpretation_threshold"
+            }
+          }
+        ]
+      }
+    ],
+    "gate_evaluations": [
+      {
+        "gate": {
+          "gate_id": "image_functional_completeness_gate",
+          "dimension": "functional_completeness",
+          "metric_id": "formal_object_coverage_ratio",
+          "comparator": ">=",
+          "threshold": 1.0,
+          "unit": "ratio",
+          "evidence_assets": [
+            "visual_result_object_pack/pixel_object",
+            "visual_result_object_pack/color_space_table",
+            "image_video_processing_cache_pack/conversion_trajectory_record",
+            "image_video_processing_cache_pack/precision_card"
+          ]
+        },
+        "measured_value": 1.0,
+        "passed": true
+      },
+      {
+        "gate": {
+          "gate_id": "image_numerical_stability_gate",
+          "dimension": "numerical_stability",
+          "metric_id": "max_roundtrip_error",
+          "comparator": "<=",
+          "threshold": 0.005,
+          "unit": "unit_interval_or_native_channel_range",
+          "evidence_assets": [
+            "image_video_processing_cache_pack/precision_card"
+          ]
+        },
+        "measured_value": 1.992943e-06,
+        "passed": true
+      },
+      {
+        "gate": {
+          "gate_id": "image_performance_ceiling_gate",
+          "dimension": "performance_ceiling",
+          "metric_id": "baseline_scalar_path_ready_ratio",
+          "comparator": ">=",
+          "threshold": 1.0,
+          "unit": "ratio",
+          "evidence_assets": [
+            "image_video_processing_cache_pack/conversion_trajectory_record"
+          ]
+        },
+        "measured_value": 1.0,
+        "passed": true
+      }
+    ],
+    "metrics": {
+      "formal_object_coverage_ratio": 1.0,
+      "formal_asset_pack_coverage_ratio": 1.0,
+      "workflow_coverage_ratio": 1.0,
+      "workflow_binding_ratio": 1.0,
+      "relation_contract_coverage_ratio": 1.0,
+      "shared_recycle_point_coverage_ratio": 1.0,
+      "capability_contract_coverage_ratio": 1.0,
+      "public_template_example_ratio": 1.0,
+      "public_task_sheet_ratio": 1.0,
+      "public_acceptance_case_coverage_ratio": 1.0,
+      "public_acceptance_case_pass_ratio": 1.0,
+      "public_archivable_asset_ratio": 1.0,
+      "max_roundtrip_error": 1.992943e-06,
+      "baseline_scalar_path_ready_ratio": 1.0
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_IMAGE_ACCEPTANCE_GATE_PASSED",
+        "severity": "info",
+        "message": "image pixel/colorspace frozen acceptance gates and public cases are satisfied",
+        "context": {
+          "gate_count": 3
+        }
+      }
+    ],
+    "passed": true
+  },
+  "version_tag": "hala.image.pixel_colorspace.foundation.v1"
+}

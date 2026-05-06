@@ -1,0 +1,52 @@
+{
+  "asset_name": "image_pixel_colorspace_precision_card",
+  "kind": "image_precision_card",
+  "logical_asset_path": "image_video_processing_cache_pack/precision_card",
+  "payload": {
+    "source_colorspace": "srgb",
+    "destination_colorspace": "lab",
+    "max_roundtrip_error": 1.459014e-06,
+    "mean_roundtrip_error": 2.93982e-07,
+    "max_channel_error": 1.459014e-06,
+    "sample_count": 96,
+    "is_lossless": false,
+    "note": "formal_external_contract;bounded_loss;numeric_stable;performance_path=scalar;stage=foundation_frozen",
+    "diagnostics": [
+      {
+        "code": "HALA_IMAGE_PRECISION_CARD_READY",
+        "severity": "info",
+        "message": "precision card computed through the frozen pixel/colorspace workflow",
+        "context": {
+          "source": "srgb",
+          "destination": "lab",
+          "samples": 96,
+          "backend": "c_ctypes",
+          "contract_level": "formal_external_contract",
+          "interpretation_status": "bounded_loss",
+          "performance_path": "scalar",
+          "stage": "foundation_frozen"
+        }
+      }
+    ],
+    "contract_level": "formal_external_contract",
+    "interpretation_status": "bounded_loss",
+    "performance_path": "scalar",
+    "stage": "foundation_frozen",
+    "contract_id": "hala.image.precision_card.contract.v1",
+    "semantic_tags": [
+      "formal_object",
+      "acceptance_carrier",
+      "numeric_gate_input",
+      "result_interpretation_card"
+    ],
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.image.pixel_colorspace.foundation.v1",
+    "asset_path": "image_video_processing_cache_pack/precision_card"
+  },
+  "version_tag": "hala.image.pixel_colorspace.foundation.v1"
+}

@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "functionality_pass": true,
+  "numerical_stability_pass": true,
+  "performance_pass": true,
+  "measured_metrics": {
+    "aligned_formal_object_count": 5.0,
+    "condition_number_floor": 1000000000.0000001,
+    "tracker_capture_ns": 2500000.0,
+    "tracker_cancellation_events": 1.0,
+    "tracker_worst_condition": 1000000000000000.0,
+    "distortion_evidence_count": 2.0
+  },
+  "gate_results": [
+    {
+      "gate_id": "frozen_formal_object_count_gate",
+      "dimension": "功能完整性",
+      "metric": "aligned_formal_object_count",
+      "operator": "eq",
+      "threshold": 5.0,
+      "measured_value": 5.0,
+      "passed": true,
+      "description": "freeze exactly five formal objects before capability expansion"
+    },
+    {
+      "gate_id": "ill_condition_detection_gate",
+      "dimension": "数值稳定性",
+      "metric": "condition_number_floor",
+      "operator": "gte",
+      "threshold": 100000000.0,
+      "measured_value": 1000000000.0000001,
+      "passed": true,
+      "description": "freeze the ill-conditioned Jacobian detection baseline"
+    },
+    {
+      "gate_id": "tracker_capture_budget_gate",
+      "dimension": "性能上限",
+      "metric": "tracker_capture_ns",
+      "operator": "lte",
+      "threshold": 20000000.0,
+      "measured_value": 2500000.0,
+      "passed": true,
+      "description": "reserve a bounded capture budget for tracker-state materialization on the frozen foundation path"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_NUMERIC.ERROR_PROPAGATION_CTYPES_ACTIVE",
+      "severity": "info",
+      "message": "numeric.error_propagation surface is dispatching through the ctypes native bridge",
+      "context": {
+        "backend": "c_ctypes"
+      }
+    },
+    {
+      "code": "HALA_ERROR_PROPAGATION_NATIVE_BRIDGE_ACTIVE",
+      "severity": "info",
+      "message": "native C error-propagation core exposes the frozen formal objects required by the foundation packet",
+      "context": {
+        "aligned_objects": [
+          "error_budget_table",
+          "condition_amplification_record",
+          "stability_diagnostic_card",
+          "distortion_evidence_pack",
+          "error_propagation_tracker"
+        ]
+      }
+    },
+    {
+      "code": "HALA_ERROR_PROPAGATION_ACCEPTANCE_PASSED",
+      "severity": "info",
+      "message": "error-propagation foundation meets the quantified gates for foundation freeze",
+      "context": {
+        "functionality_pass": true,
+        "numerical_stability_pass": true,
+        "performance_pass": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+  "formal_object": {
+    "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+    "commitment": "public_mainline",
+    "display_name": "Computation Graph Snapshot",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "computation_graph_snapshot",
+    "required_by_workflows": [
+      "experiment_object_modeling_and_task_boundary_confirmation",
+      "data_ingress_and_sample_asset_loading",
+      "model_selection_and_training_configuration"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1"
+  },
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "sample_bindings": [
+    {
+      "payload": {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "edge_count": 5,
+        "graph_id": "autodiff_experiment_boundary_confirmation",
+        "leaf_count": 3,
+        "max_depth": 4,
+        "node_count": 6,
+        "op_histogram": {
+          "add": 1,
+          "leaf": 3,
+          "matmul": 1,
+          "sum": 1
+        },
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_experiment_boundary_confirmation"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "edge_count": 6,
+        "graph_id": "autodiff_data_ingress_sample_loading",
+        "leaf_count": 3,
+        "max_depth": 5,
+        "node_count": 7,
+        "op_histogram": {
+          "add": 1,
+          "leaf": 3,
+          "matmul": 1,
+          "mean": 1,
+          "sigmoid": 1
+        },
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_data_ingress_sample_loading"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "edge_count": 6,
+        "graph_id": "autodiff_teaching_sample",
+        "leaf_count": 3,
+        "max_depth": 4,
+        "node_count": 7,
+        "op_histogram": {
+          "add": 1,
+          "leaf": 3,
+          "matmul": 1,
+          "mean": 1,
+          "relu": 1
+        },
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_teaching_sample"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+        "edge_count": 8,
+        "graph_id": "computation_graph_execution_graph_reproduction",
+        "leaf_count": 3,
+        "max_depth": 6,
+        "node_count": 9,
+        "op_histogram": {
+          "add": 1,
+          "leaf": 3,
+          "log": 1,
+          "matmul": 1,
+          "mean": 1,
+          "pow_scalar": 1,
+          "tanh": 1
+        },
+        "schema_version": 1,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "computation_graph_execution_graph_reproduction"
+    }
+  ]
+}

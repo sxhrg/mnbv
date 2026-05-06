@@ -1,0 +1,18 @@
+{
+  "template_bundle": "quadrature_workflow_templates",
+  "stage": "foundation_freeze",
+  "templates": [
+    {
+      "asset_id": "quadrature_interactive_tuning_template",
+      "workflow": "algorithm_selection_error_budgeting",
+      "summary": "interactive tuning template for trace replay, tolerance changes, and subinterval-tree interpretation",
+      "route": "hala://desktop/numeric/quadrature/interactive-template"
+    },
+    {
+      "asset_id": "quadrature_regression_report_template",
+      "workflow": "numeric_object_precision_confirmation",
+      "summary": "long-term regression template for converged values, error buckets, and evaluation budgets",
+      "route": "hala://project/numeric/quadrature/regression-template"
+    }
+  ]
+}

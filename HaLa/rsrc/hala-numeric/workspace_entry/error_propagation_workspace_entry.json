@@ -1,0 +1,62 @@
+{
+  "entry_id": "workspace_entry.numeric_error_propagation",
+  "asset_inventory": [
+    "rsrc/hala-numeric/assets/error_propagation_foundation_freeze.json",
+    "rsrc/hala-numeric/documentation/error_propagation_foundation_contract.json",
+    "rsrc/hala-numeric/packages/error_propagation_result_object_pack.json",
+    "rsrc/hala-numeric/packages/error_propagation_diagnostic_cache_pack.json",
+    "rsrc/hala-numeric/templates/error_propagation_workflow_templates.json",
+    "rsrc/hala-numeric/public_samples/error_propagation_public_samples.json",
+    "rsrc/hala-numeric/acceptance_reports/error_propagation_foundation_freeze_regression.json"
+  ],
+  "route_contracts": [
+    {
+      "route_id": "result_object_pack_route",
+      "target": "数值内核结果对象包",
+      "required_objects": [
+        "error_budget_table",
+        "condition_amplification_record",
+        "stability_diagnostic_card"
+      ],
+      "summary": "formal result objects must round-trip through the shared numeric result pack without private cache models"
+    },
+    {
+      "route_id": "diagnostic_cache_pack_route",
+      "target": "误差与诊断缓存包",
+      "required_objects": [
+        "distortion_evidence_pack",
+        "error_propagation_tracker"
+      ],
+      "summary": "diagnostic evidence must remain queryable from the shared diagnostic cache pack for replay and regression review"
+    },
+    {
+      "route_id": "workspace_scheduler_project_route",
+      "target": "统一桌面壳层与工作区",
+      "required_objects": [
+        "error_budget_table",
+        "condition_amplification_record",
+        "stability_diagnostic_card",
+        "distortion_evidence_pack",
+        "error_propagation_tracker"
+      ],
+      "summary": "the whole-machine entry must load the same frozen objects through workspace, scheduler, and project-space routes"
+    }
+  ],
+  "template_assets": [
+    "error_budget_review_template",
+    "stability_replay_template"
+  ],
+  "public_sample_packages": [
+    "error_propagation_public_samples"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_ERROR_PROPAGATION_WORKSPACE_ENTRY",
+      "severity": "info",
+      "message": "workspace entry freezes the error-propagation routes, public samples, and template bundle",
+      "context": {
+        "entry_id": "workspace_entry.numeric_error_propagation"
+      }
+    }
+  ]
+}

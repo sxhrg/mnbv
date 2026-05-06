@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaLa WASM - 在线计算器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .result strong {
+            color: #667eea;
+        }
+        .loading {
+            color: #999;
+            font-style: italic;
+        }
+        .error {
+            color: #e74c3c;
+            padding: 10px;
+            background: #fee;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 HaLa WASM 在线计算器</h1>
+        <p class="subtitle">基于WebAssembly的高性能科学计算</p>
+
+        <div id="loading" class="loading">正在加载WASM模块...</div>
+
+        <div id="app" style="display: none;">
+            <!-- 向量操作 -->
+            <div class="section">
+                <h2>向量操作</h2>
+                <div class="input-group">
+                    <label>向量 X (逗号分隔):</label>
+                    <input type="text" id="vectorX" value="1, 2, 3, 4, 5" placeholder="1, 2, 3, 4, 5">
+                </div>
+                <div class="input-group">
+                    <label>向量 Y (逗号分隔):</label>
+                    <input type="text" id="vectorY" value="2, 3, 4, 5, 6" placeholder="2, 3, 4, 5, 6">
+                </div>
+                <button onclick="calculateVector()">计算</button>
+                <div id="vectorResult" class="result" style="display: none;"></div>
+            </div>
+
+            <!-- 统计分析 -->
+            <div class="section">
+                <h2>统计分析</h2>
+                <div class="input-group">
+                    <label>数据集 (逗号分隔):</label>
+                    <textarea id="statsData">1.2, 2.3, 3.4, 4.5, 5.6, 6.7, 7.8, 8.9, 9.0, 10.1</textarea>
+                </div>
+                <button onclick="calculateStats()">分析</button>
+                <div id="statsResult" class="result" style="display: none;"></div>
+            </div>
+
+            <!-- 矩阵运算 -->
+            <div class="section">
+                <h2>矩阵运算</h2>
+                <div class="input-group">
+                    <label>矩阵 A (行用分号分隔，元素用逗号分隔):</label>
+                    <textarea id="matrixA">1, 2, 3; 4, 5, 6</textarea>
+                </div>
+                <div class="input-group">
+                    <label>矩阵 B:</label>
+                    <textarea id="matrixB">7, 8; 9, 10; 11, 12</textarea>
+                </div>
+                <button onclick="calculateMatrix()">计算 A × B</button>
+                <div id="matrixResult" class="result" style="display: none;"></div>
+            </div>
+
+            <!-- 性能测试 -->
+            <div class="section">
+                <h2>性能测试</h2>
+                <div class="input-group">
+                    <label>向量大小:</label>
+                    <input type="text" id="perfSize" value="100000" placeholder="100000">
+                </div>
+                <button onclick="runBenchmark()">运行基准测试</button>
+                <div id="perfResult" class="result" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dist/hala.js"></script>
+    <script>
+        let HaLaModule;
+
+        // 加载WASM模块
+        HaLa().then(Module => {
+            HaLaModule = Module;
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            console.log('HaLa WASM loaded:', Module.wasmVersion);
+        }).catch(err => {
+            document.getElementById('loading').innerHTML =
+                '<div class="error">加载失败: ' + err.message + '</div>';
+        });
+
+        // 解析向量
+        function parseVector(str) {
+            return str.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x));
+        }
+
+        // 解析矩阵
+        function parseMatrix(str) {
+            return str.split(';').map(row =>
+                row.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x))
+            );
+        }
+
+        // 向量计算
+        function calculateVector() {
+            try {
+                const xData = parseVector(document.getElementById('vectorX').value);
+                const yData = parseVector(document.getElementById('vectorY').value);
+
+                const x = HaLaModule.createVector(xData);
+                const y = HaLaModule.createVector(yData);
+
+                const sum = HaLaModule.sum(x);
+                const norm = HaLaModule.norm2(x);
+                const dot = HaLaModule.dot(x, y);
+
+                document.getElementById('vectorResult').innerHTML = `
+                    <strong>结果:</strong><br>
+                    向量 X 求和: ${sum.toFixed(4)}<br>
+                    向量 X L2范数: ${norm.toFixed(4)}<br>
+                    点积 X · Y: ${dot.toFixed(4)}
+                `;
+                document.getElementById('vectorResult').style.display = 'block';
+
+                x.free();
+                y.free();
+            } catch (err) {
+                document.getElementById('vectorResult').innerHTML =
+                    '<div class="error">错误: ' + err.message + '</div>';
+                document.getElementById('vectorResult').style.display = 'block';
+            }
+        }
+
+        // 统计分析
+        function calculateStats() {
+            try {
+                const data = parseVector(document.getElementById('statsData').value);
+
+                const mean = HaLaModule.mean(data);
+                const variance = HaLaModule.variance(data, 1);
+                const std = HaLaModule.std(data, 1);
+                const min = Math.min(...data);
+                const max = Math.max(...data);
+
+                document.getElementById('statsResult').innerHTML = `
+                    <strong>统计结果:</strong><br>
+                    样本数: ${data.length}<br>
+                    均值: ${mean.toFixed(4)}<br>
+                    方差: ${variance.toFixed(4)}<br>
+                    标准差: ${std.toFixed(4)}<br>
+                    最小值: ${min.toFixed(4)}<br>
+                    最大值: ${max.toFixed(4)}
+                `;
+                document.getElementById('statsResult').style.display = 'block';
+            } catch (err) {
+                document.getElementById('statsResult').innerHTML =
+                    '<div class="error">错误: ' + err.message + '</div>';
+                document.getElementById('statsResult').style.display = 'block';
+            }
+        }
+
+        // 矩阵计算
+        function calculateMatrix() {
+            try {
+                const A = parseMatrix(document.getElementById('matrixA').value);
+                const B = parseMatrix(document.getElementById('matrixB').value);
+
+                if (A[0].length !== B.length) {
+                    throw new Error('矩阵维度不匹配');
+                }
+
+                // 简单的JavaScript实现（WASM版本需要完整绑定）
+                const m = A.length;
+                const k = A[0].length;
+                const n = B[0].length;
+                const C = Array(m).fill(0).map(() => Array(n).fill(0));
+
+                for (let i = 0; i < m; i++) {
+                    for (let j = 0; j < n; j++) {
+                        for (let p = 0; p < k; p++) {
+                            C[i][j] += A[i][p] * B[p][j];
+                        }
+                    }
+                }
+
+                let resultStr = '<strong>结果矩阵 C = A × B:</strong><br><pre>';
+                C.forEach(row => {
+                    resultStr += row.map(x => x.toFixed(2).padStart(8)).join(' ') + '\n';
+                });
+                resultStr += '</pre>';
+
+                document.getElementById('matrixResult').innerHTML = resultStr;
+                document.getElementById('matrixResult').style.display = 'block';
+            } catch (err) {
+                document.getElementById('matrixResult').innerHTML =
+                    '<div class="error">错误: ' + err.message + '</div>';
+                document.getElementById('matrixResult').style.display = 'block';
+            }
+        }
+
+        // 性能测试
+        function runBenchmark() {
+            try {
+                const size = parseInt(document.getElementById('perfSize').value);
+                const data = Array(size).fill(0).map(() => Math.random());
+
+                // WASM测试
+                const t0 = performance.now();
+                const vec = HaLaModule.createVector(data);
+                const wasmSum = HaLaModule.sum(vec);
+                const wasmNorm = HaLaModule.norm2(vec);
+                vec.free();
+                const t1 = performance.now();
+                const wasmTime = t1 - t0;
+
+                // JavaScript测试
+                const t2 = performance.now();
+                const jsSum = data.reduce((a, b) => a + b, 0);
+                const jsNorm = Math.sqrt(data.reduce((a, b) => a + b * b, 0));
+                const t3 = performance.now();
+                const jsTime = t3 - t2;
+
+                const speedup = jsTime / wasmTime;
+
+                document.getElementById('perfResult').innerHTML = `
+                    <strong>性能测试结果 (向量大小: ${size}):</strong><br>
+                    WASM 时间: ${wasmTime.toFixed(2)} ms<br>
+                    JavaScript 时间: ${jsTime.toFixed(2)} ms<br>
+                    加速比: ${speedup.toFixed(2)}x<br>
+                    <br>
+                    <small>WASM Sum: ${wasmSum.toFixed(6)}, Norm: ${wasmNorm.toFixed(6)}</small><br>
+                    <small>JS Sum: ${jsSum.toFixed(6)}, Norm: ${jsNorm.toFixed(6)}</small>
+                `;
+                document.getElementById('perfResult').style.display = 'block';
+            } catch (err) {
+                document.getElementById('perfResult').innerHTML =
+                    '<div class="error">错误: ' + err.message + '</div>';
+                document.getElementById('perfResult').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

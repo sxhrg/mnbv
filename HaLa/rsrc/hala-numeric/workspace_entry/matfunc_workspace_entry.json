@@ -1,0 +1,35 @@
+{
+  "entry_id": "workspace_entry.numeric_matfunc_foundation",
+  "integration_targets": [
+    "unified_log_diagnostic_center",
+    "unified_help_template_system",
+    "unified_release_offline_distribution"
+  ],
+  "formal_object_entry_routes": {
+    "unified_log_diagnostic_center": {
+      "matrix_function_request_record": "hala://diagnostic/numeric/matfunc/matrix_function_request_record",
+      "spectral_decomposition_cache": "hala://diagnostic/numeric/matfunc/spectral_decomposition_cache",
+      "operator_approximation_log": "hala://diagnostic/numeric/matfunc/operator_approximation_log",
+      "error_evidence_packet": "hala://diagnostic/numeric/matfunc/error_evidence_packet"
+    },
+    "unified_help_template_system": {
+      "matrix_function_request_record": "hala://help/numeric/matfunc/matrix_function_request_record",
+      "spectral_decomposition_cache": "hala://help/numeric/matfunc/spectral_decomposition_cache",
+      "operator_approximation_log": "hala://help/numeric/matfunc/operator_approximation_log",
+      "error_evidence_packet": "hala://help/numeric/matfunc/error_evidence_packet"
+    },
+    "unified_release_offline_distribution": {
+      "matrix_function_request_record": "hala://release/numeric/matfunc/matrix_function_request_record",
+      "spectral_decomposition_cache": "hala://release/numeric/matfunc/spectral_decomposition_cache",
+      "operator_approximation_log": "hala://release/numeric/matfunc/operator_approximation_log",
+      "error_evidence_packet": "hala://release/numeric/matfunc/error_evidence_packet"
+    }
+  },
+  "template_assets": [
+    "matfunc_interactive_template",
+    "matfunc_regression_template"
+  ],
+  "public_sample_packages": [
+    "matfunc_public_samples"
+  ]
+}

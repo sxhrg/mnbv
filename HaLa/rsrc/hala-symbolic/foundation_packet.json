@@ -1,0 +1,717 @@
+{
+  "acceptance_gate": {
+    "functionality_floor": 0.85,
+    "gate_id": "foundation-freeze-gate",
+    "long_regression_window": 16,
+    "performance_floor": 0.7,
+    "requires_engineer_workflow": true,
+    "requires_researcher_workflow": true,
+    "stability_floor": 0.9
+  },
+  "acceptance_samples": [
+    {
+      "asset_path": "teaching_samples/expression_tree_ir_teaching_sample.json",
+      "expected_interpretation": "the shared-subexpression index should report one repeated power subtree and a stable public expression object",
+      "expression_text": "((x + 1)^2) + ((x + 1)^2)",
+      "minimum_functionality_score": 0.85,
+      "minimum_node_count": 7,
+      "minimum_performance_score": 0.7,
+      "minimum_shared_subexpression_count": 1,
+      "minimum_stability_score": 0.9,
+      "required_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation"
+      ],
+      "sample_id": "teaching-shared-binomial",
+      "scenario_name": "expression-tree-and-ir-teaching-sample"
+    },
+    {
+      "asset_path": "research_samples/lexer_parser_reproduction_sample.json",
+      "expected_interpretation": "the node-tag table should keep control-form arity and relation semantics interpretable for parser experiments",
+      "expression_text": "Piecewise((x^2, x >= 0), (-x, x < 0))",
+      "minimum_functionality_score": 0.85,
+      "minimum_node_count": 8,
+      "minimum_performance_score": 0.6,
+      "minimum_shared_subexpression_count": 0,
+      "minimum_stability_score": 0.9,
+      "required_workflows": [
+        "input-parsing-and-formula-asset-loading"
+      ],
+      "sample_id": "parser-research-piecewise",
+      "scenario_name": "lexer-parser-research-reproduction"
+    },
+    {
+      "asset_path": "packages/hybrid-symbolic-numeric-sample-package/hybrid_symbolic_numeric_sample.json",
+      "expected_interpretation": "the result object package should preserve calculus intent while remaining consumable by numeric follow-up tasks",
+      "expression_text": "Sum((x + 1)^2, {x, 0, 8})",
+      "minimum_functionality_score": 0.85,
+      "minimum_node_count": 6,
+      "minimum_performance_score": 0.65,
+      "minimum_shared_subexpression_count": 0,
+      "minimum_stability_score": 0.9,
+      "required_workflows": [
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "sample_id": "hybrid-symbolic-numeric-summation",
+      "scenario_name": "mixed-symbolic-numeric-sample-package"
+    }
+  ],
+  "capability_commitments": [
+    {
+      "capability_id": "formal-expression-object-carrier",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "delivery_categories": [
+        "functionality",
+        "diagnostics",
+        "documentation"
+      ],
+      "display_name": "Formal Expression Object Carrier",
+      "frozen_objects": [
+        "expression-object",
+        "node-tag-table",
+        "shared-subexpression-index",
+        "ir-version-descriptor"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "required_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "review_rule": "promote when the frozen expression object, node-tag table, shared-subexpression index and IR descriptor stay regression-stable across modeling, parsing and rule-strategy workflows",
+      "review_stage": "first_usable_capability",
+      "supporting_assets": [
+        "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+        "workspace_entry.json"
+      ],
+      "user_roles": [
+        "symbolic-computing-algorithm-engineer",
+        "symbolic-computing-application-researcher"
+      ]
+    },
+    {
+      "capability_id": "parser-tag-interpretation-contract",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "delivery_categories": [
+        "functionality",
+        "templates",
+        "public_samples"
+      ],
+      "display_name": "Parser Tag Interpretation Contract",
+      "frozen_objects": [
+        "expression-object",
+        "node-tag-table",
+        "ir-version-descriptor"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "required_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "input-parsing-and-formula-asset-loading"
+      ],
+      "review_rule": "promote when parser research reproductions no longer depend on temporary scripts and the tag table remains interpretable for formal parser assets",
+      "review_stage": "first_usable_capability",
+      "supporting_assets": [
+        "research_samples/lexer_parser_reproduction_sample.json",
+        "packages/rule-and-rewrite-cache-package/rewrite_cache_template.json"
+      ],
+      "user_roles": [
+        "symbolic-computing-algorithm-engineer",
+        "symbolic-computing-application-researcher"
+      ]
+    },
+    {
+      "capability_id": "rule-rewrite-cache-routing",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "delivery_categories": [
+        "functionality",
+        "diagnostics",
+        "templates"
+      ],
+      "display_name": "Rule Rewrite Cache Routing",
+      "frozen_objects": [
+        "expression-object",
+        "shared-subexpression-index",
+        "ir-version-descriptor"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "required_workflows": [
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "review_rule": "promote when rule-selection and derivation-strategy workflows can reuse frozen cache carriers and shared-subexpression traces in formal task flows",
+      "review_stage": "first_usable_capability",
+      "supporting_assets": [
+        "packages/rule-and-rewrite-cache-package/rewrite_cache_template.json",
+        "packages/hybrid-symbolic-numeric-sample-package/hybrid_symbolic_numeric_sample.json"
+      ],
+      "user_roles": [
+        "symbolic-computing-algorithm-engineer",
+        "symbolic-computing-application-researcher"
+      ]
+    },
+    {
+      "capability_id": "workspace-routing-entry",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "delivery_categories": [
+        "functionality",
+        "diagnostics",
+        "documentation"
+      ],
+      "display_name": "Workspace Routing Entry",
+      "frozen_objects": [
+        "expression-object",
+        "node-tag-table",
+        "shared-subexpression-index",
+        "ir-version-descriptor"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "required_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "review_rule": "promote when desktop shell, scheduler and project-space routing consume the same frozen workspace entry without per-module forks",
+      "review_stage": "cross_module_coordination",
+      "supporting_assets": [
+        "workspace_entry.json",
+        "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+        "packages/hybrid-symbolic-numeric-sample-package/hybrid_symbolic_numeric_sample.json"
+      ],
+      "user_roles": [
+        "symbolic-computing-algorithm-engineer",
+        "symbolic-computing-application-researcher"
+      ]
+    },
+    {
+      "capability_id": "foundation-delivery-coverage-audit",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "delivery_categories": [
+        "functionality",
+        "performance",
+        "diagnostics",
+        "documentation",
+        "templates",
+        "public_samples"
+      ],
+      "display_name": "Foundation Delivery Coverage Audit",
+      "frozen_objects": [
+        "expression-object",
+        "node-tag-table",
+        "shared-subexpression-index",
+        "ir-version-descriptor"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "required_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "review_rule": "promote when delivery audit coverage remains complete and the frozen asset bundle keeps matching formal checked-in engineering assets",
+      "review_stage": "first_usable_capability",
+      "supporting_assets": [
+        "foundation_packet.json",
+        "acceptance_reports/foundation_freeze_snapshot.json",
+        "acceptance_reports/foundation_delivery_audit.json"
+      ],
+      "user_roles": [
+        "symbolic-computing-algorithm-engineer",
+        "symbolic-computing-application-researcher"
+      ]
+    },
+    {
+      "capability_id": "hardware-promotion-evaluation",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "delivery_categories": [
+        "performance",
+        "diagnostics"
+      ],
+      "display_name": "Hardware Promotion Evaluation",
+      "frozen_objects": [
+        "expression-object",
+        "shared-subexpression-index"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "required_workflows": [
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "review_rule": "keep internal until AVX2, AVX-512 or CUDA paths improve end-to-end user-visible throughput without regressing stability or integration complexity",
+      "review_stage": "performance_closure",
+      "supporting_assets": [
+        "performance_profiles/hardware_promotion_evaluation.json",
+        "acceptance_reports/foundation_freeze_snapshot.json"
+      ],
+      "user_roles": [
+        "symbolic-computing-algorithm-engineer",
+        "symbolic-computing-application-researcher"
+      ]
+    }
+  ],
+  "delivery_audit_asset": "acceptance_reports/foundation_delivery_audit.json",
+  "diagnostics": [
+    {
+      "code": "HALA_SYMBOLIC_CTYPES_ACTIVE",
+      "context": {
+        "backend": "c_ctypes"
+      },
+      "message": "symbolic surface is dispatching through the ctypes native bridge",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_FOUNDATION_FROZEN",
+      "context": {
+        "runtime_alignment": [
+          "runtime.error_model",
+          "runtime.diagnostic_tags",
+          "memory.object_pool",
+          "array.tensor_sparse_container",
+          "numeric.special_function_core"
+        ]
+      },
+      "message": "symbolic foundation contracts are aligned with runtime, memory, tensor-container and numeric baselines",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_EXTERNAL_REFERENCE_SCOPED",
+      "context": {
+        "reference_profiles": [
+          "wolfram_mathematica_workflow_reference",
+          "maple_template_threshold",
+          "sympy_result_interpretation_threshold"
+        ]
+      },
+      "message": "external symbolic systems remain reference profiles and comparison baselines, not the primary frozen carrier path",
+      "severity": "info"
+    }
+  ],
+  "external_bridges": [],
+  "formal_asset_packs": [
+    {
+      "asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+      "commitment": "public_mainline",
+      "display_name": "Symbolic Result Object Package",
+      "included_objects": [
+        "expression-object",
+        "node-tag-table",
+        "shared-subexpression-index",
+        "ir-version-descriptor"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "pack_id": "symbolic-result-object-package",
+      "schema_version": 1,
+      "version_tag": "hala.symbolic.foundation.v1",
+      "workflow_mask": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    },
+    {
+      "asset_path": "packages/rule-and-rewrite-cache-package/rewrite_cache_template.json",
+      "commitment": "public_mainline",
+      "display_name": "Rule And Rewrite Cache Package",
+      "included_objects": [
+        "expression-object",
+        "node-tag-table",
+        "shared-subexpression-index",
+        "ir-version-descriptor"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "pack_id": "rule-and-rewrite-cache-package",
+      "schema_version": 1,
+      "version_tag": "hala.symbolic.foundation.v1",
+      "workflow_mask": [
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    },
+    {
+      "asset_path": "packages/hybrid-symbolic-numeric-sample-package/hybrid_symbolic_numeric_sample.json",
+      "commitment": "public_mainline",
+      "display_name": "Hybrid Symbolic Numeric Sample Package",
+      "included_objects": [
+        "expression-object",
+        "node-tag-table",
+        "shared-subexpression-index",
+        "ir-version-descriptor"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "pack_id": "hybrid-symbolic-numeric-sample-package",
+      "schema_version": 1,
+      "version_tag": "hala.symbolic.foundation.v1",
+      "workflow_mask": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    }
+  ],
+  "formal_objects": [
+    {
+      "asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json#expression_object",
+      "commitment": "public_mainline",
+      "display_name": "Expression Object",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "expression-object",
+      "required_by_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.symbolic.foundation.v1"
+    },
+    {
+      "asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json#node_tag_table",
+      "commitment": "public_mainline",
+      "display_name": "Node Tag Table",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "node-tag-table",
+      "required_by_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "input-parsing-and-formula-asset-loading"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.symbolic.foundation.v1"
+    },
+    {
+      "asset_path": "packages/rule-and-rewrite-cache-package/rewrite_cache_template.json#shared_subexpression_index",
+      "commitment": "public_mainline",
+      "display_name": "Shared Subexpression Index",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "shared-subexpression-index",
+      "required_by_workflows": [
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.symbolic.foundation.v1"
+    },
+    {
+      "asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json#ir_version_descriptor",
+      "commitment": "public_mainline",
+      "display_name": "IR Version Descriptor",
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "object_id": "ir-version-descriptor",
+      "required_by_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.symbolic.foundation.v1"
+    }
+  ],
+  "frozen_objects": [
+    "expression-object",
+    "node-tag-table",
+    "shared-subexpression-index",
+    "ir-version-descriptor"
+  ],
+  "hardware_paths": [
+    {
+      "path_id": "avx2-token-scan",
+      "promoted_to_mainline": true,
+      "promotion_rule": "promote-only-when-parser-latency-and-user-visible-throughput-improve",
+      "scope_name": "symbolic-lexical-scan-and-token-batch",
+      "workflows": [
+        "input-parsing-and-formula-asset-loading"
+      ]
+    },
+    {
+      "path_id": "avx512-pattern-batch",
+      "promoted_to_mainline": false,
+      "promotion_rule": "promote-only-when-rule-selection-and-batch-rewrite-show-clear-mainline-benefit",
+      "scope_name": "large-expression-pattern-matching-and-batch-rewrite",
+      "workflows": [
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    },
+    {
+      "path_id": "cuda-hybrid-subtask",
+      "promoted_to_mainline": false,
+      "promotion_rule": "promote-only-when-mixed-symbolic-numeric-workflows-win-end-to-end",
+      "scope_name": "hybrid-symbolic-numeric-subtasks",
+      "workflows": [
+        "expression-modeling-and-domain-boundary-confirmation",
+        "rule-selection-and-derivation-strategy-configuration"
+      ]
+    }
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "internal_validation_capabilities": [
+    "wolfram_mathematica_workflow_reference",
+    "maple_template_threshold",
+    "sympy_result_interpretation_threshold",
+    "avx2_symbol_scan_batch_evaluation",
+    "avx512_pattern_batch_evaluation",
+    "cuda_hybrid_symbolic_numeric_evaluation"
+  ],
+  "ir_version_descriptor": {
+    "abi_revision": 1,
+    "api_version": 1,
+    "major": 1,
+    "minor": 0,
+    "object_name": "ir-version-descriptor",
+    "patch": 0,
+    "stage_name": "foundation-freeze",
+    "version_semantics": "semantic-versioning-with-frozen-tag-table-and-object-carriers",
+    "version_string": "1.0.0"
+  },
+  "packet": "P1-SYMBOLIC-FOUNDATION-001",
+  "public_capabilities": [
+    "formal_expression_object",
+    "formal_node_tag_table",
+    "formal_shared_subexpression_index",
+    "formal_ir_version_descriptor",
+    "formal_symbolic_result_object_package",
+    "formal_rule_rewrite_cache_package",
+    "formal_hybrid_symbolic_numeric_sample_package",
+    "formal_workspace_entry"
+  ],
+  "reference_profiles": [
+    "wolfram_mathematica_workflow_reference",
+    "maple_template_threshold",
+    "sympy_result_interpretation_threshold"
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "stage": "foundation_freeze",
+  "stage_milestones": [
+    {
+      "blocked_by": [
+        "private exception semantics outside unified-runtime-and-error-model",
+        "private cache models outside unified-memory-and-object-pool",
+        "private shared operator exits outside tensor and sparse-container baselines"
+      ],
+      "exit_criteria": [
+        "expression-object, node-tag-table, shared-subexpression-index and ir-version-descriptor are versioned and regression-stable",
+        "delivery audit covers functionality, performance, diagnostics, documentation, templates and public samples",
+        "workspace entry routes frozen symbolic results into desktop shell, scheduler and project space"
+      ],
+      "focus": "freeze formal object semantics, shared-foundation reclaim points, acceptance samples and workspace routing carriers",
+      "promotion_targets": [
+        "formal-modeling-domain-capability",
+        "formal-parser-asset-load-capability",
+        "formal-rule-strategy-capability"
+      ],
+      "stage": "foundation_freeze"
+    },
+    {
+      "blocked_by": [
+        "foundation-freeze regressions",
+        "missing formal asset carriers in public workflows"
+      ],
+      "exit_criteria": [
+        "algorithm engineers and application researchers complete formal tasks without temporary scripts",
+        "formal result object, rewrite cache and hybrid sample packages are reused directly in official workflows"
+      ],
+      "focus": "promote modeling, parser asset-loading and rule-strategy workflows into first public usable capabilities",
+      "promotion_targets": [
+        "cross-module-workspace-routing",
+        "project-space-asset-reuse"
+      ],
+      "stage": "first_usable_capability"
+    },
+    {
+      "blocked_by": [
+        "cross-module coupling remains unresolved",
+        "formal assets diverge between symbolic and shared runtime layers"
+      ],
+      "exit_criteria": [
+        "desktop shell, scheduler and project space share the same frozen symbolic carriers",
+        "shared diagnostics and memory recovery points are reused instead of duplicated inside the symbolic direction"
+      ],
+      "focus": "resolve cross-module coupling with runtime, memory pool, tensor-sparse containers, scheduler and workspace surfaces",
+      "promotion_targets": [
+        "performance-closure-hardware-review"
+      ],
+      "stage": "cross_module_coordination"
+    },
+    {
+      "blocked_by": [
+        "no measurable end-to-end user-visible gain",
+        "numerical stability or integration regressions after hardware promotion"
+      ],
+      "exit_criteria": [
+        "hardware promotion improves user-visible latency or throughput in formal symbolic workflows",
+        "long regression windows remain green after any promoted hardware path lands on the mainline"
+      ],
+      "focus": "review AVX2, AVX-512 and CUDA promotions strictly by end-to-end user-visible benefit",
+      "promotion_targets": [
+        "frozen-mainline-performance-baseline"
+      ],
+      "stage": "performance_closure"
+    }
+  ],
+  "surface_packet": {
+    "available_backends": {
+      "c_ctypes": true,
+      "c_pybind": true,
+      "rust": false,
+      "zig": false
+    },
+    "diagnostics": [
+      {
+        "code": "HALA_SYMBOLIC_CTYPES_ACTIVE",
+        "context": {
+          "backend": "c_ctypes"
+        },
+        "message": "symbolic surface is dispatching through the ctypes native bridge",
+        "severity": "info"
+      }
+    ],
+    "fallback_backend": "python",
+    "native_library_loaded": true,
+    "operations": [
+      "expression_modeling_and_domain_boundary_confirmation",
+      "input_parsing_and_formula_asset_loading",
+      "rule_selection_and_derivation_strategy_configuration",
+      "workspace_result_object_routing",
+      "desktop_scheduler_project_space_integration"
+    ],
+    "selected_backend": "c_ctypes",
+    "surface": "symbolic"
+  },
+  "template_assets": [
+    {
+      "asset_id": "expression_tree_ir_teaching_sample",
+      "asset_path": "teaching_samples/expression_tree_ir_teaching_sample.json",
+      "commitment": "public_mainline",
+      "display_name": "Expression Tree And IR Teaching Sample",
+      "required_workflows": [
+        "expression-modeling-and-domain-boundary-confirmation"
+      ],
+      "scenario_name": "expression-tree-and-ir-teaching-sample"
+    },
+    {
+      "asset_id": "lexer_parser_reproduction_sample",
+      "asset_path": "research_samples/lexer_parser_reproduction_sample.json",
+      "commitment": "public_mainline",
+      "display_name": "Lexer Parser Reproduction Sample",
+      "required_workflows": [
+        "input-parsing-and-formula-asset-loading"
+      ],
+      "scenario_name": "lexer-parser-research-reproduction"
+    },
+    {
+      "asset_id": "hardware_promotion_evaluation",
+      "asset_path": "performance_profiles/hardware_promotion_evaluation.json",
+      "commitment": "internal_validation",
+      "display_name": "Hardware Promotion Evaluation",
+      "required_workflows": [
+        "input-parsing-and-formula-asset-loading",
+        "rule-selection-and-derivation-strategy-configuration"
+      ],
+      "scenario_name": "performance-closure-reference"
+    }
+  ],
+  "workflows": [
+    {
+      "benchmark_reference": "wolfram-mathematica-modeling-workflow",
+      "downstream_consumer": "input-parsing-and-formula-asset-loading",
+      "produced_assets": [
+        "symbolic-result-object-package",
+        "hybrid-symbolic-numeric-sample-package"
+      ],
+      "public_commitment": true,
+      "public_scope": "public-mainline",
+      "upstream_dependency": "unified-runtime-and-error-model",
+      "workflow_id": "expression-modeling-and-domain-boundary-confirmation"
+    },
+    {
+      "benchmark_reference": "sympy-parser-and-asset-interpretation-threshold",
+      "downstream_consumer": "rule-selection-and-derivation-strategy-configuration",
+      "produced_assets": [
+        "rule-and-rewrite-cache-package",
+        "hybrid-symbolic-numeric-sample-package"
+      ],
+      "public_commitment": true,
+      "public_scope": "public-mainline",
+      "upstream_dependency": "expression-modeling-and-domain-boundary-confirmation",
+      "workflow_id": "input-parsing-and-formula-asset-loading"
+    },
+    {
+      "benchmark_reference": "maple-rule-template-and-result-interpretation-threshold",
+      "downstream_consumer": "symbolic-result-object-package",
+      "produced_assets": [
+        "symbolic-result-object-package",
+        "rule-and-rewrite-cache-package",
+        "hybrid-symbolic-numeric-sample-package"
+      ],
+      "public_commitment": true,
+      "public_scope": "public-mainline",
+      "upstream_dependency": "input-parsing-and-formula-asset-loading",
+      "workflow_id": "rule-selection-and-derivation-strategy-configuration"
+    }
+  ],
+  "workspace_targets": [
+    "hala://desktop/symbolic-workspace/expression-object",
+    "hala://scheduler/symbolic-ir",
+    "hala://project/symbolic-assets"
+  ]
+}

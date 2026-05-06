@@ -1,0 +1,23 @@
+{
+  "packet_id": "P1-STATS-DIRECTION07-FOUNDATION-001",
+  "semantic_version": "1.0.0",
+  "workflow_stage": "foundation_freeze",
+  "sample_count": 12,
+  "effective_count": 12,
+  "reference_distribution": "normal",
+  "ks_statistic": 0.3376092894281381,
+  "ks_pvalue": 0.10152726493615029,
+  "shapiro_wilk_statistic": 0.5295498242099543,
+  "shapiro_wilk_pvalue": 2.9427724222541585e-05,
+  "anderson_darling_statistic": 2.295063259919011,
+  "anderson_darling_pvalue": 8.204366174869214e-06,
+  "jarque_bera_statistic": 32.055335234487735,
+  "jarque_bera_pvalue": 1.0946427275726478e-07,
+  "lilliefors_statistic": 0.3376092894281381,
+  "lilliefors_pvalue": 0.0004876041480913867,
+  "normality_consensus_05": false,
+  "diagnostics": [],
+  "schema_version": 1,
+  "version_tag": "hala.stats.descriptive_robust.v1",
+  "asset_path": "stats_result_object_package/distribution_compare_card"
+}

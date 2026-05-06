@@ -1,0 +1,31 @@
+{
+  "profile_id": "hardware_promotion_evaluation",
+  "stage": "foundation_frozen",
+  "topic": "schematic_modeling",
+  "baseline": {
+    "path": "cpu_baseline",
+    "accepted_min_performance_score": 0.6
+  },
+  "promotion_lanes": [
+    {
+      "lane_id": "avx2_transient_small_signal_evaluation",
+      "scope": "transient and small-signal batch path",
+      "promotion_rule": "keep only if end-to-end workflow latency improves"
+    },
+    {
+      "lane_id": "avx512_parameter_scan_and_monte_carlo_evaluation",
+      "scope": "parameter scan and monte carlo batch path",
+      "promotion_rule": "keep only if public operating-condition studies speed up materially"
+    },
+    {
+      "lane_id": "cuda_parameter_scan_and_waveform_postprocess_evaluation",
+      "scope": "large parameter scan and waveform postprocess path",
+      "promotion_rule": "keep only if user-visible throughput improves without splitting error semantics"
+    }
+  ],
+  "evidence_assets": [
+    "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+    "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+    "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json"
+  ]
+}

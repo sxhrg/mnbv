@@ -1,0 +1,316 @@
+{
+  "object_type": "hala.scheduler_acceptance_sample_set",
+  "version": "1.0.0-foundation-freeze",
+  "mainline_flows_covered": [
+    "task_graph_modeling_and_execution",
+    "thread_pool_and_work_stealing_tuning",
+    "gpu_job_submission_and_reclamation"
+  ],
+  "samples": [
+    {
+      "sample_name": "desktop_research_batch",
+      "mainline_flow": "task_graph_modeling_and_execution",
+      "thread_pool_template": "desktop_research_batch",
+      "graph": {
+        "graph_id": 2001,
+        "tasks": [
+          {
+            "task_id": 1,
+            "name": "load_snapshot",
+            "kind": "io",
+            "executor": "io_queue",
+            "priority": 7,
+            "flags": [
+              "deterministic"
+            ],
+            "retry_budget": 1,
+            "estimated_cost_us": 1800.0,
+            "memory_bytes_hint": 16777216.0,
+            "queue_hint": null,
+            "affinity_group": null,
+            "preferred_numa_node": 0,
+            "memory_affinity_policy": "prefer_local",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "desktop_research_batch"
+          },
+          {
+            "task_id": 2,
+            "name": "prepare_cpu_tiles",
+            "kind": "cpu",
+            "executor": "thread_pool",
+            "priority": 6,
+            "flags": [],
+            "retry_budget": 1,
+            "estimated_cost_us": 9200.0,
+            "memory_bytes_hint": 33554432.0,
+            "queue_hint": null,
+            "affinity_group": 0,
+            "preferred_numa_node": 0,
+            "memory_affinity_policy": "prefer_local",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "desktop_research_batch"
+          },
+          {
+            "task_id": 3,
+            "name": "submit_gpu_batch",
+            "kind": "gpu",
+            "executor": "gpu_queue",
+            "priority": 8,
+            "flags": [
+              "allow_degrade"
+            ],
+            "retry_budget": 1,
+            "estimated_cost_us": 13000.0,
+            "memory_bytes_hint": 25165824.0,
+            "queue_hint": 0,
+            "affinity_group": null,
+            "preferred_numa_node": 1,
+            "memory_affinity_policy": "interleave",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "desktop_research_batch"
+          },
+          {
+            "task_id": 4,
+            "name": "write_report",
+            "kind": "background",
+            "executor": "background",
+            "priority": 3,
+            "flags": [
+              "long_running"
+            ],
+            "retry_budget": 1,
+            "estimated_cost_us": 2400.0,
+            "memory_bytes_hint": 2097152.0,
+            "queue_hint": null,
+            "affinity_group": null,
+            "preferred_numa_node": null,
+            "memory_affinity_policy": "none",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "desktop_research_batch"
+          }
+        ],
+        "dependencies": [
+          {
+            "from_task_id": 1,
+            "to_task_id": 2,
+            "kind": "data",
+            "label": "load_to_cpu"
+          },
+          {
+            "from_task_id": 2,
+            "to_task_id": 3,
+            "kind": "data",
+            "label": "cpu_to_gpu"
+          },
+          {
+            "from_task_id": 3,
+            "to_task_id": 4,
+            "kind": "control",
+            "label": "gpu_to_report"
+          }
+        ]
+      },
+      "expected_snapshot": {
+        "task_count": 4,
+        "dependency_count": 3,
+        "max_dependency_depth": 3,
+        "critical_path_cost_us": 26400.0,
+        "expected_trace_record_count": 24
+      },
+      "expected_topology_order": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "sample_name": "interactive_realtime_analysis",
+      "mainline_flow": "thread_pool_and_work_stealing_tuning",
+      "thread_pool_template": "interactive_realtime_analysis",
+      "graph": {
+        "graph_id": 2002,
+        "tasks": [
+          {
+            "task_id": 11,
+            "name": "read_viewport",
+            "kind": "io",
+            "executor": "io_queue",
+            "priority": 8,
+            "flags": [
+              "realtime",
+              "deterministic"
+            ],
+            "retry_budget": 1,
+            "estimated_cost_us": 600.0,
+            "memory_bytes_hint": 4194304.0,
+            "queue_hint": null,
+            "affinity_group": null,
+            "preferred_numa_node": 0,
+            "memory_affinity_policy": "prefer_local",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "interactive_realtime_analysis"
+          },
+          {
+            "task_id": 12,
+            "name": "compute_preview",
+            "kind": "cpu",
+            "executor": "thread_pool",
+            "priority": 9,
+            "flags": [
+              "realtime",
+              "deterministic"
+            ],
+            "retry_budget": 1,
+            "estimated_cost_us": 3400.0,
+            "memory_bytes_hint": 12582912.0,
+            "queue_hint": null,
+            "affinity_group": 0,
+            "preferred_numa_node": 0,
+            "memory_affinity_policy": "strict",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "interactive_realtime_analysis"
+          },
+          {
+            "task_id": 13,
+            "name": "submit_preview_gpu",
+            "kind": "gpu",
+            "executor": "gpu_queue",
+            "priority": 10,
+            "flags": [
+              "realtime",
+              "allow_degrade"
+            ],
+            "retry_budget": 1,
+            "estimated_cost_us": 5200.0,
+            "memory_bytes_hint": 8388608.0,
+            "queue_hint": 1,
+            "affinity_group": null,
+            "preferred_numa_node": 0,
+            "memory_affinity_policy": "prefer_local",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "interactive_realtime_analysis"
+          }
+        ],
+        "dependencies": [
+          {
+            "from_task_id": 11,
+            "to_task_id": 12,
+            "kind": "data",
+            "label": "viewport_to_preview"
+          },
+          {
+            "from_task_id": 12,
+            "to_task_id": 13,
+            "kind": "device_fence",
+            "label": "preview_to_gpu"
+          }
+        ]
+      },
+      "expected_snapshot": {
+        "task_count": 3,
+        "dependency_count": 2,
+        "max_dependency_depth": 2,
+        "critical_path_cost_us": 9200.0,
+        "expected_trace_record_count": 17
+      },
+      "expected_topology_order": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "sample_name": "gpu_submission_recovery",
+      "mainline_flow": "gpu_job_submission_and_reclamation",
+      "thread_pool_template": "gpu_submission_recovery",
+      "graph": {
+        "graph_id": 2003,
+        "tasks": [
+          {
+            "task_id": 21,
+            "name": "drain_gpu_queue",
+            "kind": "gpu",
+            "executor": "gpu_queue",
+            "priority": 10,
+            "flags": [
+              "deterministic"
+            ],
+            "retry_budget": 1,
+            "estimated_cost_us": 4100.0,
+            "memory_bytes_hint": 8388608.0,
+            "queue_hint": 0,
+            "affinity_group": null,
+            "preferred_numa_node": 1,
+            "memory_affinity_policy": "prefer_local",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "gpu_submission_recovery"
+          },
+          {
+            "task_id": 22,
+            "name": "rebuild_cpu_replay",
+            "kind": "cpu",
+            "executor": "thread_pool",
+            "priority": 9,
+            "flags": [
+              "allow_degrade",
+              "long_running"
+            ],
+            "retry_budget": 1,
+            "estimated_cost_us": 7800.0,
+            "memory_bytes_hint": 16777216.0,
+            "queue_hint": null,
+            "affinity_group": 1,
+            "preferred_numa_node": 1,
+            "memory_affinity_policy": "strict",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "gpu_submission_recovery"
+          },
+          {
+            "task_id": 23,
+            "name": "archive_recovery_log",
+            "kind": "background",
+            "executor": "background",
+            "priority": 4,
+            "flags": [],
+            "retry_budget": 1,
+            "estimated_cost_us": 1700.0,
+            "memory_bytes_hint": 2097152.0,
+            "queue_hint": null,
+            "affinity_group": null,
+            "preferred_numa_node": null,
+            "memory_affinity_policy": "none",
+            "diagnostic_tag": "foundation-freeze",
+            "user_tag": "gpu_submission_recovery"
+          }
+        ],
+        "dependencies": [
+          {
+            "from_task_id": 21,
+            "to_task_id": 22,
+            "kind": "retry_gate",
+            "label": "gpu_to_replay"
+          },
+          {
+            "from_task_id": 22,
+            "to_task_id": 23,
+            "kind": "control",
+            "label": "replay_to_archive"
+          }
+        ]
+      },
+      "expected_snapshot": {
+        "task_count": 3,
+        "dependency_count": 2,
+        "max_dependency_depth": 2,
+        "critical_path_cost_us": 13600.0,
+        "expected_trace_record_count": 20
+      },
+      "expected_topology_order": [
+        21,
+        22,
+        23
+      ]
+    }
+  ]
+}

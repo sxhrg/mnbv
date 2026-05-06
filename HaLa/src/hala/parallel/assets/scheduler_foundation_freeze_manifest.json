@@ -1,0 +1,134 @@
+{
+  "object_type": "hala.scheduler_foundation_freeze_manifest",
+  "version": "1.0.0-foundation-freeze",
+  "public_assets": [
+    "task_graph_definition_spec",
+    "thread_pool_config_templates",
+    "device_capability_catalog_template",
+    "device_topology_snapshot_template",
+    "gpu_job_ticket_template",
+    "operator_promotion_list",
+    "scheduler_workspace_entry",
+    "scheduler_acceptance_gates",
+    "scheduler_acceptance_samples",
+    "scheduler_foundation_freeze_manifest",
+    "scheduler_foundation_packet"
+  ],
+  "formal_object_types": [
+    "hala.task_graph_definition_spec",
+    "hala.thread_pool_config_template_set",
+    "hala.thread_pool_config_template",
+    "hala.task_graph_snapshot",
+    "hala.schedule_log",
+    "hala.scheduler_topology_chain",
+    "hala.device_capability_catalog",
+    "hala.device_topology_snapshot",
+    "hala.gpu_job_ticket",
+    "hala.operator_promotion_list",
+    "hala.scheduler_workspace_entry",
+    "hala.scheduler_acceptance_gates",
+    "hala.scheduler_acceptance_sample_set",
+    "hala.scheduler_acceptance_profile",
+    "hala.scheduler_acceptance_evidence",
+    "hala.scheduler_foundation_freeze_manifest",
+    "hala.scheduler_foundation_packet"
+  ],
+  "shared_foundation_reuse": [
+    "hala.runtime.v1",
+    "hala.error.v1",
+    "shared allocator and object pool policy",
+    "shared array and tensor object conventions"
+  ],
+  "external_reference_boundary": {
+    "status": "retired",
+    "self_owned_replacements": "workflow bundles gpu job ticket schema and device capability floor baselines now define scheduler promotion inputs without external wording"
+  },
+  "temporary_bridges": [],
+  "integration_interfaces": [
+    "task graph modeling and execution",
+    "thread pool and work stealing tuning",
+    "gpu job submission and reclamation",
+    "desktop shell workspace ingestion",
+    "project space asset compare and archive entry"
+  ],
+  "coordination_contracts": [
+    {
+      "contract_id": "task_graph_execution_alignment",
+      "counterpart": "task graph modeling and execution",
+      "freeze_rule": "freeze task graph definition spec snapshots schedule logs and topology chains as the formal handoff",
+      "frozen_assets": [
+        "task_graph_definition_spec",
+        "scheduler_acceptance_samples",
+        "scheduler_acceptance_gates"
+      ]
+    },
+    {
+      "contract_id": "thread_pool_work_stealing_alignment",
+      "counterpart": "thread pool and work stealing tuning",
+      "freeze_rule": "freeze workflow-bound thread pool templates and deterministic topology diagnostics before public promotion",
+      "frozen_assets": [
+        "thread_pool_config_templates",
+        "operator_promotion_list",
+        "scheduler_acceptance_samples",
+        "scheduler_foundation_packet"
+      ]
+    },
+    {
+      "contract_id": "scheduler_baseline_pack_alignment",
+      "counterpart": "self owned scheduler baseline packs",
+      "freeze_rule": "freeze workflow bundle baseline gpu job ticket schema baseline and device capability floor baselines as self-owned promotion inputs",
+      "frozen_assets": [
+        "scheduler_acceptance_samples",
+        "device_capability_catalog_template",
+        "gpu_job_ticket_template",
+        "operator_promotion_list",
+        "scheduler_foundation_freeze_manifest",
+        "scheduler_foundation_packet"
+      ]
+    },
+    {
+      "contract_id": "runtime_error_model_alignment",
+      "counterpart": "uniform runtime and error model",
+      "freeze_rule": "require all formal scheduler objects to carry runtime and error contract fields from the shared foundation",
+      "frozen_assets": [
+        "task_graph_definition_spec",
+        "device_capability_catalog_template",
+        "device_topology_snapshot_template",
+        "scheduler_foundation_packet"
+      ]
+    }
+  ],
+  "shared_foundation_recovery_points": [
+    {
+      "scheduler_surface": "runtime_and_error_model",
+      "shared_foundation": "hala.runtime.v1",
+      "freeze_rule": "reuse the shared runtime contract and shared diagnostic tags directly"
+    },
+    {
+      "scheduler_surface": "allocator_and_intermediate_buffers",
+      "shared_foundation": "shared allocator and object pool policy",
+      "freeze_rule": "do not create a second scheduler-local allocation semantics surface"
+    },
+    {
+      "scheduler_surface": "array_and_tensor_interop",
+      "shared_foundation": "shared array and tensor object conventions",
+      "freeze_rule": "all intermediate task payload metadata must reuse the common object conventions"
+    },
+    {
+      "scheduler_surface": "hardware_promotion_and_degradation",
+      "shared_foundation": "task scheduling work stealing simd cpu microkernels and gpu backend abstraction",
+      "freeze_rule": "promotion and degradation paths must remain shared-language assets instead of topic-local folklore"
+    }
+  ],
+  "stage_exit_criteria": [
+    "formal object semantics frozen",
+    "acceptance samples archived as project assets",
+    "acceptance profiles and evidence archived as formal runtime objects",
+    "diagnostic and version trace fields present in every formal object",
+    "task graph samples and topology chains carry numa and memory affinity hints",
+    "device capability entries carry per device version trace and probe source metadata",
+    "device topology snapshot metadata units encoding and precision frozen as project assets",
+    "workspace entry routes frozen for desktop shell unified scheduler and project space ingestion",
+    "external bridge retirement completed and self-owned scheduler baseline packs frozen"
+  ]
+}

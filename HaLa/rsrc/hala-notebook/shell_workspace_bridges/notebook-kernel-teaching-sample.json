@@ -1,0 +1,329 @@
+{
+  "active_context_json": "{\"active_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"active_panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"active_project_id\":\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\",\"breadcrumb\":[{\"context_type\":\"Notebook\",\"label\":\"notebook_kernel_teaching_sample.hnb\",\"target_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"timestamp\":1000000},{\"context_type\":\"Editor\",\"label\":\"notebook_kernel_teaching_sample.md\",\"target_id\":\"46b354b0-0711-abef-d481-e70bc601f0a5\",\"timestamp\":1000001},{\"context_type\":\"ResultView\",\"label\":\"notebook-kernel-teaching-sample results\",\"target_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"timestamp\":46000000}],\"context_id\":\"ea9af446-dee2-8d5c-d1dd-6144de313f8d\",\"context_type\":\"Notebook\",\"forward_stack\":[],\"notebook_focus\":{\"active_cell_id\":\"cell-003\",\"notebook_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"notebook_panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"result_panel_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"}}",
+  "active_context_payload": {
+    "active_document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+    "active_panel_id": "33a7ac2f-05e8-89e8-48ad-4c44b34ac748",
+    "active_project_id": "7085b6d4-7b73-50cc-2887-cc2a92628f3e",
+    "breadcrumb": [
+      {
+        "context_type": "Notebook",
+        "label": "notebook_kernel_teaching_sample.hnb",
+        "target_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+        "timestamp": 1000000
+      },
+      {
+        "context_type": "Editor",
+        "label": "notebook_kernel_teaching_sample.md",
+        "target_id": "46b354b0-0711-abef-d481-e70bc601f0a5",
+        "timestamp": 1000001
+      },
+      {
+        "context_type": "ResultView",
+        "label": "notebook-kernel-teaching-sample results",
+        "target_id": "94886e18-8e67-24ae-2394-3fb066c7a238",
+        "timestamp": 46000000
+      }
+    ],
+    "context_id": "ea9af446-dee2-8d5c-d1dd-6144de313f8d",
+    "context_type": "Notebook",
+    "forward_stack": [],
+    "notebook_focus": {
+      "active_cell_id": "cell-003",
+      "notebook_document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+      "notebook_panel_id": "33a7ac2f-05e8-89e8-48ad-4c44b34ac748",
+      "recovery_record_id": "notebook-teaching-session-recovery",
+      "result_panel_id": "94886e18-8e67-24ae-2394-3fb066c7a238",
+      "sample_pack_id": "notebook-kernel-teaching-sample",
+      "session_id": "notebook-teaching-session",
+      "workspace_result_asset_path": "workspace_session_result_object_pack",
+      "workspace_session_id": "ac5d124a-487e-448f-a47b-f98c3026b6b6"
+    }
+  },
+  "asset_path": "shell_workspace_bridges/notebook-kernel-teaching-sample",
+  "crash_recovery_snapshot_json": "{\"active_context_json\":\"{\\\"active_document_id\\\":\\\"9237893b-de25-6a87-7362-7f22ed57242a\\\",\\\"active_panel_id\\\":\\\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\\\",\\\"active_project_id\\\":\\\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\\\",\\\"breadcrumb\\\":[{\\\"context_type\\\":\\\"Notebook\\\",\\\"label\\\":\\\"notebook_kernel_teaching_sample.hnb\\\",\\\"target_id\\\":\\\"9237893b-de25-6a87-7362-7f22ed57242a\\\",\\\"timestamp\\\":1000000},{\\\"context_type\\\":\\\"Editor\\\",\\\"label\\\":\\\"notebook_kernel_teaching_sample.md\\\",\\\"target_id\\\":\\\"46b354b0-0711-abef-d481-e70bc601f0a5\\\",\\\"timestamp\\\":1000001},{\\\"context_type\\\":\\\"ResultView\\\",\\\"label\\\":\\\"notebook-kernel-teaching-sample results\\\",\\\"target_id\\\":\\\"94886e18-8e67-24ae-2394-3fb066c7a238\\\",\\\"timestamp\\\":46000000}],\\\"context_id\\\":\\\"ea9af446-dee2-8d5c-d1dd-6144de313f8d\\\",\\\"context_type\\\":\\\"Notebook\\\",\\\"forward_stack\\\":[],\\\"notebook_focus\\\":{\\\"active_cell_id\\\":\\\"cell-003\\\",\\\"notebook_document_id\\\":\\\"9237893b-de25-6a87-7362-7f22ed57242a\\\",\\\"notebook_panel_id\\\":\\\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\\\",\\\"recovery_record_id\\\":\\\"notebook-teaching-session-recovery\\\",\\\"result_panel_id\\\":\\\"94886e18-8e67-24ae-2394-3fb066c7a238\\\",\\\"sample_pack_id\\\":\\\"notebook-kernel-teaching-sample\\\",\\\"session_id\\\":\\\"notebook-teaching-session\\\",\\\"workspace_result_asset_path\\\":\\\"workspace_session_result_object_pack\\\",\\\"workspace_session_id\\\":\\\"ac5d124a-487e-448f-a47b-f98c3026b6b6\\\"}}\",\"created_at\":46000000,\"layout_state_json\":\"{\\\"floating_panels\\\":[{\\\"dock_position\\\":\\\"Bottom\\\",\\\"height_ratio\\\":0.24,\\\"locked\\\":false,\\\"min_height\\\":180,\\\"min_width\\\":320,\\\"minimized\\\":false,\\\"panel_id\\\":\\\"94886e18-8e67-24ae-2394-3fb066c7a238\\\",\\\"panel_role\\\":\\\"result_dock\\\",\\\"recovery_record_id\\\":\\\"notebook-teaching-session-recovery\\\",\\\"sample_pack_id\\\":\\\"notebook-kernel-teaching-sample\\\",\\\"session_id\\\":\\\"notebook-teaching-session\\\",\\\"tab_group_id\\\":null,\\\"title\\\":\\\"notebook-kernel-teaching-sample result dock\\\",\\\"visible\\\":true,\\\"width_ratio\\\":0.72}],\\\"layout_id\\\":\\\"227d3a33-4c42-153f-132a-41cfca1c7d05\\\",\\\"layout_name\\\":\\\"Notebook Workspace notebook-kernel-teaching-sample\\\",\\\"root\\\":{\\\"active_cell_id\\\":\\\"cell-003\\\",\\\"dock_position\\\":\\\"Center\\\",\\\"document_id\\\":\\\"9237893b-de25-6a87-7362-7f22ed57242a\\\",\\\"document_role\\\":\\\"notebook_session\\\",\\\"height_ratio\\\":0.76,\\\"locked\\\":false,\\\"min_height\\\":220,\\\"min_width\\\":320,\\\"minimized\\\":false,\\\"panel_id\\\":\\\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\\\",\\\"panel_role\\\":\\\"notebook_editor\\\",\\\"session_id\\\":\\\"notebook-teaching-session\\\",\\\"tab_group_id\\\":null,\\\"title\\\":\\\"notebook_kernel_teaching_sample.hnb\\\",\\\"visible\\\":true,\\\"width_ratio\\\":0.72}}\",\"notebook_recovery_state\":{\"active_cell_id\":\"cell-003\",\"active_context_id\":\"ea9af446-dee2-8d5c-d1dd-6144de313f8d\",\"cache_asset_path\":\"execution_recovery_cache_pack\",\"clean_shutdown\":false,\"layout_id\":\"227d3a33-4c42-153f-132a-41cfca1c7d05\",\"notebook_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"record_id\":\"notebook-teaching-session-recovery\",\"recovery_record_asset_path\":\"execution_recovery_cache_pack/recovery_record\",\"restored_cell_ids\":[\"cell-002\",\"cell-003\"],\"result_dock_id\":\"afe72b96-ae3f-88c8-ec62-2eecfaa2ec88\",\"resume_token\":\"notebook-teaching-session-resume-token\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"snapshot_ids\":[\"snap-teaching-grid\",\"snap-teaching-error\"],\"trigger\":\"autosave_restore\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"},\"open_documents\":[{\"active_cell_id\":\"cell-003\",\"cursor_column\":1,\"cursor_line\":3,\"document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"document_role\":\"notebook_session\",\"file_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"is_modified\":true,\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"scroll_position\":2,\"session_id\":\"notebook-teaching-session\"},{\"cursor_column\":1,\"cursor_line\":1,\"document_id\":\"46b354b0-0711-abef-d481-e70bc601f0a5\",\"document_role\":\"attached_document\",\"file_path\":\"workspace/docs/notebook_kernel_teaching_sample.md\",\"is_modified\":false,\"linked_notebook_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"scroll_position\":0,\"session_id\":\"notebook-teaching-session\"}],\"session_state_json\":\"{\\\"active_project_id\\\":\\\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\\\",\\\"created_at\\\":1000000,\\\"environment_variables\\\":{\\\"HALA_NOTEBOOK_DEBUG_PROFILE\\\":\\\"debug.step\\\",\\\"HALA_NOTEBOOK_EXECUTION_PROFILE\\\":\\\"exec.default\\\",\\\"HALA_NOTEBOOK_KERNEL\\\":\\\"hala\\\",\\\"HALA_NOTEBOOK_PATH\\\":\\\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\\\",\\\"HALA_NOTEBOOK_SAMPLE_PACK\\\":\\\"notebook-kernel-teaching-sample\\\",\\\"HALA_NOTEBOOK_SESSION_ID\\\":\\\"notebook-teaching-session\\\",\\\"HALA_PROJECT_ENTRY\\\":\\\"hala.project.interactive_notebook_kernel\\\",\\\"HALA_SCHEDULER_ENTRY\\\":\\\"hala.scheduler.interactive_notebook_kernel\\\",\\\"HALA_WORKSPACE_ENTRY\\\":\\\"hala.workspace.interactive_notebook_kernel\\\"},\\\"last_active_at\\\":46000000,\\\"notebook_binding\\\":{\\\"active_cell_id\\\":\\\"cell-003\\\",\\\"binding_id\\\":\\\"d75cc2e0-9608-ec24-8152-dde2ed1d251e\\\",\\\"debug_profile_id\\\":\\\"debug.step\\\",\\\"execution_profile_id\\\":\\\"exec.default\\\",\\\"kernel_language\\\":\\\"python\\\",\\\"kernel_name\\\":\\\"hala\\\",\\\"notebook_path\\\":\\\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\\\",\\\"project_entry\\\":\\\"hala.project.interactive_notebook_kernel\\\",\\\"recovery_cache_asset_path\\\":\\\"execution_recovery_cache_pack\\\",\\\"recovery_record_id\\\":\\\"notebook-teaching-session-recovery\\\",\\\"sample_pack_id\\\":\\\"notebook-kernel-teaching-sample\\\",\\\"scheduler_entry\\\":\\\"hala.scheduler.interactive_notebook_kernel\\\",\\\"session_id\\\":\\\"notebook-teaching-session\\\",\\\"workspace_entry\\\":\\\"hala.workspace.interactive_notebook_kernel\\\",\\\"workspace_result_asset_path\\\":\\\"workspace_session_result_object_pack\\\",\\\"workspace_session_id\\\":\\\"ac5d124a-487e-448f-a47b-f98c3026b6b6\\\"},\\\"session_id\\\":\\\"ac5d124a-487e-448f-a47b-f98c3026b6b6\\\",\\\"session_name\\\":\\\"Notebook Workspace notebook-kernel-teaching-sample\\\",\\\"state\\\":\\\"Active\\\"}\",\"snapshot_id\":\"16d798d2-cd62-d245-9235-da5f8b653490\",\"unsaved_changes\":[{\"active_cell_id\":\"cell-003\",\"backup_path\":\"recovery/notebook-kernel-teaching-sample/notebook_kernel_teaching_sample.hnb.autosave\",\"change_type\":0,\"description\":\"notebook-kernel-teaching-sample notebook autosave recovery bridge\",\"document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"record_id\":\"notebook-teaching-session-recovery\",\"resume_token\":\"notebook-teaching-session-resume-token\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\"}]}",
+  "crash_recovery_snapshot_payload": {
+    "active_context_json": "{\"active_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"active_panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"active_project_id\":\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\",\"breadcrumb\":[{\"context_type\":\"Notebook\",\"label\":\"notebook_kernel_teaching_sample.hnb\",\"target_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"timestamp\":1000000},{\"context_type\":\"Editor\",\"label\":\"notebook_kernel_teaching_sample.md\",\"target_id\":\"46b354b0-0711-abef-d481-e70bc601f0a5\",\"timestamp\":1000001},{\"context_type\":\"ResultView\",\"label\":\"notebook-kernel-teaching-sample results\",\"target_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"timestamp\":46000000}],\"context_id\":\"ea9af446-dee2-8d5c-d1dd-6144de313f8d\",\"context_type\":\"Notebook\",\"forward_stack\":[],\"notebook_focus\":{\"active_cell_id\":\"cell-003\",\"notebook_document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"notebook_panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"result_panel_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"}}",
+    "created_at": 46000000,
+    "layout_state_json": "{\"floating_panels\":[{\"dock_position\":\"Bottom\",\"height_ratio\":0.24,\"locked\":false,\"min_height\":180,\"min_width\":320,\"minimized\":false,\"panel_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"panel_role\":\"result_dock\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"tab_group_id\":null,\"title\":\"notebook-kernel-teaching-sample result dock\",\"visible\":true,\"width_ratio\":0.72}],\"layout_id\":\"227d3a33-4c42-153f-132a-41cfca1c7d05\",\"layout_name\":\"Notebook Workspace notebook-kernel-teaching-sample\",\"root\":{\"active_cell_id\":\"cell-003\",\"dock_position\":\"Center\",\"document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"document_role\":\"notebook_session\",\"height_ratio\":0.76,\"locked\":false,\"min_height\":220,\"min_width\":320,\"minimized\":false,\"panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"panel_role\":\"notebook_editor\",\"session_id\":\"notebook-teaching-session\",\"tab_group_id\":null,\"title\":\"notebook_kernel_teaching_sample.hnb\",\"visible\":true,\"width_ratio\":0.72}}",
+    "notebook_recovery_state": {
+      "active_cell_id": "cell-003",
+      "active_context_id": "ea9af446-dee2-8d5c-d1dd-6144de313f8d",
+      "cache_asset_path": "execution_recovery_cache_pack",
+      "clean_shutdown": false,
+      "layout_id": "227d3a33-4c42-153f-132a-41cfca1c7d05",
+      "notebook_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+      "record_id": "notebook-teaching-session-recovery",
+      "recovery_record_asset_path": "execution_recovery_cache_pack/recovery_record",
+      "restored_cell_ids": [
+        "cell-002",
+        "cell-003"
+      ],
+      "result_dock_id": "afe72b96-ae3f-88c8-ec62-2eecfaa2ec88",
+      "resume_token": "notebook-teaching-session-resume-token",
+      "sample_pack_id": "notebook-kernel-teaching-sample",
+      "session_id": "notebook-teaching-session",
+      "snapshot_ids": [
+        "snap-teaching-grid",
+        "snap-teaching-error"
+      ],
+      "trigger": "autosave_restore",
+      "workspace_result_asset_path": "workspace_session_result_object_pack",
+      "workspace_session_id": "ac5d124a-487e-448f-a47b-f98c3026b6b6"
+    },
+    "open_documents": [
+      {
+        "active_cell_id": "cell-003",
+        "cursor_column": 1,
+        "cursor_line": 3,
+        "document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+        "document_role": "notebook_session",
+        "file_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+        "is_modified": true,
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "scroll_position": 2,
+        "session_id": "notebook-teaching-session"
+      },
+      {
+        "cursor_column": 1,
+        "cursor_line": 1,
+        "document_id": "46b354b0-0711-abef-d481-e70bc601f0a5",
+        "document_role": "attached_document",
+        "file_path": "workspace/docs/notebook_kernel_teaching_sample.md",
+        "is_modified": false,
+        "linked_notebook_document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "scroll_position": 0,
+        "session_id": "notebook-teaching-session"
+      }
+    ],
+    "session_state_json": "{\"active_project_id\":\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\",\"created_at\":1000000,\"environment_variables\":{\"HALA_NOTEBOOK_DEBUG_PROFILE\":\"debug.step\",\"HALA_NOTEBOOK_EXECUTION_PROFILE\":\"exec.default\",\"HALA_NOTEBOOK_KERNEL\":\"hala\",\"HALA_NOTEBOOK_PATH\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"HALA_NOTEBOOK_SAMPLE_PACK\":\"notebook-kernel-teaching-sample\",\"HALA_NOTEBOOK_SESSION_ID\":\"notebook-teaching-session\",\"HALA_PROJECT_ENTRY\":\"hala.project.interactive_notebook_kernel\",\"HALA_SCHEDULER_ENTRY\":\"hala.scheduler.interactive_notebook_kernel\",\"HALA_WORKSPACE_ENTRY\":\"hala.workspace.interactive_notebook_kernel\"},\"last_active_at\":46000000,\"notebook_binding\":{\"active_cell_id\":\"cell-003\",\"binding_id\":\"d75cc2e0-9608-ec24-8152-dde2ed1d251e\",\"debug_profile_id\":\"debug.step\",\"execution_profile_id\":\"exec.default\",\"kernel_language\":\"python\",\"kernel_name\":\"hala\",\"notebook_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"project_entry\":\"hala.project.interactive_notebook_kernel\",\"recovery_cache_asset_path\":\"execution_recovery_cache_pack\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"scheduler_entry\":\"hala.scheduler.interactive_notebook_kernel\",\"session_id\":\"notebook-teaching-session\",\"workspace_entry\":\"hala.workspace.interactive_notebook_kernel\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"},\"session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\",\"session_name\":\"Notebook Workspace notebook-kernel-teaching-sample\",\"state\":\"Active\"}",
+    "snapshot_id": "16d798d2-cd62-d245-9235-da5f8b653490",
+    "unsaved_changes": [
+      {
+        "active_cell_id": "cell-003",
+        "backup_path": "recovery/notebook-kernel-teaching-sample/notebook_kernel_teaching_sample.hnb.autosave",
+        "change_type": 0,
+        "description": "notebook-kernel-teaching-sample notebook autosave recovery bridge",
+        "document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+        "record_id": "notebook-teaching-session-recovery",
+        "resume_token": "notebook-teaching-session-resume-token",
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "session_id": "notebook-teaching-session"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_NOTEBOOK_SAMPLE_VALIDATED",
+      "context": {
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "snapshot_count": 2,
+        "trace_count": 2,
+        "workflow_id": "document_and_engineering_asset_loading"
+      },
+      "message": "sample pack satisfies frozen notebook object and workflow invariants",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_NOTEBOOK_SHELL_BRIDGE_READY",
+      "context": {
+        "open_document_count": 2,
+        "result_entry_count": 6,
+        "sample_pack_id": "notebook-kernel-teaching-sample"
+      },
+      "message": "notebook sample pack has been projected into workspace session, active context, result dock, and crash recovery shell payloads",
+      "severity": "info"
+    }
+  ],
+  "layout_payload": {
+    "floating_panels": [
+      {
+        "dock_position": "Bottom",
+        "height_ratio": 0.24,
+        "locked": false,
+        "min_height": 180,
+        "min_width": 320,
+        "minimized": false,
+        "panel_id": "94886e18-8e67-24ae-2394-3fb066c7a238",
+        "panel_role": "result_dock",
+        "recovery_record_id": "notebook-teaching-session-recovery",
+        "sample_pack_id": "notebook-kernel-teaching-sample",
+        "session_id": "notebook-teaching-session",
+        "tab_group_id": null,
+        "title": "notebook-kernel-teaching-sample result dock",
+        "visible": true,
+        "width_ratio": 0.72
+      }
+    ],
+    "layout_id": "227d3a33-4c42-153f-132a-41cfca1c7d05",
+    "layout_name": "Notebook Workspace notebook-kernel-teaching-sample",
+    "root": {
+      "active_cell_id": "cell-003",
+      "dock_position": "Center",
+      "document_id": "9237893b-de25-6a87-7362-7f22ed57242a",
+      "document_role": "notebook_session",
+      "height_ratio": 0.76,
+      "locked": false,
+      "min_height": 220,
+      "min_width": 320,
+      "minimized": false,
+      "panel_id": "33a7ac2f-05e8-89e8-48ad-4c44b34ac748",
+      "panel_role": "notebook_editor",
+      "session_id": "notebook-teaching-session",
+      "tab_group_id": null,
+      "title": "notebook_kernel_teaching_sample.hnb",
+      "visible": true,
+      "width_ratio": 0.72
+    }
+  },
+  "layout_state_json": "{\"floating_panels\":[{\"dock_position\":\"Bottom\",\"height_ratio\":0.24,\"locked\":false,\"min_height\":180,\"min_width\":320,\"minimized\":false,\"panel_id\":\"94886e18-8e67-24ae-2394-3fb066c7a238\",\"panel_role\":\"result_dock\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"session_id\":\"notebook-teaching-session\",\"tab_group_id\":null,\"title\":\"notebook-kernel-teaching-sample result dock\",\"visible\":true,\"width_ratio\":0.72}],\"layout_id\":\"227d3a33-4c42-153f-132a-41cfca1c7d05\",\"layout_name\":\"Notebook Workspace notebook-kernel-teaching-sample\",\"root\":{\"active_cell_id\":\"cell-003\",\"dock_position\":\"Center\",\"document_id\":\"9237893b-de25-6a87-7362-7f22ed57242a\",\"document_role\":\"notebook_session\",\"height_ratio\":0.76,\"locked\":false,\"min_height\":220,\"min_width\":320,\"minimized\":false,\"panel_id\":\"33a7ac2f-05e8-89e8-48ad-4c44b34ac748\",\"panel_role\":\"notebook_editor\",\"session_id\":\"notebook-teaching-session\",\"tab_group_id\":null,\"title\":\"notebook_kernel_teaching_sample.hnb\",\"visible\":true,\"width_ratio\":0.72}}",
+  "packet": "P1-NOTEBOOK-SHELL-BRIDGE-013",
+  "result_dock_json": "{\"dock_id\":\"afe72b96-ae3f-88c8-ec62-2eecfaa2ec88\",\"entries\":[{\"created_at\":1000000,\"data_size_bytes\":128,\"metadata\":{\"asset_path\":\"workspace_session_result_object_pack\",\"notebook_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"session_id\":\"notebook-teaching-session\",\"workflow_id\":\"document_and_engineering_asset_loading\"},\"pinned\":true,\"result_id\":\"3ca0c70c-43c9-fb0c-6e62-5965e284e2c7\",\"result_type\":\"Report\",\"source_task_id\":\"45b8ecc2-aa09-b7f2-81c0-cbc9b2c3ea3e\",\"summary\":\"Interactive notebook kernel teaching sample\",\"title\":\"notebook-kernel-teaching-sample workspace package\"},{\"created_at\":12500000,\"data_size_bytes\":64,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/cell_execution_trace\",\"cell_id\":\"cell-001\",\"engine_profile\":\"python_surface\",\"runtime_status\":\"HALA_OK\"},\"pinned\":false,\"result_id\":\"e882f873-6b85-4cd0-5442-fcbe911080c6\",\"result_type\":\"Log\",\"source_task_id\":\"117723d2-146b-d864-a208-d73ecb7a7031\",\"summary\":\"load_teaching_bundle()\",\"title\":\"cell-001 execution trace\"},{\"created_at\":46000000,\"data_size_bytes\":64,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/cell_execution_trace\",\"cell_id\":\"cell-002\",\"engine_profile\":\"python_surface\",\"runtime_status\":\"HALA_OK\"},\"pinned\":false,\"result_id\":\"b4e9e54b-0078-1ee6-ac21-3083ba37ab12\",\"result_type\":\"Log\",\"source_task_id\":\"43d768e3-6c7f-325d-5d7a-303f00ac2612\",\"summary\":\"run_teaching_model_and_capture_snapshot()\",\"title\":\"cell-002 execution trace\"},{\"created_at\":46000000,\"data_size_bytes\":32,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/variable_snapshot\",\"dtype\":\"float64\",\"shape\":\"[2,2]\",\"snapshot_id\":\"snap-teaching-grid\",\"storage_kind\":\"dense_array\"},\"pinned\":true,\"result_id\":\"5b0550a8-856d-c36e-a229-19c59a0d8019\",\"result_type\":\"Table\",\"source_task_id\":\"bc54eeb3-0afe-0cf6-bf2f-ce013149f76e\",\"summary\":\"float64 2x2\",\"title\":\"state_grid\"},{\"created_at\":46000000,\"data_size_bytes\":5,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/variable_snapshot\",\"dtype\":\"float64\",\"shape\":\"[]\",\"snapshot_id\":\"snap-teaching-error\",\"storage_kind\":\"scalar\"},\"pinned\":true,\"result_id\":\"de311e1f-fafa-6e18-8ded-4364ebd76540\",\"result_type\":\"Scalar\",\"source_task_id\":\"2b945c95-6025-8a46-3684-d909c9f5340a\",\"summary\":\"float64 scalar\",\"title\":\"error_norm\"},{\"created_at\":46000000,\"data_size_bytes\":64,\"metadata\":{\"asset_path\":\"execution_recovery_cache_pack/recovery_record\",\"clean_shutdown\":\"false\",\"record_id\":\"notebook-teaching-session-recovery\",\"resume_token\":\"notebook-teaching-session-resume-token\"},\"pinned\":true,\"result_id\":\"4cb310e7-2a9a-032b-24a9-78e2277e8374\",\"result_type\":\"Report\",\"source_task_id\":\"1758bf7c-8c1e-19e7-5d1e-db768f0eae9a\",\"summary\":\"autosave_restore\",\"title\":\"notebook-kernel-teaching-sample recovery record\"}],\"max_entries\":32,\"max_total_bytes\":4096}",
+  "result_dock_payload": {
+    "dock_id": "afe72b96-ae3f-88c8-ec62-2eecfaa2ec88",
+    "entries": [
+      {
+        "created_at": 1000000,
+        "data_size_bytes": 128,
+        "metadata": {
+          "asset_path": "workspace_session_result_object_pack",
+          "notebook_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+          "session_id": "notebook-teaching-session",
+          "workflow_id": "document_and_engineering_asset_loading"
+        },
+        "pinned": true,
+        "result_id": "3ca0c70c-43c9-fb0c-6e62-5965e284e2c7",
+        "result_type": "Report",
+        "source_task_id": "45b8ecc2-aa09-b7f2-81c0-cbc9b2c3ea3e",
+        "summary": "Interactive notebook kernel teaching sample",
+        "title": "notebook-kernel-teaching-sample workspace package"
+      },
+      {
+        "created_at": 12500000,
+        "data_size_bytes": 64,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+          "cell_id": "cell-001",
+          "engine_profile": "python_surface",
+          "runtime_status": "HALA_OK"
+        },
+        "pinned": false,
+        "result_id": "e882f873-6b85-4cd0-5442-fcbe911080c6",
+        "result_type": "Log",
+        "source_task_id": "117723d2-146b-d864-a208-d73ecb7a7031",
+        "summary": "load_teaching_bundle()",
+        "title": "cell-001 execution trace"
+      },
+      {
+        "created_at": 46000000,
+        "data_size_bytes": 64,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/cell_execution_trace",
+          "cell_id": "cell-002",
+          "engine_profile": "python_surface",
+          "runtime_status": "HALA_OK"
+        },
+        "pinned": false,
+        "result_id": "b4e9e54b-0078-1ee6-ac21-3083ba37ab12",
+        "result_type": "Log",
+        "source_task_id": "43d768e3-6c7f-325d-5d7a-303f00ac2612",
+        "summary": "run_teaching_model_and_capture_snapshot()",
+        "title": "cell-002 execution trace"
+      },
+      {
+        "created_at": 46000000,
+        "data_size_bytes": 32,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+          "dtype": "float64",
+          "shape": "[2,2]",
+          "snapshot_id": "snap-teaching-grid",
+          "storage_kind": "dense_array"
+        },
+        "pinned": true,
+        "result_id": "5b0550a8-856d-c36e-a229-19c59a0d8019",
+        "result_type": "Table",
+        "source_task_id": "bc54eeb3-0afe-0cf6-bf2f-ce013149f76e",
+        "summary": "float64 2x2",
+        "title": "state_grid"
+      },
+      {
+        "created_at": 46000000,
+        "data_size_bytes": 5,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/variable_snapshot",
+          "dtype": "float64",
+          "shape": "[]",
+          "snapshot_id": "snap-teaching-error",
+          "storage_kind": "scalar"
+        },
+        "pinned": true,
+        "result_id": "de311e1f-fafa-6e18-8ded-4364ebd76540",
+        "result_type": "Scalar",
+        "source_task_id": "2b945c95-6025-8a46-3684-d909c9f5340a",
+        "summary": "float64 scalar",
+        "title": "error_norm"
+      },
+      {
+        "created_at": 46000000,
+        "data_size_bytes": 64,
+        "metadata": {
+          "asset_path": "execution_recovery_cache_pack/recovery_record",
+          "clean_shutdown": "false",
+          "record_id": "notebook-teaching-session-recovery",
+          "resume_token": "notebook-teaching-session-resume-token"
+        },
+        "pinned": true,
+        "result_id": "4cb310e7-2a9a-032b-24a9-78e2277e8374",
+        "result_type": "Report",
+        "source_task_id": "1758bf7c-8c1e-19e7-5d1e-db768f0eae9a",
+        "summary": "autosave_restore",
+        "title": "notebook-kernel-teaching-sample recovery record"
+      }
+    ],
+    "max_entries": 32,
+    "max_total_bytes": 4096
+  },
+  "sample_pack_id": "notebook-kernel-teaching-sample",
+  "schema_version": 1,
+  "session_id": "notebook-teaching-session",
+  "version_tag": "hala.notebook.foundation.v1",
+  "workspace_session_json": "{\"active_project_id\":\"7085b6d4-7b73-50cc-2887-cc2a92628f3e\",\"created_at\":1000000,\"environment_variables\":{\"HALA_NOTEBOOK_DEBUG_PROFILE\":\"debug.step\",\"HALA_NOTEBOOK_EXECUTION_PROFILE\":\"exec.default\",\"HALA_NOTEBOOK_KERNEL\":\"hala\",\"HALA_NOTEBOOK_PATH\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"HALA_NOTEBOOK_SAMPLE_PACK\":\"notebook-kernel-teaching-sample\",\"HALA_NOTEBOOK_SESSION_ID\":\"notebook-teaching-session\",\"HALA_PROJECT_ENTRY\":\"hala.project.interactive_notebook_kernel\",\"HALA_SCHEDULER_ENTRY\":\"hala.scheduler.interactive_notebook_kernel\",\"HALA_WORKSPACE_ENTRY\":\"hala.workspace.interactive_notebook_kernel\"},\"last_active_at\":46000000,\"notebook_binding\":{\"active_cell_id\":\"cell-003\",\"binding_id\":\"d75cc2e0-9608-ec24-8152-dde2ed1d251e\",\"debug_profile_id\":\"debug.step\",\"execution_profile_id\":\"exec.default\",\"kernel_language\":\"python\",\"kernel_name\":\"hala\",\"notebook_path\":\"workspace/notebooks/notebook_kernel_teaching_sample.hnb\",\"project_entry\":\"hala.project.interactive_notebook_kernel\",\"recovery_cache_asset_path\":\"execution_recovery_cache_pack\",\"recovery_record_id\":\"notebook-teaching-session-recovery\",\"sample_pack_id\":\"notebook-kernel-teaching-sample\",\"scheduler_entry\":\"hala.scheduler.interactive_notebook_kernel\",\"session_id\":\"notebook-teaching-session\",\"workspace_entry\":\"hala.workspace.interactive_notebook_kernel\",\"workspace_result_asset_path\":\"workspace_session_result_object_pack\",\"workspace_session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\"},\"session_id\":\"ac5d124a-487e-448f-a47b-f98c3026b6b6\",\"session_name\":\"Notebook Workspace notebook-kernel-teaching-sample\",\"state\":\"Active\"}",
+  "workspace_session_payload": {
+    "active_project_id": "7085b6d4-7b73-50cc-2887-cc2a92628f3e",
+    "created_at": 1000000,
+    "environment_variables": {
+      "HALA_NOTEBOOK_DEBUG_PROFILE": "debug.step",
+      "HALA_NOTEBOOK_EXECUTION_PROFILE": "exec.default",
+      "HALA_NOTEBOOK_KERNEL": "hala",
+      "HALA_NOTEBOOK_PATH": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+      "HALA_NOTEBOOK_SAMPLE_PACK": "notebook-kernel-teaching-sample",
+      "HALA_NOTEBOOK_SESSION_ID": "notebook-teaching-session",
+      "HALA_PROJECT_ENTRY": "hala.project.interactive_notebook_kernel",
+      "HALA_SCHEDULER_ENTRY": "hala.scheduler.interactive_notebook_kernel",
+      "HALA_WORKSPACE_ENTRY": "hala.workspace.interactive_notebook_kernel"
+    },
+    "last_active_at": 46000000,
+    "notebook_binding": {
+      "active_cell_id": "cell-003",
+      "binding_id": "d75cc2e0-9608-ec24-8152-dde2ed1d251e",
+      "debug_profile_id": "debug.step",
+      "execution_profile_id": "exec.default",
+      "kernel_language": "python",
+      "kernel_name": "hala",
+      "notebook_path": "workspace/notebooks/notebook_kernel_teaching_sample.hnb",
+      "project_entry": "hala.project.interactive_notebook_kernel",
+      "recovery_cache_asset_path": "execution_recovery_cache_pack",
+      "recovery_record_id": "notebook-teaching-session-recovery",
+      "sample_pack_id": "notebook-kernel-teaching-sample",
+      "scheduler_entry": "hala.scheduler.interactive_notebook_kernel",
+      "session_id": "notebook-teaching-session",
+      "workspace_entry": "hala.workspace.interactive_notebook_kernel",
+      "workspace_result_asset_path": "workspace_session_result_object_pack",
+      "workspace_session_id": "ac5d124a-487e-448f-a47b-f98c3026b6b6"
+    },
+    "session_id": "ac5d124a-487e-448f-a47b-f98c3026b6b6",
+    "session_name": "Notebook Workspace notebook-kernel-teaching-sample",
+    "state": "Active"
+  }
+}

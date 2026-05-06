@@ -1,0 +1,1503 @@
+{
+  "packet": "P1-CIRCUIT-SCHEMATIC-001",
+  "stage": "foundation_frozen",
+  "version_tag": "hala.circuit.foundation.v1",
+  "public_capabilities": [
+    "formal_schematic_object",
+    "formal_connection_topology_table",
+    "formal_layout_record",
+    "formal_explanation_card",
+    "official_result_object_package",
+    "official_netlist_solver_cache_package",
+    "official_regression_sample_package",
+    "stable_json_asset_import_export",
+    "frozen_stage_acceptance_evidence",
+    "workspace_scheduler_project_entrypoints"
+  ],
+  "internal_validation_capabilities": [
+    "ltspice_workflow_reference_lane",
+    "pspice_capability_threshold_lane",
+    "simscape_result_interpretation_lane",
+    "avx2_transient_small_signal_evaluation",
+    "avx512_parameter_scan_and_monte_carlo_evaluation",
+    "cuda_parameter_scan_and_waveform_postprocess_evaluation",
+    "external_bridge_exit_plan"
+  ],
+  "capability_commitments": [
+    {
+      "capability_id": "formal_schematic_object",
+      "summary": "freeze the schematic object as the formal object carrier for modeling, asset loading, and solver setup",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "promotion_condition": "object semantics, boundary roles, version tag, and diagnostics remain stable across the three public workflows"
+    },
+    {
+      "capability_id": "formal_connection_topology_table",
+      "summary": "freeze the connection topology table as the formal carrier for graph connectivity and solver-cache readiness",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "promotion_condition": "topology diagnostics, sparse containers, and connected-group evidence stay replayable in public samples"
+    },
+    {
+      "capability_id": "formal_layout_record",
+      "summary": "freeze the layout record as the formal sheet, placement, wire, and annotation carrier for teaching and research assets",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "promotion_condition": "layout readability and traceability remain stable in teaching and reproducibility assets without temporary scripts"
+    },
+    {
+      "capability_id": "formal_explanation_card",
+      "summary": "freeze the explanation card as the formal narrative carrier for promises, references, diagnostics, and bridge-exit wording",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "promotion_condition": "public promises, internal-only notes, and bridge exit conditions remain separated under the shared diagnostic vocabulary"
+    },
+    {
+      "capability_id": "official_result_object_package",
+      "summary": "publish the circuit result object package as the formal public carrier for schematic, layout, and explanation objects",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "circuit_result_object_package",
+        "rsrc/hala-circuit/workspace-entry/schematic_modeling_workspace_entry.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "project_space"
+      ],
+      "promotion_condition": "the public package keeps all frozen objects discoverable through workspace and project entry contracts"
+    },
+    {
+      "capability_id": "official_netlist_solver_cache_package",
+      "summary": "publish the netlist and solver cache package as the formal public carrier for topology and solver-condition reuse",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "netlist_solver_cache_package",
+        "rsrc/hala-circuit/workspace-entry/schematic_modeling_workspace_entry.json"
+      ],
+      "integration_targets": [
+        "task_scheduler"
+      ],
+      "promotion_condition": "topology and solver-condition assets remain scheduler-ready without requiring private cache models"
+    },
+    {
+      "capability_id": "official_regression_sample_package",
+      "summary": "publish the regression sample package as the formal public carrier for teaching and research replay assets",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "industry_case_regression_sample_package",
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json"
+      ],
+      "integration_targets": [
+        "project_space"
+      ],
+      "promotion_condition": "sample assets stay stable enough for long-term regression and direct reuse by algorithm engineers and application researchers"
+    },
+    {
+      "capability_id": "stable_json_asset_import_export",
+      "summary": "commit to stable JSON asset import and export for the frozen schematic bundle and template assets",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/assets/schematic_modeling_foundation_freeze.json",
+        "rsrc/hala-circuit/templates/schematic_boundary_confirmation_contract.json",
+        "rsrc/hala-circuit/templates/device_library_loading_contract.json",
+        "rsrc/hala-circuit/templates/solver_condition_setup_contract.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "promotion_condition": "official object paths and template paths remain usable without ad-hoc bridge scripts"
+    },
+    {
+      "capability_id": "frozen_stage_acceptance_evidence",
+      "summary": "commit to quantitative acceptance evidence across functionality, numerical stability, and performance ceiling",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json",
+        "rsrc/hala-circuit/performance-profiles/hardware_promotion_evaluation.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "promotion_condition": "all three public workflows retain passing acceptance evidence in long-term regression"
+    },
+    {
+      "capability_id": "workspace_scheduler_project_entrypoints",
+      "summary": "commit to whole-machine desktop, scheduler, and project entrypoints for frozen schematic bundles",
+      "commitment": "public_mainline",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "foundation_frozen",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/workspace-entry/schematic_modeling_workspace_entry.json"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "promotion_condition": "all frozen objects enter the unified shell, scheduler, and project space through the same formal routes"
+    },
+    {
+      "capability_id": "ltspice_workflow_reference_lane",
+      "summary": "keep LTspice as an internal workflow-organization reference lane without making it the default implementation path",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "first_usable_capability",
+      "related_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/templates/schematic_boundary_confirmation_contract.json",
+        "rsrc/hala-circuit/bridge-plans/external_reference_exit.json"
+      ],
+      "integration_targets": [],
+      "promotion_condition": "remain reference-only unless migration reporting still needs formal wording after self-owned bundles are stable"
+    },
+    {
+      "capability_id": "pspice_capability_threshold_lane",
+      "summary": "keep PSpice as an internal capability-threshold and template-comparison lane",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "cross_module_coordination",
+      "related_workflows": [
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/templates/device_library_loading_contract.json",
+        "rsrc/hala-circuit/performance-profiles/hardware_promotion_evaluation.json"
+      ],
+      "integration_targets": [],
+      "promotion_condition": "stay internal unless cross-module acceptance reporting explicitly requires a formal benchmark-reference lane"
+    },
+    {
+      "capability_id": "simscape_result_interpretation_lane",
+      "summary": "keep MATLAB Simscape Electrical as an internal result-interpretation threshold lane",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "cross_module_coordination",
+      "related_workflows": [
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/templates/solver_condition_setup_contract.json"
+      ],
+      "integration_targets": [],
+      "promotion_condition": "stay internal until self-owned explanation rules fully cover solver-condition narratives across modules"
+    },
+    {
+      "capability_id": "avx2_transient_small_signal_evaluation",
+      "summary": "keep AVX2 transient and small-signal acceleration as an internal evaluation lane during freeze",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "performance_closure",
+      "related_workflows": [
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/performance-profiles/hardware_promotion_evaluation.json"
+      ],
+      "integration_targets": [],
+      "promotion_condition": "promote only when AVX2 shows measurable user-visible gains on transient and small-signal batches"
+    },
+    {
+      "capability_id": "avx512_parameter_scan_and_monte_carlo_evaluation",
+      "summary": "keep AVX-512 parameter scanning and Monte Carlo acceleration as an internal evaluation lane during freeze",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "performance_closure",
+      "related_workflows": [
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/performance-profiles/hardware_promotion_evaluation.json"
+      ],
+      "integration_targets": [],
+      "promotion_condition": "promote only when AVX-512 materially shortens public parameter-scan and Monte Carlo tasks"
+    },
+    {
+      "capability_id": "cuda_parameter_scan_and_waveform_postprocess_evaluation",
+      "summary": "keep CUDA parameter scanning and waveform post-processing as an internal evaluation lane during freeze",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "performance_closure",
+      "related_workflows": [
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/performance-profiles/hardware_promotion_evaluation.json"
+      ],
+      "integration_targets": [],
+      "promotion_condition": "promote only when CUDA improves large-scale user-facing scans or waveform post-processing in real workflows"
+    },
+    {
+      "capability_id": "external_bridge_exit_plan",
+      "summary": "keep the external-bridge replacement and exit plan as an internal control lane during freeze",
+      "commitment": "internal_validation",
+      "current_stage": "foundation_frozen",
+      "promotion_stage": "first_usable_capability",
+      "related_workflows": [
+        "device_and_netlist_asset_loading"
+      ],
+      "acceptance_evidence": [
+        "rsrc/hala-circuit/bridge-plans/external_reference_exit.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json"
+      ],
+      "integration_targets": [],
+      "promotion_condition": "bridge plans may promote only after self-owned loaders fully replace temporary bridge fields in public bundles"
+    }
+  ],
+  "formal_objects": [
+    {
+      "object_id": "schematic_object",
+      "display_name": "Schematic Object",
+      "asset_path": "circuit_result_object_package/schematic_object",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.circuit.foundation.v1"
+    },
+    {
+      "object_id": "connection_topology_table",
+      "display_name": "Connection Topology Table",
+      "asset_path": "netlist_solver_cache_package/connection_topology_table",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.circuit.foundation.v1"
+    },
+    {
+      "object_id": "layout_record",
+      "display_name": "Layout Record",
+      "asset_path": "circuit_result_object_package/layout_record",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.circuit.foundation.v1"
+    },
+    {
+      "object_id": "explanation_card",
+      "display_name": "Explanation Card",
+      "asset_path": "circuit_result_object_package/explanation_card",
+      "commitment": "public_mainline",
+      "required_by_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "schema_version": 1,
+      "version_tag": "hala.circuit.foundation.v1"
+    }
+  ],
+  "object_semantics": [
+    {
+      "object_id": "schematic_object",
+      "schema_version": "hala.circuit.schematic.v1",
+      "version_tag": "hala.circuit.foundation.v1",
+      "payload_fields": [
+        "object_id",
+        "display_name",
+        "schema_version",
+        "components",
+        "nets",
+        "boundary_ports",
+        "workspace_entry",
+        "project_entry",
+        "solver_entry"
+      ],
+      "workflow_roles": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "runtime_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool"
+      ]
+    },
+    {
+      "object_id": "connection_topology_table",
+      "schema_version": "hala.circuit.schematic.v1",
+      "version_tag": "hala.circuit.foundation.v1",
+      "payload_fields": [
+        "node_names",
+        "branches",
+        "adjacency",
+        "incidence",
+        "connected_group_count"
+      ],
+      "workflow_roles": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "runtime_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ]
+    },
+    {
+      "object_id": "layout_record",
+      "schema_version": "hala.circuit.schematic.v1",
+      "version_tag": "hala.circuit.foundation.v1",
+      "payload_fields": [
+        "layout_id",
+        "sheet_name",
+        "sheet_size_mm",
+        "grid_mm",
+        "placements",
+        "wires",
+        "annotations"
+      ],
+      "workflow_roles": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "runtime_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool"
+      ]
+    },
+    {
+      "object_id": "explanation_card",
+      "schema_version": "hala.circuit.schematic.v1",
+      "version_tag": "hala.circuit.foundation.v1",
+      "payload_fields": [
+        "card_id",
+        "title",
+        "summary",
+        "public_promises",
+        "internal_only",
+        "notes",
+        "migration_reference",
+        "benchmark_references",
+        "external_bridge_provider",
+        "replacement_phase",
+        "exit_condition"
+      ],
+      "workflow_roles": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "runtime_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ]
+    }
+  ],
+  "parameter_semantics": [
+    {
+      "family_id": "passive_impedance_value",
+      "component_kinds": [
+        "resistor",
+        "capacitor",
+        "inductor"
+      ],
+      "parameter_keys": [
+        "resistance",
+        "capacitance",
+        "inductance"
+      ],
+      "unit_policy": "store passive values in base SI units and publish unit labels only when bridging to human-facing assets",
+      "default_policy": "finite passive impedance values are required before topology and solver configuration proceed",
+      "result_interpretation": "explain how passive magnitude changes topology weight and operating conditions",
+      "required_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ]
+    },
+    {
+      "family_id": "passive_initial_state",
+      "component_kinds": [
+        "capacitor",
+        "inductor"
+      ],
+      "parameter_keys": [
+        "initial_voltage",
+        "initial_current"
+      ],
+      "unit_policy": "store initial conditions in SI units and omit zero values from public assets unless explanation requires them",
+      "default_policy": "initial state is optional until solver configuration or replayable teaching samples request it",
+      "result_interpretation": "report stored energy assumptions whenever transient behavior depends on them",
+      "required_workflows": [
+        "solver_strategy_and_operating_condition_configuration"
+      ]
+    },
+    {
+      "family_id": "source_bias_value",
+      "component_kinds": [
+        "voltagesource",
+        "currentsource"
+      ],
+      "parameter_keys": [
+        "voltage",
+        "current"
+      ],
+      "unit_policy": "store source bias values in SI base units and keep voltage and current drivers distinct",
+      "default_policy": "public samples require a finite source bias and may not depend on external simulator placeholders",
+      "result_interpretation": "state the nominal driving condition in user-visible language",
+      "required_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ]
+    },
+    {
+      "family_id": "source_ac_sweep_value",
+      "component_kinds": [
+        "voltagesource",
+        "currentsource"
+      ],
+      "parameter_keys": [
+        "ac_magnitude",
+        "ac_phase",
+        "frequency"
+      ],
+      "unit_policy": "store AC magnitude in SI units, phase in degrees, and frequency in hertz",
+      "default_policy": "AC sweep values are optional until solver strategy or benchmark templates request them",
+      "result_interpretation": "explain sweep intent and phase convention when attaching small-signal evidence",
+      "required_workflows": [
+        "solver_strategy_and_operating_condition_configuration"
+      ]
+    },
+    {
+      "family_id": "diode_model_value",
+      "component_kinds": [
+        "diode"
+      ],
+      "parameter_keys": [
+        "saturation_current",
+        "thermal_voltage",
+        "ideality_factor"
+      ],
+      "unit_policy": "store diode model coefficients in stable public keys independent of vendor card syntax",
+      "default_policy": "diode coefficients become required only when device-library loading claims a full model",
+      "result_interpretation": "explain conduction assumptions instead of mirroring a foreign simulator card",
+      "required_workflows": [
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ]
+    },
+    {
+      "family_id": "mosfet_model_value",
+      "component_kinds": [
+        "mosfet"
+      ],
+      "parameter_keys": [
+        "transconductance",
+        "threshold_voltage",
+        "channel_length_modulation"
+      ],
+      "unit_policy": "store compact-model scalars in stable public keys and keep bridge card names outside frozen payloads",
+      "default_policy": "MOSFET coefficients are optional during foundation freeze unless acceptance assets depend on them",
+      "result_interpretation": "describe switching and gain assumptions in public language",
+      "required_workflows": [
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ]
+    },
+    {
+      "family_id": "opamp_macro_value",
+      "component_kinds": [
+        "opamp"
+      ],
+      "parameter_keys": [
+        "gain",
+        "bandwidth",
+        "slew_rate"
+      ],
+      "unit_policy": "store macro-model values with stable public keys and consistent default units",
+      "default_policy": "op-amp macro values remain optional until a public asset claims active analog behavior",
+      "result_interpretation": "explain linear range and bandwidth limits when reporting results",
+      "required_workflows": [
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ]
+    },
+    {
+      "family_id": "generic_scalar_value",
+      "component_kinds": [
+        "resistor",
+        "capacitor",
+        "inductor",
+        "voltagesource",
+        "currentsource",
+        "diode",
+        "mosfet",
+        "opamp"
+      ],
+      "parameter_keys": [
+        "value"
+      ],
+      "unit_policy": "generic value is a compatibility bridge that must be resolved before public freeze assets are published",
+      "default_policy": "generic value may appear in internal validation flows but cannot remain the only public parameter contract",
+      "result_interpretation": "flag generic scalar usage as a migration aid that still needs a domain-specific explanation",
+      "required_workflows": [
+        "device_and_netlist_asset_loading"
+      ]
+    }
+  ],
+  "formal_asset_packs": [
+    {
+      "pack_id": "circuit_result_object_package",
+      "asset_path": "circuit_result_object_package",
+      "contained_assets": [
+        "circuit_result_object_package/schematic_object",
+        "netlist_solver_cache_package/connection_topology_table",
+        "circuit_result_object_package/layout_record",
+        "circuit_result_object_package/explanation_card"
+      ],
+      "carrier_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "reuse_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "pack_id": "netlist_solver_cache_package",
+      "asset_path": "netlist_solver_cache_package",
+      "contained_assets": [
+        "circuit_result_object_package/schematic_object",
+        "netlist_solver_cache_package/connection_topology_table",
+        "circuit_result_object_package/layout_record",
+        "circuit_result_object_package/explanation_card",
+        "netlist_solver_cache_package/solver_condition_snapshot"
+      ],
+      "carrier_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "reuse_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "commitment": "public_mainline"
+    },
+    {
+      "pack_id": "industry_case_regression_sample_package",
+      "asset_path": "industry_case_regression_sample_package",
+      "contained_assets": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json"
+      ],
+      "carrier_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "reuse_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "workflows": [
+    {
+      "workflow_id": "circuit_object_modeling_and_system_boundary_confirmation",
+      "display_name": "Circuit Object Modeling And System Boundary Confirmation",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "outputs": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "derived_outputs": [],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "device_and_netlist_asset_loading",
+      "display_name": "Device And Netlist Asset Loading",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "outputs": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "derived_outputs": [],
+      "commitment": "public_mainline"
+    },
+    {
+      "workflow_id": "solver_strategy_and_operating_condition_configuration",
+      "display_name": "Solver Strategy And Operating Condition Configuration",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "outputs": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "derived_outputs": [
+        "netlist_solver_cache_package/solver_condition_snapshot"
+      ],
+      "commitment": "public_mainline"
+    }
+  ],
+  "result_interpretation_rules": [
+    {
+      "rule_id": "boundary_confirmation_explanation",
+      "object_id": "schematic_object",
+      "audiences": [
+        "circuit_power_algorithm_engineer",
+        "circuit_power_application_researcher"
+      ],
+      "required_evidence": [
+        "boundary_ports",
+        "nets",
+        "workspace_entry",
+        "solver_entry"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "formal_objects_frozen"
+      ],
+      "summary": "boundary confirmation must name formal ports, net roles, and entry targets without inventing private error semantics"
+    },
+    {
+      "rule_id": "topology_connectivity_interpretation",
+      "object_id": "connection_topology_table",
+      "audiences": [
+        "circuit_power_algorithm_engineer",
+        "circuit_power_application_researcher"
+      ],
+      "required_evidence": [
+        "node_names",
+        "branches",
+        "connected_group_count",
+        "diagnostics"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "scheduler_entry_ready"
+      ],
+      "summary": "topology interpretation must explain connectivity and disconnected groups with shared diagnostic tags"
+    },
+    {
+      "rule_id": "layout_teaching_readability",
+      "object_id": "layout_record",
+      "audiences": [
+        "circuit_power_algorithm_engineer",
+        "circuit_power_application_researcher"
+      ],
+      "required_evidence": [
+        "placements",
+        "wires",
+        "annotations",
+        "sheet_size_mm"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "workspace_entry_ready"
+      ],
+      "summary": "layout interpretation must keep teaching and research assets traceable through sheets, wires, and annotations"
+    },
+    {
+      "rule_id": "explanation_card_public_narrative",
+      "object_id": "explanation_card",
+      "audiences": [
+        "circuit_power_algorithm_engineer",
+        "circuit_power_application_researcher"
+      ],
+      "required_evidence": [
+        "summary",
+        "public_promises",
+        "migration_reference",
+        "benchmark_references"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "public_sample_ready"
+      ],
+      "summary": "public explanation cards must separate formal promises from internal-only bridge notes and publish exit conditions when bridges remain"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate_id": "formal_object_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "formal_object_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "circuit_result_object_package/schematic_object",
+        "netlist_solver_cache_package/connection_topology_table",
+        "circuit_result_object_package/layout_record",
+        "circuit_result_object_package/explanation_card"
+      ]
+    },
+    {
+      "gate_id": "workflow_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "required_workflow_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ]
+    },
+    {
+      "gate_id": "frozen_bundle_numerical_stability",
+      "dimension": "numerical_stability",
+      "metric_id": "min_builtin_numerical_score",
+      "comparator": ">=",
+      "threshold": 0.99,
+      "unit": "score",
+      "evidence_assets": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json"
+      ]
+    },
+    {
+      "gate_id": "hardware_promotion_readiness_baseline",
+      "dimension": "performance_ceiling",
+      "metric_id": "min_builtin_performance_score",
+      "comparator": ">=",
+      "threshold": 0.6,
+      "unit": "score",
+      "evidence_assets": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json",
+        "rsrc/hala-circuit/performance-profiles/hardware_promotion_evaluation.json"
+      ]
+    },
+    {
+      "gate_id": "public_workflow_service_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "public_workflow_service_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json",
+        "rsrc/hala-circuit/templates/schematic_boundary_confirmation_contract.json",
+        "rsrc/hala-circuit/templates/device_library_loading_contract.json",
+        "rsrc/hala-circuit/templates/solver_condition_setup_contract.json"
+      ]
+    },
+    {
+      "gate_id": "public_workflow_acceptance_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "public_workflow_acceptance_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+        "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+        "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json",
+        "rsrc/hala-circuit/workspace-entry/schematic_modeling_workspace_entry.json"
+      ]
+    },
+    {
+      "gate_id": "formal_carrier_coverage",
+      "dimension": "functional_completeness",
+      "metric_id": "formal_carrier_coverage_ratio",
+      "comparator": ">=",
+      "threshold": 1.0,
+      "unit": "ratio",
+      "evidence_assets": [
+        "circuit_result_object_package",
+        "netlist_solver_cache_package",
+        "rsrc/hala-circuit/workspace-entry/schematic_modeling_workspace_entry.json"
+      ]
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "case_id": "teaching_voltage_divider_bundle",
+      "scenario": "schematic modeling teaching sample",
+      "workflow_id": "circuit_object_modeling_and_system_boundary_confirmation",
+      "bundle_name": "teaching_voltage_divider",
+      "asset_path": "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "thresholds": {
+        "functional_threshold": 0.9,
+        "numerical_threshold": 0.99,
+        "performance_threshold": 0.6
+      }
+    },
+    {
+      "case_id": "device_library_rc_filter_repro_bundle",
+      "scenario": "device library research reproduction sample",
+      "workflow_id": "device_and_netlist_asset_loading",
+      "bundle_name": "device_library_rc_filter_repro",
+      "asset_path": "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "thresholds": {
+        "functional_threshold": 0.9,
+        "numerical_threshold": 0.99,
+        "performance_threshold": 0.6
+      }
+    },
+    {
+      "case_id": "solver_condition_lc_startup_bundle",
+      "scenario": "solver strategy and operating condition sample",
+      "workflow_id": "solver_strategy_and_operating_condition_configuration",
+      "bundle_name": "solver_condition_lc_startup",
+      "asset_path": "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "thresholds": {
+        "functional_threshold": 0.9,
+        "numerical_threshold": 0.99,
+        "performance_threshold": 0.6
+      }
+    }
+  ],
+  "template_assets": [
+    {
+      "template_id": "schematic_boundary_confirmation_contract",
+      "scenario": "formal object and system boundary confirmation contract",
+      "workflow_id": "circuit_object_modeling_and_system_boundary_confirmation",
+      "asset_path": "rsrc/hala-circuit/templates/schematic_boundary_confirmation_contract.json",
+      "commitment": "public_mainline",
+      "reference_profile": "ltspice_workflow_reference"
+    },
+    {
+      "template_id": "device_library_loading_contract",
+      "scenario": "device model library and netlist asset loading template",
+      "workflow_id": "device_and_netlist_asset_loading",
+      "asset_path": "rsrc/hala-circuit/templates/device_library_loading_contract.json",
+      "commitment": "public_mainline",
+      "reference_profile": "pspice_capability_threshold"
+    },
+    {
+      "template_id": "solver_condition_setup_contract",
+      "scenario": "solver strategy and operating condition configuration template",
+      "workflow_id": "solver_strategy_and_operating_condition_configuration",
+      "asset_path": "rsrc/hala-circuit/templates/solver_condition_setup_contract.json",
+      "commitment": "public_mainline",
+      "reference_profile": "matlab_simscape_electrical_result_interpretation_threshold"
+    },
+    {
+      "template_id": "hardware_promotion_evaluation",
+      "scenario": "AVX2 AVX512 CUDA promotion evaluation",
+      "workflow_id": "solver_strategy_and_operating_condition_configuration",
+      "asset_path": "rsrc/hala-circuit/performance-profiles/hardware_promotion_evaluation.json",
+      "commitment": "internal_validation",
+      "reference_profile": "pspice_capability_threshold"
+    },
+    {
+      "template_id": "external_reference_exit",
+      "scenario": "external bridge replacement and exit plan",
+      "workflow_id": "device_and_netlist_asset_loading",
+      "asset_path": "rsrc/hala-circuit/bridge-plans/external_reference_exit.json",
+      "commitment": "internal_validation",
+      "reference_profile": "ltspice_workflow_reference"
+    }
+  ],
+  "public_sample_packages": [
+    {
+      "sample_id": "teaching_voltage_divider_bundle",
+      "display_name": "schematic modeling teaching sample",
+      "asset_path": "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+      "workflow_id": "circuit_object_modeling_and_system_boundary_confirmation",
+      "bundle_name": "teaching_voltage_divider",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "sample_id": "device_library_rc_filter_repro_bundle",
+      "display_name": "device library research reproduction sample",
+      "asset_path": "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+      "workflow_id": "device_and_netlist_asset_loading",
+      "bundle_name": "device_library_rc_filter_repro",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "sample_id": "solver_condition_lc_startup_bundle",
+      "display_name": "solver strategy and operating condition sample",
+      "asset_path": "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json",
+      "workflow_id": "solver_strategy_and_operating_condition_configuration",
+      "bundle_name": "solver_condition_lc_startup",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "route_contracts": [
+    {
+      "route_id": "circuit.schematic.desktop_workspace_entry",
+      "target": "desktop_shell.workspace",
+      "entry_target": "hala.workspace.schematic",
+      "package_id": "circuit_result_object_package",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "diagnostic_tags": [
+        "workspace_entry_ready",
+        "formal_objects_frozen",
+        "public_mainline"
+      ]
+    },
+    {
+      "route_id": "circuit.schematic.task_scheduler_entry",
+      "target": "task_scheduler",
+      "entry_target": "hala.scheduler.circuit",
+      "package_id": "netlist_solver_cache_package",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "diagnostic_tags": [
+        "scheduler_entry_ready",
+        "formal_objects_frozen",
+        "public_mainline"
+      ]
+    },
+    {
+      "route_id": "circuit.schematic.project_space_entry",
+      "target": "project_space",
+      "entry_target": "hala.project.circuit",
+      "package_id": "industry_case_regression_sample_package",
+      "required_objects": [
+        "schematic_object",
+        "connection_topology_table",
+        "layout_record",
+        "explanation_card"
+      ],
+      "diagnostic_tags": [
+        "project_entry_ready",
+        "public_sample_ready",
+        "public_mainline"
+      ]
+    }
+  ],
+  "stage_deliverables": [
+    {
+      "deliverable_id": "foundation_functional_contract",
+      "category": "functional",
+      "asset_path": "rsrc/hala-circuit/assets/schematic_modeling_foundation_freeze.json",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "circuit_algorithm_engineer",
+        "circuit_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_solver_snapshot_output",
+      "category": "functional",
+      "asset_path": "netlist_solver_cache_package/solver_condition_snapshot",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "circuit_algorithm_engineer",
+        "circuit_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_performance_profile",
+      "category": "performance",
+      "asset_path": "rsrc/hala-circuit/performance-profiles/hardware_promotion_evaluation.json",
+      "stage": "foundation_frozen",
+      "commitment": "internal_validation",
+      "audience": [
+        "circuit_algorithm_engineer"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_diagnostics_workspace_entry",
+      "category": "diagnostics",
+      "asset_path": "rsrc/hala-circuit/workspace-entry/schematic_modeling_workspace_entry.json",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "circuit_algorithm_engineer",
+        "circuit_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_reference_documentation",
+      "category": "documentation",
+      "asset_path": "rsrc/hala-circuit/bridge-plans/external_reference_exit.json",
+      "stage": "foundation_frozen",
+      "commitment": "internal_validation",
+      "audience": [
+        "circuit_algorithm_engineer",
+        "circuit_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_template_contract",
+      "category": "template",
+      "asset_path": "rsrc/hala-circuit/templates/schematic_boundary_confirmation_contract.json",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "circuit_algorithm_engineer",
+        "circuit_application_researcher"
+      ]
+    },
+    {
+      "deliverable_id": "foundation_public_sample_bundle",
+      "category": "public_sample",
+      "asset_path": "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+      "stage": "foundation_frozen",
+      "commitment": "public_mainline",
+      "audience": [
+        "circuit_algorithm_engineer",
+        "circuit_application_researcher"
+      ]
+    }
+  ],
+  "external_bridges": [
+    {
+      "bridge_id": "ltspice_workflow_reference",
+      "upstream": "LTspice",
+      "scope": "workflow comparison, migration wording, and teaching sample organization only",
+      "commitment": "internal_validation",
+      "replacement_plan": "retain self-owned object model and keep LTspice mapping in template assets only",
+      "exit_condition": "formal schematic objects and teaching samples run end-to-end without LTspice-specific assumptions"
+    },
+    {
+      "bridge_id": "pspice_capability_threshold",
+      "upstream": "PSpice",
+      "scope": "capability threshold comparison, template wording, and acceptance result interpretation only",
+      "commitment": "internal_validation",
+      "replacement_plan": "keep self-owned acceptance gates and use PSpice numbers only as benchmark evidence",
+      "exit_condition": "frozen acceptance cases and solver narratives remain stable on self-owned implementations"
+    },
+    {
+      "bridge_id": "simscape_result_interpretation_reference",
+      "upstream": "MATLAB Simscape Electrical",
+      "scope": "result interpretation standards and template threshold comparison only",
+      "commitment": "internal_validation",
+      "replacement_plan": "move all public explanation cards and templates to self-owned interpretation rules",
+      "exit_condition": "public workflows explain operating conditions and results without Simscape-specific bridge text"
+    }
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "reference_profiles": [
+    "ltspice_workflow_reference",
+    "pspice_capability_threshold",
+    "matlab_simscape_electrical_result_interpretation_threshold"
+  ],
+  "shared_foundation_alignment": {
+    "runtime_error_model": "runtime.error_model",
+    "runtime_diagnostic_tags": "runtime.diagnostic_tags",
+    "memory_object_pool": "memory.object_pool",
+    "tensor_sparse_container": "array.tensor_sparse_container",
+    "numeric_special_function_core": "numeric.special_function_core"
+  },
+  "shared_foundation_reuse_points": [
+    {
+      "reuse_id": "runtime_error_model_reuse",
+      "foundation_owner": "runtime.error_model",
+      "alignment_key": "runtime_error_model",
+      "summary": "schematic bundle validation and acceptance failures stay on the shared runtime error model instead of private exception lanes",
+      "written_back_to": "02.foundation/runtime_error_model",
+      "reusable_artifacts": [
+        "frozen_bundle_validation_diagnostics",
+        "acceptance_gate_failure_reports"
+      ],
+      "consuming_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.error_model",
+        "formal_objects_frozen"
+      ]
+    },
+    {
+      "reuse_id": "runtime_diagnostic_tags_reuse",
+      "foundation_owner": "runtime.diagnostic_tags",
+      "alignment_key": "runtime_diagnostic_tags",
+      "summary": "schematic modeling publishes validation, workspace-route, and acceptance tags through the shared diagnostic vocabulary",
+      "written_back_to": "02.foundation/runtime_diagnostic_tags",
+      "reusable_artifacts": [
+        "schematic_validation_tags",
+        "workspace_route_tags",
+        "acceptance_gate_tags"
+      ],
+      "consuming_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.diagnostic_tags",
+        "formal_objects_frozen"
+      ]
+    },
+    {
+      "reuse_id": "memory_object_pool_reuse",
+      "foundation_owner": "memory.object_pool",
+      "alignment_key": "memory_object_pool",
+      "summary": "formal schematic objects and intermediate layout caches stay on the shared object-pool contract during freeze",
+      "written_back_to": "02.foundation/memory_object_pool",
+      "reusable_artifacts": [
+        "schematic_object_pool_contract",
+        "layout_cache_pool_contract"
+      ],
+      "consuming_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "diagnostic_tags": [
+        "memory.object_pool",
+        "formal_objects_frozen"
+      ]
+    },
+    {
+      "reuse_id": "tensor_sparse_container_reuse",
+      "foundation_owner": "array.tensor_sparse_container",
+      "alignment_key": "tensor_sparse_container",
+      "summary": "connection topology tables and solver condition snapshots reuse the shared tensor and sparse-container lane",
+      "written_back_to": "02.foundation/tensor_sparse_container",
+      "reusable_artifacts": [
+        "topology_sparse_operator_contract",
+        "solver_condition_snapshot_asset"
+      ],
+      "consuming_workflows": [
+        "circuit_object_modeling_and_system_boundary_confirmation",
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.diagnostic_tags",
+        "scheduler_entry_ready"
+      ]
+    },
+    {
+      "reuse_id": "numeric_special_function_core_reuse",
+      "foundation_owner": "numeric.special_function_core",
+      "alignment_key": "numeric_special_function_core",
+      "summary": "parameter semantics and compact-model scalar interpretation reuse the shared numeric core instead of private evaluators",
+      "written_back_to": "02.foundation/numeric_special_function_core",
+      "reusable_artifacts": [
+        "parameter_semantic_numeric_policy",
+        "model_library_scalar_normalization"
+      ],
+      "consuming_workflows": [
+        "device_and_netlist_asset_loading",
+        "solver_strategy_and_operating_condition_configuration"
+      ],
+      "diagnostic_tags": [
+        "runtime.diagnostic_tags",
+        "public_sample_ready"
+      ]
+    }
+  ],
+  "reference_alignment": {
+    "ltspice": "workflow_organization_reference_only",
+    "pspice": "capability_threshold_and_template_reference_only",
+    "matlab_simscape_electrical": "result_interpretation_reference_only"
+  },
+  "external_bridge_policy": {
+    "bridge_scope": "foundation_frozen_templates_and_migration_only",
+    "replacement_phase": "first_usable_capability",
+    "exit_evidence_asset": "rsrc/hala-circuit/bridge-plans/external_reference_exit.json"
+  },
+  "hardware_evaluation_lanes": [
+    "avx2_transient_small_signal_evaluation",
+    "avx512_parameter_scan_and_monte_carlo_evaluation",
+    "cuda_parameter_scan_and_waveform_postprocess_evaluation"
+  ],
+  "workspace_entry_id": "workspace_entry.circuit_schematic_modeling_foundation",
+  "workspace_entry_asset": "rsrc/hala-circuit/workspace-entry/schematic_modeling_workspace_entry.json",
+  "asset_paths": [
+    "rsrc/hala-circuit/assets/schematic_modeling_foundation_freeze.json",
+    "rsrc/hala-circuit/workspace-entry/schematic_modeling_workspace_entry.json",
+    "rsrc/hala-circuit/freeze-stage/teaching_voltage_divider.json",
+    "rsrc/hala-circuit/freeze-stage/device_library_rc_filter_repro.json",
+    "rsrc/hala-circuit/freeze-stage/solver_condition_lc_startup.json",
+    "rsrc/hala-circuit/templates/schematic_boundary_confirmation_contract.json",
+    "rsrc/hala-circuit/templates/device_library_loading_contract.json",
+    "rsrc/hala-circuit/templates/solver_condition_setup_contract.json",
+    "rsrc/hala-circuit/bridge-plans/external_reference_exit.json",
+    "rsrc/hala-circuit/performance-profiles/hardware_promotion_evaluation.json"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_CIRCUIT_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "schematic modeling freezes formal objects, workflow contracts, acceptance cases, and integration targets",
+      "context": {
+        "formal_objects": 4,
+        "acceptance_cases": 3
+      }
+    },
+    {
+      "code": "HALA_CIRCUIT_INTERNAL_LANES_NOT_PUBLIC",
+      "severity": "warning",
+      "message": "LTspice, PSpice, Simscape, and hardware promotion tracks remain internal-validation lanes during the foundation-frozen stage",
+      "context": {
+        "internal_validation_capabilities": 7
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "template_id": "distribution_family_replication_template",
+  "workflow_id": "model_selection_and_inference_configuration",
+  "workflow_stage": "foundation_freeze",
+  "scenario": "Research replication template for distribution family comparison",
+  "commitment": "public_mainline",
+  "reference_profile": "scipy_stats_result_interpretation_threshold",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "required_objects": [
+    "statistical_summary_object",
+    "robust_metrics_table",
+    "distribution_compare_card",
+    "outlier_sample_record"
+  ],
+  "outputs": [
+    "stats_result_object_package",
+    "stats_estimation_test_cache_package"
+  ],
+  "sample_asset": "public_samples/distribution_family_replication_case_v1.json",
+  "sample_package_asset": "public_samples/distribution_family_replication_case_package_v1.json"
+}

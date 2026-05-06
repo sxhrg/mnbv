@@ -1,0 +1,124 @@
+# HaLa ML Module - CMake Build Configuration
+# Deep Learning extensions for the ml/ directory
+
+# Note: This is a supplementary CMakeLists.txt for the ml/ directory
+# The main build is handled by csrc/CMakeLists.txt
+
+cmake_minimum_required(VERSION 3.16)
+
+# Check if CUDA is available
+include(CheckLanguage)
+check_language(CUDA)
+
+if(CMAKE_CUDA_COMPILER)
+    enable_language(CUDA)
+    set(HALA_ENABLE_CUDA ON CACHE BOOL "Enable CUDA support")
+    message(STATUS "CUDA support enabled")
+else()
+    set(HALA_ENABLE_CUDA OFF)
+    message(STATUS "CUDA not found, building CPU-only version")
+endif()
+
+# Deep Learning source files
+set(HALA_DL_HEADERS
+    hala_nn_layers.h
+    hala_optimizers.h
+    hala_loss_functions.h
+    hala_models.h
+    hala_training.h
+)
+
+# CUDA kernel sources (if CUDA is enabled)
+if(HALA_ENABLE_CUDA)
+    set(HALA_DL_CUDA_SOURCES
+        hala_nn_ops.cu
+    )
+
+    # Set CUDA compilation flags
+    set(CMAKE_CUDA_STANDARD 14)
+    set(CMAKE_CUDA_STANDARD_REQUIRED ON)
+
+    # CUDA architecture flags
+    if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
+        set(CMAKE_CUDA_ARCHITECTURES 60 70 75 80 86)
+    endif()
+
+    # CUDA compile options
+    set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS}
+        -O3
+        --use_fast_math
+        -Xcompiler -fPIC
+    )
+
+    # Add CUDA library
+    add_library(hala_nn_cuda STATIC ${HALA_DL_CUDA_SOURCES})
+    target_include_directories(hala_nn_cuda PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include
+        ${CMAKE_CURRENT_SOURCE_DIR}/../autograd
+    )
+
+    # Link CUDA libraries
+    target_link_libraries(hala_nn_cuda PUBLIC
+        ${CUDA_LIBRARIES}
+        ${CUDA_CUBLAS_LIBRARIES}
+    )
+
+    # Set CUDA properties
+    set_target_properties(hala_nn_cuda PROPERTIES
+        CUDA_SEPARABLE_COMPILATION ON
+        CUDA_RESOLVE_DEVICE_SYMBOLS ON
+    )
+endif()
+
+# Example programs
+add_executable(example_resnet_training example_resnet_training.c)
+target_include_directories(example_resnet_training PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
+    ${CMAKE_CURRENT_SOURCE_DIR}/../autograd
+)
+
+# Link against main HaLa library
+target_link_libraries(example_resnet_training PRIVATE hala_c)
+
+if(HALA_ENABLE_CUDA)
+    target_link_libraries(example_resnet_training PRIVATE hala_nn_cuda)
+    target_compile_definitions(example_resnet_training PRIVATE HALA_ENABLE_CUDA)
+endif()
+
+# Install headers
+install(FILES ${HALA_DL_HEADERS}
+    DESTINATION include/hala/ml
+)
+
+# Install CUDA library if built
+if(HALA_ENABLE_CUDA)
+    install(TARGETS hala_nn_cuda
+        ARCHIVE DESTINATION lib
+        LIBRARY DESTINATION lib
+    )
+endif()
+
+# Install example
+install(TARGETS example_resnet_training
+    RUNTIME DESTINATION bin/examples
+)
+
+# Install documentation
+install(FILES README_DEEP_LEARNING.md
+    DESTINATION share/doc/hala
+)
+
+# Print configuration summary
+message(STATUS "")
+message(STATUS "HaLa Deep Learning Module Configuration:")
+message(STATUS "  CUDA Support: ${HALA_ENABLE_CUDA}")
+if(HALA_ENABLE_CUDA)
+    message(STATUS "  CUDA Architectures: ${CMAKE_CUDA_ARCHITECTURES}")
+    message(STATUS "  CUDA Compiler: ${CMAKE_CUDA_COMPILER}")
+endif()
+message(STATUS "  C Compiler: ${CMAKE_C_COMPILER}")
+message(STATUS "  C++ Compiler: ${CMAKE_CXX_COMPILER}")
+message(STATUS "  Build Type: ${CMAKE_BUILD_TYPE}")
+message(STATUS "")

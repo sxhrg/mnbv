@@ -1,0 +1,18 @@
+{
+  "object_type": "hala.robotics_kinematics_performance_profile",
+  "profile_id": "foundation_frozen_cpu_baseline",
+  "stage": "foundation_freeze",
+  "hardware_lane": "self_hosted_c11_reference",
+  "metrics": {
+    "per_case_runtime_us_budget": 5000.0,
+    "single_pose_capture_target_us": 2000.0,
+    "batch_forward_reference_size": 256,
+    "condition_metric_id": "reciprocal_nonzero_jacobian_condition",
+    "rotation_drift_budget": 1e-09
+  },
+  "coverage": [
+    "teaching_planar_2r",
+    "dynamics_replay_3r",
+    "sensor_mount_rp"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "name": "float_model_teaching_sample",
+  "scenario": "nearest-even halfway cases",
+  "workflow_binding": "precision_policy_confirmation",
+  "asset_route": "高精度与可信计算样例包/float_model_teaching_sample",
+  "summary": "documents the public teaching workflow for halfway rounding behavior",
+  "snapshot": {
+    "current_mode": "nearest_even",
+    "previous_mode": "nearest_even",
+    "timestamp_ns": 0,
+    "switch_count": 0,
+    "thread_local": true
+  },
+  "reference_archive": {
+    "computed": 2.0,
+    "reference": 2.0,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "ulp_error": 0,
+    "tolerance_abs": 0.0,
+    "tolerance_rel": 0.0,
+    "tolerance_ulp": 0,
+    "within_abs_tol": true,
+    "within_rel_tol": true,
+    "within_ulp_tol": true,
+    "both_nan": false,
+    "both_inf": false,
+    "passed": true,
+    "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_FLOAT_MODEL_TEACHING_SAMPLE",
+      "severity": "info",
+      "message": "teaching sample freezes the nearest-even halfway policy with exact input-output evidence",
+      "context": {
+        "rounding_policy": "nearest_even",
+        "halfway_cases": [
+          0.5,
+          1.5,
+          2.5,
+          3.5
+        ],
+        "halfway_rounding_evidence": [
+          {
+            "input": 0.5,
+            "expected_output": 0.0,
+            "rounded_output": 0.0,
+            "passed": true
+          },
+          {
+            "input": 1.5,
+            "expected_output": 2.0,
+            "rounded_output": 2.0,
+            "passed": true
+          },
+          {
+            "input": 2.5,
+            "expected_output": 2.0,
+            "rounded_output": 2.0,
+            "passed": true
+          },
+          {
+            "input": 3.5,
+            "expected_output": 4.0,
+            "rounded_output": 4.0,
+            "passed": true
+          }
+        ],
+        "passed_cases": 4
+      }
+    }
+  ],
+  "commitment_level": "public_mainline",
+  "workspace_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "template_id": "solver_condition_setup_contract",
+  "stage": "foundation_frozen",
+  "workflow_id": "solver_strategy_and_operating_condition_configuration",
+  "scenario": "formal solver strategy and operating condition configuration template",
+  "required_objects": [
+    "schematic_object",
+    "connection_topology_table",
+    "layout_record",
+    "explanation_card"
+  ],
+  "required_outputs": [
+    "netlist_solver_cache_package/solver_condition_snapshot",
+    "netlist_solver_cache_package/connection_topology_table"
+  ],
+  "required_diagnostics": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags"
+  ],
+  "hardware_policy": {
+    "default_path": "cpu_baseline",
+    "promotion_candidates": [
+      "avx2_transient_small_signal_evaluation",
+      "avx512_parameter_scan_and_monte_carlo_evaluation",
+      "cuda_parameter_scan_and_waveform_postprocess_evaluation"
+    ],
+    "promotion_rule": "promote only after measurable user-visible benefit"
+  },
+  "reference_profile": "matlab_simscape_electrical_result_interpretation_threshold"
+}

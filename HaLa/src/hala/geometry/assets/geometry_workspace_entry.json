@@ -1,0 +1,16 @@
+{
+  "entry_id": "workspace_entry.geometry.computational_geometry",
+  "display_name": "Computational Geometry Foundation Workspace",
+  "focus_workflows": [
+    "convex_hull_regression_reference",
+    "point_classification_regression",
+    "line_intersection_regression",
+    "segment_intersection_regression"
+  ],
+  "public_sample_ids": [
+    "geometry_convex_hull_reference",
+    "geometry_point_in_polygon_reference",
+    "geometry_line_intersection_reference",
+    "geometry_segment_intersection_reference"
+  ]
+}

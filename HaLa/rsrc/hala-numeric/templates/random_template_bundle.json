@@ -1,0 +1,18 @@
+{
+  "template_bundle": "random_template_bundle",
+  "stage": "foundation_freeze",
+  "templates": [
+    {
+      "asset_id": "random_batch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "template for replaying Monte Carlo batches and convergence traces",
+      "route": "hala://project/numeric/random/batch-template"
+    },
+    {
+      "asset_id": "random_report_template",
+      "workflow": "result_interpretation_error_review",
+      "summary": "template for reviewing sampling diagnostics and reproducibility evidence",
+      "route": "hala://report/numeric/random/report-template"
+    }
+  ]
+}

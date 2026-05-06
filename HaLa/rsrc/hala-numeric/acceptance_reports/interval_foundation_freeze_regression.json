@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "memory_pass": true,
+  "diagnostics_pass": true,
+  "documentation_pass": true,
+  "gate_results": [
+    {
+      "gate_id": "interval_memory_envelope_gate",
+      "dimension": "memory_envelope",
+      "passed": true,
+      "measured": {
+        "contraction_log_entries": 1,
+        "base_width": 1.0,
+        "contracted_width": 0.06250000000000089
+      },
+      "threshold": {
+        "max_contraction_log_entries": 1,
+        "contracted_width_lt_base_width": true
+      },
+      "summary": "foundation_freeze requires contraction records to stay compact and to prove actual interval narrowing"
+    },
+    {
+      "gate_id": "interval_diagnostics_gate",
+      "dimension": "error_diagnostics",
+      "passed": true,
+      "measured": {
+        "assertion_passed": true,
+        "relative_width": 0.6666666666666666,
+        "contains_sqrt2": true
+      },
+      "threshold": {
+        "assertion_passed": true,
+        "relative_width_positive": true,
+        "contains_sqrt2": true
+      },
+      "summary": "foundation_freeze requires enclosure evidence and trusted assertion cards to stay diagnostic-ready"
+    },
+    {
+      "gate_id": "interval_document_usability_gate",
+      "dimension": "document_usability",
+      "passed": true,
+      "measured": {
+        "asset_count": 6,
+        "public_sample_count": 2,
+        "workflow_count": 3
+      },
+      "threshold": {
+        "asset_count": 6,
+        "public_sample_count": 2,
+        "workflow_count": 3
+      },
+      "summary": "foundation_freeze requires a stable asset bundle, public samples, and workflow declarations rather than raw function-only exposure"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_INTERVAL_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "interval foundation runtime probe completed",
+      "context": {
+        "base": "[1.0000000000000000e+00, 2.0000000000000000e+00]",
+        "contracted": "[1.3749999999999996e+00, 1.4375000000000004e+00]",
+        "contraction_count": 1
+      }
+    },
+    {
+      "code": "HALA_INTERVAL_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "interval foundation packet freezes interval, evidence, contraction, and assertion carriers for Topic 04",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3,
+        "integration_targets": 3
+      }
+    }
+  ]
+}

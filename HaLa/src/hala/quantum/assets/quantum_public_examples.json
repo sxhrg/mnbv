@@ -1,0 +1,509 @@
+[
+  {
+    "example_id": "example.teaching.bell",
+    "scenario": "teaching_visualization",
+    "workflow_lanes": [
+      "circuit_modeling_validation",
+      "teaching_visualization"
+    ],
+    "circuit_package": {
+      "asset_id": "package.teaching.bell.v1",
+      "display_name": "teaching_bell_package",
+      "workspace_path": "workspace/quantum/examples/teaching_bell",
+      "producer": "hala_quantum",
+      "scenario_tag": "teaching_visualization",
+      "workflow_tag": "circuit_modeling_validation",
+      "diagnostic_tag": "quantum.circuit.package",
+      "source_format": "openqasm3",
+      "target_format": "qir",
+      "unit_kind": "dimensionless",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 1
+        },
+        "created_at_us": 1763500020000000,
+        "updated_at_us": 1763500021000000,
+        "parent_asset_id": "",
+        "version_note": "public_example"
+      },
+      "qubit_count": 2,
+      "operation_count": 5,
+      "rewrite_stage_count": 4,
+      "interop_formats": [
+        "openqasm3",
+        "qir"
+      ],
+      "integration_targets": [
+        "desktop_shell_workspace",
+        "unified_visualization",
+        "unified_reporting"
+      ],
+      "qasm_entry": "assets/bell.qasm",
+      "qir_entry": "assets/bell.bc",
+      "rewrite_chain_id": "rewrite.teaching.bell.v1",
+      "state_asset_id": "state.teaching.bell.v1",
+      "noise_template_id": "noise.readout.2q.v1",
+      "measurement_archive_id": "measurement.teaching.bell.v1",
+      "variational_record_id": "variational.teaching.bell.v1",
+      "rewrite_chain": {
+        "rewrite_chain_id": "rewrite.teaching.bell.v1",
+        "stages": [
+          "syntax_normalize",
+          "entangler_layout",
+          "measurement_contract_bind",
+          "teaching_visualization_pack"
+        ]
+      }
+    },
+    "state": {
+      "asset_id": "state.teaching.bell.v1",
+      "display_name": "bell_state",
+      "workspace_path": "workspace/quantum/examples/teaching_bell/state.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "teaching_visualization",
+      "workflow_tag": "circuit_modeling_validation",
+      "diagnostic_tag": "quantum.state",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "dimensionless",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "created_at_us": 1763500022000000,
+        "updated_at_us": 1763500023000000,
+        "parent_asset_id": "",
+        "version_note": "public_example"
+      },
+      "storage_kind": "state_vector",
+      "encoding": "amplitude",
+      "scalar_type": "complex128",
+      "qubit_count": 2,
+      "amplitudes": [
+        "0.7071067811865476+0.0j",
+        "0.0+0.0j",
+        "0.0+0.0j",
+        "0.7071067811865476+0.0j"
+      ]
+    },
+    "snapshot": {
+      "asset_id": "snapshot.teaching.bell.step3.v1",
+      "display_name": "bell_after_entangler",
+      "workspace_path": "workspace/quantum/examples/teaching_bell/snapshot.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "teaching_visualization",
+      "workflow_tag": "circuit_modeling_validation",
+      "diagnostic_tag": "quantum.snapshot",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "dimensionless",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "created_at_us": 1763500024000000,
+        "updated_at_us": 1763500025000000,
+        "parent_asset_id": "state.teaching.bell.v1",
+        "version_note": "public_example"
+      },
+      "source_state_id": "state.teaching.bell.v1",
+      "circuit_step": 3,
+      "measurement_epoch": 0,
+      "workflow_phase": "post_entangler"
+    },
+    "measurement_archive": {
+      "asset_id": "measurement.teaching.bell.v1",
+      "display_name": "bell_measurements",
+      "workspace_path": "workspace/quantum/examples/teaching_bell/measurements.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "teaching_visualization",
+      "workflow_tag": "measurement_sampling",
+      "diagnostic_tag": "quantum.measurement",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "counts",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "created_at_us": 1763500026000000,
+        "updated_at_us": 1763500027000000,
+        "parent_asset_id": "snapshot.teaching.bell.step3.v1",
+        "version_note": "public_example"
+      },
+      "qubit_count": 2,
+      "source_snapshot_id": "snapshot.teaching.bell.step3.v1",
+      "basis_tag": "computational_z",
+      "bins": [
+        {
+          "outcome_bits": "00",
+          "shots": 1031,
+          "probability": 0.50341796875,
+          "expectation": 1.0
+        },
+        {
+          "outcome_bits": "11",
+          "shots": 1017,
+          "probability": 0.49658203125,
+          "expectation": 1.0
+        }
+      ]
+    },
+    "noise_template": {
+      "template_id": "noise.readout.2q.v1"
+    },
+    "variational_record": {
+      "asset_id": "variational.teaching.bell.v1",
+      "display_name": "teaching_reference_record",
+      "workspace_path": "workspace/quantum/examples/teaching_bell/variational.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "teaching_visualization",
+      "workflow_tag": "variational_algorithm_experiment",
+      "diagnostic_tag": "quantum.variational",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "dimensionless",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "created_at_us": 1763500028000000,
+        "updated_at_us": 1763500029000000,
+        "parent_asset_id": "package.teaching.bell.v1",
+        "version_note": "reference_record"
+      },
+      "parameter_count": 2,
+      "optimizer_tag": "manual_reference",
+      "circuit_package_id": "package.teaching.bell.v1",
+      "measurement_archive_id": "measurement.teaching.bell.v1",
+      "best_snapshot_id": "snapshot.teaching.bell.step3.v1",
+      "initial_parameters": [
+        0.0,
+        1.5707963267948966
+      ],
+      "iterations": [
+        {
+          "iteration": 0,
+          "objective": -0.99,
+          "gradient_norm": 0.05,
+          "parameter_norm": 1.5707963267948966,
+          "shot_budget": 2048.0
+        }
+      ]
+    }
+  },
+  {
+    "example_id": "example.vqe.h2",
+    "scenario": "variational_quantum_chemistry",
+    "workflow_lanes": [
+      "variational_algorithm_experiment",
+      "gate_noise_simulation"
+    ],
+    "circuit_package": {
+      "asset_id": "package.vqe.h2.v1",
+      "display_name": "vqe_h2_package",
+      "workspace_path": "workspace/quantum/examples/vqe_h2",
+      "producer": "hala_quantum",
+      "scenario_tag": "variational_quantum_chemistry",
+      "workflow_tag": "variational_algorithm_experiment",
+      "diagnostic_tag": "quantum.circuit.package",
+      "source_format": "openqasm3",
+      "target_format": "qir",
+      "unit_kind": "dimensionless",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 4
+        },
+        "created_at_us": 1763500030000000,
+        "updated_at_us": 1763500031000000,
+        "parent_asset_id": "",
+        "version_note": "public_example"
+      },
+      "qubit_count": 6,
+      "operation_count": 48,
+      "rewrite_stage_count": 5,
+      "interop_formats": [
+        "openqasm3",
+        "qir",
+        "qiskit"
+      ],
+      "integration_targets": [
+        "desktop_shell_workspace",
+        "unified_reporting",
+        "unified_database_consumers"
+      ],
+      "qasm_entry": "assets/h2_ansatz.qasm",
+      "qir_entry": "assets/h2_ansatz.bc",
+      "rewrite_chain_id": "rewrite.vqe.h2.v1",
+      "state_asset_id": "state.vqe.h2.sparse.v1",
+      "noise_template_id": "noise.amplitude_damping.1q.v1",
+      "measurement_archive_id": "measurement.vqe.h2.iter12.v1",
+      "variational_record_id": "variational.vqe.h2.v1",
+      "rewrite_chain": {
+        "rewrite_chain_id": "rewrite.vqe.h2.v1",
+        "stages": [
+          "syntax_normalize",
+          "fermion_mapping_bind",
+          "ansatz_parameter_layout",
+          "measurement_contract_bind",
+          "optimizer_loop_attach"
+        ]
+      }
+    },
+    "state": {
+      "asset_id": "state.vqe.h2.sparse.v1",
+      "display_name": "h2_sparse_ansatz",
+      "workspace_path": "workspace/quantum/examples/vqe_h2/state.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "variational_quantum_chemistry",
+      "workflow_tag": "variational_algorithm_experiment",
+      "diagnostic_tag": "quantum.state",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "dimensionless",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 1,
+          "patch": 0,
+          "revision": 0
+        },
+        "created_at_us": 1763500032000000,
+        "updated_at_us": 1763500033000000,
+        "parent_asset_id": "",
+        "version_note": "public_example"
+      },
+      "storage_kind": "sparse_state",
+      "encoding": "sparse_coo",
+      "scalar_type": "complex128",
+      "qubit_count": 6,
+      "terms": [
+        {
+          "basis_index": 0,
+          "amplitude": "0.82+0.0j"
+        },
+        {
+          "basis_index": 12,
+          "amplitude": "0.22+0.0j"
+        },
+        {
+          "basis_index": 48,
+          "amplitude": "-0.5283937927501731+0.0j"
+        }
+      ]
+    },
+    "snapshot": {
+      "asset_id": "snapshot.vqe.h2.iter12.v1",
+      "display_name": "h2_iter12_state",
+      "workspace_path": "workspace/quantum/examples/vqe_h2/snapshot.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "variational_quantum_chemistry",
+      "workflow_tag": "variational_algorithm_experiment",
+      "diagnostic_tag": "quantum.snapshot",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "dimensionless",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "created_at_us": 1763500034000000,
+        "updated_at_us": 1763500035000000,
+        "parent_asset_id": "state.vqe.h2.sparse.v1",
+        "version_note": "public_example"
+      },
+      "source_state_id": "state.vqe.h2.sparse.v1",
+      "circuit_step": 48,
+      "measurement_epoch": 12,
+      "workflow_phase": "optimizer_checkpoint"
+    },
+    "measurement_archive": {
+      "asset_id": "measurement.vqe.h2.iter12.v1",
+      "display_name": "h2_iter12_measurements",
+      "workspace_path": "workspace/quantum/examples/vqe_h2/measurements.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "variational_quantum_chemistry",
+      "workflow_tag": "measurement_sampling",
+      "diagnostic_tag": "quantum.measurement",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "counts",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "created_at_us": 1763500036000000,
+        "updated_at_us": 1763500037000000,
+        "parent_asset_id": "snapshot.vqe.h2.iter12.v1",
+        "version_note": "public_example"
+      },
+      "qubit_count": 6,
+      "source_snapshot_id": "snapshot.vqe.h2.iter12.v1",
+      "basis_tag": "chemistry_parity",
+      "bins": [
+        {
+          "outcome_bits": "000000",
+          "shots": 2688,
+          "probability": 0.65625,
+          "expectation": -1.102
+        },
+        {
+          "outcome_bits": "001100",
+          "shots": 704,
+          "probability": 0.171875,
+          "expectation": -0.941
+        },
+        {
+          "outcome_bits": "110000",
+          "shots": 704,
+          "probability": 0.171875,
+          "expectation": -0.915
+        }
+      ]
+    },
+    "noise_template": {
+      "template_id": "noise.amplitude_damping.1q.v1"
+    },
+    "variational_record": {
+      "asset_id": "variational.vqe.h2.v1",
+      "display_name": "h2_vqe_record",
+      "workspace_path": "workspace/quantum/examples/vqe_h2/variational.json",
+      "producer": "hala_quantum",
+      "scenario_tag": "variational_quantum_chemistry",
+      "workflow_tag": "variational_algorithm_experiment",
+      "diagnostic_tag": "quantum.variational",
+      "source_format": "none",
+      "target_format": "none",
+      "unit_kind": "dimensionless",
+      "version_trace": {
+        "schema_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 0,
+          "revision": 0
+        },
+        "payload_version": {
+          "major": 1,
+          "minor": 0,
+          "patch": 1,
+          "revision": 0
+        },
+        "created_at_us": 1763500038000000,
+        "updated_at_us": 1763500039000000,
+        "parent_asset_id": "package.vqe.h2.v1",
+        "version_note": "public_example"
+      },
+      "parameter_count": 3,
+      "optimizer_tag": "spsa",
+      "circuit_package_id": "package.vqe.h2.v1",
+      "measurement_archive_id": "measurement.vqe.h2.iter12.v1",
+      "best_snapshot_id": "snapshot.vqe.h2.iter12.v1",
+      "initial_parameters": [
+        0.12,
+        1.1,
+        -0.44
+      ],
+      "iterations": [
+        {
+          "iteration": 0,
+          "objective": -0.91,
+          "gradient_norm": 0.42,
+          "parameter_norm": 1.1909659944767528,
+          "shot_budget": 2048.0
+        },
+        {
+          "iteration": 6,
+          "objective": -1.03,
+          "gradient_norm": 0.18,
+          "parameter_norm": 1.2317793018231162,
+          "shot_budget": 3072.0
+        },
+        {
+          "iteration": 12,
+          "objective": -1.108,
+          "gradient_norm": 0.07,
+          "parameter_norm": 1.2927451401431827,
+          "shot_budget": 4096.0
+        }
+      ]
+    }
+  }
+]

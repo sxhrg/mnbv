@@ -1,0 +1,16 @@
+{
+  "pack_id": "interval_result_object_pack",
+  "formal_objects": [
+    "interval_object",
+    "bounding_error_evidence",
+    "range_contraction_record",
+    "trusted_assertion_card"
+  ],
+  "carrier_routes": {
+    "interval_object": "hala://data/numeric/interval/result-pack/interval_object",
+    "bounding_error_evidence": "hala://data/numeric/interval/result-pack/bounding_error_evidence",
+    "range_contraction_record": "hala://data/numeric/interval/result-pack/range_contraction_record",
+    "trusted_assertion_card": "hala://data/numeric/interval/result-pack/trusted_assertion_card"
+  },
+  "asset_bundle": "project_package.interval_foundation"
+}

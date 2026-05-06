@@ -1,0 +1,106 @@
+{
+  "asset_path": "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+  "backpropagation_trace": {
+    "asset_path": "packages/gradient_execution_cache_pack/backpropagation_trace.json",
+    "gradient_norm_preview": [
+      1.0,
+      1.0,
+      0.0,
+      0.5,
+      0.353553390593,
+      0.0
+    ],
+    "graph_id": "autodiff_experiment_boundary_confirmation",
+    "max_depth": 4,
+    "operations": [
+      "sum",
+      "add",
+      "leaf",
+      "matmul",
+      "leaf",
+      "leaf"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "visit_count": 6,
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "computation_graph_snapshot": {
+    "asset_path": "packages/model_training_result_object_pack/computation_graph_snapshot.json",
+    "edge_count": 5,
+    "graph_id": "autodiff_experiment_boundary_confirmation",
+    "leaf_count": 3,
+    "max_depth": 4,
+    "node_count": 6,
+    "op_histogram": {
+      "add": 1,
+      "leaf": 3,
+      "matmul": 1,
+      "sum": 1
+    },
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "derivative_consistency_report": {
+    "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+    "checked_entries": 4,
+    "failed_entries": 0,
+    "graph_id": "autodiff_experiment_boundary_confirmation",
+    "max_abs_error": 6.21469583412e-12,
+    "max_rel_error": 9.44012712051e-11,
+    "passed": true,
+    "schema_version": 1,
+    "tolerance_abs": 1e-08,
+    "tolerance_rel": 1e-06,
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HALA_ML_AUTODIFF_EXPERIMENT_SAMPLE",
+      "context": {
+        "sample_id": "autodiff_experiment_boundary_confirmation"
+      },
+      "message": "experiment-boundary sample is frozen as a public object-modeling and task-boundary asset",
+      "severity": "info"
+    }
+  ],
+  "documentation_asset": "teaching_samples/autodiff_experiment_boundary_confirmation.json",
+  "gradient_object": {
+    "asset_path": "packages/model_training_result_object_pack/gradient_object.json",
+    "l2_norm": 0.353553390593,
+    "max_abs": 0.25,
+    "parameter_name": "boundary_weight",
+    "schema_version": 1,
+    "tensor_shape": [
+      2,
+      2
+    ],
+    "version_tag": "hala.ml.autodiff.foundation.v1",
+    "workspace_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "public": true,
+  "reference_profile": "pytorch_workflow_reference",
+  "sample_id": "autodiff_experiment_boundary_confirmation",
+  "scenario": "Experiment object modeling and task boundary confirmation sample",
+  "schema_version": 1,
+  "version_tag": "hala.ml.autodiff.foundation.v1",
+  "workflow_id": "experiment_object_modeling_and_task_boundary_confirmation"
+}

@@ -1,0 +1,26 @@
+{
+  "package_id": "project_package.interval_foundation",
+  "formal_objects": [
+    "interval_object",
+    "bounding_error_evidence",
+    "range_contraction_record",
+    "trusted_assertion_card"
+  ],
+  "workflow_bindings": [
+    "numeric_execution_batch_dispatch",
+    "result_interpretation_error_review",
+    "performance_diagnostics_tuning"
+  ],
+  "integration_targets": [
+    "data_catalog",
+    "report_system",
+    "diagnostic_center"
+  ],
+  "data_catalog_route": "hala://data/numeric/interval/project-package",
+  "report_system_route": "hala://report/numeric/interval/project-package",
+  "diagnostic_center_route": "hala://diagnostics/numeric/interval/project-package",
+  "public_sample_ids": [
+    "interactive_interval_tuning",
+    "long_regression_interval_report"
+  ]
+}

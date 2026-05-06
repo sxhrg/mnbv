@@ -1,0 +1,203 @@
+{
+  "packet": "P1-SIGNAL-FOUNDATION-001",
+  "stage": "foundation_freeze",
+  "version_tag": "hala.signal.representation.v1",
+  "schema_version": 1,
+  "formal_object_ids": [
+    "signal_object",
+    "sampling_spec_table",
+    "time_axis_archive",
+    "unit_explanation_card"
+  ],
+  "workflow_ids": [
+    "signal_object_modeling_and_sampling_boundary_confirmation",
+    "data_ingestion_and_stream_format_loading",
+    "algorithm_selection_and_chain_configuration"
+  ],
+  "acceptance_gate_ids": [
+    "functional_object_coverage",
+    "workflow_closure",
+    "metadata_roundtrip_stability",
+    "frozen_baseline_metadata_throughput"
+  ],
+  "template_asset_ids": [
+    "discrete_signal_teaching_sample",
+    "fft_spectrum_reproduction",
+    "audio_comm_regression_pack",
+    "hardware_promotion_evaluation"
+  ],
+  "stage_deliverable_ids": [
+    "foundation_function_contracts",
+    "foundation_performance_baseline",
+    "foundation_diagnostic_contracts",
+    "foundation_stage_manifest",
+    "foundation_template_assets",
+    "foundation_public_samples",
+    "foundation_acceptance_bundle",
+    "foundation_workspace_entry"
+  ],
+  "capability_contract_ids": [
+    "formal_signal_objects",
+    "result_and_cache_packs",
+    "workflow_bundle_exports",
+    "acceptance_and_workspace_assets",
+    "workflow_reference_profiles",
+    "hardware_promotion_evaluation",
+    "external_format_bridge_validation",
+    "shared_foundation_alignment_contracts"
+  ],
+  "relationship_ids": [
+    "modeling_workflow_direct_service",
+    "ingestion_workflow_direct_service",
+    "algorithm_workflow_direct_service",
+    "matlab_signal_processing_toolbox_reference",
+    "matlab_communications_toolbox_reference",
+    "gnuradio_reference",
+    "unified_runtime_error_model_dependency",
+    "unified_allocator_dependency",
+    "array_tensor_container_dependency",
+    "numeric_special_core_dependency"
+  ],
+  "delivery_ids": [
+    "functional_delivery_bundle",
+    "performance_delivery_bundle",
+    "diagnostic_delivery_bundle",
+    "documentation_delivery_bundle",
+    "template_delivery_bundle",
+    "public_sample_delivery_bundle"
+  ],
+  "user_role_ids": [
+    "signal_algorithm_engineer",
+    "signal_application_researcher"
+  ],
+  "public_capabilities": [
+    "signal_object",
+    "sampling_spec_table",
+    "time_axis_archive",
+    "unit_explanation_card",
+    "signal_result_object_pack",
+    "signal_spectrum_cache_pack",
+    "foundation_stage_deliverables",
+    "signal_modeling_workflow_bundle",
+    "signal_ingestion_workflow_bundle",
+    "signal_algorithm_workflow_bundle",
+    "signal_acceptance_suite",
+    "signal_acceptance_report",
+    "signal_foundation_freeze",
+    "signal_workspace_entry"
+  ],
+  "internal_validation_capabilities": [
+    "matlab_signal_processing_workflow_reference",
+    "communications_toolbox_result_interpretation_reference",
+    "gnuradio_stream_template_reference",
+    "avx2_fir_iir_batch_evaluation",
+    "avx512_fft_array_batch_evaluation",
+    "cuda_spectrum_radar_batch_evaluation",
+    "signal_external_bridge_plan",
+    "external_format_bridge_exit_plan"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "asset_paths": [
+    "rsrc/hala-signal/assets/discrete_signal_foundation_freeze.json",
+    "rsrc/hala-signal/foundation_freeze.json",
+    "rsrc/hala-signal/foundation_stage_manifest.json",
+    "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+    "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+    "rsrc/hala-signal/regression_samples/sampling_boundary_confirmation.json",
+    "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json",
+    "rsrc/hala-signal/regression_samples/signal_acceptance_report.json",
+    "rsrc/hala-signal/performance_profiles/discrete_signal_serialization_baseline.json",
+    "rsrc/hala-signal/workspace_entry/signal_workspace_entry.json"
+  ],
+  "reference_profiles": [
+    "communications_toolbox_result_interpretation_reference",
+    "gnuradio_stream_template_reference",
+    "matlab_signal_processing_workflow_reference"
+  ],
+  "delivery_coverage": {
+    "functionality": [
+      "rsrc/hala-signal/assets/discrete_signal_foundation_freeze.json",
+      "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+      "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json"
+    ],
+    "performance": [
+      "rsrc/hala-signal/performance_profiles/discrete_signal_serialization_baseline.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json",
+      "avx2_fir_iir_batch_evaluation",
+      "avx512_fft_array_batch_evaluation",
+      "cuda_spectrum_radar_batch_evaluation"
+    ],
+    "diagnostics": [
+      "rsrc/hala-signal/foundation_freeze.json",
+      "rsrc/hala-signal/regression_samples/signal_acceptance_report.json"
+    ],
+    "documentation": [
+      "rsrc/hala-signal/assets/discrete_signal_foundation_freeze.json",
+      "rsrc/hala-signal/foundation_freeze.json",
+      "rsrc/hala-signal/foundation_stage_manifest.json",
+      "rsrc/hala-signal/workspace_entry/signal_workspace_entry.json"
+    ],
+    "templates": [
+      "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+      "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json",
+      "rsrc/hala-signal/performance_profiles/discrete_signal_serialization_baseline.json"
+    ],
+    "public_samples": [
+      "rsrc/hala-signal/teaching_samples/discrete_signal_representation.json",
+      "rsrc/hala-signal/research_samples/fft_spectrum_reproduction.json",
+      "rsrc/hala-signal/regression_samples/sampling_boundary_confirmation.json",
+      "rsrc/hala-signal/audio_communication_regression_pack/bpsk_frame_baseline.json"
+    ],
+    "public_capabilities": [
+      "signal_object",
+      "sampling_spec_table",
+      "time_axis_archive",
+      "unit_explanation_card",
+      "signal_result_object_pack",
+      "signal_spectrum_cache_pack",
+      "foundation_stage_deliverables",
+      "signal_modeling_workflow_bundle",
+      "signal_ingestion_workflow_bundle",
+      "signal_algorithm_workflow_bundle",
+      "signal_acceptance_suite",
+      "signal_acceptance_report",
+      "signal_foundation_freeze",
+      "signal_workspace_entry"
+    ],
+    "internal_validation_capabilities": [
+      "matlab_signal_processing_workflow_reference",
+      "communications_toolbox_result_interpretation_reference",
+      "gnuradio_stream_template_reference",
+      "avx2_fir_iir_batch_evaluation",
+      "avx512_fft_array_batch_evaluation",
+      "cuda_spectrum_radar_batch_evaluation",
+      "signal_external_bridge_plan",
+      "external_format_bridge_exit_plan"
+    ]
+  },
+  "stage_manifest_asset": "rsrc/hala-signal/foundation_stage_manifest.json",
+  "diagnostics": [
+    {
+      "code": "HALA_SIGNAL_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "discrete signal representation freezes the four formal objects, the acceptance gate set and the whole-machine workspace route",
+      "context": {
+        "workspace_entry_asset": "rsrc/hala-signal/workspace_entry/signal_workspace_entry.json",
+        "ready_delivery_categories": [
+          "functionality",
+          "performance",
+          "diagnostics",
+          "documentation",
+          "templates",
+          "public_samples"
+        ]
+      }
+    }
+  ]
+}

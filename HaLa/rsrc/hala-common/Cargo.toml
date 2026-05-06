@@ -1,0 +1,40 @@
+[package]
+name = "hala-common"
+version = "0.1.0"
+edition = "2021"
+description = "HaLa common FFI types and safe wrappers around hala_array_t"
+autotests = false
+
+[lib]
+doctest = false
+test = false
+
+[features]
+default = []
+native-tests = []
+
+[dependencies]
+libc = { workspace = true }
+num-complex = { workspace = true }
+num-traits = { workspace = true }
+thiserror = { workspace = true }
+hala_runtime = { path = "../hala_runtime" }
+hala_containers = { path = "../hala_containers" }
+
+[build-dependencies]
+bindgen = "0.70"
+
+[[example]]
+name = "quantum_stabilizer_contract"
+path = "examples/quantum_stabilizer_contract.rs"
+test = false
+
+[[test]]
+name = "device_buffer_contract"
+path = "tests/device_buffer_contract.rs"
+required-features = ["native-tests"]
+
+[[test]]
+name = "array_handle_contract"
+path = "tests/array_handle_contract.rs"
+required-features = ["native-tests"]

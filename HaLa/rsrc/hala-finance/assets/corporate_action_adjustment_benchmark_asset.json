@@ -1,0 +1,244 @@
+{
+  "asset_id": "corporate_action_adjustment_benchmark",
+  "asset_path": "internal_samples/corporate_action_adjustment_benchmark",
+  "schema_version": 1,
+  "version_tag": "hala.finance.market_data.foundation.v1",
+  "diagnostics_asset": "internal_samples/corporate_action_adjustment_benchmark/diagnostics",
+  "events": [
+    {
+      "event_id": "event_split_600000sh_20260318",
+      "instrument_id": "600000.SH",
+      "ex_date": "2026-03-18",
+      "action_type": "split",
+      "ratio_numerator": 2.0,
+      "ratio_denominator": 1.0,
+      "cash_amount": 0.0,
+      "currency": "CNY",
+      "reference_session_date": "2026-03-17",
+      "reference_close_price": 25.8,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_CORPORATE_ACTION_SPLIT_READY"
+    },
+    {
+      "event_id": "event_cash_dividend_600000sh_20260320",
+      "instrument_id": "600000.SH",
+      "ex_date": "2026-03-20",
+      "action_type": "cash_dividend",
+      "ratio_numerator": 1.0,
+      "ratio_denominator": 1.0,
+      "cash_amount": 0.32,
+      "currency": "CNY",
+      "reference_session_date": "2026-03-19",
+      "reference_close_price": 12.8,
+      "diagnostic_code": "HALA_FINANCE_MARKET_DATA_CORPORATE_ACTION_DIVIDEND_READY"
+    }
+  ],
+  "raw_rows": [
+    {
+      "row_id": "corp_action_600000sh_20260316",
+      "session_date": "2026-03-16",
+      "instrument_id": "600000.SH",
+      "close_price": 25.3,
+      "volume": 1200000.0
+    },
+    {
+      "row_id": "corp_action_600000sh_20260317",
+      "session_date": "2026-03-17",
+      "instrument_id": "600000.SH",
+      "close_price": 25.8,
+      "volume": 1180000.0
+    },
+    {
+      "row_id": "corp_action_600000sh_20260318",
+      "session_date": "2026-03-18",
+      "instrument_id": "600000.SH",
+      "close_price": 12.72,
+      "volume": 2410000.0
+    },
+    {
+      "row_id": "corp_action_600000sh_20260319",
+      "session_date": "2026-03-19",
+      "instrument_id": "600000.SH",
+      "close_price": 12.8,
+      "volume": 2480000.0
+    },
+    {
+      "row_id": "corp_action_600000sh_20260320",
+      "session_date": "2026-03-20",
+      "instrument_id": "600000.SH",
+      "close_price": 12.48,
+      "volume": 2520000.0
+    },
+    {
+      "row_id": "corp_action_600000sh_20260323",
+      "session_date": "2026-03-23",
+      "instrument_id": "600000.SH",
+      "close_price": 12.66,
+      "volume": 2395000.0
+    }
+  ],
+  "adjusted_reference_rows": [
+    {
+      "row_id": "corp_action_600000sh_20260316",
+      "session_date": "2026-03-16",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 25.3,
+      "adjusted_close_price": 12.33375,
+      "raw_volume": 1200000.0,
+      "adjusted_volume": 2400000.0,
+      "cumulative_price_factor": 0.4875,
+      "cumulative_volume_factor": 2.0,
+      "applied_event_count": 2
+    },
+    {
+      "row_id": "corp_action_600000sh_20260317",
+      "session_date": "2026-03-17",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 25.8,
+      "adjusted_close_price": 12.5775,
+      "raw_volume": 1180000.0,
+      "adjusted_volume": 2360000.0,
+      "cumulative_price_factor": 0.4875,
+      "cumulative_volume_factor": 2.0,
+      "applied_event_count": 2
+    },
+    {
+      "row_id": "corp_action_600000sh_20260318",
+      "session_date": "2026-03-18",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 12.72,
+      "adjusted_close_price": 12.402,
+      "raw_volume": 2410000.0,
+      "adjusted_volume": 2410000.0,
+      "cumulative_price_factor": 0.975,
+      "cumulative_volume_factor": 1.0,
+      "applied_event_count": 1
+    },
+    {
+      "row_id": "corp_action_600000sh_20260319",
+      "session_date": "2026-03-19",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 12.8,
+      "adjusted_close_price": 12.48,
+      "raw_volume": 2480000.0,
+      "adjusted_volume": 2480000.0,
+      "cumulative_price_factor": 0.975,
+      "cumulative_volume_factor": 1.0,
+      "applied_event_count": 1
+    },
+    {
+      "row_id": "corp_action_600000sh_20260320",
+      "session_date": "2026-03-20",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 12.48,
+      "adjusted_close_price": 12.48,
+      "raw_volume": 2520000.0,
+      "adjusted_volume": 2520000.0,
+      "cumulative_price_factor": 1.0,
+      "cumulative_volume_factor": 1.0,
+      "applied_event_count": 0
+    },
+    {
+      "row_id": "corp_action_600000sh_20260323",
+      "session_date": "2026-03-23",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 12.66,
+      "adjusted_close_price": 12.66,
+      "raw_volume": 2395000.0,
+      "adjusted_volume": 2395000.0,
+      "cumulative_price_factor": 1.0,
+      "cumulative_volume_factor": 1.0,
+      "applied_event_count": 0
+    }
+  ],
+  "adjusted_rows": [
+    {
+      "row_id": "corp_action_600000sh_20260316",
+      "session_date": "2026-03-16",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 25.3,
+      "adjusted_close_price": 12.33375,
+      "raw_volume": 1200000.0,
+      "adjusted_volume": 2400000.0,
+      "cumulative_price_factor": 0.4875,
+      "cumulative_volume_factor": 2.0,
+      "applied_event_count": 2
+    },
+    {
+      "row_id": "corp_action_600000sh_20260317",
+      "session_date": "2026-03-17",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 25.8,
+      "adjusted_close_price": 12.5775,
+      "raw_volume": 1180000.0,
+      "adjusted_volume": 2360000.0,
+      "cumulative_price_factor": 0.4875,
+      "cumulative_volume_factor": 2.0,
+      "applied_event_count": 2
+    },
+    {
+      "row_id": "corp_action_600000sh_20260318",
+      "session_date": "2026-03-18",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 12.72,
+      "adjusted_close_price": 12.402000000000001,
+      "raw_volume": 2410000.0,
+      "adjusted_volume": 2410000.0,
+      "cumulative_price_factor": 0.975,
+      "cumulative_volume_factor": 1.0,
+      "applied_event_count": 1
+    },
+    {
+      "row_id": "corp_action_600000sh_20260319",
+      "session_date": "2026-03-19",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 12.8,
+      "adjusted_close_price": 12.48,
+      "raw_volume": 2480000.0,
+      "adjusted_volume": 2480000.0,
+      "cumulative_price_factor": 0.975,
+      "cumulative_volume_factor": 1.0,
+      "applied_event_count": 1
+    },
+    {
+      "row_id": "corp_action_600000sh_20260320",
+      "session_date": "2026-03-20",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 12.48,
+      "adjusted_close_price": 12.48,
+      "raw_volume": 2520000.0,
+      "adjusted_volume": 2520000.0,
+      "cumulative_price_factor": 1.0,
+      "cumulative_volume_factor": 1.0,
+      "applied_event_count": 0
+    },
+    {
+      "row_id": "corp_action_600000sh_20260323",
+      "session_date": "2026-03-23",
+      "instrument_id": "600000.SH",
+      "raw_close_price": 12.66,
+      "adjusted_close_price": 12.66,
+      "raw_volume": 2395000.0,
+      "adjusted_volume": 2395000.0,
+      "cumulative_price_factor": 1.0,
+      "cumulative_volume_factor": 1.0,
+      "applied_event_count": 0
+    }
+  ],
+  "summary": {
+    "lane_id": "corporate_action_adjustment_benchmark_lane",
+    "acceptance_case_id": "corporate_action_adjustment_benchmark",
+    "sample_asset": "internal_samples/corporate_action_adjustment_benchmark",
+    "event_count": 2,
+    "raw_row_count": 6,
+    "adjusted_row_count": 6,
+    "split_event_count": 1,
+    "cash_dividend_event_count": 1,
+    "rows_with_adjustments": 4,
+    "max_applied_event_count": 2,
+    "min_cumulative_price_factor": 0.4875,
+    "max_cumulative_price_factor": 1.0,
+    "min_cumulative_volume_factor": 1.0,
+    "max_cumulative_volume_factor": 2.0,
+    "diagnostic_code": "HALA_FINANCE_MARKET_DATA_CORPORATE_ACTION_BENCHMARK_READY"
+  }
+}

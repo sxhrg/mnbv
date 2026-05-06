@@ -1,0 +1,200 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "metadata": {
+    "schema_version": 1,
+    "revision": 1,
+    "lineage_revision": 0,
+    "object_kind": "graph_object_warehouse",
+    "source_format": "edge_table",
+    "directed": false,
+    "dynamic_graph": false,
+    "multi_attribute": true,
+    "object_id": "graph-warehouse-community-v1",
+    "project_id": "hala-graph",
+    "workspace_id": "graph-freeze",
+    "object_name": "community_network_warehouse",
+    "stage": "base_freeze",
+    "scenario": "community_network_mining",
+    "created_at": "2026-03-22",
+    "updated_at": "2026-03-22",
+    "producer": "hala_graph.foundation"
+  },
+  "workspace_object_kind": "graph_object_warehouse",
+  "formal_asset_path": "rsrc/hala-graph/assets/community_network_warehouse.json",
+  "compare_group": "community_network_mining",
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "acceptance_case_ids": [
+    "community_report_bridge_baseline"
+  ],
+  "exportable_formats": [
+    "graphml",
+    "gexf",
+    "csr_binary",
+    "csc_binary",
+    "node_table",
+    "edge_table"
+  ],
+  "node_fields": [
+    {
+      "name": "label",
+      "kind": "text_utf8",
+      "unit": "",
+      "encoding": "utf-8",
+      "precision": "text"
+    },
+    {
+      "name": "role",
+      "kind": "text_utf8",
+      "unit": "",
+      "encoding": "utf-8",
+      "precision": "text"
+    },
+    {
+      "name": "importance",
+      "kind": "float64",
+      "unit": "score",
+      "encoding": "ieee754",
+      "precision": "f64"
+    }
+  ],
+  "edge_fields": [
+    {
+      "name": "tie_type",
+      "kind": "text_utf8",
+      "unit": "",
+      "encoding": "utf-8",
+      "precision": "text"
+    },
+    {
+      "name": "confidence",
+      "kind": "float64",
+      "unit": "ratio",
+      "encoding": "ieee754",
+      "precision": "f64"
+    },
+    {
+      "name": "strength",
+      "kind": "float64",
+      "unit": "score",
+      "encoding": "ieee754",
+      "precision": "f64"
+    }
+  ],
+  "nodes": [
+    { "node_id": 0, "active": true, "attributes": { "label": "A0", "role": "cluster_a", "importance": 0.91 } },
+    { "node_id": 1, "active": true, "attributes": { "label": "A1", "role": "cluster_a", "importance": 0.88 } },
+    { "node_id": 2, "active": true, "attributes": { "label": "A2", "role": "cluster_a", "importance": 0.90 } },
+    { "node_id": 3, "active": true, "attributes": { "label": "B0", "role": "cluster_b", "importance": 0.89 } },
+    { "node_id": 4, "active": true, "attributes": { "label": "B1", "role": "cluster_b", "importance": 0.87 } },
+    { "node_id": 5, "active": true, "attributes": { "label": "B2", "role": "cluster_b", "importance": 0.86 } },
+    { "node_id": 6, "active": true, "attributes": { "label": "C0", "role": "cluster_c", "importance": 0.81 } },
+    { "node_id": 7, "active": true, "attributes": { "label": "C1", "role": "cluster_c", "importance": 0.79 } }
+  ],
+  "edges": [
+    {
+      "src": 0,
+      "dst": 1,
+      "weight": 3.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "tie_type": "intra_cluster", "confidence": 0.98, "strength": 3.0 }
+    },
+    {
+      "src": 1,
+      "dst": 2,
+      "weight": 3.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "tie_type": "intra_cluster", "confidence": 0.98, "strength": 3.0 }
+    },
+    {
+      "src": 0,
+      "dst": 2,
+      "weight": 3.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "tie_type": "intra_cluster", "confidence": 0.98, "strength": 3.0 }
+    },
+    {
+      "src": 2,
+      "dst": 3,
+      "weight": 0.4,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "tie_type": "bridge", "confidence": 0.72, "strength": 0.4 }
+    },
+    {
+      "src": 3,
+      "dst": 4,
+      "weight": 3.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "tie_type": "intra_cluster", "confidence": 0.97, "strength": 3.0 }
+    },
+    {
+      "src": 4,
+      "dst": 5,
+      "weight": 3.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "tie_type": "intra_cluster", "confidence": 0.97, "strength": 3.0 }
+    },
+    {
+      "src": 3,
+      "dst": 5,
+      "weight": 3.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "tie_type": "intra_cluster", "confidence": 0.97, "strength": 3.0 }
+    },
+    {
+      "src": 5,
+      "dst": 6,
+      "weight": 0.5,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "tie_type": "bridge", "confidence": 0.70, "strength": 0.5 }
+    },
+    {
+      "src": 6,
+      "dst": 7,
+      "weight": 3.0,
+      "active": true,
+      "time_begin": 0,
+      "time_end": 0,
+      "attributes": { "tie_type": "intra_cluster", "confidence": 0.95, "strength": 3.0 }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_GRAPH_WAREHOUSE_FROZEN",
+      "severity": "info",
+      "message": "community network warehouse is frozen with bridge-sensitive structure",
+      "context": {
+        "object_id": "graph-warehouse-community-v1",
+        "active_edge_count": 9
+      }
+    }
+  ],
+  "version_trace": [
+    {
+      "step_index": 0,
+      "stage": "warehouse_frozen",
+      "input_object_id": "",
+      "output_object_id": "graph-warehouse-community-v1",
+      "note": "community network sample frozen for report generation"
+    }
+  ]
+}

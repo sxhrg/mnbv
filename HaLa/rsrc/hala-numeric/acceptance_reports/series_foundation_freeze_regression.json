@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "memory_pass": true,
+  "diagnostics_pass": true,
+  "documentation_pass": true,
+  "gate_results": [
+    {
+      "gate_id": "series_memory_gate",
+      "dimension": "memory_envelope",
+      "passed": true,
+      "measured": {
+        "terms_used": 39,
+        "partial_window": 12
+      },
+      "threshold": {
+        "terms_used_max": 128,
+        "partial_window_max": 12
+      },
+      "summary": "term caches and scan snapshots remain bounded during the frozen series probe"
+    },
+    {
+      "gate_id": "series_diagnostics_gate",
+      "dimension": "error_diagnostics",
+      "passed": true,
+      "measured": {
+        "geometric_abs_error": 3.637978807091713e-12,
+        "alternating_abs_error": 2.7852049828358538e-05,
+        "ratio_test": 1,
+        "root_test": 1
+      },
+      "threshold": {
+        "geometric_abs_error_max": 1e-10,
+        "alternating_abs_error_max": 8e-05,
+        "ratio_test_expected": 1,
+        "root_test_expected": 1
+      },
+      "summary": "geometric and alternating probes keep stable convergence evidence"
+    },
+    {
+      "gate_id": "series_documentation_gate",
+      "dimension": "documentation_usability",
+      "passed": true,
+      "measured": {
+        "template_count": 2,
+        "public_sample_count": 2
+      },
+      "threshold": {
+        "template_count": 2,
+        "public_sample_count": 2
+      },
+      "summary": "templates and public samples remain concise enough for delivery and algorithm workflows"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_SERIES_PROBE_COMPLETE",
+      "severity": "info",
+      "message": "series foundation runtime probe completed",
+      "context": {
+        "terms_used": 39,
+        "geometric_sum": 1.999999999996362,
+        "accelerated": 0.7853396181300341,
+        "elapsed_ns": 0
+      }
+    },
+    {
+      "code": "HALA_SERIES_FOUNDATION_FROZEN",
+      "severity": "info",
+      "message": "Topic 12 series foundation packet passed all frozen acceptance gates",
+      "context": {
+        "formal_objects": 4,
+        "workflows": 3
+      }
+    }
+  ]
+}

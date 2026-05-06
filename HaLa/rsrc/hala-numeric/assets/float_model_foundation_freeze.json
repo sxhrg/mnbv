@@ -1,0 +1,1925 @@
+{
+  "packet": "P1-FLOAT-MODEL-001",
+  "stage": "foundation_freeze",
+  "freeze_status": "semantic_frozen_pending_capability_promotion",
+  "schema_version": 1,
+  "version_tag": "hala.numeric.float_model.foundation.v1",
+  "formal_objects": [
+    "precision_family_declaration",
+    "rounding_mode_snapshot",
+    "exception_flag_record",
+    "reference_comparison_archive"
+  ],
+  "formal_object_catalog": [
+    {
+      "object_id": "precision_family_declaration",
+      "display_name": "Precision Family Declaration",
+      "asset_path": "数值内核结果对象包/precision_family_declaration",
+      "object_kind": "declaration",
+      "commitment_level": "public_mainline",
+      "primary_workflow": "precision_policy_confirmation",
+      "integration_target": "desktop_shell.workspace"
+    },
+    {
+      "object_id": "rounding_mode_snapshot",
+      "display_name": "Rounding Mode Snapshot",
+      "asset_path": "数值内核结果对象包/rounding_mode_snapshot",
+      "object_kind": "snapshot",
+      "commitment_level": "public_mainline",
+      "primary_workflow": "input_unit_normalization",
+      "integration_target": "task_scheduler"
+    },
+    {
+      "object_id": "exception_flag_record",
+      "display_name": "Exception Flag Record",
+      "asset_path": "数值内核结果对象包/exception_flag_record",
+      "object_kind": "diagnostic_record",
+      "commitment_level": "public_mainline",
+      "primary_workflow": "algorithm_error_budgeting",
+      "integration_target": "task_scheduler"
+    },
+    {
+      "object_id": "reference_comparison_archive",
+      "display_name": "Reference Comparison Archive",
+      "asset_path": "数值内核结果对象包/reference_comparison_archive",
+      "object_kind": "comparison_archive",
+      "commitment_level": "public_mainline",
+      "primary_workflow": "algorithm_error_budgeting",
+      "integration_target": "project_space"
+    }
+  ],
+  "formal_object_semantics": [
+    {
+      "object_id": "precision_family_declaration",
+      "display_name": "Precision Family Declaration Semantics",
+      "version_tag": "hala.numeric.float_model.foundation.v1",
+      "version_semantics": "field names and IEEE 754 meanings freeze in foundation_freeze; additive metadata requires keeping the object id stable until the version tag changes",
+      "parameter_contract": {
+        "name": "precision family id, one of float32, float64, float80, float128",
+        "total_bits": "declared storage width for the family envelope",
+        "mantissa_bits": "fraction-bit count excluding the hidden leading bit",
+        "exponent_bits": "biased exponent field width",
+        "exponent_bias": "IEEE 754 exponent bias used for interpretation",
+        "radix": "numeric radix and must remain 2 in the frozen model",
+        "epsilon": "machine epsilon bound used by precision policy confirmation",
+        "min_positive": "minimum positive subnormal represented by the family declaration",
+        "min_normal": "minimum positive normal represented by the family declaration",
+        "max_finite": "maximum finite magnitude or proxy sentinel during wide-precision bridging"
+      },
+      "interpretation_contract": "declares the precision envelope that drives precision policy confirmation and feeds downstream normalization and error-budget workflows without redefining runtime error semantics",
+      "shared_foundation_alignment": [
+        "memory.object_pool",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "pack_carrier_routes": {
+        "float_model_result_object_pack": "数值内核结果对象包/precision_family_declaration",
+        "float_model_diagnostic_cache_pack": "误差与诊断缓存包/precision_family_declaration"
+      },
+      "workspace_entry_routes": {
+        "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/precision_family_declaration",
+        "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/precision_family_declaration",
+        "project_space": "hala://project/numeric/float-model-assets/precision_family_declaration"
+      }
+    },
+    {
+      "object_id": "rounding_mode_snapshot",
+      "display_name": "Rounding Mode Snapshot Semantics",
+      "version_tag": "hala.numeric.float_model.foundation.v1",
+      "version_semantics": "mode names, switch counters, and thread-local snapshot behavior are frozen during foundation_freeze; new rounding metadata requires a version-tag promotion review",
+      "parameter_contract": {
+        "current_mode": "active rounding mode at snapshot capture time",
+        "previous_mode": "last active rounding mode before the current one",
+        "timestamp_ns": "monotonic timestamp used for scheduler and workspace replay ordering",
+        "switch_count": "thread-local mode-switch count retained for regression checks",
+        "thread_local": "must remain true while the frozen contract is tied to per-thread runtime state"
+      },
+      "interpretation_contract": "captures the thread-local rounding state used by input normalization and scheduler replay, and must round-trip through the shared runtime error-model boundary without private exception semantics",
+      "shared_foundation_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags"
+      ],
+      "pack_carrier_routes": {
+        "float_model_result_object_pack": "数值内核结果对象包/rounding_mode_snapshot",
+        "float_model_diagnostic_cache_pack": "误差与诊断缓存包/rounding_mode_snapshot"
+      },
+      "workspace_entry_routes": {
+        "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/rounding_mode_snapshot",
+        "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/rounding_mode_snapshot",
+        "project_space": "hala://project/numeric/float-model-assets/rounding_mode_snapshot"
+      }
+    },
+    {
+      "object_id": "exception_flag_record",
+      "display_name": "Exception Flag Record Semantics",
+      "version_tag": "hala.numeric.float_model.foundation.v1",
+      "version_semantics": "shared exception names, trigger counters, first/last trigger evidence, and diagnostic tags are frozen during foundation_freeze; changing exception meaning requires shared-runtime alignment first",
+      "parameter_contract": {
+        "active_flags": "active IEEE-style exception set reusing the shared runtime error model",
+        "invalid/division_by_zero/overflow/underflow/inexact": "per-exception detail records carrying trigger_count, first_trigger_value, last_trigger_value, first_trigger_location, first_trigger_ns, last_trigger_ns",
+        "diagnostic_tags": "must include runtime.error_model and runtime.diagnostic_tags before any topic-local tags"
+      },
+      "interpretation_contract": "records shared runtime exception evidence for normalization and error-budget workflows and must never fork a private exception taxonomy away from the unified runtime model",
+      "shared_foundation_alignment": [
+        "runtime.error_model",
+        "runtime.diagnostic_tags",
+        "memory.object_pool"
+      ],
+      "pack_carrier_routes": {
+        "float_model_result_object_pack": "数值内核结果对象包/exception_flag_record",
+        "float_model_diagnostic_cache_pack": "误差与诊断缓存包/exception_flag_record"
+      },
+      "workspace_entry_routes": {
+        "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/exception_flag_record",
+        "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/exception_flag_record",
+        "project_space": "hala://project/numeric/float-model-assets/exception_flag_record"
+      }
+    },
+    {
+      "object_id": "reference_comparison_archive",
+      "display_name": "Reference Comparison Archive Semantics",
+      "version_tag": "hala.numeric.float_model.foundation.v1",
+      "version_semantics": "comparison fields, tolerance gates, NaN/Inf policy bits, and interpretation wording are frozen during foundation_freeze; widening comparison policy requires a new version review and regression baseline",
+      "parameter_contract": {
+        "computed/reference": "candidate result and reference baseline compared under the frozen archive policy",
+        "absolute_error/relative_error/ulp_error": "three-way error evidence retained together and never reduced to a single scalar",
+        "tolerance_abs/tolerance_rel/tolerance_ulp": "frozen acceptance gates for the archive evaluation",
+        "within_abs_tol/within_rel_tol/within_ulp_tol": "per-gate pass flags retained for diagnostics and public explanation",
+        "both_nan/both_inf/passed": "special-case and final decision flags governed by the shared comparison policy",
+        "interpretation": "human-readable explanation used by public samples and downstream result interpretation"
+      },
+      "interpretation_contract": "archives three-way error evidence for algorithm error budgeting and public result explanation, while reusing shared diagnostic tags and special-case handling instead of topic-local comparison rules",
+      "shared_foundation_alignment": [
+        "runtime.diagnostic_tags",
+        "array.tensor_sparse_container",
+        "numeric.special_function_core"
+      ],
+      "pack_carrier_routes": {
+        "float_model_result_object_pack": "数值内核结果对象包/reference_comparison_archive",
+        "float_model_diagnostic_cache_pack": "误差与诊断缓存包/reference_comparison_archive"
+      },
+      "workspace_entry_routes": {
+        "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object/reference_comparison_archive",
+        "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch/reference_comparison_archive",
+        "project_space": "hala://project/numeric/float-model-assets/reference_comparison_archive"
+      }
+    }
+  ],
+  "public_capabilities": [
+    "precision_family_declaration_object",
+    "rounding_mode_snapshot_object",
+    "exception_flag_record_object",
+    "reference_comparison_archive_object",
+    "float_model_teaching_sample",
+    "input_unit_normalization_sample",
+    "error_stability_repro_sample",
+    "acceptance_gate_manifest",
+    "workspace_scheduler_project_routes",
+    "template_assets",
+    "float_model_foundation_packet"
+  ],
+  "internal_validation_capabilities": [
+    "avx2_scalar_error_analysis_batch_lane",
+    "avx512_special_function_interval_batch_lane",
+    "cpu_multiprecision_mixed_precision_scheduler_lane",
+    "wide_precision_proxy_lane",
+    "external_reference_profile_lane",
+    "performance_promotion_benchmark_lane"
+  ],
+  "capability_boundaries": [
+    {
+      "boundary_id": "float_model_public_mainline_boundary",
+      "display_name": "Float model public mainline boundary",
+      "commitment_level": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "capabilities": [
+        "precision_family_declaration_object",
+        "rounding_mode_snapshot_object",
+        "exception_flag_record_object",
+        "reference_comparison_archive_object",
+        "float_model_teaching_sample",
+        "input_unit_normalization_sample",
+        "error_stability_repro_sample",
+        "acceptance_gate_manifest",
+        "workspace_scheduler_project_routes",
+        "template_assets",
+        "float_model_foundation_packet"
+      ],
+      "served_roles": [
+        "数值计算领域算法工程师",
+        "数值计算应用研究者"
+      ],
+      "promotion_rules": [
+        "foundation_freeze promises semantic stability, acceptance samples, and whole-machine entry for the four frozen formal objects",
+        "new public capabilities may expand only in first_usable_capability after they reuse the shared runtime, memory, and tensor/container exits"
+      ]
+    },
+    {
+      "boundary_id": "float_model_internal_validation_boundary",
+      "display_name": "Float model internal validation boundary",
+      "commitment_level": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "capabilities": [
+        "avx2_scalar_error_analysis_batch_lane",
+        "avx512_special_function_interval_batch_lane",
+        "cpu_multiprecision_mixed_precision_scheduler_lane",
+        "wide_precision_proxy_lane",
+        "external_reference_profile_lane",
+        "performance_promotion_benchmark_lane"
+      ],
+      "served_roles": [
+        "数值计算领域算法工程师"
+      ],
+      "promotion_rules": [
+        "wide-precision proxy and backend-bridge capabilities promote only after their formal bridge plans exit in first_usable_capability or cross_module_coordination",
+        "hardware lanes promote only in performance_closure when user-visible gains are measured and all frozen acceptance gates stay green"
+      ]
+    }
+  ],
+  "served_roles": [
+    "数值计算领域算法工程师",
+    "数值计算应用研究者"
+  ],
+  "workflow_bindings": [
+    "precision_policy_confirmation",
+    "input_unit_normalization",
+    "algorithm_error_budgeting"
+  ],
+  "workflow_contracts": [
+    {
+      "workflow_id": "precision_policy_confirmation",
+      "display_name": "数值对象建模与精度策略确认",
+      "required_objects": [
+        "precision_family_declaration",
+        "rounding_mode_snapshot"
+      ],
+      "promoted_assets": [
+        "数值内核结果对象包/precision_family_declaration",
+        "templates/precision_policy_confirmation"
+      ],
+      "commitment_level": "public_mainline"
+    },
+    {
+      "workflow_id": "input_unit_normalization",
+      "display_name": "输入数据与单位量纲规范化",
+      "required_objects": [
+        "precision_family_declaration",
+        "rounding_mode_snapshot",
+        "exception_flag_record"
+      ],
+      "promoted_assets": [
+        "误差与诊断缓存包/rounding_mode_snapshot",
+        "templates/input_unit_rounding_normalization",
+        "高精度与可信计算样例包/input_unit_normalization_sample"
+      ],
+      "commitment_level": "public_mainline"
+    },
+    {
+      "workflow_id": "algorithm_error_budgeting",
+      "display_name": "算法选型与误差预算配置",
+      "required_objects": [
+        "precision_family_declaration",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "promoted_assets": [
+        "数值内核结果对象包/reference_comparison_archive",
+        "templates/algorithm_error_budget_alignment",
+        "高精度与可信计算样例包/error_stability_repro_sample"
+      ],
+      "commitment_level": "public_mainline"
+    }
+  ],
+  "stage_commitments": [
+    {
+      "commitment_id": "frozen_formal_objects_public_commitment",
+      "display_name": "Frozen formal objects public commitment",
+      "commitment_level": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "first_usable_capability",
+      "status": "committed_now",
+      "served_workflows": [
+        "precision_policy_confirmation",
+        "input_unit_normalization",
+        "algorithm_error_budgeting"
+      ],
+      "formal_objects": [
+        "precision_family_declaration",
+        "rounding_mode_snapshot",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "foundation_freeze publicly commits the four formal objects, their object semantics, and their whole-machine entry routes before any capability expansion",
+      "promotion_condition": "first_usable_capability may add new public helpers only after the frozen objects keep the shared runtime, memory, and tensor/container exits unchanged"
+    },
+    {
+      "commitment_id": "public_workflow_samples_commitment",
+      "display_name": "Public workflow sample commitment",
+      "commitment_level": "public_mainline",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "first_usable_capability",
+      "status": "committed_now",
+      "served_workflows": [
+        "precision_policy_confirmation",
+        "input_unit_normalization",
+        "algorithm_error_budgeting"
+      ],
+      "formal_objects": [
+        "precision_family_declaration",
+        "rounding_mode_snapshot",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "teaching, normalization, and reproducibility samples are public during foundation_freeze so formal users can execute the three required workflows without reading runtime internals",
+      "promotion_condition": "sample expansion in first_usable_capability must keep the same result interpretation and acceptance wording for the frozen objects"
+    },
+    {
+      "commitment_id": "wide_precision_proxy_internal_commitment",
+      "display_name": "Wide-precision proxy internal commitment",
+      "commitment_level": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "first_usable_capability",
+      "status": "validation_only",
+      "served_workflows": [
+        "precision_policy_confirmation",
+        "algorithm_error_budgeting"
+      ],
+      "formal_objects": [
+        "precision_family_declaration",
+        "rounding_mode_snapshot",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "project_space"
+      ],
+      "summary": "float80 and float128 remain proxy declarations during foundation_freeze and are not yet public mainline implementation promises",
+      "promotion_condition": "promotion requires native wide-precision round-trip support for the four formal objects and green long-term regression across all acceptance dimensions"
+    },
+    {
+      "commitment_id": "python_surface_bridge_internal_commitment",
+      "display_name": "Python surface bridge internal commitment",
+      "commitment_level": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "cross_module_coordination",
+      "status": "validation_only",
+      "served_workflows": [
+        "precision_policy_confirmation",
+        "input_unit_normalization",
+        "algorithm_error_budgeting"
+      ],
+      "formal_objects": [
+        "precision_family_declaration",
+        "rounding_mode_snapshot",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "integration_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "Python-surface fallback remains an internal bridge to keep workspace and scheduler entry available while whole-machine integration converges on the shared native route",
+      "promotion_condition": "cross_module_coordination promotes only when desktop shell, scheduler, and project space resolve the same native packet without Python fallback"
+    },
+    {
+      "commitment_id": "hardware_lane_internal_commitment",
+      "display_name": "Hardware lane internal commitment",
+      "commitment_level": "internal_validation",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "status": "validation_only",
+      "served_workflows": [
+        "algorithm_error_budgeting"
+      ],
+      "formal_objects": [
+        "rounding_mode_snapshot",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "integration_targets": [
+        "task_scheduler",
+        "project_space"
+      ],
+      "summary": "AVX2, AVX-512, and CPU multiprecision lanes stay internal until measured user-visible gains justify a mainline promise",
+      "promotion_condition": "performance_closure promotes only when throughput or reproducibility improves and every frozen acceptance gate remains green"
+    }
+  ],
+  "relationship_matrix": [
+    {
+      "relation_id": "workflow_precision_policy_confirmation",
+      "target": "数值对象建模与精度策略确认",
+      "relation_kind": "workflow_binding",
+      "served_workflows": [
+        "precision_policy_confirmation"
+      ],
+      "required_objects": [
+        "precision_family_declaration",
+        "rounding_mode_snapshot"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+        "rsrc/hala-numeric/packages/float_model_result_object_pack.json"
+      ],
+      "summary": "precision-family declarations and rounding snapshots are the formal public inputs that freeze precision-policy confirmation",
+      "stage_rule": "foundation_freeze keeps this workflow public and stable; later stages may add helpers but not replace the frozen object semantics"
+    },
+    {
+      "relation_id": "workflow_input_unit_normalization",
+      "target": "输入数据与单位量纲规范化",
+      "relation_kind": "workflow_binding",
+      "served_workflows": [
+        "input_unit_normalization"
+      ],
+      "required_objects": [
+        "precision_family_declaration",
+        "rounding_mode_snapshot",
+        "exception_flag_record"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+        "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+        "rsrc/hala-numeric/public_samples/float_model_public_samples.json"
+      ],
+      "summary": "input normalization depends on shared precision, rounding, and exception evidence rather than topic-local preprocessing rules",
+      "stage_rule": "foundation_freeze requires this workflow to reuse shared runtime diagnostics and the frozen rounding snapshot semantics"
+    },
+    {
+      "relation_id": "workflow_algorithm_error_budgeting",
+      "target": "算法选型与误差预算配置",
+      "relation_kind": "workflow_binding",
+      "served_workflows": [
+        "algorithm_error_budgeting"
+      ],
+      "required_objects": [
+        "precision_family_declaration",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+        "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+        "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json"
+      ],
+      "summary": "algorithm error budgeting consumes formal precision envelopes, shared exception evidence, and three-way reference archives together",
+      "stage_rule": "foundation_freeze exposes this workflow publicly and reserves hardware-specific acceleration for later promotion stages"
+    },
+    {
+      "relation_id": "runtime_error_model_alignment",
+      "target": "统一运行时与错误模型",
+      "relation_kind": "shared_foundation_alignment",
+      "served_workflows": [
+        "precision_policy_confirmation",
+        "input_unit_normalization",
+        "algorithm_error_budgeting"
+      ],
+      "required_objects": [
+        "rounding_mode_snapshot",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+        "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json",
+        "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json"
+      ],
+      "summary": "rounding and exception evidence must reuse shared runtime error semantics and diagnostic tags before any topic-local metadata",
+      "stage_rule": "foundation_freeze blocks private exception taxonomies, private error codes, and private replay semantics"
+    },
+    {
+      "relation_id": "memory_object_pool_alignment",
+      "target": "统一内存分配与对象池",
+      "relation_kind": "shared_foundation_alignment",
+      "served_workflows": [
+        "input_unit_normalization",
+        "algorithm_error_budgeting"
+      ],
+      "required_objects": [
+        "precision_family_declaration",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+        "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json"
+      ],
+      "summary": "formal objects and intermediate caches must remain compatible with the shared allocator/object-pool contract instead of topic-private cache models",
+      "stage_rule": "foundation_freeze permits no long-lived private cache model for float-model packets or diagnostic archives"
+    },
+    {
+      "relation_id": "tensor_sparse_container_alignment",
+      "target": "数组张量与稀疏容器",
+      "relation_kind": "shared_foundation_alignment",
+      "served_workflows": [
+        "precision_policy_confirmation",
+        "algorithm_error_budgeting"
+      ],
+      "required_objects": [
+        "precision_family_declaration",
+        "reference_comparison_archive"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+        "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json"
+      ],
+      "summary": "result-object routing and reusable comparison assets must re-enter the shared tensor/sparse exits instead of creating topic-private operator endpoints",
+      "stage_rule": "foundation_freeze requires reusable carriers to flow back into the shared array/tensor/sparse layer"
+    },
+    {
+      "relation_id": "special_function_core_alignment",
+      "target": "数值与特殊函数核心",
+      "relation_kind": "shared_foundation_alignment",
+      "served_workflows": [
+        "algorithm_error_budgeting"
+      ],
+      "required_objects": [
+        "precision_family_declaration",
+        "reference_comparison_archive"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+        "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json"
+      ],
+      "summary": "special-case handling and reference baselines reuse shared numeric-core policies instead of topic-local comparison shortcuts",
+      "stage_rule": "foundation_freeze treats special-function policy as shared numeric infrastructure, not as a float-model-specific fork"
+    },
+    {
+      "relation_id": "matlab_workflow_reference",
+      "target": "MATLAB 基础数学工具箱",
+      "relation_kind": "external_reference_policy",
+      "served_workflows": [
+        "precision_policy_confirmation",
+        "input_unit_normalization",
+        "algorithm_error_budgeting"
+      ],
+      "required_objects": [
+        "precision_family_declaration",
+        "rounding_mode_snapshot",
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/templates/float_model_workflow_templates.json"
+      ],
+      "summary": "MATLAB is used only as a workflow-organization reference for formal task sequencing and not as the implementation主体",
+      "stage_rule": "foundation_freeze may borrow workflow structure, but implementation and frozen semantics remain self-developed"
+    },
+    {
+      "relation_id": "wolfram_threshold_reference",
+      "target": "Wolfram 数学函数体系",
+      "relation_kind": "external_reference_policy",
+      "served_workflows": [
+        "algorithm_error_budgeting"
+      ],
+      "required_objects": [
+        "reference_comparison_archive"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+        "rsrc/hala-numeric/public_samples/float_model_public_samples.json"
+      ],
+      "summary": "Wolfram is used to set capability thresholds and result-interpretation wording for comparison archives",
+      "stage_rule": "foundation_freeze treats Wolfram as a threshold and interpretation reference only, never as the default implementation route"
+    },
+    {
+      "relation_id": "scipy_explanation_reference",
+      "target": "SciPy",
+      "relation_kind": "external_reference_policy",
+      "served_workflows": [
+        "input_unit_normalization",
+        "algorithm_error_budgeting"
+      ],
+      "required_objects": [
+        "exception_flag_record",
+        "reference_comparison_archive"
+      ],
+      "enforcement_assets": [
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+        "rsrc/hala-numeric/public_samples/float_model_public_samples.json"
+      ],
+      "summary": "SciPy informs template wording and result explanation while implementation ownership remains inside HaLa",
+      "stage_rule": "foundation_freeze may mirror explanation standards from SciPy but does not delegate the default implementation path to it"
+    }
+  ],
+  "shared_foundation_dependencies": {
+    "统一运行时与错误模型": "reuse_error_codes_and_diagnostic_tags",
+    "统一内存分配与对象池": "no_private_cache_model",
+    "数组张量与稀疏容器": "reuse_shared_result_routes",
+    "数值与特殊函数核心": "reuse_reference_and_special_case_assets"
+  },
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "whole_machine_routes": {
+    "desktop_shell.workspace": "hala://desktop/numeric/float-model/result-object",
+    "task_scheduler": "hala://scheduler/numeric/float-model/diagnostic-batch",
+    "project_space": "hala://project/numeric/float-model-assets"
+  },
+  "acceptance_thresholds": {
+    "功能完整性": {
+      "formal_objects": 4,
+      "public_samples": 3,
+      "workflow_bindings": 3,
+      "integration_targets": 3,
+      "delivery_categories": 6,
+      "input_unit_normalization_public_sample": 1
+    },
+    "数值稳定性": {
+      "sqrt2_reference_max_ulp": 4,
+      "paired_nan_policy": 1,
+      "paired_inf_policy": 1,
+      "teaching_halfway_cases": 4
+    },
+    "性能上限": {
+      "round_mode_switch_snapshot_ns_budget": 2000,
+      "reference_compare_batch_size": 1024,
+      "formal_object_batch_validation_size": 256
+    }
+  },
+  "acceptance_gates": [
+    {
+      "gate_id": "formal_object_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "formal_objects",
+      "comparator": "gte",
+      "threshold": 4,
+      "description": "freeze exactly four formal objects before capability expansion"
+    },
+    {
+      "gate_id": "public_sample_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "public_samples",
+      "comparator": "gte",
+      "threshold": 3,
+      "description": "publish all three formal public samples"
+    },
+    {
+      "gate_id": "input_unit_normalization_public_sample_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "input_unit_normalization_public_sample",
+      "comparator": "eq",
+      "threshold": 1,
+      "description": "publish a public input-unit normalization sample that carries frozen precision, rounding, and exception evidence"
+    },
+    {
+      "gate_id": "workflow_binding_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "workflow_bindings",
+      "comparator": "gte",
+      "threshold": 3,
+      "description": "bind directly to the three required numeric workflows"
+    },
+    {
+      "gate_id": "integration_target_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "integration_targets",
+      "comparator": "gte",
+      "threshold": 3,
+      "description": "wire desktop shell, task scheduler, and project space together"
+    },
+    {
+      "gate_id": "delivery_category_count_gate",
+      "dimension": "functional_completeness",
+      "metric_name": "delivery_categories",
+      "comparator": "gte",
+      "threshold": 6,
+      "description": "cover functionality, performance, diagnostics, documentation, templates, and public samples"
+    },
+    {
+      "gate_id": "sqrt2_reference_gate",
+      "dimension": "numerical_stability",
+      "metric_name": "sqrt2_reference_max_ulp",
+      "comparator": "lte",
+      "threshold": 4,
+      "description": "keep the sqrt(2) reference archive inside the ULP ceiling"
+    },
+    {
+      "gate_id": "paired_nan_policy_gate",
+      "dimension": "numerical_stability",
+      "metric_name": "paired_nan_policy",
+      "comparator": "eq",
+      "threshold": 1,
+      "description": "paired NaN comparison must remain accepted"
+    },
+    {
+      "gate_id": "paired_inf_policy_gate",
+      "dimension": "numerical_stability",
+      "metric_name": "paired_inf_policy",
+      "comparator": "eq",
+      "threshold": 1,
+      "description": "paired infinity comparison must only pass on matching signs"
+    },
+    {
+      "gate_id": "teaching_halfway_cases_gate",
+      "dimension": "numerical_stability",
+      "metric_name": "teaching_halfway_cases",
+      "comparator": "gte",
+      "threshold": 4,
+      "description": "freeze the halfway rounding teaching sample"
+    },
+    {
+      "gate_id": "round_mode_snapshot_budget_gate",
+      "dimension": "performance_ceiling",
+      "metric_name": "round_mode_switch_snapshot_ns_budget",
+      "comparator": "lte",
+      "threshold": 2000,
+      "description": "reserve the rounding snapshot budget for native promotion"
+    },
+    {
+      "gate_id": "reference_compare_batch_size_gate",
+      "dimension": "performance_ceiling",
+      "metric_name": "reference_compare_batch_size",
+      "comparator": "gte",
+      "threshold": 1024,
+      "description": "validate batch reference comparison scale before performance promotion"
+    },
+    {
+      "gate_id": "formal_object_batch_validation_gate",
+      "dimension": "performance_ceiling",
+      "metric_name": "formal_object_batch_validation_size",
+      "comparator": "gte",
+      "threshold": 256,
+      "description": "support batched validation on the frozen object semantics"
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "case_id": "teaching_halfway_rounding_policy",
+      "display_name": "浮点模型与舍入行为 教学样例",
+      "workflow_id": "precision_policy_confirmation",
+      "sample_name": "float_model_teaching_sample",
+      "asset_path": "高精度与可信计算样例包/float_model_teaching_sample",
+      "gate_ids": [
+        "formal_object_count_gate",
+        "workflow_binding_count_gate",
+        "teaching_halfway_cases_gate"
+      ],
+      "commitment_level": "public_mainline",
+      "summary": "freeze the public nearest-even halfway sample for workspace reuse"
+    },
+    {
+      "case_id": "input_unit_normalization_public_case",
+      "display_name": "输入数据与单位量纲规范化 正式样例",
+      "workflow_id": "input_unit_normalization",
+      "sample_name": "input_unit_normalization_sample",
+      "asset_path": "高精度与可信计算样例包/input_unit_normalization_sample",
+      "gate_ids": [
+        "public_sample_count_gate",
+        "input_unit_normalization_public_sample_gate",
+        "workflow_binding_count_gate"
+      ],
+      "commitment_level": "public_mainline",
+      "summary": "freeze the public unit-normalization sample so formal preprocessing reuses shared precision, rounding, and exception evidence"
+    },
+    {
+      "case_id": "error_stability_repro_case",
+      "display_name": "误差传播与稳定性诊断 科研复现实验",
+      "workflow_id": "algorithm_error_budgeting",
+      "sample_name": "error_stability_repro_sample",
+      "asset_path": "高精度与可信计算样例包/error_stability_repro_sample",
+      "gate_ids": [
+        "sqrt2_reference_gate",
+        "paired_nan_policy_gate",
+        "paired_inf_policy_gate"
+      ],
+      "commitment_level": "public_mainline",
+      "summary": "freeze the cancellation-sensitive reference archive for stability diagnosis"
+    },
+    {
+      "case_id": "reference_compare_batch_validation",
+      "display_name": "参考比较批量验证入口",
+      "workflow_id": "algorithm_error_budgeting",
+      "sample_name": "reference_compare_batch_validation",
+      "asset_path": "误差与诊断缓存包/reference_compare_batch_validation",
+      "gate_ids": [
+        "reference_compare_batch_size_gate",
+        "formal_object_batch_validation_gate",
+        "round_mode_snapshot_budget_gate"
+      ],
+      "commitment_level": "internal_validation",
+      "summary": "lock the native batched reference-comparison validation lane for promotion checks without exposing it as public mainline"
+    },
+    {
+      "case_id": "exception_flag_record_batch_replay",
+      "display_name": "异常标志记录批量回放验证",
+      "workflow_id": "algorithm_error_budgeting",
+      "sample_name": "exception_flag_record_batch_replay",
+      "asset_path": "误差与诊断缓存包/exception_flag_record_batch_replay",
+      "gate_ids": [
+        "formal_object_batch_validation_gate",
+        "workflow_binding_count_gate"
+      ],
+      "commitment_level": "internal_validation",
+      "summary": "lock the native exception-record batch replay path so frozen error evidence stays reusable across scheduler replays"
+    }
+  ],
+  "acceptance_report": {
+    "packet": "P1-FLOAT-MODEL-001",
+    "stage": "foundation_freeze",
+    "metrics": {
+      "功能完整性": {
+        "formal_objects": 4,
+        "public_samples": 3,
+        "workflow_bindings": 3,
+        "integration_targets": 3,
+        "delivery_categories": 6,
+        "input_unit_normalization_public_sample": 1
+      },
+      "数值稳定性": {
+        "sqrt2_reference_max_ulp": 1,
+        "paired_nan_policy": 1,
+        "paired_inf_policy": 1,
+        "teaching_halfway_cases": 4
+      },
+      "性能上限": {
+        "round_mode_switch_snapshot_ns_budget": 2000,
+        "reference_compare_batch_size": 1024,
+        "formal_object_batch_validation_size": 256
+      }
+    },
+    "metric_sources": {
+      "功能完整性": {
+        "formal_objects": "packet_contract",
+        "public_samples": "packet_contract",
+        "workflow_bindings": "packet_contract",
+        "integration_targets": "packet_contract",
+        "delivery_categories": "packet_contract",
+        "input_unit_normalization_public_sample": "public_sample_diagnostic"
+      },
+      "数值稳定性": {
+        "sqrt2_reference_max_ulp": "comparison_policy",
+        "paired_nan_policy": "comparison_policy",
+        "paired_inf_policy": "comparison_policy",
+        "teaching_halfway_cases": "public_sample_diagnostic"
+      },
+      "性能上限": {
+        "round_mode_switch_snapshot_ns_budget": "threshold_baseline",
+        "reference_compare_batch_size": "internal_validation_sample",
+        "formal_object_batch_validation_size": "internal_validation_sample"
+      }
+    },
+    "runtime_probes_enabled": false,
+    "gate_results": [
+      {
+        "gate_id": "formal_object_count_gate",
+        "dimension": "functional_completeness",
+        "metric_name": "formal_objects",
+        "comparator": "gte",
+        "threshold": 4,
+        "actual_value": 4,
+        "passed": true,
+        "description": "freeze exactly four formal objects before capability expansion"
+      },
+      {
+        "gate_id": "public_sample_count_gate",
+        "dimension": "functional_completeness",
+        "metric_name": "public_samples",
+        "comparator": "gte",
+        "threshold": 3,
+        "actual_value": 3,
+        "passed": true,
+        "description": "publish all three formal public samples"
+      },
+      {
+        "gate_id": "input_unit_normalization_public_sample_gate",
+        "dimension": "functional_completeness",
+        "metric_name": "input_unit_normalization_public_sample",
+        "comparator": "eq",
+        "threshold": 1,
+        "actual_value": 1,
+        "passed": true,
+        "description": "publish a public input-unit normalization sample that carries frozen precision, rounding, and exception evidence"
+      },
+      {
+        "gate_id": "workflow_binding_count_gate",
+        "dimension": "functional_completeness",
+        "metric_name": "workflow_bindings",
+        "comparator": "gte",
+        "threshold": 3,
+        "actual_value": 3,
+        "passed": true,
+        "description": "bind directly to the three required numeric workflows"
+      },
+      {
+        "gate_id": "integration_target_count_gate",
+        "dimension": "functional_completeness",
+        "metric_name": "integration_targets",
+        "comparator": "gte",
+        "threshold": 3,
+        "actual_value": 3,
+        "passed": true,
+        "description": "wire desktop shell, task scheduler, and project space together"
+      },
+      {
+        "gate_id": "delivery_category_count_gate",
+        "dimension": "functional_completeness",
+        "metric_name": "delivery_categories",
+        "comparator": "gte",
+        "threshold": 6,
+        "actual_value": 6,
+        "passed": true,
+        "description": "cover functionality, performance, diagnostics, documentation, templates, and public samples"
+      },
+      {
+        "gate_id": "sqrt2_reference_gate",
+        "dimension": "numerical_stability",
+        "metric_name": "sqrt2_reference_max_ulp",
+        "comparator": "lte",
+        "threshold": 4,
+        "actual_value": 1,
+        "passed": true,
+        "description": "keep the sqrt(2) reference archive inside the ULP ceiling"
+      },
+      {
+        "gate_id": "paired_nan_policy_gate",
+        "dimension": "numerical_stability",
+        "metric_name": "paired_nan_policy",
+        "comparator": "eq",
+        "threshold": 1,
+        "actual_value": 1,
+        "passed": true,
+        "description": "paired NaN comparison must remain accepted"
+      },
+      {
+        "gate_id": "paired_inf_policy_gate",
+        "dimension": "numerical_stability",
+        "metric_name": "paired_inf_policy",
+        "comparator": "eq",
+        "threshold": 1,
+        "actual_value": 1,
+        "passed": true,
+        "description": "paired infinity comparison must only pass on matching signs"
+      },
+      {
+        "gate_id": "teaching_halfway_cases_gate",
+        "dimension": "numerical_stability",
+        "metric_name": "teaching_halfway_cases",
+        "comparator": "gte",
+        "threshold": 4,
+        "actual_value": 4,
+        "passed": true,
+        "description": "freeze the halfway rounding teaching sample"
+      },
+      {
+        "gate_id": "round_mode_snapshot_budget_gate",
+        "dimension": "performance_ceiling",
+        "metric_name": "round_mode_switch_snapshot_ns_budget",
+        "comparator": "lte",
+        "threshold": 2000,
+        "actual_value": 2000,
+        "passed": true,
+        "description": "reserve the rounding snapshot budget for native promotion"
+      },
+      {
+        "gate_id": "reference_compare_batch_size_gate",
+        "dimension": "performance_ceiling",
+        "metric_name": "reference_compare_batch_size",
+        "comparator": "gte",
+        "threshold": 1024,
+        "actual_value": 1024,
+        "passed": true,
+        "description": "validate batch reference comparison scale before performance promotion"
+      },
+      {
+        "gate_id": "formal_object_batch_validation_gate",
+        "dimension": "performance_ceiling",
+        "metric_name": "formal_object_batch_validation_size",
+        "comparator": "gte",
+        "threshold": 256,
+        "actual_value": 256,
+        "passed": true,
+        "description": "support batched validation on the frozen object semantics"
+      }
+    ],
+    "passed": true,
+    "diagnostics": [
+      {
+        "code": "HALA_FLOAT_MODEL_ACCEPTANCE_GATES_FROZEN",
+        "severity": "info",
+        "message": "float-model foundation meets the quantified gates for foundation freeze",
+        "context": {
+          "gate_count": 13,
+          "metrics": {
+            "功能完整性": {
+              "formal_objects": 4,
+              "public_samples": 3,
+              "workflow_bindings": 3,
+              "integration_targets": 3,
+              "delivery_categories": 6,
+              "input_unit_normalization_public_sample": 1
+            },
+            "数值稳定性": {
+              "sqrt2_reference_max_ulp": 1,
+              "paired_nan_policy": 1,
+              "paired_inf_policy": 1,
+              "teaching_halfway_cases": 4
+            },
+            "性能上限": {
+              "round_mode_switch_snapshot_ns_budget": 2000,
+              "reference_compare_batch_size": 1024,
+              "formal_object_batch_validation_size": 256
+            }
+          }
+        }
+      }
+    ]
+  },
+  "asset_routes": [
+    "数值内核结果对象包/float_model",
+    "误差与诊断缓存包/float_model",
+    "高精度与可信计算样例包/float_model"
+  ],
+  "deliverables": {
+    "functionality": [
+      "rsrc/hala-numeric/packages/float_model_result_object_pack.json"
+    ],
+    "performance": [
+      "rsrc/hala-numeric/performance_profiles/float_model_hardware_promotion_evaluation.json",
+      "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json"
+    ],
+    "diagnostics": [
+      "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+      "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json",
+      "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json"
+    ],
+    "documentation": [
+      "rsrc/hala-numeric/assets/float_model_foundation_freeze.json",
+      "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+      "rsrc/hala-numeric/documentation/float_model_precision_family_declaration_object.json",
+      "rsrc/hala-numeric/documentation/float_model_rounding_mode_snapshot_object.json",
+      "rsrc/hala-numeric/documentation/float_model_exception_flag_record_object.json",
+      "rsrc/hala-numeric/documentation/float_model_reference_comparison_archive_object.json",
+      "rsrc/hala-numeric/documentation/float_model_precision_policy_confirmation_entry.json",
+      "rsrc/hala-numeric/documentation/float_model_input_unit_normalization_entry.json",
+      "rsrc/hala-numeric/documentation/float_model_algorithm_error_budgeting_entry.json"
+    ],
+    "templates": [
+      "rsrc/hala-numeric/templates/float_model_workflow_templates.json"
+    ],
+    "public_samples": [
+      "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+      "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+      "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+      "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json",
+      "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json"
+    ]
+  },
+  "delivery_checklist": [
+    {
+      "category": "functionality",
+      "required_assets": [
+        "rsrc/hala-numeric/packages/float_model_result_object_pack.json"
+      ],
+      "acceptance_gates": [
+        "formal_object_count_gate",
+        "workflow_binding_count_gate",
+        "integration_target_count_gate"
+      ],
+      "verification_entrypoint": "hala.numeric.float_model_foundation_packet",
+      "summary": "freeze the four formal objects, their workflow bindings, and their whole-machine entry targets"
+    },
+    {
+      "category": "performance",
+      "required_assets": [
+        "rsrc/hala-numeric/performance_profiles/float_model_hardware_promotion_evaluation.json",
+        "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json"
+      ],
+      "acceptance_gates": [
+        "round_mode_snapshot_budget_gate",
+        "reference_compare_batch_size_gate",
+        "formal_object_batch_validation_gate"
+      ],
+      "verification_entrypoint": "hala.numeric.float_model_acceptance_report",
+      "summary": "reserve performance promotion lanes and quantify their batch and latency baselines without promoting them yet"
+    },
+    {
+      "category": "diagnostics",
+      "required_assets": [
+        "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+        "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json",
+        "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json"
+      ],
+      "acceptance_gates": [
+        "paired_nan_policy_gate",
+        "paired_inf_policy_gate",
+        "sqrt2_reference_gate"
+      ],
+      "verification_entrypoint": "hala.numeric.float_model_acceptance_report",
+      "summary": "freeze diagnostic tags, acceptance reporting, and comparison interpretation for runtime-facing workflows"
+    },
+    {
+      "category": "documentation",
+      "required_assets": [
+        "rsrc/hala-numeric/assets/float_model_foundation_freeze.json",
+        "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+        "rsrc/hala-numeric/documentation/float_model_precision_family_declaration_object.json",
+        "rsrc/hala-numeric/documentation/float_model_rounding_mode_snapshot_object.json",
+        "rsrc/hala-numeric/documentation/float_model_exception_flag_record_object.json",
+        "rsrc/hala-numeric/documentation/float_model_reference_comparison_archive_object.json",
+        "rsrc/hala-numeric/documentation/float_model_precision_policy_confirmation_entry.json",
+        "rsrc/hala-numeric/documentation/float_model_input_unit_normalization_entry.json",
+        "rsrc/hala-numeric/documentation/float_model_algorithm_error_budgeting_entry.json"
+      ],
+      "acceptance_gates": [
+        "delivery_category_count_gate"
+      ],
+      "verification_entrypoint": "hala.numeric.float_model_asset_sync_report",
+      "summary": "record stage rules, relation rules, bridge rules, and result-interpretation semantics in formal assets"
+    },
+    {
+      "category": "templates",
+      "required_assets": [
+        "rsrc/hala-numeric/templates/float_model_workflow_templates.json"
+      ],
+      "acceptance_gates": [
+        "delivery_category_count_gate",
+        "workflow_binding_count_gate"
+      ],
+      "verification_entrypoint": "hala.numeric.float_model_asset_sync_report",
+      "summary": "keep workflow templates aligned with the frozen workflow contracts and external explanation standards"
+    },
+    {
+      "category": "public_samples",
+      "required_assets": [
+        "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+        "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+        "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+        "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json",
+        "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json"
+      ],
+      "acceptance_gates": [
+        "public_sample_count_gate",
+        "input_unit_normalization_public_sample_gate",
+        "teaching_halfway_cases_gate"
+      ],
+      "verification_entrypoint": "hala.numeric.float_model_acceptance_report",
+      "summary": "ship public teaching, normalization, and reproducibility samples together with the workspace entry expected by formal users"
+    }
+  ],
+  "template_assets": [
+    {
+      "asset_id": "float_model_foundation_contract",
+      "display_name": "Float model foundation contract",
+      "workflow_id": "precision_policy_confirmation",
+      "asset_path": "documentation/float_model_foundation_contract",
+      "commitment_level": "public_mainline",
+      "reference_profile": "matlab_basic_math_toolbox_workflow_reference"
+    },
+    {
+      "asset_id": "precision_policy_confirmation_template",
+      "display_name": "Precision policy confirmation template",
+      "workflow_id": "precision_policy_confirmation",
+      "asset_path": "templates/precision_policy_confirmation",
+      "commitment_level": "public_mainline",
+      "reference_profile": "matlab_basic_math_toolbox_workflow_reference"
+    },
+    {
+      "asset_id": "input_unit_rounding_normalization_template",
+      "display_name": "Input and unit normalization template",
+      "workflow_id": "input_unit_normalization",
+      "asset_path": "templates/input_unit_rounding_normalization",
+      "commitment_level": "public_mainline",
+      "reference_profile": "scipy_result_explanation_reference"
+    },
+    {
+      "asset_id": "algorithm_error_budget_alignment_template",
+      "display_name": "Algorithm error-budget alignment template",
+      "workflow_id": "algorithm_error_budgeting",
+      "asset_path": "templates/algorithm_error_budget_alignment",
+      "commitment_level": "public_mainline",
+      "reference_profile": "wolfram_function_interpretation_reference"
+    },
+    {
+      "asset_id": "exception_diagnostic_archive_template",
+      "display_name": "Exception diagnostic archive template",
+      "workflow_id": "algorithm_error_budgeting",
+      "asset_path": "templates/exception_diagnostic_archive",
+      "commitment_level": "public_mainline",
+      "reference_profile": "scipy_result_explanation_reference"
+    },
+    {
+      "asset_id": "reference_compare_batch_validation_template",
+      "display_name": "Reference compare batch validation template",
+      "workflow_id": "algorithm_error_budgeting",
+      "asset_path": "templates/reference_compare_batch_validation",
+      "commitment_level": "internal_validation",
+      "reference_profile": "wolfram_function_interpretation_reference"
+    }
+  ],
+  "public_samples": [
+    {
+      "name": "float_model_teaching_sample",
+      "scenario": "nearest-even halfway cases",
+      "workflow_binding": "precision_policy_confirmation",
+      "asset_route": "高精度与可信计算样例包/float_model_teaching_sample",
+      "summary": "documents the public teaching workflow for halfway rounding behavior",
+      "snapshot": {
+        "current_mode": "nearest_even",
+        "previous_mode": "nearest_even",
+        "timestamp_ns": 0,
+        "switch_count": 0,
+        "thread_local": true
+      },
+      "reference_archive": {
+        "computed": 2.0,
+        "reference": 2.0,
+        "absolute_error": 0.0,
+        "relative_error": 0.0,
+        "ulp_error": 0,
+        "tolerance_abs": 0.0,
+        "tolerance_rel": 0.0,
+        "tolerance_ulp": 0,
+        "within_abs_tol": true,
+        "within_rel_tol": true,
+        "within_ulp_tol": true,
+        "both_nan": false,
+        "both_inf": false,
+        "passed": true,
+        "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_FLOAT_MODEL_TEACHING_SAMPLE",
+          "severity": "info",
+          "message": "teaching sample freezes the nearest-even halfway policy with exact input-output evidence",
+          "context": {
+            "rounding_policy": "nearest_even",
+            "halfway_cases": [
+              0.5,
+              1.5,
+              2.5,
+              3.5
+            ],
+            "halfway_rounding_evidence": [
+              {
+                "input": 0.5,
+                "expected_output": 0.0,
+                "rounded_output": 0.0,
+                "passed": true
+              },
+              {
+                "input": 1.5,
+                "expected_output": 2.0,
+                "rounded_output": 2.0,
+                "passed": true
+              },
+              {
+                "input": 2.5,
+                "expected_output": 2.0,
+                "rounded_output": 2.0,
+                "passed": true
+              },
+              {
+                "input": 3.5,
+                "expected_output": 4.0,
+                "rounded_output": 4.0,
+                "passed": true
+              }
+            ],
+            "passed_cases": 4
+          }
+        }
+      ],
+      "commitment_level": "public_mainline",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "name": "input_unit_normalization_sample",
+      "scenario": "input-unit normalization replay",
+      "workflow_binding": "input_unit_normalization",
+      "asset_route": "高精度与可信计算样例包/input_unit_normalization_sample",
+      "summary": "documents the public normalization workflow with frozen precision, rounding, and exception evidence",
+      "snapshot": {
+        "current_mode": "toward_zero",
+        "previous_mode": "nearest_even",
+        "timestamp_ns": 0,
+        "switch_count": 1,
+        "thread_local": true
+      },
+      "reference_archive": {
+        "computed": 0.00125,
+        "reference": 0.00125,
+        "absolute_error": 0.0,
+        "relative_error": 0.0,
+        "ulp_error": 0,
+        "tolerance_abs": 0.0,
+        "tolerance_rel": 0.0,
+        "tolerance_ulp": 0,
+        "within_abs_tol": true,
+        "within_rel_tol": true,
+        "within_ulp_tol": true,
+        "both_nan": false,
+        "both_inf": false,
+        "passed": true,
+        "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_FLOAT_MODEL_INPUT_UNIT_NORMALIZATION_SAMPLE",
+          "severity": "info",
+          "message": "public sample freezes input-unit normalization with shared precision, rounding, and exception evidence",
+          "context": {
+            "normalized_pairs": [
+              "1250.0 mm -> 1.25 m",
+              "2500.0 us -> 0.0025 s"
+            ],
+            "required_objects": [
+              "precision_family_declaration",
+              "rounding_mode_snapshot",
+              "exception_flag_record"
+            ],
+            "diagnostic_routes": [
+              "误差与诊断缓存包/rounding_mode_snapshot",
+              "误差与诊断缓存包/exception_flag_record"
+            ],
+            "result_routes": [
+              "数值内核结果对象包/precision_family_declaration",
+              "数值内核结果对象包/rounding_mode_snapshot"
+            ],
+            "workspace_targets": [
+              "desktop_shell.workspace",
+              "task_scheduler",
+              "project_space"
+            ]
+          }
+        }
+      ],
+      "commitment_level": "public_mainline",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "name": "error_stability_repro_sample",
+      "scenario": "cancellation and reference comparison archive",
+      "workflow_binding": "algorithm_error_budgeting",
+      "asset_route": "高精度与可信计算样例包/error_stability_repro_sample",
+      "summary": "provides a reproducible archive payload for stability-diagnosis workflows",
+      "snapshot": {
+        "current_mode": "nearest_away",
+        "previous_mode": "nearest_even",
+        "timestamp_ns": 0,
+        "switch_count": 1,
+        "thread_local": true
+      },
+      "reference_archive": {
+        "computed": 0.0,
+        "reference": 1.0,
+        "absolute_error": 1.0,
+        "relative_error": 1.0,
+        "ulp_error": 4607182418800017408,
+        "tolerance_abs": 1.0,
+        "tolerance_rel": 1.0,
+        "tolerance_ulp": 1048576,
+        "within_abs_tol": true,
+        "within_rel_tol": true,
+        "within_ulp_tol": false,
+        "both_nan": false,
+        "both_inf": false,
+        "passed": false,
+        "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_FLOAT_MODEL_REPRO_SAMPLE",
+          "severity": "info",
+          "message": "repro sample freezes cancellation-sensitive comparison evidence for stability diagnosis",
+          "context": {
+            "scenario": "error_propagation_and_stability_diagnosis",
+            "cancellation_expression": "(1.0e16 + 1.0) - 1.0e16",
+            "computed_output": 0.0,
+            "reference_output": 1.0,
+            "absolute_error": 1.0,
+            "relative_error": 1.0,
+            "ulp_error": 4607182418800017408,
+            "within_abs_tol": true,
+            "within_rel_tol": true,
+            "within_ulp_tol": false,
+            "failing_gates": [
+              "within_ulp_tol"
+            ],
+            "passed": false,
+            "catastrophic_cancellation_observed": true
+          }
+        }
+      ],
+      "commitment_level": "public_mainline",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "internal_validation_samples": [
+    {
+      "name": "reference_compare_batch_validation",
+      "scenario": "batched reference comparison validation",
+      "workflow_binding": "algorithm_error_budgeting",
+      "asset_route": "误差与诊断缓存包/reference_compare_batch_validation",
+      "summary": "retains the internal validation lane for native batch reference-comparison promotion checks",
+      "snapshot": {
+        "current_mode": "nearest_even",
+        "previous_mode": "nearest_even",
+        "timestamp_ns": 0,
+        "switch_count": 0,
+        "thread_local": true
+      },
+      "reference_archive": {
+        "computed": 1.414213562373095,
+        "reference": 1.4142135623730951,
+        "absolute_error": 2.220446049250313e-16,
+        "relative_error": 1.570092458683775e-16,
+        "ulp_error": 1,
+        "tolerance_abs": 1e-15,
+        "tolerance_rel": 1e-15,
+        "tolerance_ulp": 4,
+        "within_abs_tol": true,
+        "within_rel_tol": true,
+        "within_ulp_tol": true,
+        "both_nan": false,
+        "both_inf": false,
+        "passed": true,
+        "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_FLOAT_MODEL_BATCH_VALIDATION_SAMPLE",
+          "severity": "info",
+          "message": "internal validation freezes the native reference-comparison batch path for throughput promotion checks and object-batch reuse",
+          "context": {
+            "batch_size": 1024,
+            "formal_object_batch_size": 256,
+            "native_probe_source": "frozen_baseline",
+            "native_probe_batch_size": 1024,
+            "native_probe_formal_object_batch_size": 256,
+            "native_probe_passed_count": 1024,
+            "native_probe_failed_count": 0,
+            "native_probe_worst_ulp_error": 1,
+            "required_objects": [
+              "precision_family_declaration",
+              "rounding_mode_snapshot",
+              "exception_flag_record",
+              "reference_comparison_archive"
+            ],
+            "evidence_request_count": 4,
+            "evidence_passed_count": 4,
+            "evidence_failed_count": 0,
+            "evidence_worst_case_label": "sqrt2_reference",
+            "evidence_worst_ulp_error": 1,
+            "evidence_precision_family": "float64"
+          }
+        }
+      ],
+      "commitment_level": "internal_validation",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    },
+    {
+      "name": "exception_flag_record_batch_replay",
+      "scenario": "native exception record batch replay",
+      "workflow_binding": "algorithm_error_budgeting",
+      "asset_route": "误差与诊断缓存包/exception_flag_record_batch_replay",
+      "summary": "retains the internal validation lane for replaying frozen exception evidence through the native scheduler-facing path",
+      "snapshot": {
+        "current_mode": "nearest_away",
+        "previous_mode": "nearest_even",
+        "timestamp_ns": 0,
+        "switch_count": 1,
+        "thread_local": true
+      },
+      "reference_archive": {
+        "computed": 0.0,
+        "reference": 0.0,
+        "absolute_error": 0.0,
+        "relative_error": 0.0,
+        "ulp_error": 0,
+        "tolerance_abs": 0.0,
+        "tolerance_rel": 0.0,
+        "tolerance_ulp": 0,
+        "within_abs_tol": true,
+        "within_rel_tol": true,
+        "within_ulp_tol": true,
+        "both_nan": false,
+        "both_inf": false,
+        "passed": true,
+        "interpretation": "comparison passes only when abs, rel, and ulp gates all pass"
+      },
+      "diagnostics": [
+        {
+          "code": "HALA_FLOAT_MODEL_EXCEPTION_BATCH_REPLAY_SAMPLE",
+          "severity": "info",
+          "message": "internal validation freezes the native exception batch-replay path so shared exception evidence survives scheduler-style replays",
+          "context": {
+            "batch_size": 256,
+            "replayed_exceptions": [
+              "invalid",
+              "division_by_zero",
+              "overflow",
+              "underflow",
+              "inexact"
+            ],
+            "trigger_count_by_exception": {
+              "invalid": 256,
+              "division_by_zero": 256,
+              "overflow": 256,
+              "underflow": 256,
+              "inexact": 256
+            },
+            "first_trigger_locations": {
+              "invalid": "batch-invalid",
+              "division_by_zero": "batch-divzero",
+              "overflow": "batch-overflow",
+              "underflow": "batch-underflow",
+              "inexact": "batch-inexact"
+            },
+            "native_probe_source": "frozen_baseline",
+            "native_probe_batch_size": 256,
+            "native_probe_active_exception_count": 5,
+            "native_probe_replayed_exceptions": [
+              "invalid",
+              "division_by_zero",
+              "overflow",
+              "underflow",
+              "inexact"
+            ],
+            "native_probe_trigger_count_by_exception": {
+              "invalid": 256,
+              "division_by_zero": 256,
+              "overflow": 256,
+              "underflow": 256,
+              "inexact": 256
+            },
+            "native_probe_first_trigger_locations": {
+              "invalid": "batch-invalid",
+              "division_by_zero": "batch-divzero",
+              "overflow": "batch-overflow",
+              "underflow": "batch-underflow",
+              "inexact": "batch-inexact"
+            },
+            "required_objects": [
+              "rounding_mode_snapshot",
+              "exception_flag_record"
+            ],
+            "evidence_batch_size": 256,
+            "evidence_active_exception_count": 5,
+            "evidence_replayed_exceptions": [
+              "invalid",
+              "division_by_zero",
+              "overflow",
+              "underflow",
+              "inexact"
+            ],
+            "evidence_trigger_count_by_exception": {
+              "invalid": 256,
+              "division_by_zero": 256,
+              "overflow": 256,
+              "underflow": 256,
+              "inexact": 256
+            },
+            "evidence_first_trigger_locations": {
+              "invalid": "batch-invalid",
+              "division_by_zero": "batch-divzero",
+              "overflow": "batch-overflow",
+              "underflow": "batch-underflow",
+              "inexact": "batch-inexact"
+            }
+          }
+        }
+      ],
+      "commitment_level": "internal_validation",
+      "workspace_targets": [
+        "desktop_shell.workspace",
+        "task_scheduler",
+        "project_space"
+      ]
+    }
+  ],
+  "result_object_pack": {
+    "pack_id": "float_model_result_object_pack",
+    "asset_path": "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+    "formal_objects": [
+      "precision_family_declaration",
+      "rounding_mode_snapshot",
+      "exception_flag_record",
+      "reference_comparison_archive"
+    ],
+    "object_routes": {
+      "precision_family_declaration": "数值内核结果对象包/precision_family_declaration",
+      "rounding_mode_snapshot": "数值内核结果对象包/rounding_mode_snapshot",
+      "exception_flag_record": "数值内核结果对象包/exception_flag_record",
+      "reference_comparison_archive": "数值内核结果对象包/reference_comparison_archive"
+    },
+    "carrier_routes": {
+      "precision_family_declaration": "数值内核结果对象包/precision_family_declaration",
+      "rounding_mode_snapshot": "数值内核结果对象包/rounding_mode_snapshot",
+      "exception_flag_record": "数值内核结果对象包/exception_flag_record",
+      "reference_comparison_archive": "数值内核结果对象包/reference_comparison_archive"
+    },
+    "commitment_level": "public_mainline",
+    "workflow_bindings": [
+      "precision_policy_confirmation",
+      "input_unit_normalization",
+      "algorithm_error_budgeting"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "diagnostic_cache_pack": {
+    "pack_id": "float_model_diagnostic_cache_pack",
+    "asset_path": "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+    "formal_objects": [
+      "precision_family_declaration",
+      "rounding_mode_snapshot",
+      "exception_flag_record",
+      "reference_comparison_archive"
+    ],
+    "object_routes": {
+      "precision_family_declaration": "误差与诊断缓存包/precision_family_declaration",
+      "rounding_mode_snapshot": "误差与诊断缓存包/rounding_mode_snapshot",
+      "exception_flag_record": "误差与诊断缓存包/exception_flag_record",
+      "reference_comparison_archive": "误差与诊断缓存包/reference_comparison_archive"
+    },
+    "carrier_routes": {
+      "precision_family_declaration": "误差与诊断缓存包/precision_family_declaration",
+      "rounding_mode_snapshot": "误差与诊断缓存包/rounding_mode_snapshot",
+      "exception_flag_record": "误差与诊断缓存包/exception_flag_record",
+      "reference_comparison_archive": "误差与诊断缓存包/reference_comparison_archive"
+    },
+    "diagnostic_tags": [
+      "runtime.error_model",
+      "runtime.diagnostic_tags",
+      "numeric.float_model"
+    ],
+    "commitment_level": "public_mainline",
+    "workflow_bindings": [
+      "precision_policy_confirmation",
+      "input_unit_normalization",
+      "algorithm_error_budgeting"
+    ],
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ]
+  },
+  "workspace_entry": {
+    "entry_id": "workspace_entry.numeric_float_model",
+    "asset_path": "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json",
+    "result_object_pack_asset": "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+    "diagnostic_cache_pack_asset": "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+    "acceptance_report_asset": "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json",
+    "asset_inventory": [
+      "rsrc/hala-numeric/assets/float_model_foundation_freeze.json",
+      "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+      "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+      "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+      "rsrc/hala-numeric/documentation/float_model_precision_family_declaration_object.json",
+      "rsrc/hala-numeric/documentation/float_model_rounding_mode_snapshot_object.json",
+      "rsrc/hala-numeric/documentation/float_model_exception_flag_record_object.json",
+      "rsrc/hala-numeric/documentation/float_model_reference_comparison_archive_object.json",
+      "rsrc/hala-numeric/documentation/float_model_precision_policy_confirmation_entry.json",
+      "rsrc/hala-numeric/documentation/float_model_input_unit_normalization_entry.json",
+      "rsrc/hala-numeric/documentation/float_model_algorithm_error_budgeting_entry.json",
+      "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+      "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+      "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+      "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+      "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json",
+      "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json",
+      "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json",
+      "rsrc/hala-numeric/performance_profiles/float_model_hardware_promotion_evaluation.json",
+      "rsrc/hala-numeric/bridge_plans/float_model_external_bridge_plan.json",
+      "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json",
+      "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json"
+    ],
+    "public_sample_assets": [
+      "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+      "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+      "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+      "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json"
+    ],
+    "internal_validation_sample_assets": [
+      "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json",
+      "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json"
+    ],
+    "document_asset_paths": {
+      "float_model_foundation_freeze": "rsrc/hala-numeric/assets/float_model_foundation_freeze.json",
+      "float_model_foundation_contract": "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+      "float_model_result_object_pack": "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+      "float_model_diagnostic_cache_pack": "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+      "precision_family_declaration": "rsrc/hala-numeric/documentation/float_model_precision_family_declaration_object.json",
+      "rounding_mode_snapshot": "rsrc/hala-numeric/documentation/float_model_rounding_mode_snapshot_object.json",
+      "exception_flag_record": "rsrc/hala-numeric/documentation/float_model_exception_flag_record_object.json",
+      "reference_comparison_archive": "rsrc/hala-numeric/documentation/float_model_reference_comparison_archive_object.json",
+      "precision_policy_confirmation": "rsrc/hala-numeric/documentation/float_model_precision_policy_confirmation_entry.json",
+      "input_unit_normalization": "rsrc/hala-numeric/documentation/float_model_input_unit_normalization_entry.json",
+      "algorithm_error_budgeting": "rsrc/hala-numeric/documentation/float_model_algorithm_error_budgeting_entry.json",
+      "float_model_workflow_templates": "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+      "float_model_public_samples": "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+      "float_model_teaching_sample": "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+      "input_unit_normalization_sample": "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+      "error_stability_repro_sample": "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json",
+      "reference_compare_batch_validation": "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json",
+      "exception_flag_record_batch_replay": "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json",
+      "float_model_hardware_promotion_evaluation": "rsrc/hala-numeric/performance_profiles/float_model_hardware_promotion_evaluation.json",
+      "float_model_external_bridge_plan": "rsrc/hala-numeric/bridge_plans/float_model_external_bridge_plan.json",
+      "workspace_entry.numeric_float_model": "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json",
+      "float_model_foundation_freeze_regression": "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json"
+    },
+    "formal_object_entry_routes": {
+      "desktop_shell.workspace": {
+        "precision_family_declaration": "hala://desktop/numeric/float-model/result-object/precision_family_declaration",
+        "rounding_mode_snapshot": "hala://desktop/numeric/float-model/result-object/rounding_mode_snapshot",
+        "exception_flag_record": "hala://desktop/numeric/float-model/result-object/exception_flag_record",
+        "reference_comparison_archive": "hala://desktop/numeric/float-model/result-object/reference_comparison_archive"
+      },
+      "task_scheduler": {
+        "precision_family_declaration": "hala://scheduler/numeric/float-model/diagnostic-batch/precision_family_declaration",
+        "rounding_mode_snapshot": "hala://scheduler/numeric/float-model/diagnostic-batch/rounding_mode_snapshot",
+        "exception_flag_record": "hala://scheduler/numeric/float-model/diagnostic-batch/exception_flag_record",
+        "reference_comparison_archive": "hala://scheduler/numeric/float-model/diagnostic-batch/reference_comparison_archive"
+      },
+      "project_space": {
+        "precision_family_declaration": "hala://project/numeric/float-model-assets/precision_family_declaration",
+        "rounding_mode_snapshot": "hala://project/numeric/float-model-assets/rounding_mode_snapshot",
+        "exception_flag_record": "hala://project/numeric/float-model-assets/exception_flag_record",
+        "reference_comparison_archive": "hala://project/numeric/float-model-assets/reference_comparison_archive"
+      }
+    },
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "served_roles": [
+      "数值计算领域算法工程师",
+      "数值计算应用研究者"
+    ]
+  },
+  "asset_paths": [
+    "rsrc/hala-numeric/assets/float_model_foundation_freeze.json",
+    "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+    "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+    "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+    "rsrc/hala-numeric/documentation/float_model_precision_family_declaration_object.json",
+    "rsrc/hala-numeric/documentation/float_model_rounding_mode_snapshot_object.json",
+    "rsrc/hala-numeric/documentation/float_model_exception_flag_record_object.json",
+    "rsrc/hala-numeric/documentation/float_model_reference_comparison_archive_object.json",
+    "rsrc/hala-numeric/documentation/float_model_precision_policy_confirmation_entry.json",
+    "rsrc/hala-numeric/documentation/float_model_input_unit_normalization_entry.json",
+    "rsrc/hala-numeric/documentation/float_model_algorithm_error_budgeting_entry.json",
+    "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+    "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+    "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+    "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+    "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json",
+    "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json",
+    "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json",
+    "rsrc/hala-numeric/performance_profiles/float_model_hardware_promotion_evaluation.json",
+    "rsrc/hala-numeric/bridge_plans/float_model_external_bridge_plan.json",
+    "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json",
+    "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json"
+  ],
+  "bridge_plans": [
+    {
+      "bridge_id": "wide_precision_proxy_bridge",
+      "bridge_name": "Wide-precision proxy declaration bridge",
+      "scope": "float80 and float128 declarations currently use Python-surface proxy envelopes during foundation freeze",
+      "replacement_plan": "replace proxy declarations with native wide-precision objects backed by the multiprecision CPU extension lane",
+      "exit_condition": "precision family, rounding snapshot, exception record, and reference archive all round-trip through native wide-precision workflows and pass long-term regression",
+      "target_stage": "first_usable_capability"
+    },
+    {
+      "bridge_id": "python_surface_backend_bridge",
+      "bridge_name": "Python surface backend bridge",
+      "scope": "workspace and scheduler entry points may temporarily rely on the Python surface when the shared native bridge is unavailable",
+      "replacement_plan": "promote the unified native runtime route as the default whole-machine entry once desktop shell, scheduler, and project space all resolve the same float-model packet",
+      "exit_condition": "whole-machine routes load the float-model foundation packet without Python fallback and retain the shared runtime diagnostic tags",
+      "target_stage": "cross_module_coordination"
+    }
+  ],
+  "hardware_paths": [
+    {
+      "path_id": "avx2_scalar_error_analysis_batch",
+      "display_name": "AVX2 scalar and error-analysis batch path",
+      "scope": "reference comparison and scalar error-analysis batching",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "commitment_level": "internal_validation",
+      "user_value_rule": "promote only when batched diagnostics reduce wall-clock time in formal workflows"
+    },
+    {
+      "path_id": "avx512_special_function_interval_batch",
+      "display_name": "AVX-512 special-function and interval batch path",
+      "scope": "special-function boundary cases and interval batch processing",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "commitment_level": "internal_validation",
+      "user_value_rule": "promote only when public samples gain measurable stability or throughput"
+    },
+    {
+      "path_id": "cpu_multiprecision_mixed_precision_scheduler",
+      "display_name": "CPU multiprecision and mixed-precision scheduler path",
+      "scope": "high-precision CPU expansion and mixed-precision scheduling",
+      "current_stage": "foundation_freeze",
+      "promotion_stage": "performance_closure",
+      "commitment_level": "internal_validation",
+      "user_value_rule": "promote only when the mixed-precision workflow improves reproducibility or operator latency"
+    }
+  ],
+  "reference_profiles": [
+    "matlab_basic_math_toolbox_workflow_reference",
+    "wolfram_function_interpretation_reference",
+    "scipy_result_explanation_reference"
+  ],
+  "foundation_backflow_targets": [
+    "02号文档/统一运行时与错误模型",
+    "02号文档/统一内存分配与对象池",
+    "02号文档/数组张量与稀疏容器"
+  ],
+  "document_asset_paths": {
+    "float_model_foundation_freeze": "rsrc/hala-numeric/assets/float_model_foundation_freeze.json",
+    "float_model_foundation_contract": "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+    "float_model_result_object_pack": "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+    "float_model_diagnostic_cache_pack": "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+    "precision_family_declaration": "rsrc/hala-numeric/documentation/float_model_precision_family_declaration_object.json",
+    "rounding_mode_snapshot": "rsrc/hala-numeric/documentation/float_model_rounding_mode_snapshot_object.json",
+    "exception_flag_record": "rsrc/hala-numeric/documentation/float_model_exception_flag_record_object.json",
+    "reference_comparison_archive": "rsrc/hala-numeric/documentation/float_model_reference_comparison_archive_object.json",
+    "precision_policy_confirmation": "rsrc/hala-numeric/documentation/float_model_precision_policy_confirmation_entry.json",
+    "input_unit_normalization": "rsrc/hala-numeric/documentation/float_model_input_unit_normalization_entry.json",
+    "algorithm_error_budgeting": "rsrc/hala-numeric/documentation/float_model_algorithm_error_budgeting_entry.json",
+    "float_model_workflow_templates": "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+    "float_model_public_samples": "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+    "float_model_teaching_sample": "rsrc/hala-numeric/public_samples/float_model_teaching_sample.json",
+    "input_unit_normalization_sample": "rsrc/hala-numeric/public_samples/input_unit_normalization_sample.json",
+    "error_stability_repro_sample": "rsrc/hala-numeric/public_samples/error_stability_repro_sample.json",
+    "reference_compare_batch_validation": "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json",
+    "exception_flag_record_batch_replay": "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json",
+    "float_model_hardware_promotion_evaluation": "rsrc/hala-numeric/performance_profiles/float_model_hardware_promotion_evaluation.json",
+    "float_model_external_bridge_plan": "rsrc/hala-numeric/bridge_plans/float_model_external_bridge_plan.json",
+    "workspace_entry.numeric_float_model": "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json",
+    "float_model_foundation_freeze_regression": "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json"
+  },
+  "foundation_contract_asset": "rsrc/hala-numeric/documentation/float_model_foundation_contract.json",
+  "result_object_pack_asset": "rsrc/hala-numeric/packages/float_model_result_object_pack.json",
+  "diagnostic_cache_pack_asset": "rsrc/hala-numeric/packages/float_model_diagnostic_cache_pack.json",
+  "template_bundle_asset": "rsrc/hala-numeric/templates/float_model_workflow_templates.json",
+  "public_samples_asset": "rsrc/hala-numeric/public_samples/float_model_public_samples.json",
+  "internal_validation_sample_assets": [
+    "rsrc/hala-numeric/public_samples/reference_compare_batch_validation.json",
+    "rsrc/hala-numeric/public_samples/exception_flag_record_batch_replay.json"
+  ],
+  "workflow_entry_assets": [
+    "rsrc/hala-numeric/documentation/float_model_precision_policy_confirmation_entry.json",
+    "rsrc/hala-numeric/documentation/float_model_input_unit_normalization_entry.json",
+    "rsrc/hala-numeric/documentation/float_model_algorithm_error_budgeting_entry.json"
+  ],
+  "performance_profile_asset": "rsrc/hala-numeric/performance_profiles/float_model_hardware_promotion_evaluation.json",
+  "bridge_plan_asset": "rsrc/hala-numeric/bridge_plans/float_model_external_bridge_plan.json",
+  "workspace_entry_asset": "rsrc/hala-numeric/workspace_entry/float_model_workspace_entry.json",
+  "acceptance_report_asset": "rsrc/hala-numeric/acceptance_reports/float_model_foundation_freeze_regression.json"
+}

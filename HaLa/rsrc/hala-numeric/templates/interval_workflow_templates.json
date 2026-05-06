@@ -1,0 +1,24 @@
+{
+  "template_bundle": "interval_workflow_templates",
+  "stage": "foundation_freeze",
+  "templates": [
+    {
+      "asset_id": "interval_batch_dispatch_template",
+      "workflow": "numeric_execution_batch_dispatch",
+      "summary": "freeze the batch dispatch template that routes interval carriers through data catalog, report system, and diagnostic center without losing outward-rounding evidence",
+      "asset_bundle": "project_package.interval_foundation"
+    },
+    {
+      "asset_id": "interval_interactive_review_template",
+      "workflow": "result_interpretation_error_review",
+      "summary": "freeze the interactive review template that pairs bounding-error evidence with trusted assertion cards for report delivery",
+      "asset_bundle": "report_archive.interval_foundation"
+    },
+    {
+      "asset_id": "interval_diagnostic_tuning_template",
+      "workflow": "performance_diagnostics_tuning",
+      "summary": "freeze the diagnostic tuning template that replays contraction records and enclosure evidence while preserving trusted interval semantics",
+      "asset_bundle": "project_package.interval_foundation"
+    }
+  ]
+}

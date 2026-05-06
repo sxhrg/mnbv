@@ -1,0 +1,84 @@
+{
+  "asset_path": "foundation_freeze_readiness_report",
+  "current_stage": "foundation_frozen",
+  "diagnostics": [
+    {
+      "code": "HALA_NOTEBOOK_FOUNDATION_FREEZE_READY",
+      "context": {
+        "current_stage": "foundation_frozen",
+        "first_usable_blocker_count": 5,
+        "foundation_ready": true
+      },
+      "message": "interactive notebook kernel foundation freeze is formally ready",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_NOTEBOOK_FOUNDATION_NATIVE_PENDING",
+      "context": {
+        "native_library_loaded": false,
+        "native_runtime_pending": true,
+        "selected_backend": "python"
+      },
+      "message": "native notebook runtime remains pending while the frozen foundation stays formalized",
+      "severity": "warning"
+    },
+    {
+      "code": "HALA_NOTEBOOK_FOUNDATION_IPYNB_EXIT_TRACKED",
+      "context": {
+        "bridge_id": "ipynb_import_export_bridge",
+        "exit_condition": "workspace_session_result_object_pack and execution_recovery_cache_pack cover all frozen workflows without relying on transient bridge metadata",
+        "upstream": "jupyter.ipynb"
+      },
+      "message": "ipynb import/export bridge exit condition is frozen as part of the notebook foundation readiness report",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_NOTEBOOK_FOUNDATION_REFERENCE_THRESHOLDS_TRACKED",
+      "context": {
+        "reference_threshold_semantics": {
+          "jupyterlab_workflow_reference": "JupyterLab defines workflow organization reference only; no public workflow depends on the JupyterLab runtime as part of the frozen notebook foundation",
+          "matlab_live_editor_result_interpretation_threshold": "MATLAB Live Editor defines the result interpretation threshold only; archived notebook outputs must remain stable without MATLAB replay",
+          "vscode_notebook_capability_threshold": "VS Code Notebook defines the capability threshold only; the self-hosted notebook experience must meet that floor without depending on the VS Code runtime"
+        }
+      },
+      "message": "JupyterLab, VS Code Notebook, and MATLAB Live Editor remain reference-threshold lanes only",
+      "severity": "info"
+    }
+  ],
+  "first_usable_blockers": [
+    "native_runtime_pending",
+    "jupyterlab_workflow_reference",
+    "vscode_notebook_capability_threshold",
+    "matlab_live_editor_result_interpretation_threshold",
+    "external_ipynb_bridge_exit_plan"
+  ],
+  "foundation_ready": true,
+  "internal_validation_only_capabilities": [
+    "jupyterlab_workflow_reference",
+    "vscode_notebook_capability_threshold",
+    "matlab_live_editor_result_interpretation_threshold",
+    "avx2_document_index_batch_evaluation",
+    "avx512_large_table_diff_evaluation",
+    "gpu_panel_composition_evaluation",
+    "external_ipynb_bridge_exit_plan"
+  ],
+  "ipynb_import_export_bridge_exit_condition": "workspace_session_result_object_pack and execution_recovery_cache_pack cover all frozen workflows without relying on transient bridge metadata",
+  "native_runtime_pending": true,
+  "packet": "P1-NOTEBOOK-FOUNDATION-013",
+  "public_capabilities": [
+    "formal_notebook_session_object",
+    "formal_cell_execution_trace",
+    "formal_variable_snapshot",
+    "formal_recovery_record",
+    "formal_workspace_session_result_object_pack",
+    "formal_execution_recovery_cache_pack",
+    "formal_usability_interaction_regression_sample_pack",
+    "formal_notebook_workspace_entry"
+  ],
+  "reference_threshold_semantics": {
+    "jupyterlab_workflow_reference": "JupyterLab defines workflow organization reference only; no public workflow depends on the JupyterLab runtime as part of the frozen notebook foundation",
+    "matlab_live_editor_result_interpretation_threshold": "MATLAB Live Editor defines the result interpretation threshold only; archived notebook outputs must remain stable without MATLAB replay",
+    "vscode_notebook_capability_threshold": "VS Code Notebook defines the capability threshold only; the self-hosted notebook experience must meet that floor without depending on the VS Code runtime"
+  },
+  "report_id": "foundation_freeze_readiness_report"
+}

@@ -1,0 +1,15 @@
+{
+  "pack_id": "random_result_object_pack",
+  "formal_objects": [
+    "random_stream_object",
+    "sampling_plan_table",
+    "variance_convergence_curve",
+    "reproducibility_credential"
+  ],
+  "carrier_routes": {
+    "random_stream_object": "hala://data/numeric/random/results/random_stream_object",
+    "sampling_plan_table": "hala://data/numeric/random/results/sampling_plan_table",
+    "variance_convergence_curve": "hala://data/numeric/random/results/variance_convergence_curve",
+    "reproducibility_credential": "hala://data/numeric/random/results/reproducibility_credential"
+  }
+}

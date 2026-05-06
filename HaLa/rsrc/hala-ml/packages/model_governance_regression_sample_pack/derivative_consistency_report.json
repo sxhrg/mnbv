@@ -1,0 +1,110 @@
+{
+  "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+  "formal_object": {
+    "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+    "commitment": "public_mainline",
+    "display_name": "Derivative Consistency Report",
+    "integration_targets": [
+      "desktop_shell.workspace",
+      "task_scheduler",
+      "project_space"
+    ],
+    "object_id": "derivative_consistency_report",
+    "required_by_workflows": [
+      "model_selection_and_training_configuration"
+    ],
+    "schema_version": 1,
+    "version_tag": "hala.ml.autodiff.foundation.v1"
+  },
+  "integration_targets": [
+    "desktop_shell.workspace",
+    "task_scheduler",
+    "project_space"
+  ],
+  "sample_bindings": [
+    {
+      "payload": {
+        "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+        "checked_entries": 4,
+        "failed_entries": 0,
+        "graph_id": "autodiff_experiment_boundary_confirmation",
+        "max_abs_error": 6.21469583412e-12,
+        "max_rel_error": 9.44012712051e-11,
+        "passed": true,
+        "schema_version": 1,
+        "tolerance_abs": 1e-08,
+        "tolerance_rel": 1e-06,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_experiment_boundary_confirmation"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+        "checked_entries": 4,
+        "failed_entries": 0,
+        "graph_id": "autodiff_data_ingress_sample_loading",
+        "max_abs_error": 7.10246297733e-12,
+        "max_rel_error": 1.84355113062e-10,
+        "passed": true,
+        "schema_version": 1,
+        "tolerance_abs": 1e-08,
+        "tolerance_rel": 1e-06,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_data_ingress_sample_loading"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+        "checked_entries": 4,
+        "failed_entries": 0,
+        "graph_id": "autodiff_teaching_sample",
+        "max_abs_error": 8.73612293617e-12,
+        "max_rel_error": 1.39777966959e-10,
+        "passed": true,
+        "schema_version": 1,
+        "tolerance_abs": 1e-08,
+        "tolerance_rel": 1e-06,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "autodiff_teaching_sample"
+    },
+    {
+      "payload": {
+        "asset_path": "packages/model_governance_regression_sample_pack/derivative_consistency_report.json",
+        "checked_entries": 4,
+        "failed_entries": 0,
+        "graph_id": "computation_graph_execution_graph_reproduction",
+        "max_abs_error": 8.6011510414e-12,
+        "max_rel_error": 3.92785907131e-10,
+        "passed": true,
+        "schema_version": 1,
+        "tolerance_abs": 1e-08,
+        "tolerance_rel": 1e-06,
+        "version_tag": "hala.ml.autodiff.foundation.v1",
+        "workspace_targets": [
+          "desktop_shell.workspace",
+          "task_scheduler",
+          "project_space"
+        ]
+      },
+      "sample_id": "computation_graph_execution_graph_reproduction"
+    }
+  ]
+}

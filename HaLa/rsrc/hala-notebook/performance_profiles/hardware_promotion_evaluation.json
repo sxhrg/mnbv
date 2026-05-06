@@ -1,0 +1,44 @@
+{
+  "asset_path": "performance_profiles/hardware_promotion_evaluation",
+  "exit_rule": "promotion remains internal validation until latency gains survive long-horizon regression and end-user interaction review",
+  "packet": "P1-NOTEBOOK-HARDWARE-EVAL-013",
+  "promotion_candidates": [
+    {
+      "baseline_metric_id": "p95_document_index_latency_ms",
+      "baseline_value": 84.0,
+      "candidate_value": 51.0,
+      "lane": "avx2_document_index_batch",
+      "promotion_condition": "candidate_value <= 0.75 * baseline_value",
+      "user_visible_gain_required": true,
+      "user_workflow": "document_and_engineering_asset_loading"
+    },
+    {
+      "baseline_metric_id": "p95_large_table_diff_latency_ms",
+      "baseline_value": 132.0,
+      "candidate_value": 79.0,
+      "lane": "avx512_large_table_diff",
+      "promotion_condition": "candidate_value <= 0.75 * baseline_value",
+      "user_visible_gain_required": true,
+      "user_workflow": "execution_configuration_and_debug_strategy"
+    },
+    {
+      "baseline_metric_id": "p95_panel_composition_latency_ms",
+      "baseline_value": 41.0,
+      "candidate_value": 22.0,
+      "lane": "gpu_panel_composition",
+      "promotion_condition": "candidate_value <= 0.75 * baseline_value",
+      "user_visible_gain_required": true,
+      "user_workflow": "workbench_object_modeling_and_interaction_boundary_confirmation"
+    }
+  ],
+  "runtime_alignment": [
+    "runtime.error_model",
+    "runtime.diagnostic_tags",
+    "memory.object_pool",
+    "array.tensor_sparse_container",
+    "numeric.special_function_core"
+  ],
+  "schema_version": 1,
+  "stage": "foundation_frozen",
+  "version_tag": "hala.notebook.foundation.v1"
+}

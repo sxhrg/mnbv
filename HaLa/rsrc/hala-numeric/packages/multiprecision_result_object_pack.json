@@ -1,0 +1,16 @@
+{
+  "pack_id": "multiprecision_result_object_pack",
+  "formal_objects": [
+    "multiprecision_session_summary",
+    "precision_switch_trace_archive",
+    "promotion_strategy_card_record",
+    "trusted_result_archive"
+  ],
+  "carrier_routes": {
+    "multiprecision_session_summary": "hala://project/numeric/multiprecision/result-pack/multiprecision_session_summary",
+    "precision_switch_trace_archive": "hala://project/numeric/multiprecision/result-pack/precision_switch_trace_archive",
+    "promotion_strategy_card_record": "hala://project/numeric/multiprecision/result-pack/promotion_strategy_card_record",
+    "trusted_result_archive": "hala://project/numeric/multiprecision/result-pack/trusted_result_archive"
+  },
+  "project_package_id": "project_package.multiprecision_foundation"
+}

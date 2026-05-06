@@ -1,0 +1,15 @@
+{
+  "pack_id": "quadrature_result_object_pack",
+  "formal_objects": [
+    "integration_domain_object",
+    "subinterval_tree_record",
+    "error_accumulation_table",
+    "adaptive_trace_record"
+  ],
+  "carrier_routes": {
+    "integration_domain_object": "数值内核结果对象包/quadrature/integration_domain_object",
+    "subinterval_tree_record": "数值内核结果对象包/quadrature/subinterval_tree_record",
+    "error_accumulation_table": "数值内核结果对象包/quadrature/error_accumulation_table",
+    "adaptive_trace_record": "数值内核结果对象包/quadrature/adaptive_trace_record"
+  }
+}

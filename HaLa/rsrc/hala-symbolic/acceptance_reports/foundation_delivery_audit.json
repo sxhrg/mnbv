@@ -1,0 +1,165 @@
+{
+  "asset_count": 9,
+  "asset_digests": [
+    {
+      "asset_path": "foundation_packet.json",
+      "commitment": "public_mainline",
+      "delivery_categories": [
+        "documentation",
+        "diagnostics"
+      ],
+      "sha256": "6e691fd4df04d6365eee0cb1305f3126176477a34f8e88aa4bc5373da7a9dbde"
+    },
+    {
+      "asset_path": "acceptance_reports/foundation_freeze_snapshot.json",
+      "commitment": "public_mainline",
+      "delivery_categories": [
+        "performance",
+        "diagnostics",
+        "documentation"
+      ],
+      "sha256": "7ef174abc1819de0b18d4029392846875a6a048902b1f29cfd4ebb0a8f848061"
+    },
+    {
+      "asset_path": "workspace_entry.json",
+      "commitment": "public_mainline",
+      "delivery_categories": [
+        "functionality",
+        "diagnostics"
+      ],
+      "sha256": "7ea865c9dc9c4ea5ad936194e176ae64eccdeceadf8354727a256d15e01f208d"
+    },
+    {
+      "asset_path": "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+      "commitment": "public_mainline",
+      "delivery_categories": [
+        "functionality",
+        "documentation"
+      ],
+      "sha256": "e10e0cfb6822f51c609d52d05831fd033547642d2dbb9797110fc84cef64e95a"
+    },
+    {
+      "asset_path": "packages/rule-and-rewrite-cache-package/rewrite_cache_template.json",
+      "commitment": "public_mainline",
+      "delivery_categories": [
+        "functionality",
+        "templates"
+      ],
+      "sha256": "3170fe4435e193ae63b48c3d47054350e83c11881f2c3ca504115cbdaf6e1d25"
+    },
+    {
+      "asset_path": "packages/hybrid-symbolic-numeric-sample-package/hybrid_symbolic_numeric_sample.json",
+      "commitment": "public_mainline",
+      "delivery_categories": [
+        "functionality",
+        "public_samples"
+      ],
+      "sha256": "94cf664955b267500f3dba94f63f7e5f14008de94c6073a391482f8bd553db94"
+    },
+    {
+      "asset_path": "teaching_samples/expression_tree_ir_teaching_sample.json",
+      "commitment": "public_mainline",
+      "delivery_categories": [
+        "public_samples",
+        "documentation"
+      ],
+      "sha256": "4cb090bef71530d20d61d6327305855f479ed25478da31456f0348c0e69873ba"
+    },
+    {
+      "asset_path": "research_samples/lexer_parser_reproduction_sample.json",
+      "commitment": "public_mainline",
+      "delivery_categories": [
+        "public_samples",
+        "templates"
+      ],
+      "sha256": "d69ddd35b44a162d33795d997e0d6f9a14823d30912cc4da92d5181853f9aca9"
+    },
+    {
+      "asset_path": "performance_profiles/hardware_promotion_evaluation.json",
+      "commitment": "internal_validation",
+      "delivery_categories": [
+        "performance",
+        "diagnostics"
+      ],
+      "sha256": "e9bf3428eee2dbe0fa3680e7ecf7c9fc8d18946ea3933a7a35537000470d604a"
+    }
+  ],
+  "audit_ready": true,
+  "capability_commitment_ids": [
+    "formal-expression-object-carrier",
+    "parser-tag-interpretation-contract",
+    "rule-rewrite-cache-routing",
+    "workspace-routing-entry",
+    "foundation-delivery-coverage-audit",
+    "hardware-promotion-evaluation"
+  ],
+  "checked_in_asset_drift_count": 0,
+  "checked_in_asset_drifts": [],
+  "checked_in_asset_match": true,
+  "covered_delivery_categories": [
+    "functionality",
+    "performance",
+    "diagnostics",
+    "documentation",
+    "templates",
+    "public_samples"
+  ],
+  "diagnostics": [
+    {
+      "code": "HALA_SYMBOLIC_DELIVERY_AUDIT_BUILT",
+      "context": {
+        "asset_paths": [
+          "acceptance_reports/foundation_freeze_snapshot.json",
+          "foundation_packet.json",
+          "packages/hybrid-symbolic-numeric-sample-package/hybrid_symbolic_numeric_sample.json",
+          "packages/rule-and-rewrite-cache-package/rewrite_cache_template.json",
+          "packages/symbolic-result-object-package/shared_binomial_result_object.json",
+          "performance_profiles/hardware_promotion_evaluation.json",
+          "research_samples/lexer_parser_reproduction_sample.json",
+          "teaching_samples/expression_tree_ir_teaching_sample.json",
+          "workspace_entry.json"
+        ],
+        "covered_categories": [
+          "functionality",
+          "performance",
+          "diagnostics",
+          "documentation",
+          "templates",
+          "public_samples"
+        ]
+      },
+      "message": "foundation delivery audit mapped frozen symbolic assets to required delivery categories",
+      "severity": "info"
+    },
+    {
+      "code": "HALA_SYMBOLIC_DELIVERY_AUDIT_READY",
+      "context": {
+        "asset_count": 9,
+        "checked_in_asset_match": true
+      },
+      "message": "foundation delivery audit confirms that the frozen symbolic bundle covers all required delivery categories",
+      "severity": "info"
+    }
+  ],
+  "foundation_packet_asset": "foundation_packet.json",
+  "foundation_snapshot_asset": "acceptance_reports/foundation_freeze_snapshot.json",
+  "missing_delivery_categories": [],
+  "packet": "P1-SYMBOLIC-DELIVERY-AUDIT-001",
+  "required_delivery_categories": [
+    "functionality",
+    "performance",
+    "diagnostics",
+    "documentation",
+    "templates",
+    "public_samples"
+  ],
+  "schema_version": 1,
+  "stage": "foundation_freeze",
+  "stage_ids": [
+    "foundation_freeze",
+    "first_usable_capability",
+    "cross_module_coordination",
+    "performance_closure"
+  ],
+  "version_tag": "hala.symbolic.foundation.v1"
+}

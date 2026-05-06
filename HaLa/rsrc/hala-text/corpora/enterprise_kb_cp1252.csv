@@ -1,0 +1,4 @@
+doc_id,title,term,alias,department
+kb-101,Search Governance,BM25,Okapi BM25™,platform
+kb-102,Metadata Review,JATS,Journal Article Tag Suite,research
+kb-103,Quote Cleanup,Text Intake Report,“ingest report”,operations

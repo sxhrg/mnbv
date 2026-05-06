@@ -1,0 +1,40 @@
+{
+  "current_stage": "foundation_freeze",
+  "promotion_target": "first_usable_capability",
+  "public_entrypoint_coverage_ratio": 1.0,
+  "formal_object_coverage_ratio": 1.0,
+  "required_workflow_coverage_ratio": 1.0,
+  "public_template_example_ratio": 1.0,
+  "public_task_sheet_ratio": 1.0,
+  "bridge_exit_coverage_ratio": 1.0,
+  "public_acceptance_case_pass_ratio": 1.0,
+  "max_public_validation_ratio": 3.0382669335548126e-07,
+  "max_public_peak_workspace_bytes": 912.0,
+  "max_public_recommended_workspace_bytes": 592.0,
+  "gate_statuses": {
+    "public_entrypoint_coverage": true,
+    "formal_object_coverage": true,
+    "workflow_contract_coverage": true,
+    "public_template_and_task_coverage": true,
+    "public_task_sheet_coverage": true,
+    "public_acceptance_case_pass": true,
+    "validation_metric_ceiling": true,
+    "workspace_budget_peak_bound": true,
+    "workspace_budget_recommended_bound": true
+  },
+  "blocking_items": [],
+  "promotion_ready": true,
+  "diagnostics": [
+    {
+      "code": "HALA_LINALG_FOUNDATION_PROMOTION_READY",
+      "severity": "info",
+      "message": "dense-linalg foundation freeze is ready for first usable capability promotion",
+      "context": {
+        "promotion_target": "first_usable_capability",
+        "bridge_count": 4
+      }
+    }
+  ],
+  "version_tag": "dense-linalg.foundation.v1",
+  "asset_path": "foundation_readiness/dense_linalg_foundation_readiness"
+}

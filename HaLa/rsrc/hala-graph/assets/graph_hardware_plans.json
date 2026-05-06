@@ -1,0 +1,67 @@
+{
+  "version_tag": "graph.foundation.v1",
+  "stage": "base_freeze",
+  "bundle_id": "graph_hardware_plans_v1",
+  "plans": [
+    {
+      "lane_id": "avx2_graph_traversal_and_aggregation",
+      "display_name": "AVX2 Graph Traversal and Aggregation",
+      "target_capability": "avx2_traversal_lane_eval",
+      "target_stage": "performance_convergence",
+      "scheduler_lane": "graph.foundation.cpu.avx2",
+      "acceleration_path": "promote AVX2 traversal and aggregation only after replayed transport and knowledge graph workloads show lower user-visible latency under the unified scheduler",
+      "stable_fallback": "fall back to the shared scalar CSR and CSC traversal path with identical diagnostics, counters, and object outputs on CPUs without AVX2",
+      "promotion_gate": "must improve traversal and aggregation latency without introducing a second exception language or changing frozen warehouse semantics",
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_HARDWARE_PLAN_READY",
+          "severity": "info",
+          "message": "AVX2 hardware lane includes an explicit low-end fallback contract",
+          "context": {
+            "lane_id": "avx2_graph_traversal_and_aggregation"
+          }
+        }
+      ]
+    },
+    {
+      "lane_id": "avx512_sparse_batch_processing",
+      "display_name": "AVX-512 Sparse Batch Processing",
+      "target_capability": "avx512_sparse_batch_lane_eval",
+      "target_stage": "performance_convergence",
+      "scheduler_lane": "graph.foundation.cpu.avx512",
+      "acceleration_path": "evaluate AVX-512 sparse batch kernels only after scalar and AVX2 paths already satisfy frozen replay, path, and report semantics",
+      "stable_fallback": "degrade to AVX2 when available and otherwise to the shared scalar sparse path while keeping identical correctness thresholds and diagnostics",
+      "promotion_gate": "must raise sparse batch throughput on supported hosts and preserve stable replay and path-task execution chains on lower-end machines",
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_HARDWARE_PLAN_READY",
+          "severity": "info",
+          "message": "AVX-512 hardware lane defines compatible fallback sequencing",
+          "context": {
+            "lane_id": "avx512_sparse_batch_processing"
+          }
+        }
+      ]
+    },
+    {
+      "lane_id": "gpu_pagerank_and_centrality",
+      "display_name": "GPU PageRank and Centrality",
+      "target_capability": "gpu_rank_lane_eval",
+      "target_stage": "performance_convergence",
+      "scheduler_lane": "graph.foundation.gpu.rank",
+      "acceleration_path": "keep GPU rank and centrality on the evaluation lane until workspace tasks show clear benefit for large knowledge and communication-style sparse graphs",
+      "stable_fallback": "route to CPU PageRank and centrality implementations when no compatible GPU backend is available, preserving the same diagnostics, thresholds, and report object types",
+      "promotion_gate": "must improve user-facing ranking workflows on GPU-capable machines while remaining lossless and diagnosable on low-configuration systems",
+      "diagnostics": [
+        {
+          "code": "HALA_GRAPH_HARDWARE_PLAN_READY",
+          "severity": "info",
+          "message": "GPU hardware lane keeps a stable CPU fallback contract",
+          "context": {
+            "lane_id": "gpu_pagerank_and_centrality"
+          }
+        }
+      ]
+    }
+  ]
+}

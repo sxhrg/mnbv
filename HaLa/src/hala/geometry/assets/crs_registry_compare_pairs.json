@@ -1,0 +1,46 @@
+{
+  "object_type": "hala.gis.crs_registry_compare_pairs",
+  "schema_version": 1,
+  "version_semantics": "hala.gis.crs.foundation.v1",
+  "pairs": [
+    {
+      "left_crs_id": "EPSG:4490",
+      "right_crs_id": "HALA:CGCS2000_GK_CM114E",
+      "same_datum": true,
+      "same_temporal_frame": true,
+      "same_coordinate_kind": false,
+      "same_unit": false,
+      "same_axis_count": true,
+      "accuracy_gap_m": 0.01,
+      "epoch_gap_years": 0.0,
+      "compatibility_score": 69.95,
+      "compare_basis": "china_surveying"
+    },
+    {
+      "left_crs_id": "EPSG:4326",
+      "right_crs_id": "EPSG:3857",
+      "same_datum": true,
+      "same_temporal_frame": true,
+      "same_coordinate_kind": false,
+      "same_unit": false,
+      "same_axis_count": true,
+      "accuracy_gap_m": 0.5,
+      "epoch_gap_years": 0.0,
+      "compatibility_score": 67.5,
+      "compare_basis": "global_interop"
+    },
+    {
+      "left_crs_id": "EPSG:4490",
+      "right_crs_id": "EPSG:4326",
+      "same_datum": false,
+      "same_temporal_frame": false,
+      "same_coordinate_kind": true,
+      "same_unit": true,
+      "same_axis_count": true,
+      "accuracy_gap_m": 1.98,
+      "epoch_gap_years": 16.0,
+      "compatibility_score": 27.1,
+      "compare_basis": "cross_group_baseline"
+    }
+  ]
+}
